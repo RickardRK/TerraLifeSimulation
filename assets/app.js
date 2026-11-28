@@ -4472,7 +4472,7 @@ const EV0 = [
 {
     id:'quarantine', w:3, once:true,
     /* 有登记制度的国家才会出现；乌萨斯是直接抓人，萨米/阿戈尔没有这套 */
-    cond:s => s.infected && s.age>=16 &&
+    cond:s => s.infected && s.age>=16 && !['军人','内卫','干员'].includes(s.career) &&
               ['维多利亚','炎','哥伦比亚','卡西米尔','莱塔尼亚','叙拉古','玻利瓦尔','伊比利亚','东','雷姆必拓','萨尔贡','谢拉格','拉特兰','卡兹戴尔'].includes(s.country),
     text:s => '城里贴了告示：感染者集中登记。字很小，最后一行写着，不登记按流民处理。',
     choices:[
@@ -10852,11 +10852,10 @@ function createLife(opts              = {})        {
     },
     exile: () => {
       s.flags.add('exiled');
-      /* 首批测试只开放乌萨斯/维多利亚：迁徙不落到第三国。 */
-      const oldCountry = s.country;
-      if (rng() < 0.5) s.country = s.country === '乌萨斯' ? '维多利亚' : s.country === '维多利亚' ? '乌萨斯' : s.country;
-      /* 换了国家，原来的地区不成立；没换国家则保留原地点。 */
-      if (s.country !== oldCountry) { s.place = ''; s.district = ''; }
+      /* exile 是「被赶走/躲一阵」的本地流离，不负责跨国。
+         跨国只能走 ursus_move / victoria_move 这类明确写边境的选择。 */
+      s.place = '乡下';
+      s.district = '';
       s.settlement = rollSettlement(rng, s.country);
     },
     die: (cause         ) => {
@@ -11845,11 +11844,16 @@ function tick(s       )             {
     }
 
     /* 军人不能没有番号：21 岁还没分到，就按需要分配 */
-    if (s.career === '军人' && !s.army && s.age >= 21 && s.country === '乌萨斯') {
-      const alive = ARMIES.filter(a => !a.until || s.year <= a.until);
-      const a = alive[Math.floor(s.rng() * alive.length)];
-      s.army = a.id;
-      s.logYear('军务处把你分到了' + a.id + '。' + a.desc, 'milestone');
+    if (s.career === '军人' && !s.army && s.age >= 21) {
+      if (s.country === '乌萨斯') {
+        const alive = ARMIES.filter(a => !a.until || s.year <= a.until);
+        const a = alive[Math.floor(s.rng() * alive.length)];
+        s.army = a.id;
+        s.logYear('军务处把你分到了' + a.id + '。' + a.desc, 'milestone');
+      } else if (s.country === '维多利亚') {
+        s.army = '城防军';
+        s.logYear('城防军的册子把你补了进去。你没有选公爵，先守着这座城。', 'milestone');
+      }
     }
 
     /* 工资：等级越高越多，但要扣生活开销 */
