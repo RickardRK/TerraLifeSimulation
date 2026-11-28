@@ -82,7 +82,7 @@ const COUNTRIES                          =  {
     daily:['街口设了卡，进出的人都要报名字。','面包又涨价了，队伍排到了街区另一头。','军警厅门口贴了新告示，但看的人不多。']
   },
   '维多利亚': {
-    places:['伦蒂尼姆','小丘郡','乡下','某座移动城市'],
+    places:['伦蒂尼姆','小丘郡','乡下','某座移动城市','港口城','卡文迪许','坎伯兰','开斯特','高多汀','斯塔福德','温德米尔','威灵顿','纳斯尔纱','卡拉顿'],
     climate:'temperate',
     settlements:{mobile:0.3, town:0.6, wild:0.1},
     mobileCity:true,
@@ -306,9 +306,21 @@ const COUNTRIES                          =  {
     infectedPolicy:'open',
     desc:'没有国籍的地方。天灾走哪儿算哪儿，人也一样。',
     daily:['风从早刮到晚，沙子钻进每一个缝。','远处有移动城市的影子，有很多人朝那里去了。','夜里生火要小心，光和烟都会招东西。','一支商队从旁边过，没打招呼。']
+  },
+  '谢拉格': {
+    places:['图里卡姆','圣山','蔓珠院','谷地','矿区','银心湖','弗根山','三号站台','科林斯镇','乡下','无名村庄','无名小镇'],
+    climate:'cold',
+    settlements:{mobile:0, town:0.45, wild:0.55},
+    races:{"菲林":6,"乌萨斯":4,"沃尔珀":3,"鲁珀":2,"卡特斯":1,"萨卡兹":1},
+    open:0.05,
+    danger:2, group:'snow',
+    mods:{vit:3,will:3,know:2,wealth:-1},
+    careers:['牧民','猎人','矿工','工人','商人','修士','信使','卫士','公司职员'],
+    infectedPolicy:'mixed',
+    desc:'雪山、圣山与三族共治。千年无天灾，直到 1101。',
+    daily:['圣山的钟声从山脚传到牧场，雪把声音压得很低。','驮兽队在站台卸货，铜铃响了一路。','蔓珠院的修士从街上过，没人敢挡路。','火车进站时，整个镇子的窗户都在响。']
   }
 };
-
 
                                        
 
@@ -471,6 +483,27 @@ const LOCAL_CAREERS                                = {
       gate: { stat: 'fars', min: 35 }, note: '做乐器的、做术式载体的，都叫工坊。' },
     { id: '文官', local: '选帝侯府', stages: ['书记', '幕僚', '选帝侯顾问', '首相'], pay: [2, 4, 7, 12], stat: 'know', type: 'politics',
       gate: { stat: 'fame', min: 4 }, note: '选帝侯换得快，写文书的人换得慢。' }
+  ],
+
+  '谢拉格': [
+    { id:'牧民', local:'牧群', stages:['牧童','牧民','牧长','牧场主'], pay:[1,1,2,4], stat:'will', type:'trade',
+      gate:{stat:'will',min:30}, places:['乡下','谷地','矿区','银心湖','弗根山','无名村庄','无名小镇'], note:'牧兽比人更认得山路。' },
+    { id:'猎人', local:'猎队', stages:['猎童','猎人','老猎人','猎队长'], pay:[1,2,3,5], stat:'fars', type:'trade',
+      gate:{stat:'fars',min:35}, places:['弗根山','圣山','林地','乡下','无名村庄'], note:'圣猎是仪式，也是真的会死人。' },
+    { id:'矿工', local:'矿上', stages:['矿工学徒','矿工','老矿工','矿脉领班'], pay:[1,2,3,5], stat:'vit', type:'trade',
+      gate:{stat:'vit',min:40}, places:['矿区','图里卡姆','谷地','无名小镇'], note:'希瓦艾什的矿，后来不只是在挖矿。' },
+    { id:'工人', local:'铁路上', stages:['临时工','铁路工','技工','工段长'], pay:[1,2,3,5], stat:'vit', type:'trade',
+      gate:{stat:'vit',min:35}, places:['图里卡姆','三号站台','矿区','谷地','科林斯镇'], note:'铁路把谢拉格从雪山里拖出来。' },
+    { id:'商人', local:'商队', stages:['驮兽帮工','行商','商人','商队主'], pay:[1,3,5,8], stat:'know', type:'trade',
+      gate:{stat:'wealth',min:1}, places:['图里卡姆','三号站台','银心湖','乡下','无名小镇'], note:'驮兽、盐、铁器，还有游客的盲盒。' },
+    { id:'修士', local:'蔓珠院', stages:['杂役','修士','执事','经师'], pay:[1,1,2,4], stat:'will', type:'trade',
+      gate:{stat:'will',min:35}, places:['圣山','蔓珠院','图里卡姆','谷地'], note:'经书里的答案，和雪山上的不一样。' },
+    { id:'信使', local:'驿使', stages:['跑腿','驿使','老驿使','驿站长'], pay:[1,2,3,5], stat:'fars', type:'trade',
+      gate:{stat:'fars',min:35}, places:['图里卡姆','三号站台','乡下','科林斯镇','无名小镇'], note:'雪一封路，信就比人先到。' },
+    { id:'卫士', local:'领民战士', stages:['民兵','卫士','卫队长','山门守将'], pay:[1,2,3,5], stat:'vit', type:'combat',
+      gate:{stat:'vit',min:40}, places:['圣山','图里卡姆','谷地','矿区','科林斯镇'], note:'三族的兵，守的是各自的门。' },
+    { id:'公司职员', local:'喀兰贸易', stages:['文员','职员','部门主管','经理'], pay:[2,4,6,9], stat:'know', type:'trade',
+      gate:{stat:'know',min:40}, places:['图里卡姆','三号站台','矿区'], note:'账本、车皮、矿石，和一份不能问的合同。' }
   ]
 };
 
@@ -541,7 +574,7 @@ const CAMPAIGNS_URSUS                              = {
         choices: [
           { t: '跟着队伍往城外撤', r: s => { s.place = '乡下'; s.add({ will: 2, fars: 2 }); s.flag('zerograd_survivor'); return '你们出了城。回头看的时候，半座城已经黑了。'; } },
           { t: '留下来找还没出来的人', r: s => { s.add({ vit: -3, fame: 4, will: 3 }); if (s.risk(0.25)) { s.die('死在泽尔格勒的火里'); return s.alive ? '你第三次进去，被火掀了回来。' : '你第三次进去，没有再出来。'; } if (s.risk(0.3)) { s.flag('zerograd_captured'); s.leaveCareer(); s.setCareer('流民', 0); s.place = '乡下'; s.add({ fame: -3, vit: -4 }); return '第一集团军的人把你按在地上的时候，天刚亮。'; } s.place = '乡下'; s.flag('zerograd_survivor'); return '你带出来十几个人。后来他们管你叫队长。'; } },
-          { t: '往南走，去找那个卡特斯', r: s => { s.place = '乡下'; s.add({ fars: 4, will: 2, fame: -1 }); s.flag('followed_hilda'); return '你往南走。听说那边有个卡特斯带着人。'; } }
+          { t: '往北走，去找那个卡特斯', r: s => { s.place = '乡下'; s.add({ fars: 4, will: 2, fame: -1 }); s.flag('followed_hilda'); return '你往南走。听说那边有个卡特斯带着人。'; } }
         ],
         choicesBy: {
           combat: [
@@ -559,7 +592,7 @@ const CAMPAIGNS_URSUS                              = {
             { t: '跟着图林，把人带出城', r: s => { s.add({ fame: 3, will: 3, fars: 2 }); s.place = '乡下'; s.flag('zerograd_survivor'); return '图林在最前面。她走得不快，队伍没有停。'; } },
             { t: '回去找没出来的人', r: s => { s.add({ vit: -4, fame: 4, will: 3 }); const safe = s.has('zj_route') || s.has('zj_last'); if (s.risk(safe ? 0.24 : 0.32)) { s.die('死在泽尔格勒的火里'); return s.alive ? '你被埋在楼梯下面。醒来时，天已经亮了。' : '你第三次进去，没有再出来。'; } if (s.risk(0.35)) { s.flag('zerograd_captured'); s.leaveCareer(); s.setCareer('流民', 0); s.place = '乡下'; s.add({ fame: -3, vit: -4 }); return '第一集团军的人把你按在地上的时候，天刚亮。'; } s.place = '乡下'; s.flag('zerograd_survivor'); return '你带出来十几个人。后来他们管你叫队长。'; } },
             { t: '去东侧控制室，把城门全打开', r: s => { s.add({ know: 2, fars: 2, fame: 2 }); s.place = '乡下'; s.flag('zerograd_survivor'); return '图纸在矿工手里。密码照着念了一遍，城门的铁链一根根松开。'; } },
-            { t: '往南走，去找那个卡特斯', r: s => { s.place = '乡下'; s.add({ fars: 4, will: 2, fame: -1 }); s.flag('followed_hilda'); return '队伍往南。听说那边有个卡特斯带着人。'; } }
+            { t: '往北走，去找那个卡特斯', r: s => { s.place = '乡下'; s.add({ fars: 4, will: 2, fame: -1 }); s.flag('followed_hilda'); return '队伍往南。听说那边有个卡特斯带着人。'; } }
           ]
         }
       }
@@ -1396,7 +1429,7 @@ const CAMPAIGNS_URSUS                              = {
         ]
       },
       {
-        text: '到南边的时候，队伍已经不剩多少人了。有人留下了，有人没跟上来。',
+        text: '到北边的时候，队伍已经不剩多少人了。有人留下了，有人没跟上来。',
         choices: [
           { t: '留下来，重新开始', r: s => { s.add({will:4,fame:2,wealth:-1}); return '你们找了块地方。第一年种的东西，收成不好，但活下来了。'; } },
           { t: '继续跟着希尔达走', r: s => { s.add({will:3,fame:3}); s.flag('followed_hilda'); return '你继续跟着。前面的路还长，没有人问有多长。'; } },
@@ -3668,7 +3701,10 @@ const NAME_POOL                            =  {
            female:['娜塔莎','斯维特兰娜','卡佳','叶莲娜','安娜'] },
   sea:   { family:['深蓝','潮汐','汐见'],
            male:['伊斯梅尔','柯林','提尔'],
-           female:['莉薇娅','赛拉','阿玛拉'] }
+           female:['莉薇娅','赛拉','阿玛拉'] },
+  snow:  { family:['雪原','白峰','银岭','霜谷','灰岩','冷杉'],
+           male:['洛伦','恩佐','凯尔','阿德里安','诺曼','伊莱'],
+           female:['艾拉','莉亚','诺拉','瑟琳','薇拉','安妮'] }
 };
 
 
@@ -3837,7 +3873,7 @@ function placesAt(countryOrYear                 , maybeYear         )           
     return URSUS_DISTRICTS.filter(d => {
       if (d === '新城') return year >= 1097;
       if (d === '切尔诺伯格') return year <= 1096;
-      if (d === '泽尔格勒') return year >= 1101;
+      if (d === '泽尔格勒') return year >= 1101 && year <= 1102;
       return true;
     });
   }
@@ -3851,7 +3887,7 @@ function placesAt(countryOrYear                 , maybeYear         )           
 const TAG_DAILY                           = {
   trade: [
     '货场那边在装车，木板被压得吱呀响。',
-    '港口的账房换了人，规矩也换了。',
+    '账房换了人，规矩也换了。',
     '商队今天进城的比出城的多。'
   ],
   industry: [
@@ -3885,6 +3921,104 @@ const TAG_DAILY                           = {
     '巡边的人回来得比平时晚。'
   ]
 };
+
+
+                                                
+
+
+/* 统一迁移事件：国内随机两个目的地 + 留在原地 + 可选跨国。
+   所有国家复用同一套文本/选项生成，避免乌萨斯和维多利亚各写一份。 */
+                                  
+                  
+                
+                                         
+                
+               
+ 
+
+function settlementForPlace(country        , place        )                             {
+  if (place === '某座移动城市' || place.endsWith('·某座移动城市')) return 'mobile';
+  if (country === '乌萨斯') {
+    if (place === '圣骏堡' || place === '切尔诺伯格') return 'mobile';
+    if (['苔原', '远北矿区', '乌卡边境', '乡下', '无名村庄'].includes(place)) return 'wild';
+    return 'town';
+  }
+  if (country === '维多利亚') {
+    if (['乡下', '无名村庄'].includes(place)) return 'wild';
+    return 'town';
+  }
+  return 'town';
+}
+
+function stableIndex(seed        , n        )         {
+  let h = 2166136261;
+  const s = seed + '|' + n;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return (h >>> 0) % n;
+}
+
+function makeMigrationEvent(opts   
+             
+                  
+               
+                            
+                           
+                          
+                                        
+                         
+ )           {
+  return {
+    id: opts.id,
+    w: 6,
+    once: false,
+    cond: s => s.country === opts.country &&
+      s.age >= (opts.age ?? 18) &&
+      !(opts.excludeCareers ?? ['军人', '内卫']).includes(s.career),
+    text: s => s.place
+      ? `你在${s.place}住了很久。有人劝你换个地方：这里还能待，但看得见的活越来越少。`
+      : `你在${opts.country}境内漂着，还没找到能待下去的地方。`,
+    choices: s => {
+      const all = (opts.destinations ?? placesAt(opts.country, s.year))
+        .filter(d => d !== s.place && !(opts.excludeAfter && opts.excludeAfter[d] && s.year >= opts.excludeAfter[d]));
+      const pool = all.length ? all : [opts.placeFallback ?? '乡下'];
+      const picked           = [];
+      for (let i = 0; i < 2 && pool.length; i++) {
+        const idx = stableIndex(s.seed + '|' + opts.id + '|' + s.year + '|' + s.month + '|' + s.place, i);
+        picked.push(pool.splice(idx % pool.length, 1)[0]);
+      }
+      const out = [
+        { t: '留在原地，哪儿也不去', r: (st       ) => { st.add({ will: 2 }); return '你留下了。第二年，劝你的那个人走了。'; } },
+        ...picked.map((p, i) => ({
+          t: '搬到' + p,
+          r: (st       ) => {
+            st.district = '';
+            st.place = p;
+            st.settlement = settlementForPlace(opts.country, p);
+            st.flag('moved');
+            st.add({ wealth: -2, will: 2, [i === 0 ? 'fars' : 'know']: 1 });
+            return '你搬到了' + p + '。新地方的规矩要重新学一遍。';
+          }
+        }))
+      ];
+      if (opts.abroad) {
+        const ab = opts.abroad;
+        out.push({
+          t: '干脆出国，去' + ab.label,
+          r: (st       ) => {
+            st.country = ab.country;
+            st.district = '';
+            st.place = ab.place;
+            st.settlement = ab.settlement;
+            st.flag('moved');
+            st.add({ wealth: -3, will: 3, fame: -1 });
+            return ab.text;
+          }
+        });
+      }
+      return out;
+    }
+  };
+}
 
 
                                               
@@ -4103,6 +4237,8 @@ const ARMIES         = [
 
 
                                             
+
+
 
 
 
@@ -4332,7 +4468,7 @@ const EV0 = [
 
   {
     id:'teen_infect', w:7, once:true,
-    cond:s => s.age>=12 && s.age<=24 && !s.infected && !['军人','内卫'].includes(s.career) && (s.danger()>=4 || ['矿工','佣兵','术师','匪徒'].includes(s.career)),
+    cond:s => s.age>=12 && s.age<=24 && !s.infected && !careerIn(['军人','内卫'])(s) && (s.danger()>=4 || careerIn(['矿工','佣兵','术师','匪徒'])(s)),
     text:s => '体检那天，医生在你的小臂上按了按，又看了看灯。他没说话，先把单子翻了过去。你等着他开口，等到手心出汗。',
     choices:[
       { t:'问清楚', r:s => { const was = s.infected; s.expose(6); return s.infected
@@ -4349,7 +4485,7 @@ const EV0 = [
 
 {
     id:'promote', w:6, once:false,
-    cond:s => s.career && s.age>=18 && s.careerTier<3 && !['流民','拾荒'].includes(s.career),
+    cond:s => s.career && s.age>=18 && s.careerTier<3 && !careerIn(['流民','拾荒'])(s),
     text:s => s.career === '干员' ? '人事部的人找你说了一次话。话不长，意思是：下一档的权限，以后交给你。' : s.career === '军人' ? '上头的人找你说了一次话。话不长，意思是：这摊事以后交给你。' : '管你的那个人找你说了一次话。话不长，意思是：往后这块归你管。',
     choices:[
       { t:'接。', r:s => {
@@ -4369,7 +4505,7 @@ const EV0 = [
 
   {
     id:'injury', w:6, once:false,
-    cond:s => ['矿工','军人','佣兵','骑士','渔民','水手','猎人'].includes(s.career) && s.age>=18,
+    cond:s => careerIn(['矿工','军人','佣兵','骑士','渔民','水手','猎人'])(s) && s.age>=18,
     text:s => '出事的时候没有预兆。你只记得一声闷响，然后是自己身上的味道，热的，腥的。',
     choices:[
       { t:'撑住，别让人看出来', r:s => { s.add({vit:-4,will:3}); return '你自己包了一下。后来那条腿在阴天会提醒你。'; } },
@@ -4472,7 +4608,7 @@ const EV0 = [
 {
     id:'quarantine', w:3, once:true,
     /* 有登记制度的国家才会出现；乌萨斯是直接抓人，萨米/阿戈尔没有这套 */
-    cond:s => s.infected && s.age>=16 && !['军人','内卫','干员'].includes(s.career) &&
+    cond:s => s.infected && s.age>=16 && !careerIn(['军人','内卫','干员'])(s) &&
               ['维多利亚','炎','哥伦比亚','卡西米尔','莱塔尼亚','叙拉古','玻利瓦尔','伊比利亚','东','雷姆必拓','萨尔贡','谢拉格','拉特兰','卡兹戴尔'].includes(s.country),
     text:s => '城里贴了告示：感染者集中登记。字很小，最后一行写着，不登记按流民处理。',
     choices:[
@@ -4802,7 +4938,7 @@ const EV0 = [
   /* ───────── 被辞退 ───────── */
   {
     id:'infected_jobless', w:7, once:true,
-    cond:s => s.infected && s.career && s.age>=18 && !['游击队员','流民','拾荒','匪徒','佣兵','军人','整合运动','图林追随者','起义矿工','学生'].includes(s.career),
+    cond:s => s.infected && s.career && s.age>=18 && !careerIn(['游击队员','流民','拾荒','匪徒','佣兵','军人','整合运动','图林追随者','起义矿工','学生'])(s),
     text:s => '管事的把你叫到一边。他没说「开除」，只说「先回去歇一阵」。你看见他桌上放着一张新的体检表，姓名栏旁边画了一个圈。',
     choices:[
       { t:'争，把话说清楚', r:s => { s.add({will:3,fame:1}); if (s.chance(0.4)) { s.add({wealth:-2}); s.leaveCareer(); s.setCareer('流民',0); return '你争到最后，他把体检表推过来：结果不干净，工位不能留。你走的时候，工位已经被收拾干净了。'; } return '你把话说完。他把表收起来，让你先回班；从此没人再提这件事。'; } },
@@ -4865,12 +5001,12 @@ const EV0 = [
   /* ───────── 晋升：授衔 ───────── */
   {
     id:'promo_ceremony', w:7, once:true, pri:1,
-    cond:s => s.career && s.careerTier>=1 && s.careerTier<3 && s.age>=20 && (s.careerTier+1)*6 <= s.year - s.careerSince && !['流民','拾荒'].includes(s.career),
-    text:s => ['军人','骑士','卫士','藩士'].includes(s.career)
+    cond:s => s.career && s.careerTier>=1 && s.careerTier<3 && s.age>=20 && (s.careerTier+1)*6 <= s.year - s.careerSince && !careerIn(['流民','拾荒'])(s),
+    text:s => careerIn(['军人','骑士','卫士','藩士'])(s)
       ? '授衔的仪式很短。念到你的名字时，你出列，站定，接过那副新的肩章。台下的人鼓掌，也有人在看表。'
       : '评级的单子贴在墙上。念到你的名字时，你走过去，在一栏空格里签了字，换了一张新的工牌。旁边的人低头看自己的手。',
     choices:[
-      { t:'照规矩来', r:s => { if (s.promote(true)) { s.add({fame:2,will:1}); return ['军人','骑士','卫士','藩士'].includes(s.career) ? '你敬了礼。仪式结束后，旧肩章被收走，谁也没多看一眼。' : '你签了字。旧工牌被收走，新的那张压在桌上，还带着塑封的味道。'; } s.add({will:2}); return '你照规矩做了。后来名单改了，这次没轮到你。'; } },
+      { t:'照规矩来', r:s => { if (s.promote(true)) { s.add({fame:2,will:1}); return careerIn(['军人','骑士','卫士','藩士'])(s) ? '你敬了礼。仪式结束后，旧肩章被收走，谁也没多看一眼。' : '你签了字。旧工牌被收走，新的那张压在桌上，还带着塑封的味道。'; } s.add({will:2}); return '你照规矩做了。后来名单改了，这次没轮到你。'; } },
       { t:'说两句，谢一下带你的人', r:s => { s.add({fame:1,will:2,know:1}); if (s.promote(true)) return '你说了三句话。带你的人站在后排，没抬头。'; s.add({fame:1}); return '你说了几句。台下有人点头，名单还是没动。'; } }
     ]
   },
@@ -4878,8 +5014,8 @@ const EV0 = [
   /* ───────── 晋升：考核 ───────── */
   {
     id:'promo_exam', w:6, once:true, pri:1,
-    cond:s => s.career && s.careerTier>=1 && s.careerTier<3 && s.age>=22 && (s.careerTier+1)*6 <= s.year - s.careerSince && !['流民','拾荒'].includes(s.career),
-    text:s => ['军人','骑士','卫士','藩士'].includes(s.career)
+    cond:s => s.career && s.careerTier>=1 && s.careerTier<3 && s.age>=22 && (s.careerTier+1)*6 <= s.year - s.careerSince && !careerIn(['流民','拾荒'])(s),
+    text:s => careerIn(['军人','骑士','卫士','藩士'])(s)
       ? '上头要考一次：理论、实操，还有一场面试。考过的人往前挪一格，考不过的回去再干一年。'
       : '厂里要评一次级：考工、看活，再加一场面试。评上去的换牌子，评不上去的明年再来。',
     choices:[
@@ -4916,7 +5052,7 @@ const EV0 = [
   /* ───────── 日常：发工钱 ───────── */
   {
     id:'daily_payday', w:4, once:false,
-    cond:s => ['工人','工匠','矿工'].includes(s.career) && s.age>=16,
+    cond:s => careerIn(['工人','工匠','矿工'])(s) && s.age>=16,
     text:s => '发工钱的时候，账房说这个月要扣「工具磨损」。扣下来的数，比一个月的饭钱还多。',
     choices:[
       { t:'当场问清楚', r:s => { s.add({ will:3, fame:1 }); if (s.chance(0.45)) { s.add({ wealth:3 }); return '账房翻了两页账，说算错了，把钱补给你。'; } s.add({ wealth:-1 }); return '账房把笔一放，说下个月再说。旁边的人拉了你一把。'; } },
@@ -4940,7 +5076,7 @@ const EV0 = [
   /* ───────── 维多利亚：换班 ───────── */
   {
     id:'daily_vic_shift', w:4, once:false,
-    cond:s => s.country==='维多利亚' && ['工人','工匠'].includes(s.career) && s.age>=16,
+    cond:s => s.country==='维多利亚' && careerIn(['工人','工匠'])(s) && s.age>=16,
     text:s => '工头问谁愿意接夜班。夜班多给三成，代价是白天睡不着。举手的只有两个，其中一个第二天没来。',
     choices:[
       { t:'接夜班', r:s => { s.add({ wealth:3, vit:-3, will:1 }); return '你接了。第三个星期开始，白天躺在床上，听见机器声就以为自己在车间。'; } },
@@ -4952,7 +5088,7 @@ const EV0 = [
   /* ───────── 莱塔尼亚：琴房 ───────── */
   {
     id:'daily_lei_lesson', w:3, once:false,
-    cond:s => s.country==='莱塔尼亚' && ['乐师','学者','学生','术师'].includes(s.career) && s.age>=14,
+    cond:s => s.country==='莱塔尼亚' && careerIn(['乐师','学者','学生','术师'])(s) && s.age>=14,
     text:s => '一个孩子趴在琴房窗外听了半个下午。他的手指在窗台上按着，像在按键。',
     choices:[
       { t:'开门让他进来', r:s => { s.add({ will:2, fame:2, wealth:-1 }); return '他弹得比你想的好。走的时候鞠了一躬，说下次还来。'; } },
@@ -5017,7 +5153,7 @@ const EV0 = [
   /* ───────── 发工钱那天 ───────── */
   {
     id:'payday_feast', w:5, once:false,
-    cond:s => ['工人','矿工','农人','工匠','军人','商人'].includes(s.career) && s.age>=16 && s.age<=60,
+    cond:s => careerIn(['工人','矿工','农人','工匠','军人','商人'])(s) && s.age>=16 && s.age<=60,
     text:s => '发工钱的日子。钱不多，但今天可以自己说了算——是存着，还是吃顿好的。',
     choices:[
       { t:'吃顿好的', r:s => { s.add({ vit:3, will:1, wealth:-1 }); return '你去了街角那家店，点了一份带肉的。吃完走回去的路上，觉得腿脚轻了些。'; } },
@@ -5122,20 +5258,22 @@ const EV0 = [
   /* ───────── 调令：工作变动就该跟着走 ───────── */
   {
     id:'career_transfer', w:5, once:false,
-    cond:s => s.career && ['军人','文官','工人','矿工'].includes(s.career) && s.age>=18 && s.age<=52 && s.year>=1085 && s.year<=1103,
+    cond:s => s.career && careerIn(['军人','文官','工人','矿工'])(s) && s.age>=18 && s.age<=52 && inYears(1085, 1103)(s),
     text:s => '调令下来了：调你去别处。文书上写的是「工作需要」，落款盖着章。家里的事、手上的活，都得放下。',
     choices:[
       { t:'服从调令', r:s => {
           const list = placesAt(s.country, s.year).filter(p => p !== s.place);
           const to = list[Math.floor(s.rng() * list.length)] || s.place;
+          s.district = '';
           s.place = to;
+          s.settlement = settlementForPlace(s.country, to);
           s.flag('transferred');
           if (s.career === '军人' && to === '圣骏堡') s.flag('guard');
           s.add({ wealth:1, will:2, fars:1 });
           return '你收拾了东西，去了' + to + '。到了才发现，这边的事和那边差不多。';
         } },
       { t:'找人说说，留下', r:s => { s.add({ wealth:-2, fame:1, will:-1 }); return '你去说了几句好话，递了点东西。调令撤了。'; } },
-      { t:'不去了，辞掉这份差事', r:s => { const wasMilitary = s.career === '军人'; s.leaveCareer(); s.setCareer('流民', 0); s.add({ will:2, wealth:-2 }); return wasMilitary ? '你把差事辞了。走出营门的时候，觉得轻，也空。' : '你把差事辞了。走出衙门的时候，觉得轻，也空。'; } }
+      { t:'不去了，辞掉这份差事', r:s => { const wasMilitary = s.career === '军人'; const wasClerk = s.career === '文官'; s.leaveCareer(); s.setCareer('流民', 0); s.add({ will:2, wealth:-2 }); return wasMilitary ? '你把差事辞了。走出营门的时候，觉得轻，也空。' : wasClerk ? '你把差事辞了。走出衙门的时候，觉得轻，也空。' : '你把差事辞了。走出工棚的时候，觉得轻，也空。'; } }
     ]
   }
   ,
@@ -5143,7 +5281,7 @@ const EV0 = [
   /* ───────── 驻京调令：军人被调去圣骏堡 ───────── */
   {
     id:'career_guard_transfer', w:6, once:true, pri:2,
-    cond:s => s.country==='乌萨斯' && s.career==='军人' && s.place!=='圣骏堡' && s.year>=1098 && s.year<=1102 && s.age>=20,
+    cond:s => s.country==='乌萨斯' && s.career==='军人' && s.place!=='圣骏堡' && inYears(1098, 1102)(s) && s.age>=20,
     text:s => '调令下来了：抽调一批人进京驻防。文书上写的是「近卫军序列补员」，落款盖着章。去的人不多，回来的更少。',
     choices:[
       { t:'去圣骏堡', when:s => s.place!=='圣骏堡', r:s => { s.place='圣骏堡'; s.flag('guard'); s.add({will:3,fame:2,wealth:1}); return '你进了京。城比你想的干净，也比你想的冷。'; } },
@@ -5192,7 +5330,7 @@ const EV0 = [
   /* ───────── 标签 · 军镇 ───────── */
   {
     id:'tag_military_levy', w:6, once:false, cityTags:['military'],
-    cond:s => ['乌萨斯','维多利亚'].includes(s.country) && s.age>=16 && s.age<=50 && !['军人','内卫'].includes(s.career),
+    cond:s => ['乌萨斯','维多利亚'].includes(s.country) && s.age>=16 && s.age<=50 && !careerIn(['军人','内卫'])(s),
     text:s => '城防要征用民居放东西，也顺便招几天短工。带队的人说：不白干，给钱。',
     choices:[
       { t:'去干几天', r:s => { s.add({wealth:2,vit:1,will:1}); return '你搬了三天箱子。箱子很沉，没人告诉你里面是什么。'; } },
@@ -5240,7 +5378,7 @@ const EV0 = [
   /* ───────── 毕业衔接：学生/学者走向社会 ───────── */
   {
     id:'scholar_graduation', w:8, once:true, pri:3,
-    cond:s => ['学生','学者'].includes(s.career) && s.age>=18 && s.age<=28,
+    cond:s => careerIn(['学生','学者'])(s) && s.age>=18 && s.age<=28,
     text:s => s.career === '学生'
       ? '结业的日子到了。学院没有办典礼，只把一张纸和一枚旧徽章放在桌上。窗外的街上，招工的、招兵的、招学徒的都支着摊子。'
       : '你在学院待了几年，论文、助教、旧书堆到天花板。现在轮到你决定：留下，还是出去。',
@@ -5258,11 +5396,11 @@ const EV0 = [
     choices:[],
     cond:s => s.age>=16 && s.age<=58 && !!s.career,
     text:s => {
-      if (['军人','佣兵'].includes(s.career)) return '训练结束往回走，脚下的踏板断了。你从坡上滚下去，带队的还扣了你三天的补给。（体魄 -8，财富 -3）';
-      if (['商人','文官','议员'].includes(s.career)) return '你去仓库验货，木梯断了一级。货没摔坏，人摔坏了；这趟生意的钱也垫进去了。（体魄 -7，财富 -4）';
-      if (['学者','学生'].includes(s.career)) return '你在档案馆搬一箱旧卷宗，梯子滑了。卷宗散了一地，你的胳膊也抬不起来了。（体魄 -6，财富 -3，意志 -2）';
-      if (['农人','牧民','渔民'].includes(s.career)) return '田埂塌了一角，你连人带工具摔进沟里。这个月的活，得花钱请人补。（体魄 -7，财富 -3）';
-      if (['矿工','工人','工匠'].includes(s.career)) return '活干到一半，脚下的架子断了。你被抬到门口，账上还记了三天旷工。（体魄 -8，财富 -3）';
+      if (careerIn(['军人','佣兵'])(s)) return '训练结束往回走，脚下的踏板断了。你从坡上滚下去，带队的还扣了你三天的补给。（体魄 -8，财富 -3）';
+      if (careerIn(['商人','文官','议员'])(s)) return '你去仓库验货，木梯断了一级。货没摔坏，人摔坏了；这趟生意的钱也垫进去了。（体魄 -7，财富 -4）';
+      if (careerIn(['学者','学生'])(s)) return '你在档案馆搬一箱旧卷宗，梯子滑了。卷宗散了一地，你的胳膊也抬不起来了。（体魄 -6，财富 -3，意志 -2）';
+      if (careerIn(['农人','牧民','渔民'])(s)) return '田埂塌了一角，你连人带工具摔进沟里。这个月的活，得花钱请人补。（体魄 -7，财富 -3）';
+      if (careerIn(['矿工','工人','工匠'])(s)) return '活干到一半，脚下的架子断了。你被抬到门口，账上还记了三天旷工。（体魄 -8，财富 -3）';
       return '你从高处摔了下来。没有谁推你，也没有谁来得及拉住你。（体魄 -7，财富 -3）';
     },
     auto:s => { s.add({vit:-8,wealth:-3,will:-2}); }
@@ -5270,7 +5408,7 @@ const EV0 = [
   {
     id:'bad_rent', w:1, once:true,
     choices:[],
-    cond:s => s.age>=18 && s.estate!=='贵族' && ['圣骏堡','切尔诺伯格','伦蒂尼姆','卡拉顿','港口城','小丘郡','新城','泽尔格勒'].includes(s.place),
+    cond:s => s.age>=18 && s.estate!=='贵族' && atPlace(['圣骏堡','切尔诺伯格','伦蒂尼姆','卡拉顿','港口城','小丘郡','新城','泽尔格勒'])(s),
     text:s => '房东把门锁换了。你的东西被堆在楼道里，半个月的工钱抵了「违约金」。（财富 -5，意志 -2，体魄 -1）',
     auto:s => { s.add({wealth:-5,will:-2,vit:-1}); }
   },
@@ -5284,7 +5422,7 @@ const EV0 = [
   {
     id:'bad_theft', w:1, once:true,
     choices:[],
-    cond:s => s.age>=16 && ['圣骏堡','切尔诺伯格','伦蒂尼姆','卡拉顿','港口城','小丘郡','新城'].includes(s.place),
+    cond:s => s.age>=16 && atPlace(['圣骏堡','切尔诺伯格','伦蒂尼姆','卡拉顿','港口城','小丘郡','新城'])(s),
     text:s => '你回到住处，锁被撬了，床板底下的盒子空了。追出去的时候，巷子两头都没有人。（财富 -5，体魄 -2，意志 -1）',
     auto:s => { s.add({wealth:-5,vit:-2,will:-1}); }
   },
@@ -5300,7 +5438,7 @@ const EV0 = [
   {
     id:'good_contract', w:1, once:true,
     choices:[],
-    cond:s => s.age>=18 && ['商人','工人','工匠','文官','学者'].includes(s.career),
+    cond:s => s.age>=18 && careerIn(['商人','工人','工匠','文官','学者'])(s),
     text:s => {
       if (s.career === '学者') return '一笔拖了很久的研究经费忽然批了下来。不多，但够你把那套书买齐。（财富 +6，学识 +2）';
       if (s.career === '商人') return '一个老主顾把整年的单子交给了你，预付了一半。你第一次觉得，账本也可以这么轻。（财富 +6，学识 +2）';
@@ -5312,7 +5450,7 @@ const EV0 = [
   {
     id:'good_harvest', w:1, once:true,
     choices:[],
-    cond:s => s.age>=16 && ['农人','牧民','渔民'].includes(s.career) && s.country==='乌萨斯',
+    cond:s => s.age>=16 && careerIn(['农人','牧民','渔民'])(s) && s.country==='乌萨斯',
     text:s => '今年风调雨顺，收成比往年多了三成。粮价也正好，你没有压价就卖出去了。（财富 +5，体魄 +2）',
     auto:s => { s.add({wealth:5,vit:2}); }
   },
@@ -5327,7 +5465,7 @@ const EV0 = [
 /* ───────── 学者：看了不该看的东西 ───────── */
   {
     id:'scholar_forbidden', w:6, once:true, pri:2,
-    cond:s => (s.country==='乌萨斯' || s.country==='维多利亚') && s.year>=1094 && s.year<=1103 && s.age>=20 && s.career==='学者',
+    cond:s => (s.country==='乌萨斯' || s.country==='维多利亚') && inYears(1094, 1103)(s) && s.age>=20 && s.career==='学者',
     text:s => '你在一份不该看到的档案里，看见了一个名字。那名字属于一个三年前被宣布「自愿退学」的人，后面还附着一串没有编号的实验记录。',
     choices:[
       { t:'把档案交上去', r:s => { s.flag('forbidden_turned_in'); s.add({know:1,will:1,wealth:1}); if (s.risk(0.25)) { s.die('被秘密处理'); return '你交了上去。几天后，有人来问你为什么看过那一页。'; } return '你交了上去。档案被收走，你的名字被记在「配合调查」一栏。'; } },
@@ -5344,7 +5482,7 @@ const EV0 = [
     text:s => '不用上工的第一个早晨，你醒得比从前更早。屋里很静，静得能听见外面扫街的声音。你开始想：剩下的日子怎么过。',
     choices:[
       { t:'搬去乡下，种点东西', r:s => { s.place='乡下'; s.flag('retire_country'); s.add({vit:2,will:2,wealth:-2}); return '你在乡下租了一小块地。第一年种得不好，第二年就知道了。'; } },
-      { t:'留在城里，找点零活', r:s => { s.flag('retire_city'); s.add({know:2,fars:2,wealth:1}); return '你留在城里，替人看账、跑腿、修东西。钱不多，但每天有人跟你说话。'; } },
+      { t:'留在城里，找点零活', r:s => { s.flag('retire_city'); s.add({know:2,fars:2,wealth:1}); return '你留在城里，替人跑腿、修东西，偶尔帮人看一页账。钱不多，但每天有人跟你说话。'; } },
       { t:'去找老朋友', r:s => { s.flag('retire_friend'); s.add({will:3,fame:1}); return '你去找了几个老朋友。有的人还在，有的人只留下一个地址。'; } }
     ]
   },
@@ -5354,7 +5492,7 @@ const EV0 = [
     text:s => '有人来问你：你手上的东西，以后打算怎么办。铺子、账本、手艺，或者只是几句做人的道理。',
     choices:[
       { t:'把手艺教给年轻人', r:s => { s.flag('legacy_taught'); s.add({fame:3,will:2}); return '你带了两个年轻人。他们学得慢，但学会了就不会忘。'; } },
-      { t:'把东西交给信得过的人', r:s => { s.flag('legacy_given'); s.add({wealth:-2,fame:2,will:1}); return '你把铺子和账本交了出去。交出去那天，你在门口站了很久。'; } },
+      { t:'把东西交给信得过的人', r:s => { s.flag('legacy_given'); s.add({wealth:-2,fame:2,will:1}); return '你把手上剩下的东西交了出去。交出去那天，你在门口站了很久。'; } },
       { t:'写下来，留给后来的人', r:s => { s.flag('legacy_written'); s.add({know:4,fame:1}); return '你写了很多页。字不好看，但每一页都是真的。'; } },
       { t:'什么也不留', r:s => { s.flag('legacy_none'); s.add({will:2,fars:2}); return '你把东西处理干净。你不欠谁，也不想让谁欠你。'; } }
     ]
@@ -5364,7 +5502,7 @@ const EV0 = [
     cond:s => s.has('retired') && s.age>=55,
     text:s => '你开始想最后一件事。不是非做不可，只是如果现在不做，以后大概也不会做了。',
     choices:[
-      { t:'回出生地看看', r:s => { s.place=s.district || '乡下'; s.flag('last_home'); s.add({will:3,fars:2}); return '你回了出生地。房子比记忆里小，路也比记忆里短。'; } },
+      { t:'回出生地看看', r:s => { const home=s.district||'乡下'; s.country=s.birthCountry; s.district=''; s.place=home; s.settlement=settlementForPlace(s.country, home); s.flag('last_home'); s.add({will:3,fars:2}); return '你回了出生地。房子比记忆里小，路也比记忆里短。'; } },
       { t:'去找一个多年没见的人', r:s => { s.flag('last_person'); s.add({fame:1,will:2}); return '你去找了那个人。他到门口的时候，你先认出了他的脚步声。'; } },
       { t:'把手上的事做完', r:s => { s.flag('last_work'); s.add({know:2,will:2}); return '你把那件事做完了。没有人要求，你只是不想让它半途而废。'; } },
       { t:'留在原地，等日子过去', r:s => { s.flag('last_stay'); s.add({will:1,fars:1}); return '你留在了原地。日子一天天过去，没有哪一天特别重要。'; } }
@@ -5375,7 +5513,7 @@ const EV0 = [
   /* ───────── 远方大事：别国玩家也能行动 ───────── */
   {
     id:'far_victoria_war', w:7, once:true, pri:2,
-    cond:s => s.country!=='维多利亚' && s.year>=1097 && s.year<=1098 && s.age>=16,
+    cond:s => s.country!=='维多利亚' && inYears(1097, 1098)(s) && s.age>=16,
     text:s => '维多利亚的仗打到了第二年。商路断了，粮价跟着往上走；有人从那边逃过来，带着一两个没讲完的故事。你这里离战场很远，但消息一天比一天近。',
     choices:[
       { t:'去打听消息，囤点货', r:s => { s.add({know:2,fars:2,wealth:-2}); return '你囤了些粮和药。后来价格涨了，你没有全卖，留了一部分给熟人。'; } },
@@ -5399,6 +5537,7 @@ const EV0 = [
 
                                             
 
+
 const EV1 = [
 
 {
@@ -5418,10 +5557,10 @@ const EV1 = [
     /* 炮声不是年年都有：只在真正打仗的年份出现 */
     cond:s => s.age>=4 && s.age<=14 && (
               s.country==='玻利瓦尔' ||
-              (s.country==='卡兹戴尔' && s.year>=1086 && s.year<=1094) ||
-              (s.country==='乌萨斯' && ((s.year>=1072 && s.year<=1076) ||
-                                        (s.year>=1096 && s.year<=1098) ||
-                                        (s.year>=1101 && s.year<=1102)))
+              (s.country==='卡兹戴尔' && inYears(1086, 1094)(s)) ||
+              (s.country==='乌萨斯' && ((inYears(1072, 1076)(s)) ||
+                                        (inYears(1096, 1098)(s)) ||
+                                        (inYears(1101, 1102)(s))))
             ),
     text:s => '炮声从东边一路过来，越来越密。人们往西跑，有人抱孩子，有人只抱着锅。你被拽着跑，回头看见自家屋顶塌了下去。',
     choices:[
@@ -5433,8 +5572,8 @@ const EV1 = [
 
 {
     id:'conscript', settlement:['town', 'wild'], w:6, once:true,
-    cond:s => ['乌萨斯','玻利瓦尔'].includes(s.country) && s.age>=16 && s.age<=26 && !s.has('served') && !s.has('reunion') && !['整合运动','游击队员','深池','自救军','学生','图林追随者'].includes(s.career)
-              && !['军人','佣兵'].includes(s.career)          /* 已经在役的人不会再被征一次 */
+    cond:s => ['乌萨斯','玻利瓦尔'].includes(s.country) && s.age>=16 && s.age<=26 && !s.has('served') && !s.has('reunion') && !careerIn(['整合运动','游击队员','深池','自救军','学生','图林追随者'])(s)
+              && !careerIn(['军人','佣兵'])(s)          /* 已经在役的人不会再被征一次 */
               && !s.has('deserter')                          /* 逃兵是通缉犯，不会再被“请”去当兵 */
               && !(s.country==='乌萨斯' && s.infected),        /* 乌萨斯：感染者不得应征 */
     text:s => '征兵的人在村口支了张桌子。他说这是义务，也说这是机会。后面那句话他说得比较轻。',
@@ -5449,10 +5588,10 @@ const EV1 = [
     id:'war_front', w:5, once:false,
     cond:s => s.career==='军人' && s.age>=17 && s.age<=45 && (
               s.country==='玻利瓦尔' ||
-              (s.country==='卡兹戴尔' && s.year>=1086 && s.year<=1094) ||
-              (s.country==='乌萨斯' && ((s.year>=1074 && s.year<=1076) ||
-                                        (s.year>=1096 && s.year<=1098) ||
-                                        (s.year>=1101 && s.year<=1102)))
+              (s.country==='卡兹戴尔' && inYears(1086, 1094)(s)) ||
+              (s.country==='乌萨斯' && ((inYears(1074, 1076)(s)) ||
+                                        (inYears(1096, 1098)(s)) ||
+                                        (inYears(1101, 1102)(s))))
             ),
     text:s => '战线往西挪了十二公里。你的名字被写进了第一梯队的名单里。',
     choices:[
@@ -5484,7 +5623,7 @@ const EV1 = [
 
 {
     id:'columbia_claim', w:7, once:true, pri:1,
-    cond:s => ['哥伦比亚','荒地'].includes(s.country) && ['农人','矿工','流民','拾荒'].includes(s.career) && s.age>=16,
+    cond:s => ['哥伦比亚','荒地'].includes(s.country) && careerIn(['农人','矿工','流民','拾荒'])(s) && s.age>=16,
     text:s => '你插在地界上的木桩被人拔了，换上了另一家的漆，颜色很新。',
     choices:[
       { t:'打官司', r:s => { s.add({wealth:-2,know:2}); if (s.chance(0.3)) { s.add({wealth:5}); return '你赢了。判决书下来那天，对方的律师还跟你握了手。'; } return '官司打了两年，地还在，钱没了。'; } },
@@ -5517,7 +5656,7 @@ const EV1 = [
 
 {
     id:'blackflow', w:7, once:true,
-    cond:s => ['玻利瓦尔','哥伦比亚'].includes(s.country) && ['农人','牧民','流民','猎人','拾荒'].includes(s.career) && s.year>=1101 && s.age>=14,
+    cond:s => ['玻利瓦尔','哥伦比亚'].includes(s.country) && careerIn(['农人','牧民','流民','猎人','拾荒'])(s) && s.year>=1101 && s.age>=14,
     text:s => '地里的作物一夜之间黑了，连根都是。牲口不肯靠近那片田，夜里能听见远处有牙兽在叫——但那边没有村子。',
     choices:[
       { t:'烧掉，然后搬家', r:s => { s.exile(); s.add({wealth:-3,will:3}); return '你烧了自己家的田，往北走了。走的时候回头看了一眼，黑的地方还在扩大。'; } },
@@ -5539,7 +5678,7 @@ const EV1 = [
 
 {
     id:'ursus_collective', w:6, once:true,
-    cond:s => ['乌萨斯','卡西米尔'].includes(s.country) && s.year>=1102 && ['农人','流民','牧民'].includes(s.career) && s.age>=14,
+    cond:s => ['乌萨斯','卡西米尔'].includes(s.country) && s.year>=1102 && careerIn(['农人','流民','牧民'])(s) && s.age>=14,
     text:s => '集团军的人来了农庄，说这里窝藏过队伍。他们把粮仓烧了，把水井填了，把能带走的都带走了。',
     choices:[
       { t:'跟着队伍走', r:s => { s.setCareer('整合运动',0); s.flag('reunion'); s.place = (s.year >= 1096 ? '切尔诺伯格' : '乡下'); s.add({fame:4,will:3,wealth:-2}); return '你把家里最后一口锅背上，跟着队伍往边境走。'; } },
@@ -5601,7 +5740,7 @@ const EV1 = [
   /* ───────── 童年：街上的孩子 ───────── */
   {
     id:'child_crew', w:4, once:true,
-    cond:s => s.age>=9 && s.age<=14 && !['军人','整合运动','自救军','深池'].includes(s.career),
+    cond:s => s.age>=9 && s.age<=14 && !careerIn(['军人','整合运动','自救军','深池'])(s),
     text:s => '街上有几个比你大的孩子，喊你过去。他们说有条路能弄到吃的，问你敢不敢。',
     choices:[
       { t:'跟着去', r:s => { s.add({ fars:2, wealth:2, will:-1 }); if (s.chance(0.25)) { s.add({ vit:-2, fame:-1 }); return '你们被逮住了。你挨了两下，东西被收走了。'; } return '你们弄到了半袋干粮。分的时候，老大拿得最多。'; } },
@@ -5625,7 +5764,7 @@ const EV1 = [
   /* ───────── 少年：第一份活 ───────── */
   {
     id:'teen_first_job', w:5, once:true,
-    cond:s => s.age>=14 && s.age<=17 && !['军人','学生','整合运动','自救军','深池','内卫','图林追随者','起义矿工'].includes(s.career),
+    cond:s => s.age>=14 && s.age<=17 && !careerIn(['军人','学生','整合运动','自救军','深池','内卫','图林追随者','起义矿工'])(s),
     text:s => '有人介绍你去干活。工钱不高，但要干满一个月；管事的说，先干三天看看，不行就走。',
     choices:[
       { t:'去干', r:s => { s.add({ wealth:2, vit:2, will:1 }); return '你干了三天，被留下了。月底拿到工钱的时候，手有点抖。'; } },
@@ -5649,6 +5788,7 @@ const EV1 = [
 
 
                                             
+
 
 const EV2 = [
 
@@ -5679,7 +5819,7 @@ const EV2 = [
 {
     id:'aegir_try_dive', w:9, once:true, pri:1,
     cond:s => s.country==='阿戈尔' && s.age>=16 && s.age<=26 && s.career!=='深潜员' &&
-              (s.career==='' || ['学者','医者','军人','工匠'].includes(s.career)),
+              (s.career==='' || careerIn(['学者','医者','军人','工匠'])(s)),
     text:s => '深潜队的考核在三号闸门。测的是三样：憋气、读数、以及在一间没有光的屋子里待满十分钟。',
     choices:[
       { t:'全做完', r:s => { s.setCareer('深潜员',0); s.add({know:4,vit:2,will:2}); return '你出来了，计时器显示十分钟零四秒。教官在名单上画了个圈。'; } },
@@ -5742,11 +5882,12 @@ const EV2 = [
 
                                             
 
+
 const EV3 = [
 
 {
     id:'bolivar_village', settlement:['town', 'wild'], w:9, once:true, pri:1,
-    cond:s => s.country==='玻利瓦尔' && ['农人','流民'].includes(s.career) && s.age>=12,
+    cond:s => s.country==='玻利瓦尔' && careerIn(['农人','流民'])(s) && s.age>=12,
     text:s => '两拨人来村里收粮，一拨穿旧军装，一拨穿新军装。他们都说自己是来保护你们的。',
     choices:[
       { t:'都交一点，图个太平', r:s => { s.add({wealth:-4,will:1}); return '你交了两份。冬天靠挖野菜过。'; } },
@@ -5782,7 +5923,7 @@ const EV3 = [
   /* ───────── 国民警备队 ───────── */
   {
     id:'bolivar_guard', w:6, once:true, settlement:['town'],
-    cond:s => s.country==='玻利瓦尔' && s.age>=19 && ['军人','佣兵'].includes(s.career),
+    cond:s => s.country==='玻利瓦尔' && s.age>=19 && careerIn(['军人','佣兵'])(s),
     text:s => '国民警备队的人来挑人。他们不看你打过什么仗，只看你听不听话。',
     choices:[
       { t:'去', r:s => { s.add({fame:2,wealth:1,will:-1}); s.careerTier = Math.min(3, s.careerTier+1); return '你被选上了。警备队的制服比军队的干净，活也更脏。'; } },
@@ -5807,11 +5948,12 @@ const EV3 = [
 
                                             
 
+
 const EV4 = [
 
 {
     id:'higashi_dojo', w:7, once:true, pri:1,
-    cond:s => s.country==='东' && ['浪人','卫士','佣兵'].includes(s.career) && s.age>=14,
+    cond:s => s.country==='东' && careerIn(['浪人','卫士','佣兵'])(s) && s.age>=14,
     text:s => '道场里来了个外地人，说要「讨教」。师父看了你一眼，把手里的木刀递给你。',
     choices:[
       { t:'上', r:s => { s.add({fame:4,will:3}); if (s.chance(0.3)) { s.add({vit:-7}); return '你输了，输得很干净。他走的时候冲你行了个礼，你连还礼的力气都没有。'; } return '你赢了。师父什么也没说，晚上多给了你一碗饭。'; } },
@@ -5872,11 +6014,12 @@ const EV4 = [
 
                                             
 
+
 const EV5 = [
 
 {
     id:'columbia_lab', w:7, once:true, pri:1,
-    cond:s => s.country==='哥伦比亚' && ['研究员','学者','工匠'].includes(s.career) && s.age>=16,
+    cond:s => s.country==='哥伦比亚' && careerIn(['研究员','学者','工匠'])(s) && s.age>=16,
     text:s => '主管把保密协议翻到第三页，指着最后一行说：签这里就行，前面都是格式条款。',
     choices:[
       { t:'签', r:s => { s.add({wealth:3,know:4,will:-2}); return '你签了。项目很漂亮，也很脏。年终奖发下来那天，你请全组喝了酒。'; } },
@@ -5921,7 +6064,7 @@ const EV5 = [
 
 {
     id:'columbia_whistle', w:5, once:true,
-    cond:s => s.country==='哥伦比亚' && ['研究员','医者','工人'].includes(s.career) && s.age>=18,
+    cond:s => s.country==='哥伦比亚' && careerIn(['研究员','医者','工人'])(s) && s.age>=18,
     text:s => '你看到了一张不该看的表：实验对象一栏，写的是「志愿感染者」，编号后面是空的。',
     choices:[
       { t:'把表拍下来，送出去', r:s => { s.add({fame:5,will:4,wealth:-3}); if (s.chance(0.35)) { s.add({fame:-3,vit:-5}); return '表送出去了。三个月后你被调去一个没有窗的岗位，档案上多了一行「不适合公开职务」。'; } return '表上了报纸。公司说是「个别员工的失当行为」，然后换了块招牌。'; } },
@@ -5959,7 +6102,7 @@ const EV5 = [
   /* ───────── 公司的晋升 ───────── */
   {
     id:'columbia_promotion', w:6, once:true, settlement:['mobile','town'],
-    cond:s => s.country==='哥伦比亚' && ['商人','研究员','工人'].includes(s.career) && s.age>=24,
+    cond:s => s.country==='哥伦比亚' && careerIn(['商人','研究员','工人'])(s) && s.age>=24,
     text:s => '主管把你叫进办公室。他说得很客气：有个位置空出来了，但需要有人对上一批货的问题「保持沉默」。',
     choices:[
       { t:'答应', r:s => { s.setCareer('公司职员',0); s.add({wealth:3,fame:1,will:-2}); return '你搬进了有窗的工位。那份报告，你后来再没打开过。'; } },
@@ -5996,11 +6139,12 @@ const EV5 = [
 
                                             
 
+
 const EV6 = [
 
 {
     id:'waste_caravan', w:7, once:true, pri:1,
-    cond:s => s.country==='荒地' && ['信使','商人','佣兵','拾荒'].includes(s.career) && s.age>=15,
+    cond:s => s.country==='荒地' && careerIn(['信使','商人','佣兵','拾荒'])(s) && s.age>=15,
     text:s => '商队要过一段没有名字的荒地。他们还差一个会看天的人，价钱开得不低。',
     choices:[
       { t:'领路', r:s => { s.add({wealth:3,know:2,fame:2}); if (s.chance(0.2)) { s.die('在无名的荒地上，走错了最后一段路'); return '你带错了方向。'; } if (s.chance(0.2)) { s.add({vit:-5}); return '你们走出来了，但丢了两头驮兽和一个人的手指。'; } return '你把他们带出去了。到了下一个镇子，队长多给了你一份钱。'; } },
@@ -6075,7 +6219,7 @@ const EV6 = [
   /* ───────── 荒地：捡到的东西 ───────── */
   {
     id:'waste_find', w:7, once:true, pri:1,
-    cond:s => s.country==='荒地' && s.age>=12 && (s.career==='拾荒' || s.career==='流民' || !s.career),
+    cond:s => s.country==='荒地' && s.age>=12 && (careerIn(['拾荒', '流民'])(s) || !s.career),
     text:s => '沙里露出半截铁箱，锁是坏的。撬开之后，里面是一沓没拆过的信和一块干硬的东西——不像吃的。',
     choices:[
       { t:'信拿去卖', r:s => { s.add({wealth:3,know:1}); return '收信的人翻了两页，给了你一个不错的价。他没说信里写了什么。'; } },
@@ -6087,6 +6231,7 @@ const EV6 = [
 
 
                                             
+
 
 const EV7 = [
 
@@ -6112,7 +6257,7 @@ const EV7 = [
 
 {
     id:'kazimierz_contract', w:7, once:true, pri:1,
-    cond:s => s.country==='卡西米尔' && ['骑士','佣兵'].includes(s.career) && s.age>=16,
+    cond:s => s.country==='卡西米尔' && careerIn(['骑士','佣兵'])(s) && s.age>=16,
     text:s => '赞助商把合同推过来。他说输赢都一样，只要「打得好看」，然后往你杯子里倒了酒。',
     choices:[
       { t:'签', r:s => { s.add({wealth:4,fame:2,will:-2}); return '你签了。第一场你明明能赢，却在第三回合「意外」失手。观众很满意。'; } },
@@ -6151,8 +6296,8 @@ const EV7 = [
     cond:s => s.country==='卡西米尔' && s.career==='骑士' && s.age>=32,
     text:s => '赞助商换了人。新的经纪人把你的合同放在桌上，说这个年纪，观众想看的是「告别」。',
     choices:[
-      { t:'办一场告别赛', r:s => { s.add({wealth:3,fame:4,will:-2}); return '你在满场的掌声里离开了赛场。散场之后，看台空得很快。'; } },
-      { t:'不办，直接退役', r:s => { s.add({will:3,fame:-2,wealth:-1}); return '你没开告别赛。有人骂你不懂规矩，也有人说这才像你。'; } },
+      { t:'办一场告别赛', r:s => { s.retiredFrom='骑士'; s.leaveCareer(); s.flag('retired'); s.add({wealth:3,fame:4,will:-2}); return '你在满场的掌声里离开了赛场。散场之后，看台空得很快。'; } },
+      { t:'不办，直接退役', r:s => { s.retiredFrom='骑士'; s.leaveCareer(); s.flag('retired'); s.add({will:3,fame:-2,wealth:-1}); return '你没开告别赛。有人骂你不懂规矩，也有人说这才像你。'; } },
       { t:'转去带新人', r:s => { s.setCareer('佣兵',1); s.add({know:3,fame:2}); return '你去了训练场。那些年轻人看你的眼神，跟你当年看别人一样。'; } }
     ]
   },
@@ -6173,7 +6318,7 @@ const EV7 = [
   /* ───────── 陪练 ───────── */
   {
     id:'kazimierz_sparring', w:6, once:true, settlement:['town'],
-    cond:s => s.country==='卡西米尔' && s.age>=16 && ['佣兵','军人'].includes(s.career),
+    cond:s => s.country==='卡西米尔' && s.age>=16 && careerIn(['佣兵','军人'])(s),
     text:s => '竞技场后台缺陪练。管事说得很清楚：你要挨打，不许还手太重，一天结一次钱。',
     choices:[
       { t:'干', r:s => { s.add({wealth:2,vit:2,will:-1}); if (s.chance(0.3)) { s.add({vit:-4}); return '你被一记重拳打得耳鸣了一周。管事照旧付了钱。'; } return '你挨了一个月。那些骑士的手法，你摸清了大半。'; } },
@@ -6210,6 +6355,7 @@ const EV7 = [
 
                                             
 
+
 const EV8 = [
 
 {
@@ -6225,7 +6371,7 @@ const EV8 = [
 
 {
     id:'kazdel_1094', w:8, once:true,
-    cond:s => s.country==='卡兹戴尔' && s.year>=1094 && s.year<=1096 && s.age>=14,
+    cond:s => s.country==='卡兹戴尔' && inYears(1094, 1096)(s) && s.age>=14,
     text:s => '特蕾西娅死了。消息在城里传了一夜，第二天早上，街上的人照常开门做买卖，只是没人抬头看天。',
     choices:[
       { t:'去罗德岛那边看看', r:s => { s.setCareer('干员',0); s.add({fame:3,know:2}); return '你在城外的队伍里排了半天。那人问你叫什么，你说了一个假名，他没多问。'; } },
@@ -6247,7 +6393,7 @@ const EV8 = [
 
 {
     id:'babel_recruit', w:8, once:true,
-    cond:s => s.country==='卡兹戴尔' && s.year>=1086 && s.year<=1094 && s.age>=15,
+    cond:s => s.country==='卡兹戴尔' && inYears(1086, 1094)(s) && s.age>=15,
     text:s => '城外停着一艘船，很大，比这座城见过的任何东西都大。船上的人下来招人，说管饭、管药、不问出身。',
     choices:[
       { t:'上船', r:s => { s.setCareer('干员',0); s.flag('babel'); s.add({know:3,fame:2}); return '你上了船。船上的人讲话都很快，走路也很快，像是怕来不及。'; } },
@@ -6259,7 +6405,7 @@ const EV8 = [
 {
     id:'kazdel_try_court', w:9, once:true, pri:1,
     cond:s => s.country==='卡兹戴尔' && s.race.n==='萨卡兹' && s.age>=12 && s.age<=20 && s.career!=='王庭侍从' &&
-              (s.career==='' || ['流民','工匠','佣兵','匪徒'].includes(s.career)),
+              (s.career==='' || careerIn(['流民','工匠','佣兵','匪徒'])(s)),
     text:s => '王庭要人。来挑人的那位没穿甲，只在袖口有一道旧金线。他看了看你的手，说：跟王庭做事，做得再好也不会有名字。',
     choices:[
       { t:'去', r:s => { s.setCareer('王庭侍从',0); s.add({will:4,fame:1}); return '你跟着他进了那道门。里面的人说话都很轻，脚步也轻。'; } },
@@ -6272,7 +6418,7 @@ const EV8 = [
   /* ───────── 拔营 ───────── */
   {
     id:'kazdel_move_out', w:7, once:true, settlement:['town','wild'],
-    cond:s => s.country==='卡兹戴尔' && s.age>=16 && !['军人','内卫'].includes(s.career),
+    cond:s => s.country==='卡兹戴尔' && s.age>=16 && !careerIn(['军人','内卫'])(s),
     text:s => '军事委员会要拔营了。营地里的人都在收东西，也有人在问，这一趟是去打仗，还是去「驻防」。',
     choices:[
       { t:'跟着走', r:s => { s.setCareer('佣兵',0); s.add({vit:2,fame:2,will:1}); return '你跟着队伍走了很远。到地方才知道，那座城叫伦蒂尼姆。'; } },
@@ -6296,7 +6442,7 @@ const EV8 = [
   /* ───────── 雇佣兵的价 ───────── */
   {
     id:'kazdel_price', w:6, once:true, settlement:['town','wild'],
-    cond:s => s.country==='卡兹戴尔' && ['佣兵','军人'].includes(s.career) && s.age>=20,
+    cond:s => s.country==='卡兹戴尔' && careerIn(['佣兵','军人'])(s) && s.age>=20,
     text:s => '雇主开出价码，比市面高两成。他没说要去打谁，只说要「能站到最后的人」。',
     choices:[
       { t:'接', r:s => { s.add({wealth:3,fame:1,vit:-1}); if (s.chance(0.3)) { s.add({vit:-7}); return '这一趟回来的人不到一半。你活着，钱也拿到了。'; } return '你站到了最后。雇主付钱的时候没有多说一句。'; } },
@@ -6308,6 +6454,7 @@ const EV8 = [
 
 
                                             
+
 
 const EV9 = [
 
@@ -6348,7 +6495,7 @@ const EV9 = [
 {
     id:'laterano_try_gun', w:9, once:true, pri:1,
     cond:s => s.country==='拉特兰' && s.age>=14 && s.age<=24 && s.career!=='铳骑' &&
-              (s.career==='' || ['公证人','修士','卫士'].includes(s.career)),
+              (s.career==='' || careerIn(['公证人','修士','卫士'])(s)),
     text:s => '铳骑的选拔在圣城后山。管事的人把一支空的守护铳放在桌上，说：先别碰它，先说说你为什么想拿。',
     choices:[
       { t:'「因为总得有人站在前面。」', r:s => {
@@ -6432,6 +6579,7 @@ const EV9 = [
 
                                             
 
+
 const EV10 = [
 
 {
@@ -6447,7 +6595,7 @@ const EV10 = [
 
 {
     id:'leithanien_tower', w:7, once:true, pri:1,
-    cond:s => s.country==='莱塔尼亚' && ['术师','学者'].includes(s.career) && s.age>=18,
+    cond:s => s.country==='莱塔尼亚' && careerIn(['术师','学者'])(s) && s.age>=18,
     text:s => '高塔的实验室半夜炸了。第一个赶到的守夜人说，那声音不像爆炸，像有什么东西被吸了进去。',
     choices:[
       { t:'进去抢资料', r:s => { s.add({know:5,arts:3}); if (s.chance(0.35)) { s.add({vit:-8}); s.expose(10); return '资料抢出来了，你的左耳从此听不见高音。'; } return '你抱出了一整箱笔记。后来那些笔记救了三个做同样实验的人。'; } },
@@ -6458,7 +6606,7 @@ const EV10 = [
 
 {
     id:'leithanien_bastard', w:5, once:true,
-    cond:s => s.country==='莱塔尼亚' && s.age>=14 && (s.career==='学者'||s.career==='术师'||s.career==='乐师'),
+    cond:s => s.country==='莱塔尼亚' && s.age>=14 && (careerIn(['学者', '术师'])(s)||s.career==='乐师'),
     text:s => '家族的人终于找上门。他们说，看在你天赋的份上，可以给你一个名字、一间琴房，条件是别再提你母亲。',
     choices:[
       { t:'接受', r:s => { s.add({wealth:4,fame:3,will:-3}); return '你搬进了那栋房子。房子很大，你只用了最小的那一间。'; } },
@@ -6598,11 +6746,12 @@ const EV11 = [
 
                                             
 
+
 const EV12 = [
 
 {
     id:'sargon_pasha', w:7, once:true, pri:1,
-    cond:s => s.country==='萨尔贡' && ['商人','农人','工匠','猎人'].includes(s.career) && s.age>=14,
+    cond:s => s.country==='萨尔贡' && careerIn(['商人','农人','工匠','猎人'])(s) && s.age>=14,
     text:s => '帕夏的税官来了，带着一本账和两个拿刀的人。他先问收成，再问家里有几口人。',
     choices:[
       { t:'照账交', r:s => { s.add({wealth:-3,will:1}); return '你交了。税官在本子上划了一道，说了句「明年见」。'; } },
@@ -6613,7 +6762,7 @@ const EV12 = [
 
 {
     id:'sargon_rain', w:7, once:true, pri:1,
-    cond:s => s.country==='萨尔贡' && ['猎人','农人','流民'].includes(s.career) && s.age>=13,
+    cond:s => s.country==='萨尔贡' && careerIn(['猎人','农人','流民'])(s) && s.age>=13,
     text:s => '雨林深处有一块空地，草长得太整齐了，像有人割过，但地上没有任何脚印。',
     choices:[
       { t:'进去看', r:s => { s.add({know:4}); if (s.chance(0.3)) { s.add({vit:-5}); return '你走进去，然后什么都不记得了。醒来时天已经黑了，人躺在空地边上。'; } return '空地中央有一块石台，上面什么也没有。你在本子上画了下来。'; } },
@@ -6891,6 +7040,7 @@ const EV14 = [
 
                                             
 
+
 const EV15 = [
 
 {
@@ -6944,7 +7094,7 @@ const EV15 = [
   /* ───────── 脱离家族 ───────── */
   {
     id:'siracusa_leave', w:6, once:true, settlement:['town'],
-    cond:s => s.country==='叙拉古' && s.age>=20 && ['匪徒','佣兵'].includes(s.career),
+    cond:s => s.country==='叙拉古' && s.age>=20 && careerIn(['匪徒','佣兵'])(s),
     text:s => '家主问你，还认不认这个姓。他说得很平静，像是在问天气。',
     choices:[
       { t:'认', r:s => { s.add({fame:2,will:-1}); s.setCareer('匪徒',2); return '你留下了。第二天，你的名字被写进了家族的名册，排得比较靠后。'; } },
@@ -6956,6 +7106,7 @@ const EV15 = [
 
 
                                             
+
 
 const EV16 = [
 
@@ -7048,7 +7199,7 @@ const EV16 = [
   /* ───────── 岁的旧档 ───────── */
   {
     id:'yan_sui_omen', w:5, once:true, settlement:['mobile','town'],
-    cond:s => s.country==='炎' && s.age>=28 && ['天师','学者'].includes(s.career),
+    cond:s => s.country==='炎' && s.age>=28 && careerIn(['天师','学者'])(s),
     text:s => '库房里有一批旧档，封皮上写着「岁」。管库的人说，这些东西不该再翻出来，也不该烧掉。',
     choices:[
       { t:'上报，请上面定夺', r:s => { s.add({know:2,will:2,fame:1}); return '报上去之后，来了两个人把箱子抬走了。抬走之前，其中一个看了你一眼。'; } },
@@ -7060,6 +7211,7 @@ const EV16 = [
 
 
                                             
+
 
 const EV17 = [
 
@@ -7126,12 +7278,143 @@ const EV17 = [
   /* ───────── 审判庭的新人 ───────── */
   {
     id:'iberia_novice', w:6, once:true, settlement:['town'],
-    cond:s => s.country==='伊比利亚' && s.age>=18 && ['公证人','修士','军人'].includes(s.career),
+    cond:s => s.country==='伊比利亚' && s.age>=18 && careerIn(['公证人','修士','军人'])(s),
     text:s => '审判庭分给你一个新人。他什么都要问，问得最多的是：那些被带走的人，后来怎么了。',
     choices:[
       { t:'照实告诉他', r:s => { s.add({will:3,know:2}); if (s.chance(0.3)) { s.add({fame:-2}); return '他听完沉默了很久，第二天就调走了。有人问你跟他说了什么。'; } return '他听完，点了点头。之后他问的问题少了一些，做事却更稳。'; } },
       { t:'告诉他该知道的', r:s => { s.add({know:1,will:1}); return '你挑着说了一些。他听得很认真，也听出了你没说的那部分。'; } },
       { t:'让他自己去看看', r:s => { s.add({will:2,know:2}); if (s.chance(0.25)) { s.add({vit:-3}); return '他去了，回来时脸色很差，手上有伤。你问他看到了什么，他说：没什么。'; } return '他去了三天，回来后把腰间的剑重新系了一遍。'; } }
+    ]
+  }
+];
+
+
+                                            
+
+
+/* 阵营/地点选择的回声：C 类 flag 的后续读取。
+   每个事件只读取一个或一组 flag，让早先的选择在后来有明确后果。 */
+const EV18 = [
+  {
+    id:'echo_registered', w:5, once:true, pri:1,
+    cond:s => (s.country==='乌萨斯'||s.country==='维多利亚') && s.age>=16 && inYears(1094,1103)(s) && s.has('registered'),
+    text:s => '登记过的那本册子还在。有人在名单上找名字，也有人在名单外面等。',
+    choices:[
+      { t:'去把名字要回来', r:s => { s.add({will:2,know:1}); return '你翻了很久。名字还在，只是被人用另一种颜色圈过。'; } },
+      { t:'让它留在册子上', r:s => { s.add({fars:2,will:1}); return '你没有去要。名字留在那里，像一件寄存的东西。'; } }
+    ]
+  },
+  {
+    id:'echo_mutiny', w:4, once:true, pri:1,
+    cond:s => s.country==='乌萨斯' && s.has('mutiny') && inYears(1096,1103)(s),
+    text:s => '那次哗变之后，名册上多了一道不该有的折痕。有人记得你当时站在哪一边。',
+    choices:[
+      { t:'把折痕抹平', r:s => { s.add({know:2,will:1}); return '你把册子合上，压了很久。折痕浅了一点，但没有消失。'; } },
+      { t:'不解释', r:s => { s.add({will:2,fame:-1}); return '你没有解释。后来再有人提起，你只说你当时在场。'; } }
+    ]
+  },
+  {
+    id:'echo_fire_returned', w:4, once:true, pri:1,
+    cond:s => s.country==='维多利亚' && s.has('fire_returned') && inYears(1099,1103)(s),
+    text:s => '还火之后，守灵人没有再来找你。街上的火盆换成了新的，灰还是旧的。',
+    choices:[
+      { t:'去守一次夜', r:s => { s.add({will:2,know:1}); return '你守到天亮。没有人问你为什么来。'; } },
+      { t:'不再靠近', r:s => { s.add({fars:2}); return '你绕开了那条街。火光照在墙上，像一块旧疤。'; } }
+    ]
+  },
+  {
+    id:'echo_dp_kept', w:4, once:true, pri:1,
+    cond:s => s.country==='维多利亚' && s.has('dp_kept') && inYears(1099,1103)(s),
+    text:s => '深池留下的东西还在你手里。没有人来收，也没有人知道你留着。',
+    choices:[
+      { t:'交给守灵人', r:s => { s.flags.delete('dp_kept'); s.add({will:2,fame:1}); return '你把东西交出去，对方看了很久，只说了句：知道了。'; } },
+      { t:'自己留着', r:s => { s.add({know:2,fars:1}); return '你把它收进箱子最底层。以后大概不会再打开。'; } }
+    ]
+  },
+  {
+    id:'echo_hid_tara', w:4, once:true, pri:1,
+    cond:s => s.country==='维多利亚' && s.has('hid_tara') && inYears(1099,1103)(s),
+    text:s => '你藏过的那个人没有回来。柴房的门还留着，门闩上有他当时蹭掉的漆。',
+    choices:[
+      { t:'把门修好', r:s => { s.add({will:2,fame:1}); return '你换了新的门闩。以后有人问，你只说是旧了。'; } },
+      { t:'不修了', r:s => { s.add({fars:2}); return '门就那么歪着。每次经过，你都看一眼。'; } }
+    ]
+  },
+  {
+    id:'echo_reunion_split', w:5, once:true, pri:1,
+    cond:s => s.country==='维多利亚' && (s.has('reunion_nine') || s.has('reunion_old')) && inYears(1099,1103)(s),
+    text:s => s.has('reunion_nine')
+      ? '九的人后来散在城里。你偶尔听见有人提起那个名字，语气像在说一个已经走了很久的人。'
+      : '老人那边的人越来越少。留下的那几个，见面只谈粮食和天气。',
+    choices:[
+      { t:'去找还在的人', r:s => { s.add({fame:1,will:2}); return '你找到两个。他们还记得你的名字。'; } },
+      { t:'各走各的', r:s => { s.add({fars:2}); return '你没有去找。后来听说又走了一个。'; } }
+    ]
+  },
+  {
+    id:'echo_new_ursus', w:5, once:true, pri:1,
+    cond:s => s.country==='乌萨斯' && atPlace(['圣骏堡'])(s) && (s.has('new_ursus_hidden') || s.has('new_ursus_join')) && inYears(1102,1103)(s),
+    text:s => s.has('new_ursus_join')
+      ? '新政府的名单上，你的名字排在一个不算前的位置。办事的人说，先等着。'
+      : '你烧了身份证明，留在圣骏堡。新政府的车从街上过，没有停。',
+    choices:[
+      { t:'去问自己的位置', r:s => { s.add({will:2,know:1}); return '你去了。窗口里的人翻了很久，说：回去等通知。'; } },
+      { t:'不再等', r:s => { s.add({fars:2}); return '你没有再去。名单上的名字后来被划掉了，也没人通知你。'; } }
+    ]
+  },
+  {
+    id:'echo_hilda', w:4, once:true, pri:1,
+    cond:s => s.country==='乌萨斯' && (s.has('hilda_north') || s.has('hilda_stay')) && inYears(1102,1103)(s),
+    text:s => s.has('hilda_north')
+      ? '队伍往北走之后，你在新的落脚点又听见了希尔达的名字。'
+      : '你送走队伍之后回到原来的地方。营地空了，火堆还是热的。',
+    choices:[
+      { t:'跟上去', r:s => { s.place='乡下'; s.add({will:2,fars:1}); return '你追了两天，追上了队伍的尾巴。'; } },
+      { t:'留下', r:s => { s.add({will:1,know:1}); return '你留下了。每天还是有人来，也有人走。'; } }
+    ]
+  },
+  {
+    id:'echo_glasgow', w:4, once:true, pri:1,
+    cond:s => s.country==='维多利亚' && atPlace(['伦蒂尼姆'])(s) && s.has('glasgow_ally') && inYears(1100,1102)(s),
+    text:s => '格拉斯哥帮的人还记得你。诺伯特区重建，他们缺一个信得过的人。',
+    choices:[
+      { t:'去帮忙', r:s => { s.add({fame:2,will:2,wealth:-1}); return '你去了。重建的活很脏，但每天都有人跟你打招呼。'; } },
+      { t:'留在原来的地方', r:s => { s.add({fars:1,will:1}); return '你没有去。后来那边的路修好了，你也没再走过。'; } }
+    ]
+  },
+  {
+    id:'echo_selfsave', w:4, once:true, pri:1,
+    cond:s => s.country==='维多利亚' && (s.has('ss_outer') || s.has('ss_radio')) && inYears(1099,1103)(s),
+    text:s => s.has('ss_radio')
+      ? '那台旧收音机后来坏了。你记得自己只发过一次短消息，但有人记得内容。'
+      : '你在自救军只做过外围。后来他们换了名字继续做，有人把一枚旧臂章塞给你。',
+    choices:[
+      { t:'把臂章收好', r:s => { s.add({will:2,fame:1}); return '你把臂章放进抽屉。没有再戴过，也没有丢。'; } },
+      { t:'扔了', r:s => { s.add({fars:2}); return '你把它扔进了废墟。第二天想起来，也没回去找。'; } }
+    ]
+  },
+  {
+    id:'echo_duke_ledger', w:4, once:true, pri:1,
+    cond:s => s.country==='维多利亚' && (s.has('ks_copy') || s.has('ks_ledger2') || s.has('wl_names')) && inYears(1099,1102)(s),
+    text:s => s.has('wl_names')
+      ? '你记过的那几页名字，后来被另一些人翻了出来。有人来问你还记不记得。'
+      : '你抄过的那几页账，后来成了别人手里的东西。有人来问你是不是还记得。',
+    choices:[
+      { t:'把记得的说出来', r:s => { s.add({know:2,fame:1}); if (s.chance(0.2)) { s.add({fame:-2}); return '你说完就后悔了。第二天，有人来问得更细。'; } return '你说了一部分。问的人点点头，没有说信不信。'; } },
+      { t:'说不记得', r:s => { s.add({fars:2,will:1}); return '你说不记得。对方看了你一会儿，走了。'; } }
+    ]
+  },
+  {
+    id:'echo_council', w:4, once:true, pri:1,
+    cond:s => s.country==='维多利亚' && (s.has('cv_listen') || s.has('mp_reform') || s.has('union_lead')) && inYears(1099,1103)(s),
+    text:s => s.has('cv_listen')
+      ? '你在门外旁听过的那场会，后来有人来问你听见了什么。'
+      : s.has('union_lead')
+        ? '你带过停工的那批人。后来有人来问你，下一次还站不站工人这边。'
+        : '议会和工厂两边都记得你。有人来问你，下一次投票打算站哪边。',
+    choices:[
+      { t:'站在工人这边', r:s => { s.add({fame:2,will:2,wealth:-1}); return '你说了工人。对方点头，把名字记在另一张纸上。'; } },
+      { t:'站在议会这边', r:s => { s.add({know:2,wealth:2,fame:-1}); return '你说了议会。对方笑了一下，说：这才像话。'; } }
     ]
   }
 ];
@@ -7156,7 +7439,7 @@ const URSUS_EVENTS_ARMY             = [
     },
 {
       id:'ursus_rebellion', w:7, once:true,
-      cond:s => s.country==='乌萨斯' && s.year>=1073 && s.year<=1076 && s.age>=10,
+      cond:s => s.country==='乌萨斯' && inYears(1073, 1076)(s) && s.age>=10,
       text:s => s.career === '军人'
         ? '第六集团军反了，围攻圣骏堡。命令下来，让你所在的部队去守南门。传令兵说完就走了，没等任何人回答。'
         : '第六集团军反了，围攻圣骏堡。城外的路被封了，粮价一天三跳，街上的人都在打听哪边能赢。你只知道，今年的税照收。',
@@ -7210,9 +7493,9 @@ const URSUS_EVENTS_ARMY             = [
       cond:s => s.country==='乌萨斯' && s.career==='军人' && s.year===1102 && s.age>=20,
       text:s => '第一集团军在乌萨斯中部的荒野里试一种新东西。你们连被调去外围警戒，离得够远，也够近，能看见那道白光。',
       choices:[
-        { t:'记住白光的样子', r:s => { s.add({know:4,will:2}); return '白光之后，那边安静了很久。后来通报说试验「达到了预期」。'; } },
-        { t:'问一句：拿什么做的', r:s => { s.add({will:2,fame:-2}); if (s.chance(0.3)) { s.add({vit:-4}); return '问话的人当场被带走了。你学乖了，剩下的连着咽了三天。'; } return '老兵低声说：别问，问就是不关你的事。'; } },
-        { t:'趁乱离队，去看现场', r:s => { s.add({fars:3,know:3}); if (s.chance(0.35)) { s.add({vit:-6}); s.expose(8); return '你走得太近了。回来后咳了半年，军医给你记了个「训练伤」。'; } return '现场什么都没有，只有一圈烧黑的石头。'; } }
+        { t:'记住白光的样子', r:s => { s.place='乡下'; s.add({know:4,will:2}); return '白光之后，那边安静了很久。后来通报说试验「达到了预期」。'; } },
+        { t:'问一句：拿什么做的', r:s => { s.place='乡下'; s.add({will:2,fame:-2}); if (s.chance(0.3)) { s.add({vit:-4}); return '问话的人当场被带走了。你学乖了，剩下的连着咽了三天。'; } return '老兵低声说：别问，问就是不关你的事。'; } },
+        { t:'趁乱离队，去看现场', r:s => { s.place='乡下'; s.add({fars:3,know:3}); if (s.chance(0.35)) { s.add({vit:-6}); s.expose(8); return '你走得太近了。回来后咳了半年，军医给你记了个「训练伤」。'; } return '现场什么都没有，只有一圈烧黑的石头。'; } }
       ]
     },
 {
@@ -7227,7 +7510,7 @@ const URSUS_EVENTS_ARMY             = [
     },
 {
       id:'army_bloodpeak', w:6, once:true, army:['第六集团军'],
-      cond:s => s.country==='乌萨斯' && s.career==='军人' && s.year>=1076 && s.year<=1078 && s.age>=18,
+      cond:s => s.country==='乌萨斯' && s.career==='军人' && inYears(1076, 1078)(s) && s.age>=18,
       text:s => '你们驻在血峰的旧战场上。雪化一层，露出下面一层；再化一层，又露出下面一层。收尸队一年来两次。',
       choices:[
         { t:'按命令把阵地修起来', roles:['soldier'], r:s => { s.add({vit:3,fame:3,will:-2}); return '你们在旧阵地上又挖了一遍。挖出来的东西没人愿意细看，都埋回去了。'; } },
@@ -7237,7 +7520,7 @@ const URSUS_EVENTS_ARMY             = [
     },
 {
       id:'army_dissolved', w:8, once:true, pri:1, after:['E:ursus_rebellion'],
-      cond:s => s.country==='乌萨斯' && s.career==='军人' && ['第六集团军','第八集团军'].includes(s.army) && s.year>=1076 && s.year<=1078,
+      cond:s => s.country==='乌萨斯' && s.career==='军人' && ['第六集团军','第八集团军'].includes(s.army) && inYears(1076, 1078)(s),
       text:s => ['第六集团军','第八集团军'].includes(s.army)
         ? '大叛乱平定之后，清算轮到番号了。你们军旗被收走，营门口挂了新牌子：本番号裁撤。上头发了三条路，让各人自己挑。'
         : '大叛乱之后，全军整编。你们的番号没被裁，但营里来了新的参谋、新的册子，老兵被要求重新登记一次。',
@@ -7271,7 +7554,7 @@ const URSUS_EVENTS_ARMY             = [
     },
 {
       id:'army_sixth_after_bloodpeak', w:6, once:true, army:['第六集团军'],
-      cond:s => s.country==='乌萨斯' && s.career==='军人' && s.army==='第六集团军' && s.year>=1074 && s.year<=1078 && s.age>=18,
+      cond:s => s.country==='乌萨斯' && s.career==='军人' && s.army==='第六集团军' && inYears(1074, 1078)(s) && s.age>=18,
       text:s => '第一师团从血峰撤下来的时候，还能站着的不到三成。番号还挂着，人已经补不齐了。上面派来的人只说了一句：将军的事，不许再提。',
       choices:[
         { t:'把剩下的人拢起来', r:s => { s.add({will:3,fame:2,vit:-1}); return '你把还认得的名字一个个点过。点到后来，只剩下编号。'; } },
@@ -7301,7 +7584,7 @@ const URSUS_EVENTS_ARMY             = [
     },
 {
       id:'army_second_noble', w:6, once:true, army:['第二集团军'],
-      cond:s => s.country==='乌萨斯' && s.career==='军人' && s.army==='第二集团军' && s.year>=1098 && s.year<=1102 && s.age>=18,
+      cond:s => s.country==='乌萨斯' && s.career==='军人' && s.army==='第二集团军' && inYears(1098, 1102)(s) && s.age>=18,
       text:s => '营里的军官多半有姓。作战会议上，他们先谈家里的地，再谈前线的事。轮到你说话时，屋里安静了一下。',
       choices:[
         { t:'只说该说的', r:s => { s.add({will:2,know:1}); return '你把话说完。没人接，也没人反驳。'; } },
@@ -7311,7 +7594,7 @@ const URSUS_EVENTS_ARMY             = [
     },
 {
       id:'army_seventh_border', w:6, once:true, army:['第七集团军'],
-      cond:s => s.country==='乌萨斯' && s.career==='军人' && s.army==='第七集团军' && s.year>=1097 && s.year<=1102 && s.age>=18 && atPlace(['乌卡边境','乡下','无名小镇','无名村庄','苔原'])(s),
+      cond:s => s.country==='乌萨斯' && s.career==='军人' && s.army==='第七集团军' && inYears(1097, 1102)(s) && s.age>=18 && atPlace(['乌卡边境','乡下','无名小镇','无名村庄','苔原'])(s),
       text:s => '第七集团军守的这一段，对面不是军队，是整合运动。打法是新的：他们不列阵，白天散在村子里，夜里聚起来。',
       choices:[
         { t:'按老办法清村', r:s => { s.add({vit:-2,fame:2,will:-2}); return '你们清了三座村子。清完之后，那一带再没人给你们指路。'; } },
@@ -7321,7 +7604,7 @@ const URSUS_EVENTS_ARMY             = [
     },
 {
       id:'ursus_purity', w:7, once:true,
-      cond:s => s.country==='乌萨斯' && s.infected && s.year<=1102 && s.age>=18 && ['军人','术师'].includes(s.career),
+      cond:s => s.country==='乌萨斯' && s.infected && s.year<=1102 && s.age>=18 && careerIn(['军人','术师'])(s),
       text:s => '部队做了一次例行筛查。名单贴在连部门口，你的名字在最后一页，后面画了个圈。',
       choices:[
         { t:'连夜走', r:s => { s.exile(); s.add({will:3,fame:-2,wealth:-2}); s.leaveCareer(); s.setCareer('流民',0); s.flag('deserter'); return '你把军装脱下来叠好，放在床板上，然后走了。哨兵看见了你，但没喊。'; } },
@@ -7331,7 +7614,7 @@ const URSUS_EVENTS_ARMY             = [
     },
 {
       id:'ursus_army_fourth', w:8, once:true, pri:1,
-      cond:s => s.country==='乌萨斯' && s.career==='军人' && s.year>=1095 && s.year<=1096 && s.age>=20,
+      cond:s => s.country==='乌萨斯' && s.career==='军人' && inYears(1095, 1096)(s) && s.age>=20,
       text:s => '第四集团军把你们连临时借调过去维持矿区秩序。那地方离你的驻地很远，坐了三天的车。矿上的人已经三个月没领到工钱，也没领到药。',
       choices:[
         { t:'把门口守住，不许进出', r:s => { s.add({fame:2,will:-3,wealth:1}); return '你守了两个月。墙上多了很多刻痕，没人去数。'; } },
@@ -7341,7 +7624,7 @@ const URSUS_EVENTS_ARMY             = [
     },
 {
       id:'army_civil_fire', w:6, once:true,
-      cond:s => s.country==='乌萨斯' && s.career==='军人' && s.year>=1077 && s.year<=1080 && s.age>=18,
+      cond:s => s.country==='乌萨斯' && s.career==='军人' && inYears(1077, 1080)(s) && s.age>=18,
       text:s => '大叛乱之后，军队开始清洗。有人来查你当年在哪个番号，问得很细。你的名字在名单的第四页，理由是「曾与叛军同处一地」。',
       choices:[
         { t:'照实说', r:s => { s.add({will:3,fame:1}); if (s.chance(0.3)) { s.add({vit:-4}); return '你说的和记录对不上。他们让你在禁闭室里待了半个月，最后放了出来。'; } return '你说完了。记录的人合上册子，说：可以了。'; } },
@@ -7431,7 +7714,7 @@ const URSUS_EVENTS_BLADE             = [
     },
 {
       id:'blade_duty', w:9, once:true, pri:1,
-      cond:s => s.career==='内卫' && s.year>=1096 && s.year<=1103 && s.age>=20,
+      cond:s => s.career==='内卫' && inYears(1096, 1103)(s) && s.age>=20,
       text:s => '第一次任务是十一个名字。没有原因，没有期限，只有一句：不留记录。带队的刀走在前面，脚步很轻，像在数什么。',
       choices:[
         { t:'按名单走完', r:s => { s.flag('blade_blood'); s.add({will:-4,fame:0,vit:1}); return '你按顺序走完。回来时，编号还在，名字不在了。'; } },
@@ -7479,8 +7762,10 @@ const URSUS_EVENTS_BLADE             = [
     },
 {
       id:'blade_1102', w:14, once:true, pri:3,
-      cond:s => s.country==='乌萨斯' && s.year===1102 && (s.career==='内卫' && s.month>=2 || (s.career==='军人' && (s.place==='圣骏堡' || s.has('guard')) && s.month>=2)),
-      text:s => '指令到了：回圣骏堡，守皇宫。传令的人念完就收起纸，自己也在收拾东西。城里在换主人；刀不需要知道换的是谁。',
+      cond:s => s.country==='乌萨斯' && s.year===1102 && ((s.career==='内卫' && s.month>=2) || (s.career==='军人' && s.month===2 && (s.place==='圣骏堡' || s.has('guard')))),
+      text:s => s.career==='内卫'
+        ? '指令到了：回圣骏堡，守皇宫。传令的人念完就收起纸，自己也在收拾东西。城里在换主人；刀不需要知道换的是谁。'
+        : '命令到了：回圣骏堡，守皇宫。传令的人念完就收起纸，自己也在收拾东西。城里在换主人，当兵的只知道该站在哪。',
       choices:[
         { t:'回圣骏堡', r:s => { s.place='圣骏堡'; s.startCampaign('blade_camp'); s.add({will:2}); return '你回了城。岗哨换了面孔，宫墙没有换。'; } , when:s => s.place!=='圣骏堡' },
         { t:'进宫，守在阶前', r:s => { s.startCampaign('blade_camp'); s.add({will:2}); return '你进了宫。阶前已经站满了人。'; } , when:s => s.place==='圣骏堡' },
@@ -7500,7 +7785,7 @@ const URSUS_EVENTS_BLADE             = [
     },
 {
       id:'blade_hunt', w:7, once:true,
-      cond:s => s.country==='乌萨斯' && s.career==='内卫' && s.year>=1094 && s.year<=1103 && s.age>=20,
+      cond:s => s.country==='乌萨斯' && s.career==='内卫' && inYears(1094, 1103)(s) && s.age>=20,
       text:s => '目标：一名失控术师。评级：高危。已烧掉半条街。命令：处理，不留消息。街上的人往两边退，像水让开一块铁。',
       choices:[
         { t:'按命令处理', r:s => { s.add({vit:-3,will:4,fame:1}); if (s.risk(0.3)) { s.die('死在高危单位的火里'); return '你找到了他。火比预估的旺。'; } return '你处理完，按规程把现场也烧干净。报告只有两行。'; } },
@@ -7541,7 +7826,7 @@ const URSUS_EVENTS_BLADE             = [
       ] },
 {
     id:'blade_aftermath', w:6, once:true, pri:1,
-    cond:s => s.country==='乌萨斯' && s.career==='内卫' && s.year>=1100 && s.year<=1103 && s.age>=18 && (s.has('blade_mercy') || s.has('blade_suspect') || s.has('blade_omitted')),
+    cond:s => s.country==='乌萨斯' && s.career==='内卫' && inYears(1100, 1103)(s) && s.age>=18 && (s.has('blade_mercy') || s.has('blade_suspect') || s.has('blade_omitted')),
     text:s => s.has('blade_mercy')
       ? '夜里有人敲窗。是那个被从名单上划掉的人。他说有人要动你，名单上有你的编号。'
       : '册子上的事被翻出来。来问话的人不看你，只念纸上的行。念到你的编号时，停了一下。',
@@ -7553,7 +7838,7 @@ const URSUS_EVENTS_BLADE             = [
   },
 {
     id:'blade_debts', w:6, once:true, pri:1,
-    cond:s => s.country==='乌萨斯' && s.career==='内卫' && s.year>=1101 && s.year<=1103 && s.age>=18 && (s.has('blade_blood') || s.has('blade_lie') || s.has('blade_refused') || s.has('blade_warned')),
+    cond:s => s.country==='乌萨斯' && s.career==='内卫' && inYears(1101, 1103)(s) && s.age>=18 && (s.has('blade_blood') || s.has('blade_lie') || s.has('blade_refused') || s.has('blade_warned')),
     text:s => s.has('blade_warned')
       ? '那句警告应验了一半。有人在查那夜值房的记录。'
       : s.has('blade_refused')
@@ -7574,12 +7859,12 @@ const URSUS_EVENTS_BLADE             = [
       choices:[
         { t:'进城，先找档案库', r:s => { s.place='切尔诺伯格'; s.flag('blade_chernobog'); s.add({know:3,will:2}); if (s.risk(0.3)) { s.add({vit:-6}); return '档案库烧了一半。你把剩下的塞进箱子，箱子很沉。'; } return '档案库还没有被翻过。你把关键几页抽出来，剩下的按规程烧了。'; } },
         { t:'守住动力区，等人来', r:s => { s.place='切尔诺伯格'; s.flag('blade_chernobog_hold'); s.add({fame:3,will:4,vit:-3}); if (s.risk(0.35)) { s.die('死在切尔诺伯格的动力区'); return '动力区的灯一盏盏灭下去。你没有退。'; } return '你守到第三天。来的是清场队，不是敌人。'; } },
-        { t:'绕开主路，先把编号名册送出去', r:s => { s.place='新城'; s.flag('blade_chernobog_list'); s.add({fars:4,will:2}); return '你没有进城。名册送到了新城，薄薄几页，比一座城重。'; } }
+        { t:'绕开主路，先把编号名册送出去', r:s => { s.place='乡下'; s.flag('blade_chernobog_list'); s.add({fars:4,will:2}); return '你没有进城。名册送到了城外的临时安置点，薄薄几页，比一座城重。'; } }
       ]
     },
 {
       id:'blade_talulah', w:9, once:true, pri:2,
-      cond:s => s.country==='乌萨斯' && s.career==='内卫' && s.year>=1096 && s.year<=1098 && s.age>=20,
+      cond:s => s.country==='乌萨斯' && s.career==='内卫' && inYears(1096, 1098)(s) && s.age>=20,
       text:s => '任务：一个红龙。地点在移动城市的旧工业区，目标身边有人，也有雾。命令写着「活口优先」，后面又补了一句：「若不可控，处理」。',
       choices:[
         { t:'按命令推进，先清外围', r:s => { s.flag('blade_talulah'); s.add({fame:3,will:3}); if (s.risk(0.4)) { s.add({vit:-8}); return '外围清完了。雾里那个影子比报告里高。你没有追进去。'; } return '你推进到旧厂房。目标已经不在那里，只留下一段烧焦的墙。'; } },
@@ -7589,7 +7874,7 @@ const URSUS_EVENTS_BLADE             = [
     },
 {
       id:'blade_patriot', w:9, once:true, pri:2,
-      cond:s => s.country==='乌萨斯' && s.career==='内卫' && s.year>=1097 && s.year<=1098 && s.age>=20,
+      cond:s => s.country==='乌萨斯' && s.career==='内卫' && inYears(1097, 1098)(s) && s.age>=20,
       text:s => '目标是一个温迪戈，整合运动的指挥官。前线报告说他一个人挡住了一条街。给你的命令是：不必带回尸体，只要确认他停下。',
       choices:[
         { t:'调重弩，按死角推', r:s => { s.flag('blade_patriot'); s.add({fame:4,will:3,vit:-3}); if (s.risk(0.45)) { s.die('死在爱国者的长兵器下'); return '你们推到最后一道街口。他还在那里。'; } return '他停下来了。你们没有靠近去确认。'; } },
@@ -7609,7 +7894,7 @@ const URSUS_EVENTS_BLADE             = [
     },
 {
       id:'blade_collapsal', w:8, once:true, pri:2,
-      cond:s => s.country==='乌萨斯' && s.career==='内卫' && s.year>=1099 && s.year<=1103 && s.age>=20,
+      cond:s => s.country==='乌萨斯' && s.career==='内卫' && inYears(1099, 1103)(s) && s.age>=20,
       text:s => '北方的观测点失联了三天。最后传回来的画面里，雪在往天上落。你的命令是：去看一眼，确认那不是天灾。',
       choices:[
         { t:'一个人进去，按规程记录', r:s => { s.flag('blade_collapsal'); s.add({know:4,will:4,vit:-4}); if (s.risk(0.4)) { s.die('消失在北方的雪里'); return '你记录到第七分钟。第八分钟，记录也停了。'; } return '你出来了。报告只有一句：不是天灾。'; } },
@@ -7619,7 +7904,7 @@ const URSUS_EVENTS_BLADE             = [
     },
 {
       id:'blade_after_empire', w:16, once:true, pri:4, month:4,
-      cond:s => s.country==='乌萨斯' && s.career==='内卫' && s.year>=1102 && s.year<=1103 && s.age>=20,
+      cond:s => s.country==='乌萨斯' && s.career==='内卫' && inYears(1102, 1103)(s) && s.age>=20,
       text:s => '新乌萨斯的告示贴到了旧宫门外。旧编号还挂在册子上，册子已经没有人收了。你站在阶前，刀还在手里；这一次，没有命令。',
       choices:[
         { t:'走进雪原深处', r:s => { s.die('走进雪原深处，没有回来'); return '你把刀留在阶前，往北走。雪很快盖住了脚印。'; } },
@@ -7638,7 +7923,7 @@ const URSUS_EVENTS_BLADE             = [
 const URSUS_EVENTS_CITY             = [
 {
       id:'ursus_reading_club', w:8, once:true, pri:1,
-      cond:s => s.country==='乌萨斯' && atPlace(['圣骏堡', '切尔诺伯格'])(s) && s.year>=1096 && s.year<=1102 && s.age>=13 && s.age<=19,
+      cond:s => s.country==='乌萨斯' && atPlace(['圣骏堡', '切尔诺伯格'])(s) && inYears(1096, 1102)(s) && s.age>=13 && s.age<=19,
       text:s => '学校后门每周三晚上有人聚。桌上摊着的不是课本，是抄本——讲的是这片地上不该讲的事。有人负责放哨，有人负责把纸吞下去。',
       choices:[
         { t:'去听一次', r:s => { s.add({know:3,will:2,fars:1}); s.flag('student_council'); return '你去了。听完之后，他们让你把自己的名字从纸上划掉——只留一个字。'; } },
@@ -7649,7 +7934,7 @@ const URSUS_EVENTS_CITY             = [
     },
 {
       id:'place_capital_students', cities:['圣骏堡'], settlement:['mobile'], w:6, once:true,
-      cond:s => s.country==='乌萨斯' && s.place==='圣骏堡' && s.age>=15 && s.age<=32 && s.year<=1102 && !['军人','内卫'].includes(s.career),
+      cond:s => s.country==='乌萨斯' && s.place==='圣骏堡' && s.age>=15 && s.age<=32 && s.year<=1102 && !careerIn(['军人','内卫'])(s),
       text:s => '街口聚了一群学生，举着写满字的纸。有人在念，有人只是站着。纠察已经在街另一头集合。',
       choices:[
         { t:'跟着走一段', r:s => { s.add({will:3,fame:1}); if (s.chance(0.3)) { s.flag('registered'); s.add({fame:-3}); return '队伍被冲散了。你被记了名字，之后两年办事都不太顺。'; } return '你跟着走了三条街。到路口，大家自己散了。'; } },
@@ -7679,7 +7964,7 @@ const URSUS_EVENTS_CITY             = [
     },
 {
       id:'place_countryside_grain', cities:['乡下'], settlement:['town', 'wild'], w:6, once:false, season:[2],
-      cond:s => s.country==='乌萨斯' && ['农人','牧民','流民','工人'].includes(s.career) && s.age>=14,
+      cond:s => s.country==='乌萨斯' && careerIn(['农人','牧民','流民','工人'])(s) && s.age>=14,
       text:s => '收粮的车停在村口，秤是官秤。管事的说今年的价就这个价，谁不交就是抗命。',
       choices:[
         { t:'照数交了', r:s => { s.add({will:1,wealth:-1}); return '你把该交的交了。剩下的够不够过冬，得看明年。'; } },
@@ -7738,15 +8023,15 @@ const URSUS_EVENTS_CITY             = [
         { t:'留在原地，等人来救', r:st => { st.startCampaign('chernobog_civil'); st.add({will:2}); if (st.chance(0.3)) { st.add({vit:-6}); st.expose(10); return '你在废墟底下待了两天。被挖出来的时候，身上已经没有一块好皮。'; } return '第三天有人来清场。你被带去了安置点，名字登记在一本很厚的册子上。'; } },
         { t:'先去学校看看', roles:['student'], when:st => st.career === '学生', r:st => { st.startCampaign('peterheim'); st.add({will:2}); return '你往学校跑。校门口已经聚了不少人，门从里面锁着。'; } },
       ] : [
-        { t:'去报名，管饭就行', roles:['civilian','student','noble','infected','retired'], when:s => !['军人','内卫'].includes(s.career), r:st => { if (['军人','内卫'].includes(st.career)) return '你已经在编内，登记的人翻了翻册子，说：回去吧，这条不用你。'; st.setCareer('军人',0); st.add({vit:2,will:2}); if (st.flags.has('deserter')) { st.flags.delete('deserter'); return '你上了车。登记的人扫了一眼你的旧军籍，把那一页撕了——战时征召不问出身。'; } return '你上了车。车厢里没人说话，只有人在数自己的手指。'; } },
+        { t:'去报名，管饭就行', roles:['civilian','student','noble','infected','retired'], when:s => !careerIn(['军人','内卫'])(s), r:st => { if (['军人','内卫'].includes(st.career)) return '你已经在编内，登记的人翻了翻册子，说：回去吧，这条不用你。'; st.setCareer('军人',0); st.place='切尔诺伯格'; st.add({vit:2,will:2}); st.startCampaign('chernobog'); if (st.flags.has('deserter')) { st.flags.delete('deserter'); return '你上了车。登记的人扫了一眼你的旧军籍，把那一页撕了——战时征召不问出身。'; } return '你上了车。车往切尔诺伯格开，车厢里没人说话，只有人在数自己的手指。'; } },
         { t:'带着家里人往南走', r:st => { st.add({wealth:-3,will:3,vit:-2}); st.exile(); return '你们走了半个月。到南边时，你的鞋已经不成样子，家里人一个没少。'; } },
         { t:'该干什么干什么', r:st => { st.add({will:1,know:1}); return '你没动。那几天街上的气氛很沉，粮食涨了一次价，然后又落了回去。'; } }
       ]
     },
 {
       id:'ursus_sarcophagus', w:7, once:true, pri:1,
-      cond:s => s.country==='乌萨斯' && s.place==='切尔诺伯格' && s.year>=1070 && s.year<=1077 && s.age>=16 &&
-                (!['军人','内卫'].includes(s.career) && (['文官','工人'].includes(s.career) || s.stats.know>=52)),
+      cond:s => s.country==='乌萨斯' && s.place==='切尔诺伯格' && inYears(1070, 1077)(s) && s.age>=16 &&
+                (!careerIn(['军人','内卫'])(s) && (careerIn(['文官','工人'])(s) || s.stats.know>=52)),
       text:s => '研究所从各处挑人，条件是「识字、手稳、不问」。你被挑中了，调令上只写了三个字：去报到。进去之后你才知道，这里研究的东西没有名字。',
       choices:[
         { t:'留下来，做完手上的活', r:s => { s.flag('sarcophagus'); s.add({know:5,will:2,arts:2}); if (s.chance(0.3)) { s.add({fame:-2}); return '你留下了。后来有人来问过你几个问题，你在回答里把一些词换成了别的词。'; } return '你留下了。课题结束得很突然，成果没公布，人也没再提。'; } },
@@ -7766,7 +8051,7 @@ const URSUS_EVENTS_CITY             = [
   },
 {
       id:'coffin_lab_entry', w:12, once:true, pri:3, month:4, must:1077,
-      cond:s => s.country==='乌萨斯' && s.place==='切尔诺伯格' && ['学者','文官','工人','术师'].includes(s.career) && s.age>=16,
+      cond:s => s.country==='乌萨斯' && s.place==='切尔诺伯格' && careerIn(['学者','文官','工人','术师'])(s) && s.age>=16,
       text:s => '四月，研究所的调令又下来了。条件还是那三样：识字、手稳、不问。',
       choices:[
         { t:'拿着调令去报到', r:s => { s.add({know:2}); s.startCampaign('coffin_lab'); return '你去了。研究所的门口已经排了十几个人。'; } },
@@ -7857,7 +8142,7 @@ const URSUS_EVENTS_FALL             = [
     },
 {
       id:'ursus_yurodstvo', w:6, once:true,
-      cond:s => s.country==='乌萨斯' && s.year>=1099 && s.year<=1102 && s.age>=14,
+      cond:s => s.country==='乌萨斯' && inYears(1099, 1102)(s) && s.age>=14,
       text:s => '广场上有个赤脚的人在讲道，说皇帝会死，说帝国会烂，说这些话的人已经死了。听的人越来越多，军警来得越来越慢。',
       choices:[
         { t:'听完', r:s => { s.add({will:4,fame:2}); return '你听完才走。那天晚上，你第一次觉得这块地可能真的会变。'; } },
@@ -7878,16 +8163,16 @@ const URSUS_EVENTS_FALL             = [
 {
       id:'ursus_capital_falls', w:9, once:true, must:1102, month:2, pri:1,
       cond:s => s.country==='乌萨斯' && s.place==='圣骏堡' && s.age>=14,
-      text:s => s.career==='军人' || s.career==='内卫'
+      text:s => careerIn(['军人', '内卫'])(s)
         ? '圣骏堡打起来了。营里吹了集合号，可命令迟迟没有下来；街上已经有人开始搬路障，也有人在往城外走。'
         : '圣骏堡打起来了。第一天还有人赌三天就结束，第三天没人赌了，所有人都去找面粉和火柴。',
       choices:[
-        { t:'守着家，哪也不去', roles:['civilian','student','noble','infected','retired'], when:s => !['军人','内卫'].includes(s.career), r:s => { s.add({will:4,wealth:-2}); if (s.chance(0.3)) { s.add({vit:-6}); return '你家被搜过两次，墙上有弹孔。人都在，这已经算运气好。'; } return '你没出门。第八天，街上安静了，安静得不像城。'; } },
-        { t:'去广场，看是谁赢了', when:s => !['军人','内卫'].includes(s.career), r:s => { s.add({know:3,fame:2}); return '你去看了。旗子换了，念的名字也换了。人群里有哭的，也有笑的。'; } },
-        { t:'带着家人往南走', roles:['civilian','student','noble','infected','retired'], when:s => !['军人','内卫'].includes(s.career), r:s => { s.exile(); s.add({will:3,wealth:-3}); return '你们往南走。半路上碰到很多人，都是往南走的。'; } },
-        { t:'把存粮分给邻居', roles:['civilian','student','noble','infected','retired'], when:s => !['军人','内卫'].includes(s.career), r:s => { s.add({wealth:-2,fame:3,will:2}); return '你把面分成小份，挨家送。有人接了就走，有人抱着袋子哭了。'; } },
-        { t:'回营，等集合号', roles:['soldier'], when:s => ['军人','内卫'].includes(s.career), r:s => { s.flag('coup_barracks'); s.add({will:3,fame:2}); return '你回到营里。营门口已经有人站岗，但谁也不说是谁下的命令。'; } },
-        { t:'上街看哪边在调兵', roles:['soldier'], when:s => ['军人','内卫'].includes(s.career), r:s => { s.flag('coup_scout'); s.add({know:3,fars:3}); return '你在街角站了一下午。中央军往皇宫去，另一拨人往广场去，谁也不看谁。'; } },
+        { t:'守着家，哪也不去', roles:['civilian','student','noble','infected','retired'], when:s => !careerIn(['军人','内卫'])(s), r:s => { s.add({will:4,wealth:-2}); if (s.chance(0.3)) { s.add({vit:-6}); return '你家被搜过两次，墙上有弹孔。人都在，这已经算运气好。'; } return '你没出门。第八天，街上安静了，安静得不像城。'; } },
+        { t:'去广场，看是谁赢了', when:s => !careerIn(['军人','内卫'])(s), r:s => { s.add({know:3,fame:2}); return '你去看了。旗子换了，念的名字也换了。人群里有哭的，也有笑的。'; } },
+        { t:'带着家人往南走', roles:['civilian','student','noble','infected','retired'], when:s => !careerIn(['军人','内卫'])(s), r:s => { s.exile(); s.add({will:3,wealth:-3}); return '你们往南走。半路上碰到很多人，都是往南走的。'; } },
+        { t:'把存粮分给邻居', roles:['civilian','student','noble','infected','retired'], when:s => !careerIn(['军人','内卫'])(s), r:s => { s.add({wealth:-2,fame:3,will:2}); return '你把面分成小份，挨家送。有人接了就走，有人抱着袋子哭了。'; } },
+        { t:'回营，等集合号', roles:['soldier'], when:s => careerIn(['军人','内卫'])(s), r:s => { s.flag('coup_barracks'); s.add({will:3,fame:2}); return '你回到营里。营门口已经有人站岗，但谁也不说是谁下的命令。'; } },
+        { t:'上街看哪边在调兵', roles:['soldier'], when:s => careerIn(['军人','内卫'])(s), r:s => { s.flag('coup_scout'); s.add({know:3,fars:3}); return '你在街角站了一下午。中央军往皇宫去，另一拨人往广场去，谁也不看谁。'; } },
         { t:'脱下军装，先护住家里人', roles:['soldier'], when:s => s.career === '军人', r:s => { s.leaveCareer(); s.setCareer('流民',0); s.flag('deserter'); s.add({fars:3,will:2,fame:-2}); return '你把军装塞进柜子最底层。出门时，街上已经没人认得出你。'; } }
       ]
     },
@@ -7956,13 +8241,13 @@ const URSUS_EVENTS_FALL             = [
       cond:s => s.country==='乌萨斯' && s.year===1101 && s.month>=10 && s.age>=15,
       text:s => '这一年事情一桩接一桩：远北戒严，矿工往边境走，卡托加那边封了区。每一个消息后面都跟着一句：缺人。',
       choices:[
-        { t:'去卡托加', when:s => !['文官','议员','商人'].includes(s.career) && s.estate!=='贵族', r:s => { s.place='圣骏堡'; s.add({will:2,fame:2}); s.startCampaign('katorga'); return '你去了卡托加。街上的人在搬东西，也有人在墙上写字。'; }},
+        { t:'去卡托加', when:s => !careerIn(['文官','议员','商人'])(s) && s.estate!=='贵族', r:s => { s.place='圣骏堡'; s.add({will:2,fame:2}); s.startCampaign('katorga'); return '你去了卡托加。街上的人在搬东西，也有人在墙上写字。'; }},
         { t:'留下来', r:s => { s.add({fars:3,will:1}); return '你留下了。消息一条条来，你一条条听。'; } }
       ]
     },
 {
       id:'ursus_worker_strike', w:11, once:true, pri:2,
-      cond:s => s.country==='乌萨斯' && s.age>=16 && ['工人','矿工','工匠','农人'].includes(s.career) && !['切尔诺伯格','泽尔格勒'].includes(s.place) && ((s.year===1101 && s.month>=11) || (s.year===1102 && s.month===1)),
+      cond:s => s.country==='乌萨斯' && s.age>=16 && careerIn(['工人','矿工','工匠','农人'])(s) && !atPlace(['切尔诺伯格','泽尔格勒'])(s) && ((s.year===1101 && s.month>=11) || (s.year===1102 && s.month===1)),
       text:s => '厂子停了三天。说是能源要重新分配，可配给站门口的队伍一天比一天长。有人来叫你去卡托加：那边在闹，缺人手。',
       choices:[
         { t:'去卡托加', r:s => { s.place='圣骏堡'; s.add({will:2,fame:1}); s.startCampaign('katorga'); return '你跟着去了。卡托加那边的墙外，已经堆了不少东西。'; } , when:s => s.year===1101 },
@@ -7992,7 +8277,7 @@ const URSUS_EVENTS_FALL             = [
   },
 {
     id:'zerograd_reckoning', w:7, once:true, pri:1,
-    cond:s => s.country==='乌萨斯' && atPlace(['泽尔格勒','乡下','新城','圣骏堡'])(s) && s.year>=1102 && s.year<=1102 && s.age>=16 && (s.has('zerograd_leak') || s.has('zerograd_leave') || s.has('zerograd_warned')),
+    cond:s => s.country==='乌萨斯' && atPlace(['泽尔格勒','乡下','新城','圣骏堡'])(s) && inYears(1102, 1102)(s) && s.age>=16 && (s.has('zerograd_leak') || s.has('zerograd_leave') || s.has('zerograd_warned')),
     text:s => s.has('zerograd_warned')
       ? '有人找到你，说那天你提醒过的人，有几个活下来了。他们问你：要不要一起走。'
       : s.has('zerograd_leak')
@@ -8006,7 +8291,7 @@ const URSUS_EVENTS_FALL             = [
   },
 {
       id:'katorga_wall_1101', w:12, once:true, pri:3, month:12, must:1101,
-      cond:s => s.country==='乌萨斯' && s.place==='圣骏堡' && ['工人','矿工','农人','流民','拾荒'].includes(s.career) && s.age>=14,
+      cond:s => s.country==='乌萨斯' && s.place==='圣骏堡' && careerIn(['工人','矿工','农人','流民','拾荒'])(s) && s.age>=14,
       text:s => '十二月，舞会照办。卡托加区那边封了路，说是为了「安全」。厂里有人低声说：这次封的不是路，是人。',
       choices:[
         { t:'去卡托加看看', r:s => { s.add({will:2,fars:1}); s.place='圣骏堡'; s.startCampaign('katorga_wall'); return '你往卡托加走。越走人越多，没人说话。'; } },
@@ -8016,7 +8301,7 @@ const URSUS_EVENTS_FALL             = [
     },
 {
       id:'student_new_ursus', w:10, once:true, pri:2, month:4, must:1102,
-      cond:s => s.country==='乌萨斯' && s.place==='圣骏堡' && ['工人','文官','学者','商人','农人','流民'].includes(s.career) && s.age>=16,
+      cond:s => s.country==='乌萨斯' && s.place==='圣骏堡' && careerIn(['工人','文官','学者','商人','农人','流民'])(s) && s.age>=16,
       text:s => '四月，圣骏堡的告示换了三种写法。有人在大堂门口发传单，说这次要开一场真的公民大会。',
       choices:[
         { t:'去大会门口听', r:s => { s.add({will:2,know:2}); s.startCampaign('new_ursus_order'); return '你去了。门口站了很多人，没有人拦。'; } },
@@ -8036,7 +8321,7 @@ const URSUS_EVENTS_FALL             = [
     },
 {
       id:'ursus_rebellion_news', w:6, once:true, pri:1,
-      cond:s => s.country==='乌萨斯' && s.year>=1073 && s.year<=1076 && s.age>=8,
+      cond:s => s.country==='乌萨斯' && inYears(1073, 1076)(s) && s.age>=8,
       text:s => '报纸上写「平叛」，酒馆里说「内战」。运兵的车从街上过，一趟一趟，车上的人都不说话。',
       choices:[
         { t:'听人把话说完', r:s => { s.add({know:2,will:1}); return '你听完才走。说话的人末了补了一句：这仗打完，军队要少一半。'; } },
@@ -8063,7 +8348,7 @@ const URSUS_EVENTS_FALL             = [
     },
 {
       id:'ursus_katorga_wall', w:6, once:true,
-      cond:s => s.country==='乌萨斯' && s.place==='圣骏堡' && s.year>=1102 && s.age>=15 && !['军人','内卫'].includes(s.career),
+      cond:s => s.country==='乌萨斯' && s.place==='圣骏堡' && s.year>=1102 && s.age>=15 && !careerIn(['军人','内卫'])(s),
       text:s => '撤离通道被临时封死了。有人用铁器砸开新砌的水泥墙，墙后面是一间没有窗的工房——里面全是人，都是加工源石染了病、被留在这里自生自灭的。',
       choices:[
         { t:'把人扶出来', r:s => { s.add({fame:4,will:4}); s.expose(6); return '你扶出来七个。他们在光下面眯着眼睛，像很久没见过太阳。'; } },
@@ -8085,7 +8370,7 @@ const URSUS_EVENTS_FALL             = [
   /* ───────── 1102 新乌萨斯清算：商人 / 贵族 / 旧官员 ───────── */
   {
     id:'ursus_purge_merchant', w:7, once:true, pri:2,
-    cond:s => s.country==='乌萨斯' && s.year>=1102 && s.year<=1103 && s.month>=3 && s.age>=20 && s.career==='商人',
+    cond:s => s.country==='乌萨斯' && inYears(1102, 1103)(s) && s.month>=3 && s.age>=20 && s.career==='商人',
     text:s => '新政府的清查组进了商会。有人把你三年前的一笔账翻出来，问那批货最后去了哪里。你没做过那笔账，但账上有你的名字。',
     choices:[
       { t:'交出账本，配合清查', r:s => { s.add({wealth:-3,will:1,know:1}); if (s.risk(0.2)) { s.die('死在清查组的审讯室里'); return '你把账本交了上去。第三天，来的人换了面孔，问题也换了。'; } return '你把账本交了上去。他们翻了两天，最后让你签了一份「自愿补缴」。'; } },
@@ -8096,7 +8381,7 @@ const URSUS_EVENTS_FALL             = [
   },
   {
     id:'ursus_purge_noble', w:7, once:true, pri:2,
-    cond:s => s.country==='乌萨斯' && s.year>=1102 && s.year<=1103 && s.month>=3 && s.age>=20 && s.estate==='贵族',
+    cond:s => s.country==='乌萨斯' && inYears(1102, 1103)(s) && s.month>=3 && s.age>=20 && s.estate==='贵族',
     text:s => '新乌萨斯不认旧封地。清查名单贴到官署门口，你家的姓在上面，后面跟着一串田亩和佃户的名字。',
     choices:[
       { t:'主动交出封地', roles:['noble'], r:s => { s.estate='平民'; s.add({wealth:-5,will:2,fame:-1}); return '你把地契和印信一起交了上去。新政府给你留了一间宅子，没留头衔。'; } },
@@ -8107,7 +8392,7 @@ const URSUS_EVENTS_FALL             = [
   },
   {
     id:'ursus_purge_official', w:6, once:true, pri:2,
-    cond:s => s.country==='乌萨斯' && s.year>=1102 && s.year<=1103 && s.month>=4 && s.age>=20 && ['文官','议员'].includes(s.career),
+    cond:s => s.country==='乌萨斯' && inYears(1102, 1103)(s) && s.month>=4 && s.age>=20 && careerIn(['文官','议员'])(s),
     text:s => '清查旧档案的人在你签过字的文件里发现了一页不该留的东西。第二天，你的办公桌被挪到了走廊尽头。',
     choices:[
       { t:'把档案交出去', r:s => { s.leaveCareer(); s.setCareer('流民',0); s.add({know:2,will:1}); return '你把档案交了。他们让你回家等通知，通知一直没有来。'; } },
@@ -8129,7 +8414,7 @@ const URSUS_EVENTS_FALL             = [
 const URSUS_EVENTS_HILDA             = [
     {
       id:'hilda_join', w:9, once:true, pri:2,
-      cond:s => s.country==='乌萨斯' && s.infected && s.year>=1101 && s.year<=1103 && s.age>=16 &&
+      cond:s => s.country==='乌萨斯' && s.infected && inYears(1101, 1103)(s) && s.age>=16 &&
                 atPlace(['远北矿区', '乌卡边境', '苔原', '新城', '泽尔格勒', '乡下', '无名村庄', '无名小镇', '某座移动城市'])(s) &&
                 s.career!=='希尔达追随者',
       text:s => '营地里有人在讲道。讲的是一个卡特斯女孩，说她不让人叫先知、智者、圣徒，只要记住她的名字——希尔达。她讲的是：同胞不该烂在这片雪里，还有别的活法。',
@@ -8142,11 +8427,11 @@ const URSUS_EVENTS_HILDA             = [
 
     {
       id:'hilda_move', w:8, once:true, pri:2,
-      cond:s => s.country==='乌萨斯' && s.career==='希尔达追随者' && s.has('hilda') && s.year>=1101 && s.year<=1103,
-      text:s => '队伍要动身了，往南。有人不愿意走，说要留在这里等家人；也有人怕走出去就再也回不来。希尔达说：不勉强任何一位同胞。',
+      cond:s => s.country==='乌萨斯' && s.career==='希尔达追随者' && s.has('hilda') && inYears(1101, 1103)(s),
+      text:s => '队伍要动身了，往北。有人不愿意走，说要留在这里等家人；也有人怕走出去就再也回不来。希尔达说：不勉强任何一位同胞。',
       choices:[
         { t:'去劝不愿走的人', r:s => { s.add({will:3,fame:2}); return '你劝了一夜。有人被你说动，有人把门关上。'; } },
-        { t:'跟着队伍走', r:s => { s.place='乡下'; s.add({fars:2,will:2,vit:-1}); s.flag('hilda_north'); return '你们往南走。越走越暖，路上的人越来越少。'; } },
+        { t:'跟着队伍走', r:s => { s.place='乡下'; s.add({fars:2,will:2,vit:-1}); s.flag('hilda_north'); return '你们往北走。越走越暖，路上的人越来越少。'; } },
         { t:'留下，但送他们一程', r:s => { s.add({fame:2,will:2}); s.flag('hilda_stay'); return '你送他们到山口。回来的时候，脚印已经被雪盖了一半。'; } }
       ]
     },
@@ -8164,7 +8449,7 @@ const URSUS_EVENTS_HILDA             = [
 
     {
       id:'hilda_kingdom', w:7, once:true,
-      cond:s => s.country==='乌萨斯' && s.career==='希尔达追随者' && s.age>=16 && s.year>=1101 && s.year<=1103, climate:['cold'],
+      cond:s => s.country==='乌萨斯' && s.career==='希尔达追随者' && s.age>=16 && inYears(1101, 1103)(s), climate:['cold'],
       text:s => '夜里有人问你：你说，天国是什么。有人说那是死后的安息，有人说那是越过边境以后的地方。塔伊西亚没说话，佐莱达笑了一声。',
       choices:[
         { t:'说：是能活下去的地方', r:s => { s.add({will:3,fame:1}); return '你说完，几个人点头。佐莱达说：真无聊的答案。'; } },
@@ -8175,10 +8460,10 @@ const URSUS_EVENTS_HILDA             = [
 
     {
       id:'hilda_leave', w:6, once:true,
-      cond:s => s.country==='乌萨斯' && s.career==='希尔达追随者' && s.year>=1102 && s.year<=1103, climate:['cold'],
+      cond:s => s.country==='乌萨斯' && s.career==='希尔达追随者' && inYears(1102, 1103)(s), climate:['cold'],
       text:s => '队伍里的人越来越少。有人死在路上，有人自己走了。希尔达问你：你还跟着吗。',
       choices:[
-        { t:'跟着', r:s => { s.add({will:3,fame:1}); s.flag('hilda_stay'); return '你说跟着。她点点头，说：那就走吧。'; } },
+        { t:'跟着', r:s => { s.add({will:3,fame:1}); s.flag('hilda_north'); return '你说跟着。她点点头，说：那就走吧。'; } },
         { t:'走，但不再回来', r:s => { s.leaveCareer(); s.setCareer('流民',0); s.place='乡下'; s.add({fars:3,will:-1}); return '你走了。走出很远才回头，看不见队伍，也看不见雪里的路。'; } }
       ]
     },
@@ -8216,11 +8501,11 @@ const URSUS_EVENTS_HILDA             = [
       ] }
   ,
 
-  /* 泽尔格勒撤离后：往南找那个卡特斯 */
+  /* 泽尔格勒撤离后：往北找那个卡特斯 */
   {
     id:'hilda_search', w:8, once:true, pri:2,
-    cond:s => s.country==='乌萨斯' && s.has('followed_hilda') && s.year>=1102 && s.year<=1102 && s.age>=16 && atPlace(['乡下','无名村庄','新城','苔原','远北矿区'])(s),
-    text:s => '你往南走了十几天，才打听到那支队伍。带队的确实是个卡特斯，年纪不大，说话很慢。她问你：你是从那座城出来的？那边还剩多少人？',
+    cond:s => s.country==='乌萨斯' && s.has('followed_hilda') && inYears(1102, 1102)(s) && s.age>=16 && atPlace(['乡下','无名村庄','新城','苔原','远北矿区'])(s),
+    text:s => '你往北走了十几天，才打听到那支队伍。带队的确实是个卡特斯，年纪不大，说话很慢。她问你：你是从那座城出来的？那边还剩多少人？',
     choices:[
       { t:'照实说', r:s => { s.add({will:3,know:2}); return '你说了。她听完，很久没说话，然后让人给你腾了个位置。'; } },
       { t:'跟她走', r:s => { s.leaveCareer(); s.setCareer('希尔达追随者',0); s.add({fame:2,will:3}); return '你留了下来。她只问了你一句：你叫什么名字。没有问职级，也没有问编号。'; } },
@@ -8230,7 +8515,7 @@ const URSUS_EVENTS_HILDA             = [
 {
       id:'hilda_march_1101', w:14, once:true, pri:3, month:8, must:1101,
       cond:s => s.country==='乌萨斯' && s.career==='希尔达追随者' && s.age>=16,
-      text:s => '八月，队伍要动身了。往南。希尔达说：不勉强任何一位同胞。',
+      text:s => '八月，队伍要动身了。往北。希尔达说：不勉强任何一位同胞。',
       choices:[
         { t:'跟着队伍走', r:s => { s.add({will:2,fars:1}); s.startCampaign('hilda_march'); return '你跟着走了。队伍很长，走得很慢。'; } },
         { t:'留下来，送他们一程', r:s => { s.add({fame:2,will:2}); return '你送到山口。回来的时候，脚印已经被雪盖了一半。'; } },
@@ -8250,7 +8535,7 @@ const URSUS_EVENTS_HILDA             = [
 const URSUS_EVENTS_INFECTED             = [
 {
       id:'ursus_reunion_seed', w:7, once:true,
-      cond:s => s.country==='乌萨斯' && s.infected && s.year>=1093 && s.year<=1095 && s.age>=14 && !s.has('reunion') && !['整合运动','游击队员','图林追随者'].includes(s.career),
+      cond:s => s.country==='乌萨斯' && s.infected && inYears(1093, 1095)(s) && s.age>=14 && !s.has('reunion') && !careerIn(['整合运动','游击队员','图林追随者'])(s),
       text:s => '冻原上有人在收人。他们说得很慢，说感染者不该这样活着。说话的是个年轻女人，身后跟着几个拿旧弩的人。',
       choices:[
         { t:'跟着走', r:s => { s.setCareer('整合运动',0); s.flag('reunion'); s.place = (s.year >= 1096 ? '切尔诺伯格' : '乡下'); s.add({fame:3,will:3,wealth:-1}); return '你跟着走了。营地里有火，有汤，还有一面还没缝完的旗。'; } },
@@ -8283,7 +8568,7 @@ const URSUS_EVENTS_INFECTED             = [
 
     {
       id:'infected_sweep', w:7, once:false,
-      cond:s => s.infected && s.age>=16 && ['乌萨斯','维多利亚'].includes(s.country) && s.year>=1096 && s.year<=1103,
+      cond:s => s.infected && s.age>=16 && ['乌萨斯','维多利亚'].includes(s.country) && !careerIn(['内卫','干员','军人'])(s) && inYears(1096, 1103)(s),
       text:s => s.country === '维多利亚' ? '巡警按名册查证件。名单是提前写好的，念到名字的人被叫到一边。' : '纠察在挨户清查，说是查证件。名单是提前写好的，念到名字的人被带出去。',
       choices:[
         { t:'从后门走', r:s => { s.add({fars:3,vit:-2}); s.expose(4); if (s.risk(0.15)) { s.add({fame:-2,wealth:-2}); return '你从后门出去，正撞上另一队。东西被收了，人挨了两下。'; } return '你从后门出去，绕着走了一整条街。'; } },
@@ -8314,7 +8599,7 @@ const URSUS_EVENTS_MINE             = [
     },
 {
       id:'ursus_mine_1101', w:8, once:true, must:1101, month:7,
-      cond:s => s.country==='乌萨斯' && s.year>=1101 && ['矿工','流民','拾荒','工人'].includes(s.career),
+      cond:s => s.country==='乌萨斯' && s.year>=1101 && careerIn(['矿工','流民','拾荒','工人'])(s),
       text:s => '矿脉枯了。是真的枯了——井下的灯还亮着，可石头里已经没有东西了。上头说这是谣言，说再造谣就送去北方。',
       choices:[
         { t:'去北方，听说那边还在挖', r:s => { s.add({vit:-4,will:3}); s.expose(10); if (s.chance(0.2)) { s.die('死在北方的矿井里，没人把名字带回来'); return '你没能回来。'; } return '你去了北方。那里确实还在挖，挖的是人。'; } },
@@ -8337,7 +8622,7 @@ const URSUS_EVENTS_MINE             = [
     },
 {
       id:'ursus_miners_guerrilla', w:8, once:true, pri:1,
-      cond:s => s.country==='乌萨斯' && s.year===1101 && ['矿工','流民','拾荒'].includes(s.career) && s.age>=17 && atPlace(['远北矿区','新城','乡下','乌卡边境','无名小镇'])(s),
+      cond:s => s.country==='乌萨斯' && s.year===1101 && careerIn(['矿工','流民','拾荒'])(s) && s.age>=17 && atPlace(['远北矿区','新城','乡下','乌卡边境','无名小镇'])(s),
       text:s => '矿上把人分成了两拨：一拨往南走，一拨留下。留下的人把矿灯改成了信号灯，挂在没人走的矿道口。',
       choices:[
         { t:'留下，跟着走', r:s => { s.setCareer('游击队员',0); s.flag('miners'); s.add({fame:4,will:4,vit:-2}); return '你留下了。第一次出击只炸了一段铁轨，回来的时候少了一个人。'; } },
@@ -8348,7 +8633,7 @@ const URSUS_EVENTS_MINE             = [
       id:'ursus_far_north_night', w:7, once:true,
       /* 下井是矿上的活：学生、贵族、坐办公室的都不该触发 */
       cond:s => s.country==='乌萨斯' && atPlace(['苔原', '远北矿区'])(s) && s.age>=14 &&
-                s.estate!=='贵族' && ['矿工','工人','流民','拾荒',''].includes(s.career),
+                s.estate!=='贵族' && careerIn(['矿工','工人','流民','拾荒',''])(s),
       text:s => '极夜里看不见太阳，只有矿灯和换班的时间。有人说这地方一年只有两种天：黑的，和不太黑的。',
       choices:[
         { t:'下井，多挣一班', r:s => { s.add({wealth:2,vit:-3}); s.expose(8); return '你多下了一班。上来的时候，有人问你今天是几号，你答不上来。'; } },
@@ -8378,7 +8663,7 @@ const URSUS_EVENTS_MINE             = [
     },
 {
       id:'miner_uprising', w:8, once:true, pri:1, settlement:['town','wild'],
-      cond:s => s.country==='乌萨斯' && ['矿工','工人'].includes(s.career) && ['远北矿区','新城','无名小镇','布列斯克','乡下'].includes(s.place) && s.year===1101 && s.age>=18 && !s.has('strike'),
+      cond:s => s.country==='乌萨斯' && careerIn(['矿工','工人'])(s) && atPlace(['远北矿区','新城','无名小镇','布列斯克','乡下'])(s) && s.year===1101 && s.age>=18 && !s.has('strike'),
       text:s => '定额又提了，塌方也没人管。井口有人站出来说话，说再这样下去一个都活不成。他说自己叫雷尔金——后来大家才知道，那是个化名，谁站在那个位置，谁就叫雷尔金。',
       choices:[
         { t:'跟着罢工', r:s => { s.setCareer('起义矿工',0); s.flag('strike'); s.startCampaign('miner_camp'); s.add({will:4,fame:3,wealth:-2}); s.place='远北矿区'; return '你把矿灯挂在井口，没有再下去。三天后，来的人比你们想的多得多。'; }},
@@ -8398,7 +8683,7 @@ const URSUS_EVENTS_MINE             = [
     },
 {
       id:'miner_last', w:9, once:true, pri:1,
-      cond:s => s.country==='乌萨斯' && s.has('strike_strict') && s.career==='起义矿工' && s.year>=1101 && s.year<=1103 && s.age>=16,
+      cond:s => s.country==='乌萨斯' && s.has('strike_strict') && s.career==='起义矿工' && inYears(1101, 1103)(s) && s.age>=16,
       text:s => '队伍在涅瓦湖边停了下来。前面是集团军的阵地，炮口已经抬起来了。带队的把手里的东西举过头顶，说：愿意走的走，愿意留的，跟我往前。',
       choices:[
         { t:'跟着他往前', r:s => { s.add({vit:-6,fame:5,will:5}); s.flag('strike_martyr'); if (s.chance(0.45)) { s.die('死在涅瓦湖边的矿工队伍里'); return '你往前走，然后就没有然后了。'; } return '你们冲过去了。活着的人不到一半，可消息传出去了。'; } },
@@ -8409,7 +8694,7 @@ const URSUS_EVENTS_MINE             = [
 {
       id:'relkin_rumor', w:7, once:true, pri:1,
       cond:s => s.country==='乌萨斯' && s.year===1101 && s.age>=16 &&
-                ['矿工','工人','流民','拾荒'].includes(s.career) && !s.has('strike'),
+                careerIn(['矿工','工人','流民','拾荒'])(s) && !s.has('strike'),
       text:s => '矿上有人传话：远北那边有个叫雷尔金的，带着人往边境走，说再这样下去一个都活不成。也有人说那名字是假的，谁站到那个位置，谁就叫雷尔金。',
       choices:[
         { t:'跟着去', r:s => { s.leaveCareer(); s.setCareer('起义矿工',0); s.flag('strike'); s.add({will:3,fame:2,wealth:-2}); s.place='乌卡边境'; return '你收拾了两件衣服就走了。走的时候没人送你，也没人拦你。'; } , when:s => s.place!=='乌卡边境' },
@@ -8419,7 +8704,7 @@ const URSUS_EVENTS_MINE             = [
     },
 {
       id:'ursus_collapse_witness', w:6, once:true, pri:1,
-      cond:s => s.country==='乌萨斯' && ['矿工','工人','起义矿工'].includes(s.career) && s.age>=16,
+      cond:s => s.country==='乌萨斯' && careerIn(['矿工','工人','起义矿工'])(s) && s.age>=16,
       text:s => '井下塌了一段。挖开的时候，里面三个人，两个还热着。你认识其中一个，上周还借过他的镐。',
       choices:[
         { t:'帮忙把人抬出来', r:s => { s.add({ will:-4, vit:-2, fame:1 }); return '你抬的是认识的那个。抬到井口，你才发现自己一直在跟他说话。'; } },
@@ -8470,7 +8755,7 @@ const URSUS_EVENTS_MINE             = [
       ] },
 {
     id:'miner_quota_old', w:6, once:false, settlement:['town','wild'],
-    cond:s => s.country==='乌萨斯' && s.career==='矿工' && ['远北矿区','新城','无名小镇','布列斯克','乡下'].includes(s.place) && s.year>=1095 && s.year<=1100 && s.age>=16,
+    cond:s => s.country==='乌萨斯' && s.career==='矿工' && atPlace(['远北矿区','新城','无名小镇','布列斯克','乡下'])(s) && inYears(1095, 1100)(s) && s.age>=16,
     text:s => '定额又往上提了一格。井下的支架还是去年那批，有几根已经弯了。工头说：先干着，等上面拨料。',
     choices:[
       { t:'照定额干', r:s => { s.add({wealth:1,vit:-2}); return '你干满了。上来的时候，手指头抖得端不住碗。'; } },
@@ -8480,7 +8765,7 @@ const URSUS_EVENTS_MINE             = [
   },
 {
     id:'miner_after_close', w:6, once:true, settlement:['town','wild'],
-    cond:s => s.country==='乌萨斯' && ['矿工','起义矿工','工人'].includes(s.career) && ['远北矿区','新城'].includes(s.place) && s.year>=1102 && s.year<=1103 && s.age>=16,
+    cond:s => s.country==='乌萨斯' && careerIn(['矿工','起义矿工','工人'])(s) && atPlace(['远北矿区','新城'])(s) && inYears(1102, 1103)(s) && s.age>=16,
     text:s => s.has('strike')
       ? '井口封了。你从北边回来，身上还穿着那件没换的棉衣。矿上的人看见你，先是没认出来，然后低下头。管事说：回来的先去登记，写过保证书的才能留下。'
       : '井口封了，牌子还挂着。留下的人改去拆设备，一天算半天的工钱。有人问以后怎么办，管事说：等通知。',
@@ -8492,7 +8777,7 @@ const URSUS_EVENTS_MINE             = [
   },
 {
     id:'miner_aftermath', w:7, once:true, pri:2,
-    cond:s => s.country==='乌萨斯' && ['远北矿区','新城','无名小镇','布列斯克','乡下'].includes(s.place) && (s.has('strike_martyr') || s.has('strike_scatter') || s.has('left_strike')) && s.year>=1101 && s.year<=1103 && s.age>=16,
+    cond:s => s.country==='乌萨斯' && atPlace(['远北矿区','新城','无名小镇','布列斯克','乡下'])(s) && (s.has('strike_martyr') || s.has('strike_scatter') || s.has('left_strike')) && inYears(1101, 1103)(s) && s.age>=16,
     text:s => s.has('strike_martyr')
       ? '涅瓦湖那一场之后，活下来的人各自散了。通缉的名单贴在各个矿区的墙上，你的名字在第三张。有人劝你往南走，说那边查得松。'
       : '你们从冰面上绕出来，走了三天才敢生火。后来听说正面冲的人没剩几个。回去的路上，没人愿意提那天的事。',
@@ -8504,7 +8789,7 @@ const URSUS_EVENTS_MINE             = [
   },
 {
     id:'miner_blacklist', w:6, once:true, pri:1,
-    cond:s => s.country==='乌萨斯' && s.has('strike') && ['矿工','起义矿工'].includes(s.career) && ['远北矿区','新城','无名小镇','布列斯克'].includes(s.place) && s.year>=1102 && s.year<=1103 && s.age>=16,
+    cond:s => s.country==='乌萨斯' && s.has('strike') && careerIn(['矿工','起义矿工'])(s) && atPlace(['远北矿区','新城','无名小镇','布列斯克'])(s) && inYears(1102, 1103)(s) && s.age>=16,
     text:s => '矿区开始登记：去年冬天不在矿上的人，一律要写一份说明。写不完的，名字被划到另一张纸上。',
     choices:[
       { t:'照实写', r:s => { s.add({will:2,wealth:-1}); return '你写了。交上去之后，工头把你的班次往后调了一格。'; } },
@@ -8514,7 +8799,7 @@ const URSUS_EVENTS_MINE             = [
   },
 {
     id:'miner_heard', w:7, once:true, pri:2,
-    cond:s => s.country==='乌萨斯' && ['乡下','无名村庄','新城','远北矿区'].includes(s.place) && s.has('left_strike') && s.year>=1101 && s.year<=1103 && s.age>=16,
+    cond:s => s.country==='乌萨斯' && atPlace(['乡下','无名村庄','新城','远北矿区'])(s) && s.has('left_strike') && inYears(1101, 1103)(s) && s.age>=16,
     text:s => '你带着家人往南走，走到第三个村子时，听到了涅瓦湖的事。说的人讲得很乱：有人说是屠杀，有人说是冲过去了。你问是谁带的头，他说：不知道，反正没回来。',
     choices:[
       { t:'回去看看', r:s => { s.place='远北矿区'; s.add({fars:3,will:3,vit:-2}); if (s.chance(0.2)) { s.add({vit:-4,fame:-1}); return '你回去了。矿区的墙上贴着名单，你的名字不在上面。'; } return '你回去了一趟。井口还封着，有人在拆设备。'; } },
@@ -8525,7 +8810,7 @@ const URSUS_EVENTS_MINE             = [
 {
       id:'ursus_north_mine', w:9, once:true, pri:2,
       cond:s => s.country==='乌萨斯' && s.year===1101 && s.month===10 && s.age>=16 &&
-                ['矿工','工人','学者','术师'].includes(s.career) && !['切尔诺伯格','泽尔格勒'].includes(s.place),
+                careerIn(['矿工','工人','学者','术师'])(s) && !atPlace(['切尔诺伯格','泽尔格勒'])(s),
       text:s => '远北中心矿区那边出了事：一个矿场十几天没往上报数。矿上的车来招人，说去清点设备、接人回来，工钱按三倍算。听说罗德岛的医疗队也派了人，带着仪器先行了一步。',
       choices:[
         { t:'上车', r:s => { s.place='远北矿区'; s.startCampaign('north_mine'); s.add({will:1}); return '车开了两天。越往北，路越白。'; } },
@@ -8545,7 +8830,7 @@ const URSUS_EVENTS_MINE             = [
 const URSUS_EVENTS_MISC             = [
 {
       id:'chain_ursus_bureau', w:5, once:true, pri:1,
-      cond:s => s.country==='乌萨斯' && s.career==='文官' && s.careerTier>=1 && s.stats.fame>=25 && s.year>=1090 && s.year<=1102,
+      cond:s => s.country==='乌萨斯' && s.career==='文官' && s.careerTier>=1 && s.stats.fame>=25 && inYears(1090, 1102)(s),
       text:s => '部里空出一个位置。有人替你说了话，也有人在背后说了另一套。你要走哪一条？',
       choices:[
         { t:'按规矩走，把履历摆出来', r:s => { s.add({fame:4,know:3,will:2}); s.careerTier = 3; s.flag('bureau_chief'); return '你的履历摆了一桌子。会开完，位置是你的。'; } },
@@ -8555,7 +8840,7 @@ const URSUS_EVENTS_MISC             = [
     },
 {
       id:'ursus_after_purge', w:7, once:true, pri:1,
-      cond:s => s.country==='乌萨斯' && s.career==='军人' && s.has('purged') && s.year>=1094 && s.year<=1103 && s.age>=18,
+      cond:s => s.country==='乌萨斯' && s.career==='军人' && s.has('purged') && inYears(1094, 1103)(s) && s.age>=18,
       text:s => '那天清掉的「污染点」里，有一间屋子，桌上还摆着没吃完的饭。你回到营地，洗手洗了三遍，还是觉得有味道。',
       choices:[
         { t:'跟人去喝酒', r:s => { s.add({ will:-3, wealth:-1, vit:-1 }); return '你喝到半夜。有人开始说笑，你跟着笑，笑完更难受。'; } },
@@ -8575,7 +8860,7 @@ const URSUS_EVENTS_MISC             = [
 const URSUS_EVENTS_REUNION             = [
 {
       id:'reunion_join', w:8, once:true,
-      cond:s => s.country==='乌萨斯' && s.infected && s.year>=1096 && s.year<=1099 && s.age>=14 && !s.has('reunion') && !['整合运动','游击队员','图林追随者'].includes(s.career),
+      cond:s => s.country==='乌萨斯' && s.infected && inYears(1096, 1099)(s) && s.age>=14 && !s.has('reunion') && !careerIn(['整合运动','游击队员','图林追随者'])(s),
       text:s => '营地外来了几个人，袖子上缝着橙色的布条。他们说，感染者不该这样活着，问你要不要一起走。',
       choices:[
         { t:'跟他们走', r:s => { s.setCareer('整合运动',0); s.flag('reunion'); s.place = (s.year >= 1096 ? '切尔诺伯格' : '乡下'); s.add({fame:4,will:3,wealth:-1}); if (s.chance(0.25)) { s.add({vit:-6}); return '你跟着走了。第一场冲突里你丢了半只耳朵，也第一次觉得自己不是一个人。'; } return '你跟着走了。队伍里什么人都有，很多人连名字都不说。'; } },
@@ -8586,7 +8871,7 @@ const URSUS_EVENTS_REUNION             = [
 
     {
       id:'reunion_recruit', w:8, once:true, pri:1,
-      cond:s => s.country==='乌萨斯' && s.infected && s.age>=14 && s.year>=1094 && s.year<=1096 && !s.has('reunion') && !['整合运动','游击队员','图林追随者'].includes(s.career),
+      cond:s => s.country==='乌萨斯' && s.infected && s.age>=14 && inYears(1094, 1096)(s) && !s.has('reunion') && !careerIn(['整合运动','游击队员','图林追随者'])(s),
       text:s => s.place === '切尔诺伯格'
         ? '巷子里有人递给你一张纸，上面画着一个橙色的袖标。他说：他们要把我们清出去，你打算怎么办。'
         : '有人在你门口放了一张纸，上面画着一个橙色的袖标。下面写着一行字：感染者也有活路。',
@@ -8599,7 +8884,7 @@ const URSUS_EVENTS_REUNION             = [
 
     {
       id: 'reunion_selfhelp', w: 9, once: true, pri: 1,
-      cond: s => s.country === '乌萨斯' && s.infected && s.year >= 1093 && s.year <= 1094 && s.age >= 14 && !s.has('reunion'),
+      cond: s => s.country === '乌萨斯' && s.infected && inYears(1093, 1094)(s) && s.age >= 14 && !s.has('reunion'),
       text: s => '起初不是什么组织。几个感染者凑钱租了间屋子，轮流买药、互相看着别死。门上没挂牌，来的人先问一句：你也是？',
       choices: [
         { t: '留下来帮忙', r: s => { s.flag('reunion'); s.setCareer('整合运动', 0); s.place = (s.year >= 1096 ? '切尔诺伯格' : '乡下'); s.add({ will: 3, fame: 2, wealth: -1 }); return '你留下了。药不够分，就先给咳得最厉害的那个。冬天过去时，屋里少了两张床。'; } },
@@ -8610,7 +8895,7 @@ const URSUS_EVENTS_REUNION             = [
 
     {
       id: 'reunion_camp', w: 9, once: true, pri: 1,
-      cond: s => s.has('reunion') && s.career === '整合运动' && s.year >= 1094 && s.year <= 1096 && s.age >= 14,
+      cond: s => s.has('reunion') && s.career === '整合运动' && inYears(1094, 1096)(s) && s.age >= 14,
       text: s => '营地扎在废矿的背风处。来的人越来越多，有矿工、有学生、有从收治区跑出来的。白天练队形、修弩，晚上有人念名单——念的是这几个月死掉的人。',
       choices: [
         { t: '跟着塔露拉', r: s => { s.add({ will: 3, fame: 2, vit: 1 }); s.place = (s.year >= 1096 ? '切尔诺伯格' : '乡下'); s.flag('reunion_core'); return '你被编进了她的直属队。她走过队列时不看人，只看鞋。有人小声说，她眼睛里有时候不像她自己。'; } },
@@ -8632,7 +8917,7 @@ const URSUS_EVENTS_REUNION             = [
 
     {
       id: 'reunion_collapse', w: 9, once: true, pri: 1,
-      cond: s => s.has('reunion') && s.career === '整合运动' && s.year >= 1097 && s.year <= 1098 && s.age >= 15,
+      cond: s => s.has('reunion') && s.career === '整合运动' && inYears(1097, 1098)(s) && s.age >= 15,
       text: s => '那一夜之后，队伍散了。有人说塔露拉被抓了，有人说她被什么东西附了很多年、现在才被赶出来。九把还愿意走的人聚到一起，说：想走的走，想留的，跟我去下一个城。',
       choices: [
         { t: '跟九走', r: s => { s.add({ will: 3, fame: 2 }); s.place = '乡下'; s.flag('reunion_second'); return '你站到了九那边。她不多话，只问了一遍：还信这个吗。你点了头。队伍往西走，过边境的时候还在减人。'; } },
@@ -8647,14 +8932,14 @@ const URSUS_EVENTS_REUNION             = [
       text: s => '夏天，队伍进了维多利亚。九说：先找伦蒂尼姆，那里在打仗，打仗的地方总缺人。',
       choices: [
         { t: '跟着进城', r: s => { s.country = '维多利亚'; s.district = ''; s.place = '伦蒂尼姆'; s.settlement = 'town'; s.add({ will: 2 }); return '你们进了城。城墙上站着的不是维多利亚的旗。'; } },
-        { t: '留在边境接应', r: s => { s.place = '乡下'; s.add({ fars: 2, know: 1 }); return '你留在边境。每天有人来，每天也有人走。'; } },
+        { t: '留在边境接应', r: s => { s.place = '乌卡边境'; s.add({ fars: 2, know: 1 }); return '你留在边境。每天有人来，每天也有人走。'; } },
         { t: '在这里散伙', r: s => { s.leaveCareer(); s.setCareer('流民', 0); s.flag('left_reunion'); s.add({ fars: 3 }); return '你把袖标摘了。九看了你一眼，没说什么。'; } }
       ]
     },
 
     {
       id:'reunion_return', w:8, once:true, pri:1,
-      cond: s => (s.country === '乌萨斯' || s.country === '维多利亚') && s.has('reunion_second') && s.career === '整合运动' && s.year >= 1098 && s.year <= 1099 && s.age >= 16,
+      cond: s => (s.country === '乌萨斯' || s.country === '维多利亚') && s.has('reunion_second') && s.career === '整合运动' && inYears(1098, 1099)(s) && s.age >= 16,
       text: s => s.country === '维多利亚'
         ? '维多利亚的仗打完了。这座城留不住人——城里的人怕你们，城外的人躲你们。'
           + (s.has('reunion_rescue') ? '塔露拉被接回来之后，话比从前少。' : '')
@@ -8662,14 +8947,14 @@ const URSUS_EVENTS_REUNION             = [
         : '边境的冬天过去了，队伍还在原地打转。九说：回乌卡边境吧，那里还有一块没人要的地。',
       choices: [
         { t: '跟着回乌萨斯', r: s => { s.country = '乌萨斯'; s.district = ''; s.place = '乌卡边境'; s.settlement = 'wild'; s.flag('uk_farm'); s.flag('new_reunion'); s.add({ will: 3, know: 2 }); return '你们往东走了一个冬天。到乌卡边境的时候，塔露拉和雷德已经在那里了。'; } },
-        { t: '留在维多利亚', r: s => { s.flag('stay_vic'); s.flag('new_reunion'); s.add({ will: 2, fars: 2 }); return '你留下了。九没劝，只把袖标给你留了一块。'; } },
+        { t: '留在维多利亚', r: s => { s.flag('new_reunion'); s.add({ will: 2, fars: 2 }); return '你留下了。九没劝，只把袖标给你留了一块。'; } },
         { t: '散伙', r: s => { s.leaveCareer(); s.setCareer('流民', 0); s.place = s.country === '维多利亚' ? '伦蒂尼姆' : '乡下'; s.flag('left_reunion'); s.add({ fars: 3, will: 2 }); return '你把袖标摘了。九点了点头，什么也没说。'; } }
       ]
     },
 
     {
       id:'reunion_guerrilla', w:9, once:true, pri:1,
-      cond:s => s.has('reunion') && s.career==='整合运动' && s.year>=1094 && s.year<=1095 && s.age>=14,
+      cond:s => s.has('reunion') && s.career==='整合运动' && inYears(1094, 1095)(s) && s.age>=14,
       text:s => '这半年你们没在一个地方待满过十天。白天藏在废窑里，晚上走。有人在墙上画了橙色的记号，第二天就被刮掉了，第三天又画上去。',
       choices:[
         { t:'跟着小队走', r:s => { s.add({vit:-1,will:3,fame:1}); s.place='乡下'; return '你们走过七个村子。有人给饭，有人关门，有人去报了官。'; } },
@@ -8693,7 +8978,7 @@ const URSUS_EVENTS_REUNION             = [
     {
       id:'reunion_talulah', w:9, once:true, pri:2, after:['E:reunion_guerrilla'],
       /* 先有乡野游击（reunion_guerrilla），才有「往城里去」 */
-      cond:s => s.country==='乌萨斯' && s.year>=1095 && s.year<=1096 && s.age>=15 &&
+      cond:s => s.country==='乌萨斯' && inYears(1095, 1096)(s) && s.age>=15 &&
                 s.career==='整合运动' &&
                 atPlace(['乡下', '无名村庄', '无名小镇', '远北矿区', '布列斯克', '乌卡边境'])(s),
       text:s => '队伍里传开一件事：塔露拉要带人往城里去。有人说她会把感染者聚起来，有人说她只是想找个能活的地方。出发那天，她把名字一个个念过去。',
@@ -8738,7 +9023,7 @@ const URSUS_EVENTS_REUNION             = [
       ]
     },
 
-{ id:'reunion_oath_early', w:5, once:false, cond:s => s.country==='乌萨斯' && s.career==='整合运动' && s.year>=1096 && s.year<=1099 && s.age>=16,
+{ id:'reunion_oath_early', w:5, once:false, cond:s => s.country==='乌萨斯' && s.career==='整合运动' && inYears(1096, 1099)(s) && s.age>=16,
       text:s => '入队要念一段话。念完，有人把橙色布条系在你手腕上，说：别弄丢。',
       choices:[
         { t:'系紧一点', r:s => { s.add({will:3,fame:1}); return '你系得很紧。布条磨手，但没掉过。'; } },
@@ -8772,7 +9057,7 @@ const URSUS_EVENTS_REUNION             = [
       return '新乌萨斯成立之后，旧旗子不知道该往哪里挂。有人来问过你：还认不认这个袖标。';
     },
     choices:[
-      { t:'去新政府做事', r:s => { s.place='圣骏堡'; s.flag('new_ursus_join'); s.add({fame:2,know:3}); return '你去了。登记的人看到你袖子上的旧颜色，什么也没问。'; } },
+      { t:'去新政府做事', r:s => { s.leaveCareer(); s.setCareer('文官',0); s.district=''; s.place='圣骏堡'; s.settlement='town'; s.flag('new_ursus_join'); s.add({fame:2,know:3}); return '你去了。登记的人看到你袖子上的旧颜色，什么也没问。'; } },
       { t:'留在农庄', r:s => { s.place='乡下'; s.flag('farm_life'); s.add({will:3,fars:2,vit:1}); return '你留下了。春天犁地的时候，没人再提圣骏堡。'; } },
       { t:'把袖标收起来', r:s => { s.leaveCareer(); s.setCareer('流民',0); s.place='乡下'; s.flag('left_reunion'); s.add({fars:3,will:2}); return '你把袖标叠好，放进包底。后来它跟着你搬了三次家。'; } }
     ]
@@ -8782,7 +9067,7 @@ const URSUS_EVENTS_REUNION             = [
   /* 见过那一战的人，后来听到的版本 */
   {
     id:'reunion_what_you_saw', w:6, once:true, pri:1,
-    cond:s => s.country==='乌萨斯' && s.career==='整合运动' && s.year>=1098 && s.year<=1099 && s.age>=16 && (s.has('saw_patriot') || s.has('saw_black_snake')),
+    cond:s => s.country==='乌萨斯' && s.career==='整合运动' && inYears(1098, 1099)(s) && s.age>=16 && (s.has('saw_patriot') || s.has('saw_black_snake')),
     text:s => s.has('saw_black_snake')
       ? '营地里在传那一夜的事，传的版本和你看见的不一样。有人说是一条龙烧了整座塔，也有人说塔上什么也没有。你没说话。'
       : '有人在讲爱国者是怎么倒下的，讲得比你知道的壮烈。你想说不是那样，可你也说不清到底是怎么样的。',
@@ -8798,7 +9083,7 @@ const URSUS_EVENTS_REUNION             = [
   /* 整合运动：你在队伍里的位置 */
   {
     id:'reunion_positions', w:6, once:true, pri:1,
-    cond:s => s.country==='乌萨斯' && s.career==='整合运动' && s.year>=1098 && s.year<=1099 && s.age>=16 && (s.has('reunion_contact') || s.has('reunion_core') || s.has('reunion_fire') || s.has('reunion_rear') || s.has('reunion_symp')),
+    cond:s => s.country==='乌萨斯' && s.career==='整合运动' && inYears(1098, 1099)(s) && s.age>=16 && (s.has('reunion_contact') || s.has('reunion_core') || s.has('reunion_fire') || s.has('reunion_rear') || s.has('reunion_symp')),
     text:s => s.has('reunion_contact')
       ? '你做联络的这条线断过一次，又接上了。新来的名单里，有一半的名字你不认识。'
       : s.has('reunion_core')
@@ -8825,7 +9110,7 @@ const URSUS_EVENTS_REUNION             = [
       && (
         (s.career==='整合运动' && s.has('talulah'))
         || (s.career==='图林追随者' && s.has('tulin'))
-        || (['矿工','工人','起义矿工'].includes(s.career) && atPlace(['泽尔格勒','远北矿区','新城','乌卡边境','乡下','无名小镇'])(s))
+        || (careerIn(['矿工','工人','起义矿工'])(s) && atPlace(['泽尔格勒','远北矿区','新城','乌卡边境','乡下','无名小镇'])(s))
       ),
     text:s => {
       if (s.career === '整合运动') return '一月，图林带着北原的矿工进了泽尔格勒。下午，两拨人在安置房碰了头。「受压迫的不只是感染者」这句话传到这儿，多了一批人肯说。';
@@ -8840,7 +9125,7 @@ const URSUS_EVENTS_REUNION             = [
   },
 {
       id:'reunion_uka_farm', w:14, once:true, pri:3, month:2, must:1102,
-      cond:s => s.country==='乌萨斯' && s.year===1102 && s.age>=16 && s.place!=='圣骏堡' && (s.has('uk_farm') || (s.place==='乌卡边境' && ['整合运动','起义矿工','流民','农人'].includes(s.career))),
+      cond:s => s.country==='乌萨斯' && s.year===1102 && s.age>=16 && s.place!=='圣骏堡' && (s.has('uk_farm') || (s.place==='乌卡边境' && careerIn(['整合运动','起义矿工','流民','农人'])(s))),
       text:s => '二月，乌卡边境的农庄里多了一批从远北来的人，带着圣像和伤员。有人说集团军已经出了营地，正往这边来。',
       choices:[
         { t:'留下来，把能搬的都搬进地窖', r:s => { s.add({will:2,fame:1}); s.startCampaign('uka_farm'); return '你留了下来。地窖的门很窄，人一个一个往里走。'; } },
@@ -8857,28 +9142,17 @@ const URSUS_EVENTS_REUNION             = [
 
 
 
+
 /* 乌萨斯事件：季节与迁移（解冻、风暴、收获、寒冷、雪封）（6 个事件） */
 const URSUS_EVENTS_SEASON             = [
-{
-      id:'ursus_move', w:6, once:false,
-      cond:s => s.country==='乌萨斯' && s.age>=18 && !['军人','内卫'].includes(s.career),
-      text:s => s.place
-        ? `你在${s.place}住了很久。有人劝你换个地方：这里的活越来越少，留下的人比走的人还少。`
-        : '你在乌萨斯境内漂着，还没找到能待下去的地方。',
-      choices: s => {
-        const others = placesAt(s.year).filter(d => d !== s.place);
-        const a = others[Math.floor(s.rng() * others.length)];
-        let b = others[Math.floor(s.rng() * others.length)];
-        if (b === a) b = others[(others.indexOf(a) + 1) % others.length];
-        const abroad = '维多利亚';
-        return [
-          { t: '留在原地，哪儿也不去', r: st => { st.add({ will: 2 }); return '你留下了。第二年，劝你的那个人走了。'; } },
-          { t: '搬到' + a, r: st => { st.place = a; st.flag('moved'); st.add({ wealth: -2, will: 2, fars: 1 }); return '你搬到了' + a + '。行李不多，路费花掉了大半积蓄。'; } },
-          { t: '搬到' + b, r: st => { st.place = b; st.flag('moved'); st.add({ wealth: -2, will: 2, know: 1 }); return '你搬到了' + b + '。新地方的规矩要重新学一遍。'; } },
-          { t: '干脆出国，去' + abroad, r: st => { st.country = '维多利亚'; st.district = ''; st.place = '伦蒂尼姆'; st.settlement = 'town'; st.flags.add('exiled'); st.flag('moved'); st.add({ wealth: -3, will: 3, fame: -1 }); return '你过了边境，去了维多利亚。回头的时候，雪把来路盖住了。'; } }
-        ];
+makeMigrationEvent({
+      id: 'ursus_move',
+      country: '乌萨斯',
+      abroad: {
+        country: '维多利亚', place: '伦蒂尼姆', settlement: 'town', label: '维多利亚',
+        text: '你辗转走了很久，到了维多利亚。回头的时候，雪已经化成了雨。'
       }
-    },
+    }),
 {
       id:'season_thaw', settlement:['town', 'wild'], w:5, once:true, season:[0], climate:['cold'],
       cond:s => s.age>=12,
@@ -8985,12 +9259,12 @@ const URSUS_EVENTS_SOCIETY             = [
     },
 {
       id:'ursus_freeholder', w:6, once:true,
-      cond:s => s.country==='乌萨斯' && ['农人','流民','工人','牧民'].includes(s.career) && s.age>=15,
+      cond:s => s.country==='乌萨斯' && careerIn(['农人','流民','工人','牧民'])(s) && s.age>=15,
       text:s => '移动城市停在二十里外，收皮子、收粮、收人手。管事把价压到一半，说今年就这个价，卖不卖随你。',
       choices:[
         { t:'卖了，换点盐和铁', r:s => { s.add({wealth:1,know:2}); return '你换了盐、铁和一盒火柴。皮子没了，冬天还得再打。'; } },
         { t:'不卖，自己想办法', r:s => { s.add({will:3,wealth:-1}); if (s.chance(0.3)) { s.add({wealth:2}); return '你走了三天，把皮子卖给了另一个城的贩子，价钱高了一倍。'; } return '皮子压在手里，发霉了一半。'; } },
-        { t:'跟着城市走', r:s => { s.add({fars:2,know:2}); s.place='新城'; s.add({will:1}); return '你跟着城市走了。城里的日子不好过，但至少有灯。'; } }
+        { t:'跟着城市走', r:s => { s.add({fars:2,know:2}); s.place='某座移动城市'; s.add({will:1}); return '你跟着城市走了。城里的日子不好过，但至少有灯。'; } }
       ]
     },
 {
@@ -9006,7 +9280,7 @@ const URSUS_EVENTS_SOCIETY             = [
     },
 {
       id:'ursus_grain_deal', w:6, once:false,
-      cond:s => s.country==='乌萨斯' && s.career==='商人' && s.age>=18 && s.year>=1085 && s.year<=1103,
+      cond:s => s.country==='乌萨斯' && s.career==='商人' && s.age>=18 && inYears(1085, 1103)(s),
       text:s => '粮价又涨了。仓库里那批货，现在出手能赚三成；再压一压，也许能赚五成——如果城里不乱的话。',
       choices:[
         { t:'现在出手', r:s => { s.add({wealth:3,know:1}); return '你出了手。价钱不算最高，但钱到了手里。'; } },
@@ -9032,13 +9306,13 @@ const URSUS_EVENTS_SOCIETY             = [
       choices:[
         { t:'做驻军的生意', r:s => { s.add({wealth:2,know:2}); return '你卖给他们酒、烟和消息。他们给的价钱不算公道，但从不拖欠。'; } },
         { t:'替对岸的人带路', r:s => { s.add({fars:3,wealth:2,fame:-3}); if (s.chance(0.3)) { s.add({vit:-5}); return '你被抓过一次，挨了顿打，货也没了。但这行还是有人干。'; } return '你带过几趟。路是雪上的，第二天就没了。'; } },
-        { t:'去当兵', roles:['civilian','student','noble','infected','retired'], when:s => !['军人','内卫'].includes(s.career), r:s => { s.setCareer('军人',0); s.add({vit:3}); return '你当兵了，驻守的正是自己长大的那个镇。'; } }
+        { t:'去当兵', roles:['civilian','student','noble','infected','retired'], when:s => !careerIn(['军人','内卫'])(s), r:s => { s.setCareer('军人',0); s.add({vit:3}); return '你当兵了，驻守的正是自己长大的那个镇。'; } }
       ]
     },
 {
       id:'ursus_zamos', w:7, once:true,
-      cond:s => s.country==='乌萨斯' && s.year>=1102 && s.year<=1102 && s.career!=='军人' &&
-                (s.career==='游击队员' || s.career==='流民' || !s.career) && (s.infected || s.has('reunion')) && s.age>=16,
+      cond:s => s.country==='乌萨斯' && inYears(1102, 1102)(s) && s.career!=='军人' &&
+                (careerIn(['游击队员', '流民'])(s) || !s.career) && (s.infected || s.has('reunion')) && s.age>=16,
       text:s => '扎莫列斯的动力层坏了，整座城动不了。上头说，先把人送出去；也有人说，守着城，让城里的人先走。',
       choices:[
         { t:'护送平民出城', r:s => { s.add({fame:3,will:4,vit:-2}); if (s.chance(0.3)) { s.add({vit:-7}); return '你护着队伍走出城墙，回头时天已经亮了。有人在你背上哭了一路。'; } return '队伍走出去了。你们在城外分了最后一点水。'; } },
@@ -9048,7 +9322,7 @@ const URSUS_EVENTS_SOCIETY             = [
     },
 {
       id:'ursus_shop', w:6, once:true,
-      cond:s => s.country==='乌萨斯' && s.estate==='贵族' && s.age>=16 && s.age<=40 && s.stats.wealth>=1 && s.career!=='商人' && !['军人','内卫','整合运动','自救军','深池','学生','图林追随者','起义矿工'].includes(s.career),
+      cond:s => s.country==='乌萨斯' && s.estate==='贵族' && s.age>=16 && s.age<=40 && s.stats.wealth>=1 && s.career!=='商人' && !careerIn(['军人','内卫','整合运动','自救军','深池','学生','图林追随者','起义矿工'])(s),
       text:s => '街口那间铺子空了半年。房东听说你家的名号，态度立刻软了——在乌萨斯，铺子得挂在某个贵族的名字底下才开得下去。你算了算手头的钱：够盘下来，但撑不过三个月。',
       choices:[
         { t:'盘下来试试', r:s => { s.leaveCareer(); s.setCareer('商人',0); s.add({wealth:-2,will:2,know:1}); return '你盘下了铺子。头一个月卖出去的东西，比你想的少。'; } },
@@ -9088,7 +9362,7 @@ const URSUS_EVENTS_STUDENT             = [
     },
 {
       id:'student_line', w:7, once:true, pri:1,
-      cond:s => s.country==='乌萨斯' && s.year>=1100 && s.year<=1102 && s.age>=16 && s.age<=22 && s.stats.know>=42 && (!s.career || s.career === '学生'),
+      cond:s => s.country==='乌萨斯' && inYears(1100, 1102)(s) && s.age>=16 && s.age<=22 && s.stats.know>=42 && (!s.career || s.career === '学生'),
       text:s => '学校停了课，人没散。有人把印好的纸塞进你手里，说下周三在旧礼堂，来不来自己看。纸上的字很硬，写的是谁该为饿死的人负责。',
       choices:[
         { t:'去，坐第一排', r:s => { s.setCareer('学生',0); s.flag('student_movement'); s.add({know:3,will:3,fame:2}); return '你去了。礼堂里挤了三百人，站着的比坐着的多。散会时有人开始念名单。'; } },
@@ -9125,7 +9399,7 @@ const URSUS_EVENTS_STUDENT             = [
       ] },
 {
     id:'student_aftermath2', w:6, once:true, pri:1,
-    cond:s => s.country==='乌萨斯' && s.career==='学生' && s.year>=1101 && s.year<=1103 && s.age>=16 && (s.has('student_council') || s.has('student_movement') || s.has('student_organizer')),
+    cond:s => s.country==='乌萨斯' && s.career==='学生' && inYears(1101, 1103)(s) && s.age>=16 && (s.has('student_council') || s.has('student_movement') || s.has('student_organizer')),
     text:s => s.has('student_organizer')
       ? '名单上有你的名字。来通知你的人是同学，他把通知放在桌上就走了，一句话也没说。'
       : s.has('student_movement')
@@ -9217,7 +9491,7 @@ const URSUS_EVENTS_TULIN             = [
       ] },
 {
     id:'tulin_aftermath2', w:7, once:true, pri:1,
-    cond:s => s.country==='乌萨斯' && s.year>=1101 && s.year<=1103 && s.age>=16 && (s.has('tulin_merge') || s.has('tulin_names') || s.has('tulin_truth')),
+    cond:s => s.country==='乌萨斯' && inYears(1101, 1103)(s) && s.age>=16 && (s.has('tulin_merge') || s.has('tulin_names') || s.has('tulin_truth')),
     text:s => s.has('tulin_truth')
       ? '知道真相的人不多，你算一个。有人劝你别再提图林这个名字，说再提下去，队伍就散了。'
       : s.has('tulin_names')
@@ -9231,7 +9505,7 @@ const URSUS_EVENTS_TULIN             = [
   },
 {
       id:'ursus_tulin', w:8, once:true, pri:1,
-      cond:s => s.country==='乌萨斯' && s.year===1102 && s.month<=2 && s.age>=16 && ['矿工','流民','拾荒','整合运动','游击队员'].includes(s.career),
+      cond:s => s.country==='乌萨斯' && s.year===1102 && s.month<=2 && s.age>=16 && careerIn(['矿工','流民','拾荒','整合运动','游击队员'])(s),
       text:s => '队伍里那个女孩说自己叫图林。有人笑，说图林是个死人，是个传说。她说不——图林是一个位置，谁站在那里，谁就是图林。',
       choices:[
         { t:'跟着她走', r:s => { s.setCareer('图林追随者',0); s.flag('tulin'); s.add({fame:4,will:4,vit:-2}); return '你跟着她走了。她走路很快，说话时下巴抬着，一句是一句。'; } },
@@ -9258,7 +9532,7 @@ const URSUS_EVENTS_TULIN             = [
 
 
 
-const EV32 = [
+const EV33 = [
   ...URSUS_EVENTS_REUNION,
   ...URSUS_EVENTS_TULIN,
   ...URSUS_EVENTS_HILDA,
@@ -9283,7 +9557,7 @@ const EV32 = [
 const VIC_EVENTS_AFTER             = [
 {
     id:'vic_after_entry', w:14, once:true, pri:3, month:12, must:1098,
-    cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year===1098 && s.age>=16 && ['军人','工人','矿工','工匠','农人','学者','商人','文官','议员','流民','拾荒',''].includes(s.career),
+    cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year===1098 && s.age>=16 && careerIn(['军人','工人','矿工','工匠','农人','学者','商人','文官','议员','流民','拾荒',''])(s),
     text:s => '十二月，战争已经结束两个月了。城里的每一面墙都在说自己这几个月经历了什么。议会、商人、退役兵、工人、感染者，各自有一本账要算。',
     choices:[
       { t:'上街去，看看这座城现在是什么样', r:s => { s.add({will:2,fame:1}); s.startCampaign('londinium_after'); return '你出了门。街上的声音变了，炮声换成了锤子和叫卖。'; } },
@@ -9313,7 +9587,7 @@ const VIC_EVENTS_AFTER             = [
   },
 {
     id:'vic_after_manhunt', w:7, once:true, pri:2, month:12,
-    cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year===1098 && ['议员','文官','商人','军人','流民','佣兵'].includes(s.career),
+    cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year===1098 && careerIn(['议员','文官','商人','军人','流民','佣兵'])(s),
     text:s => '通缉令上多了一个名字：铣痕。有人说她偷了王冠，有人说她只是替人做事。议会厅里在查王冠的事，街上的人更关心药和配给。',
     choices:[
       { t:'去议会厅外等消息', r:s => { s.add({know:2,fars:2}); return '厅外的长椅上坐着人。有人低声说：黛安怕是要被推出来顶罪。'; } },
@@ -9323,7 +9597,7 @@ const VIC_EVENTS_AFTER             = [
   },
 {
     id:'vic_after_strike', w:7, once:true, pri:2, month:12,
-    cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year===1098 && ['工人','矿工','工匠','农人'].includes(s.career),
+    cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year===1098 && careerIn(['工人','矿工','工匠','农人'])(s),
     text:s => '厂里停工，工人要求把配给多分给重建街区。议会没给答复，亚历山德莉娜议长当街打了带头的人。消息传得很快，也传得很乱。',
     choices:[
       { t:'上街，站在工人这边', r:s => { s.add({fame:3,will:3,vit:-1}); if (s.risk(0.15)) { s.add({vit:-3}); return '你站到人群前。军警来得比想的快，你被按倒了一次。'; } return '你站在人群里。有人喊你的名字，你没应。'; } },
@@ -9353,7 +9627,7 @@ const VIC_EVENTS_AFTER             = [
   },
 {
     id:'vic_after_glasgow', w:6, once:true, pri:1,
-    cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year>=1099 && s.year<=1103 && s.age>=16,
+    cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && inYears(1099, 1103)(s) && s.age>=16,
     text:s => '格拉斯哥帮回到了诺伯特区。街口的墙上多了新的记号，旧的名字被人用炭笔描了一遍。城里的日子还在过，废墟清了一半，药还是紧。',
     choices:[
       { t:'去诺伯特区看看', r:s => { s.add({fars:3,know:2}); return '你去了。街口有人在分面包，也有人在墙上写字。'; } },
@@ -9373,17 +9647,17 @@ const VIC_EVENTS_AFTER             = [
   },
 {
     id:'vic_after_parliament', w:7, once:true, pri:1,
-    cond:s => s.country==='维多利亚' && s.year>=1099 && s.year<=1103 && ['议员','文官','商人','学者'].includes(s.career),
+    cond:s => s.country==='维多利亚' && inYears(1099, 1103)(s) && careerIn(['议员','文官','商人','学者'])(s),
     text:s => '新议会把办公地设在西涅塞德大堂，公爵们的军队还驻在城外。王冠的事、番号的事、感染者的事，一桩桩压在桌上。没有人再提国王了。',
     choices:[
       { t:'站在议长这边', r:s => { s.add({fame:3,will:2,know:1}); return '你把名字签在一边。另一边的人见了你，话就少了。'; } },
-      { t:'和公爵们走动', when:s => ['议员','文官'].includes(s.career), r:s => { s.add({wealth:3,know:2,fame:1}); return '你去了城外的营地。公爵的人说话客气，条件却很清楚。'; } },
+      { t:'和公爵们走动', when:s => careerIn(['议员','文官'])(s), r:s => { s.add({wealth:3,know:2,fame:1}); return '你去了城外的营地。公爵的人说话客气，条件却很清楚。'; } },
       { t:'不站队，只做事', r:s => { s.add({know:3,will:1,fame:-1}); return '你把卷宗一份份理好。谁赢谁输，好像都得有人做这件事。'; } },
     ]
   },
 {
     id:'vic_after_infected', w:7, once:true, pri:1,
-    cond:s => s.country==='维多利亚' && s.infected && s.year>=1099 && s.year<=1103 && s.age>=16,
+    cond:s => s.country==='维多利亚' && s.infected && inYears(1099, 1103)(s) && s.age>=16,
     text:s => '新议会的感染者名册开始复查。药物还是不够，名册上的人名却一次比一次长。有人说这是开始，也有人说名单只会让抓人更容易。',
     choices:[
       { t:'去复查，领药', r:s => { s.add({wealth:-2,vit:2,know:1}); return '复查的人问了你很多问题，然后给了你一小盒药和一张凭证。'; } },
@@ -9403,7 +9677,7 @@ const VIC_EVENTS_AFTER             = [
   },
 {
     id:'vic_1099_entry', w:14, once:true, pri:3, month:1, must:1099,
-    cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year===1099 && s.age>=16 && ['军人','工人','矿工','工匠','农人','学者','商人','文官','议员','流民','拾荒',''].includes(s.career),
+    cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year===1099 && s.age>=16 && careerIn(['军人','工人','矿工','工匠','农人','学者','商人','文官','议员','流民','拾荒',''])(s),
     text:s => '1099 年，维多利亚废掉君主制后的第一个新年。城里没有烟花，只有清理废墟的声音；新议会开始做事，公爵们的军队还驻在城外。',
     choices:[
       { t:'上街去，看看这一年会怎么开始', r:s => { s.add({will:2,fame:1}); s.startCampaign('londinium_1099'); return '你出了门。街上的声音比去年小，也比去年稳。'; } },
@@ -9423,7 +9697,7 @@ const VIC_EVENTS_AFTER             = [
   },
 {
     id:'vic_duke_friction_1099', w:7, once:true, pri:2,
-    cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year===1099 && s.age>=18 && (['议员','文官'].includes(s.career) || ['温德米尔公爵领','威灵顿公爵领','开斯特公爵领','高多汀公爵领'].includes(s.army)),
+    cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year===1099 && s.age>=18 && (careerIn(['议员','文官'])(s) || ['温德米尔公爵领','威灵顿公爵领','开斯特公爵领','高多汀公爵领'].includes(s.army)),
     text:s => '新议会想推的事情很多，公爵们想保的东西也很多。税、兵、药、感染者登记，每一样都要先谈。城外的军队还没有撤。',
     choices:[
       { t:'站在议会这边', r:s => { s.add({fame:3,will:2,know:1}); return '你把名字签在一边。另一边的人见了你，话就少了。'; } },
@@ -9433,7 +9707,7 @@ const VIC_EVENTS_AFTER             = [
   },
 {
     id:'vic_parliament_1099', w:7, once:true, pri:1,
-    cond:s => s.country==='维多利亚' && s.year===1099 && ['议员','文官','商人','学者'].includes(s.career) && s.age>=18,
+    cond:s => s.country==='维多利亚' && s.year===1099 && careerIn(['议员','文官','商人','学者'])(s) && s.age>=18,
     text:s => '新议会的第一次改选在夏天。议案堆了一桌：抚恤、税、感染者药、公爵领的兵。有人说议会太慢，也有人说慢总比没有好。',
     choices:[
       { t:'把议案一份份看完', r:s => { s.add({know:3,will:2}); return '你看到后半夜。药那一份写得最短，也最难。'; } },
@@ -9443,7 +9717,7 @@ const VIC_EVENTS_AFTER             = [
   },
 {
     id:'vic_kastrel_sherlock_1100', w:7, once:true, pri:2, month:12,
-    cond:s => s.country==='维多利亚' && s.year===1100 && s.age>=16 && (['商人','文官'].includes(s.career) || s.place==='开斯特' || s.place==='港口城' || s.place==='高多汀'),
+    cond:s => s.country==='维多利亚' && s.year===1100 && s.age>=16 && (careerIn(['商人','文官'])(s) || s.place==='开斯特' || s.place==='港口城' || s.place==='高多汀'),
     text:s => '开斯特的人从谢拉格回来。领队是哈洛德上校，车队里混着几辆不挂旗的驮兽车。有人说「灰礼帽」也在。庆典前的冲突没有见血，回来的箱子比去时多。',
     choices:[
       { t:'去打听银心湖的事', r:s => { s.add({know:3,fars:2,wealth:1}); return '你打听到几件事：谢拉格的矿、喀兰贸易、还有一条没公开的运输线。'; } },
@@ -9455,7 +9729,7 @@ const VIC_EVENTS_AFTER             = [
   /* ───────── 1098–1099 战后清算：贵族 / 深池与萨卡兹的复仇 ───────── */
   {
     id:'vic_noble_purge', w:7, once:true, pri:2,
-    cond:s => s.country==='维多利亚' && s.year>=1098 && s.year<=1099 && s.month>=12 && s.age>=20 && s.estate==='贵族',
+    cond:s => s.country==='维多利亚' && inYears(1098, 1099)(s) && s.month>=12 && s.age>=20 && s.estate==='贵族',
     text:s => '战争结束后，议会开始清算旧公爵的账。你家在名单上：一笔军费、一份请柬、一个没有回来的名字。',
     choices:[
       { t:'交出领地，换一个位置', roles:['noble'], r:s => { s.estate='平民'; s.add({wealth:-4,fame:1,will:2}); return '你把领地交了出去。议会给了你一个顾问的空名，没有俸禄。'; } },
@@ -9466,7 +9740,7 @@ const VIC_EVENTS_AFTER             = [
   },
   {
     id:'vic_revenge_list', w:6, once:true, pri:2,
-    cond:s => s.country==='维多利亚' && s.year>=1098 && s.year<=1100 && s.month>=12 && s.age>=18 && (s.estate==='贵族' || ['商人','文官','议员'].includes(s.career)) && atPlace(['伦蒂尼姆','小丘郡','卡拉顿','纳斯尔纱','乡下','无名小镇'])(s),
+    cond:s => s.country==='维多利亚' && inYears(1098, 1100)(s) && s.month>=12 && s.age>=18 && (s.estate==='贵族' || careerIn(['商人','文官','议员'])(s)) && atPlace(['伦蒂尼姆','小丘郡','卡拉顿','纳斯尔纱','乡下','无名小镇'])(s),
     text:s => '夜里有人敲门。门外站着几个人，袖标是橙色的，也有人的角没有藏好。为首的人拿着一张纸，问你：这个名字，你认不认识。',
     choices:[
       { t:'开门，把话说清楚', r:s => { s.add({will:3,fame:1}); if (s.risk(0.4)) { s.die('死在深池的复仇名单上'); return '你开了门。他们听完，没有回答，只把纸折好放回口袋。'; } return '你开了门。他们问完，转身走了；之后没有再出现。'; } },
@@ -9485,7 +9759,7 @@ const VIC_EVENTS_AFTER             = [
 const VIC_EVENTS_COURT             = [
 {
     id:'sarkaz_born_choice', w:9, once:true, pri:2,
-    cond:s => s.country==='维多利亚' && s.race.n==='萨卡兹' && s.year>=1097 && s.year<=1098 && s.age>=15,
+    cond:s => s.country==='维多利亚' && s.race.n==='萨卡兹' && inYears(1097, 1098)(s) && s.age>=15,
     text:s => '王庭的人在街上招人，说萨卡兹该回自己人的队伍里；同一条街上，自救军的人也在贴名单，说这座城不分种族，只分谁还活着。两边都在看你。',
     choices:[
       { t:'跟王庭走', r:s => { s.leaveCareer(); s.setCareer('王庭军',0); s.flag('court_army'); s.place='伦蒂尼姆'; s.add({vit:2,will:2,fame:1}); return '你报了名。发下来的袖章是黑的，没有花纹。'; } },
@@ -9549,13 +9823,13 @@ const VIC_EVENTS_DUKES             = [
     text:s => '消息是从前线传回来的：温德米尔公爵战死了，突然，没有多少细节。领内的人一时不知道该怎么办——她的女儿还在城里，军队没了主帅。',
     choices:[
       { t:'去领内帮一把', r:s => { s.place='温德米尔'; s.add({will:2,fame:2,vit:-1}); s.flag('wd_help'); return '你去了温德米尔。领内到处在等人下令，没人知道该听谁的。'; } },
-      { t:'去投军，补上缺口', roles:['civilian','student','noble','infected','retired'], when:s => !['军人','内卫','干员'].includes(s.career), r:s => { s.setCareer('军人',0); s.place='温德米尔'; if (s.career === '军人') s.army='温德米尔公爵领'; s.add({vit:2,will:2,fame:1}); s.flag('wd_army'); return '你去报了名。征兵的人连名字都没问全，只把你的名字记在温德米尔那一栏。'; } },
+      { t:'去投军，补上缺口', roles:['civilian','student','noble','infected','retired'], when:s => !careerIn(['军人','内卫','干员'])(s), r:s => { s.setCareer('军人',0); s.place='温德米尔'; if (s.career === '军人') s.army='温德米尔公爵领'; s.add({vit:2,will:2,fame:1}); s.flag('wd_army'); return '你去报了名。征兵的人连名字都没问全，只把你的名字记在温德米尔那一栏。'; } },
       { t:'只在心里记一下', r:s => { s.add({know:1,will:1}); return '你记住了这件事。街上的人第二天就不再提了。'; } }
     ]
   },
 {
     id:'windermere_heiress', w:7, once:true, pri:2,
-    cond:s => s.country==='维多利亚' && s.has('wd_help') && s.year>=1099 && s.year<=1101 && s.place.startsWith('温德米尔'),
+    cond:s => s.country==='维多利亚' && s.has('wd_help') && inYears(1099, 1101)(s) && s.place.startsWith('温德米尔'),
     text:s => '新的公爵从伦蒂尼姆回来，带着那把剑的传闻和一身没换的旧衣服。她没有召见乡绅，先去了军营。',
     choices:[
       { t:'去军营外面等她', roles:['soldier'], r:s => { s.add({fame:2,will:2,know:1}); return '她出来的时候看见了你。她问：你原来是谁的人。你说：这里的人。'; } },
@@ -9565,7 +9839,7 @@ const VIC_EVENTS_DUKES             = [
   },
 {
     id:'wellington_deep', w:10, once:true, pri:1,
-    cond:s => s.country==='维多利亚' && s.place.startsWith('威灵顿') && s.year>=1096 && s.year<=1098 && s.age>=16,
+    cond:s => s.country==='维多利亚' && s.place.startsWith('威灵顿') && inYears(1096, 1098)(s) && s.age>=16,
     text:s => '铁公爵一直不表态。伦蒂尼姆外面的贵族每天第一件事，是问自己的密使：他说话了没有。领内倒是松——深池的人在这里公开走动，没人拦。',
     choices:[
       { t:'去听深池的人讲话', r:s => { s.add({will:2,fame:1}); s.flag('wd_deep_hear'); return '他们讲得很直白：塔拉的土地、塔拉的粮、塔拉的人。听的人一半点头，一半不说话。'; } },
@@ -9575,7 +9849,7 @@ const VIC_EVENTS_DUKES             = [
   },
 {
     id:'gododdin_envoy', w:10, once:false,
-    cond:s => s.country==='维多利亚' && s.place.startsWith('高多汀') && s.year>=1096 && s.year<=1103 && s.age>=16,
+    cond:s => s.country==='维多利亚' && s.place.startsWith('高多汀') && inYears(1096, 1103)(s) && s.age>=16,
     text:s => '厂区外面停着一辆不挂旗的驮兽车。车上的人自称是拉特兰来的信使，叫奥伦，说要找认得路的人带他去见公爵的人。',
     choices:[
       { t:'带路', r:s => { s.add({wealth:2,fame:2,know:1}); return '你带他走了半城。他一路在记，问的都是路，不是人。'; } },
@@ -9585,7 +9859,7 @@ const VIC_EVENTS_DUKES             = [
   },
 {
     id:'kastrel_ledger', w:6, once:false,
-    cond:s => s.country==='维多利亚' && (s.place.startsWith('开斯特') || s.place==='港口城') && s.year>=1095 && s.year<=1103 && s.age>=16,
+    cond:s => s.country==='维多利亚' && (s.place.startsWith('开斯特') || s.place==='港口城') && inYears(1095, 1103)(s) && s.age>=16,
     text:s => '港口城的商行在找人核账。账面上有几笔对不上，掌柜说：不是我们的问题，是路上的人。',
     choices:[
       { t:'帮他核', r:s => { s.add({wealth:2,know:2}); return '你核了三天。对不上的那几笔，收货人都是同一个名字。'; } },
@@ -9616,7 +9890,7 @@ const VIC_EVENTS_DUKES             = [
   },
 {
     id:'duke_kastrel_port', w:8, once:true, pri:2,
-    cond:s => s.country==='维多利亚' && s.army==='开斯特公爵领' && s.year>=1096 && s.year<=1102 && s.age>=18 && atPlace(['开斯特','港口城'])(s),
+    cond:s => s.country==='维多利亚' && s.army==='开斯特公爵领' && inYears(1096, 1102)(s) && s.age>=18 && atPlace(['开斯特','港口城'])(s),
     text:s => '港口城的码头上停着一队不常见的货车：谢拉格来的商队，走的山口，带着毛皮和矿石。领内的人说，这条线是开斯特家的老关系。',
     choices:[
       { t:'去查他们的货单', r:s => { s.add({know:3,wealth:1}); s.flag('ks_ledger2'); return '货单上写的是毛皮，重量对不上。你把这一页记下来。'; } },
@@ -9626,7 +9900,7 @@ const VIC_EVENTS_DUKES             = [
   },
 {
     id:'wd_aftermath', w:6, once:true, pri:1,
-    cond:s => s.country==='维多利亚' && s.year>=1098 && s.year<=1099 && s.age>=16 && (s.has('wd_army') || s.has('wd_deep_hear') || s.has('wd_inform') || s.has('wd_report')),
+    cond:s => s.country==='维多利亚' && inYears(1098, 1099)(s) && s.age>=16 && (s.has('wd_army') || s.has('wd_deep_hear') || s.has('wd_inform') || s.has('wd_report')),
     text:s => s.has('wd_report')
       ? '你写的那份东西，最后落到了谁手上，你不知道。有人告诉你：别再写第二份。'
       : s.has('wd_inform')
@@ -9647,10 +9921,11 @@ const VIC_EVENTS_DUKES             = [
                                             
 
 
+
 const VIC_EVENTS_MISC             = [
 {
     id:'victoria_strike', w:8, once:true, pri:1,
-    cond:s => s.country==='维多利亚' && ['工匠','矿工'].includes(s.career) && s.age>=16,
+    cond:s => s.country==='维多利亚' && careerIn(['工匠','矿工'])(s) && s.age>=16,
     text:s => '厂门口站满了人，谁都不说话。有人递给你一块木牌，上面写着停工两个字，字是新的。',
     choices:[
       { t:'举起来', r:s => { s.add({fame:4,will:3,wealth:-2}); if (s.chance(0.25)) { s.add({vit:-5}); return '第三天来了城防军。你的门牙掉了一颗，木牌被折成两段踩进泥里。'; } return '你们站了九天。厂主最后加了半成工钱，也记住了几副脸。'; } },
@@ -9664,7 +9939,7 @@ const VIC_EVENTS_MISC             = [
     cond:s => s.country==='维多利亚' && s.year===1098 && s.month>=7 && s.month<=10 && s.age>=14,
     text:s => '伦蒂尼姆那边打起来了。先是几路大公的军队围了过来，后来是城里自己人打自己人。面粉涨了三倍，报上每天都有新的说法。',
     choices:[
-      { t:'去当兵', roles:['civilian','student','noble','infected','retired'], when:s => !['军人','内卫','干员'].includes(s.career), r:s => { s.setCareer('军人',0); s.add({vit:3,fame:2}); if (s.chance(0.3)) { s.add({vit:-8}); return '你上了前线，也活了下来。耳朵里那声闷响，跟了你很多年。'; } return '你守了四个月的城墙。城没破，你也没破。'; } },
+      { t:'去当兵', roles:['civilian','student','noble','infected','retired'], when:s => !careerIn(['军人','内卫','干员'])(s) && s.age>=16, r:s => { s.setCareer('军人',0); s.place='伦蒂尼姆'; s.settlement='town'; s.add({vit:3,fame:2}); if (s.month===7 && !s.has('fought_'+s.year)) s.startCampaign('londinium_joint'); if (s.month>7) { s.add({will:2}); return '你赶到时，城里的仗已经打到最后了。你补进守城队，没赶上最初那几场。'; } if (s.chance(0.3)) { s.add({vit:-8}); return '你上了前线，也活了下来。耳朵里那声闷响，跟了你很多年。'; } return '你守了四个月的城墙。城没破，你也没破。'; } },
       { t:'跟着厂里的人去要面粉', r:s => { s.add({fame:3,will:2,wealth:-2}); if (s.chance(0.25)) { s.add({vit:-5}); return '队伍被冲散了。你带着一袋面粉跑回家，手指被踩断了一根。'; } return '你们要到了。分面粉的时候，谁也没多拿。'; } },
       { t:'关门，谁也不见', r:s => { s.add({will:2,wealth:-2}); return '你们把门钉死，把窗户糊上。外面的事，就当没听见。'; } }
     ]
@@ -9681,7 +9956,7 @@ const VIC_EVENTS_MISC             = [
   },
 {
     id:'victoria_quarantine', w:8, once:true, pri:1,
-    cond:s => s.country==='维多利亚' && s.infected && s.age>=16 && !['军人','内卫','干员'].includes(s.career),
+    cond:s => s.country==='维多利亚' && s.infected && s.age>=16 && !careerIn(['军人','内卫','干员'])(s),
     text:s => '区里的治安官带着名册来了。名单上有你，也有替你签过字的那位邻居——按律，包庇感染者是重罪。',
     choices:[
       { t:'自己走进去', r:s => { s.flag('quarantined'); s.add({will:3,wealth:-2}); return '你进了隔离区。门在身后关上，墙上刷着「请勿外出」。至少那位邻居没事。'; } },
@@ -9691,7 +9966,7 @@ const VIC_EVENTS_MISC             = [
   },
 {
     id:'victoria_tenant', w:7, once:true, settlement:['town','wild'],
-    cond:s => s.country==='维多利亚' && s.age>=15 && !['军人','内卫'].includes(s.career) && atPlace(['小丘郡','乡下','无名村庄','无名小镇','斯塔福德','卡拉顿'])(s),
+    cond:s => s.country==='维多利亚' && s.age>=15 && !careerIn(['军人','内卫'])(s) && atPlace(['小丘郡','乡下','无名村庄','无名小镇','斯塔福德','卡拉顿'])(s),
     text:s => '大公的管事来量地。尺子比去年短了一截，管事说尺子没换，是地「缩了」。',
     choices:[
       { t:'认了', r:s => { s.add({wealth:-2,will:1}); return '你在单子上按了手印。管事走的时候，把尺子夹在腋下。'; } },
@@ -9731,7 +10006,7 @@ const VIC_EVENTS_MISC             = [
   },
 {
     id:'vic_duke_levy', w:6, once:true,
-    cond:s => s.country==='维多利亚' && s.age>=16 && s.age<=30 && s.year>=1070 && s.year<=1097,
+    cond:s => s.country==='维多利亚' && s.age>=16 && s.age<=30 && inYears(1070, 1097)(s),
     text:s => '公爵的征兵官在广场上支了桌子。他说这是义务，也说这是机会——后面那句他说得比较轻。桌上的册子已经写满了两页。',
     choices:[
       { t:'报名', roles:['civilian','student','noble','infected','retired'], r:s => { s.setCareer('军人',0); s.add({vit:3,will:2}); return '你被编进了本地的一个连。发的靴子是旧的，但还能穿。'; } },
@@ -9739,19 +10014,15 @@ const VIC_EVENTS_MISC             = [
       { t:'躲到乡下去', r:s => { s.place='乡下'; s.add({fars:3,vit:-1}); return '你连夜去了乡下。三个月后回来，征兵官已经换了一个。'; } , when:s => s.place!=='乡下' }
     ]
   },
-{
-    id:'victoria_move', w:6, once:false,
-    cond:s => s.country==='维多利亚' && s.age>=18 && !['军人','内卫'].includes(s.career),
-    text:s => s.place
-      ? `你在${s.place}住了很久。有人劝你换个地方：这里的活越来越少，留下的人比走的人还少。`
-      : '你在维多利亚境内漂着，还没找到能待下去的地方。',
-    choices:[
-      { t:'留在原地，哪儿也不去', r:s => { s.add({will:2}); return '你留下了。第二年，劝你的那个人走了。'; } },
-      { t:'搬去伦蒂尼姆', r:s => { s.place='伦蒂尼姆'; s.flag('moved'); s.add({wealth:-2,will:2,fars:1}); return '你搬进了首都的出租屋。房东说这间朝北，便宜。'; }, when:s => s.place!=='伦蒂尼姆' },
-      { t:'搬去小丘郡', r:s => { s.place='小丘郡'; s.flag('moved'); s.add({wealth:-2,will:2,know:1}); return '你搬到了小丘郡。新地方的规矩要重新学一遍。'; }, when:s => s.place!=='小丘郡' },
-      { t:'过境去乌萨斯', r:s => { s.country='乌萨斯'; s.district=''; s.place='乌卡边境'; s.settlement='wild'; s.flag('moved'); s.add({wealth:-3,will:3,fame:-1}); return '你过了边境，去了乌卡边境。回头的时候，风把来路盖住了。'; } }
-    ]
-  },
+makeMigrationEvent({
+    id: 'victoria_move',
+    country: '维多利亚',
+    excludeAfter: { '纳斯尔纱': 1099, '威灵顿': 1099 },
+    abroad: {
+      country: '乌萨斯', place: '乌卡边境', settlement: 'wild', label: '乌萨斯',
+      text: '你辗转走了很久，到了乌卡边境。回头的时候，风把来路盖住了。'
+    }
+  }),
 {
     id:'vic_harbor_smuggle', w:6, once:true,
     cond:s => s.country==='维多利亚' && (s.place.startsWith('开斯特') || s.place==='港口城') && s.age>=16,
@@ -9774,19 +10045,19 @@ const VIC_EVENTS_MISC             = [
   },
 {
     id:'vic_move', lifecycle:{ maxAge: 23, to: [1099, 12] }, w:6, once:true,
-    cond:s => s.country==='维多利亚' && s.age>=16 && s.age<=23 && s.year<=1099 && s.place!=='伦蒂尼姆' && !['军人','学生','整合运动','自救军','深池','图林追随者','起义矿工','内卫','游击队员','干员','文官','议员','骑士','卫士','藩士','王庭侍从','公证人'].includes(s.career),
+    cond:s => s.country==='维多利亚' && s.age>=16 && s.age<=23 && s.year<=1099 && s.place!=='伦蒂尼姆' && !careerIn(['军人','学生','整合运动','自救军','深池','图林追随者','起义矿工','内卫','游击队员','干员','文官','议员','骑士','卫士','藩士','王庭侍从','公证人'])(s),
     text:s => '有几条路摆在面前：首都那边招工，工钱高，住的地方挤；港口城的商行缺人，跟车辛苦；卡拉顿的厂子在扩；也有人说，不如去乡下，种地或是打零工。',
     choices:[
       { t:'去伦蒂尼姆', r:s => { s.place='伦蒂尼姆'; s.add({wealth:1,know:2,fars:1}); s.flag('to_capital'); return '你搬进了首都的出租屋。房东说这间朝北，便宜；你住进去才知道为什么便宜。'; } , when:s => s.place!=='伦蒂尼姆' },
-      { t:'去港口城', r:s => { s.place='港口城'; s.add({wealth:2,fame:1}); s.flag('to_port'); return '港口城一天到晚都在卸货。你找到一份记数的活，工钱按天结。'; } , when:s => s.place!=='港口城' },
-      { t:'去卡拉顿的厂里', r:s => { s.place='卡拉顿'; s.add({vit:1,wealth:1}); s.flag('to_karatown'); return '你去了卡拉顿。厂里招人不问来历，只问能不能站满一个班。'; } , when:s => s.place!=='卡拉顿' },
-      { t:'去乡下', r:s => { s.place='乡下'; s.add({vit:1,will:1,fars:1}); s.flag('to_country'); return '你回了乡下。地不多，活不少，天黑得比城里早。'; } , when:s => s.place!=='乡下' },
+      { t:'去港口城', r:s => { s.place='港口城'; s.add({wealth:2,fame:1}); return '港口城一天到晚都在卸货。你找到一份记数的活，工钱按天结。'; } , when:s => s.place!=='港口城' },
+      { t:'去卡拉顿的厂里', r:s => { s.place='卡拉顿'; s.add({vit:1,wealth:1}); return '你去了卡拉顿。厂里招人不问来历，只问能不能站满一个班。'; } , when:s => s.place!=='卡拉顿' },
+      { t:'去乡下', r:s => { s.place='乡下'; s.add({vit:1,will:1,fars:1}); return '你回了乡下。地不多，活不少，天黑得比城里早。'; } , when:s => s.place!=='乡下' },
       { t:'留在原地', r:s => { s.add({will:1,know:1}); return '你留下了。有人走了，有人没走，日子照旧。'; } }
     ]
   },
 {
     id:'vic_glasgow_join', w:7, once:true, pri:1,
-    cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year>=1097 && s.year<=1098 && s.age>=15 && !['军人','内卫','干员'].includes(s.career),
+    cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && inYears(1097, 1098)(s) && s.age>=15 && !careerIn(['军人','内卫','干员'])(s),
     text:s => '巷口堵着几个萨卡兹。一个短发的女人挡在中间，说：这条街是我们格拉斯哥帮的地界。她身后还有几个人，手里拿的不是正经兵器。',
     choices:[
       { t:'抄起旁边的家伙上去帮一手', r:s => { s.add({vit:2,will:3,fame:2}); s.flag('glasgow_ally'); if (s.risk(0.2)) { s.add({vit:-4}); return '你冲上去。打完了，那个女人朝你点了下头，说：这顿算我们的。'; } return '你上去帮了一手。打完了，那个女人朝你点了下头，说：这顿算我们的。'; } },
@@ -9796,8 +10067,8 @@ const VIC_EVENTS_MISC             = [
   },
 {
     id:'vic_sarkaz_patrol', w:7, once:false,
-    cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year>=1098 && s.year<=1099 &&
-              ['自救军','军人','佣兵','深池'].includes(s.career),
+    cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && inYears(1098, 1099)(s) &&
+              careerIn(['自救军','军人','佣兵','深池'])(s),
     text:s => '一队萨卡兹从街那头过来，走得不快。他们也在看你们。领头的抬手，说了句听不懂的话。',
     choices:[
       { t:'先动手', r:s => { s.add({vit:-3,fame:3,will:2}); if (s.risk(0.3)) { s.die('死在伦蒂尼姆的巷战里'); return '你先动了手。对面比你想的多。'; } return '你先动了手。打完清点，少了两个自己人。'; } },
@@ -9817,7 +10088,7 @@ const VIC_EVENTS_MISC             = [
   },
 {
     id:'vic_war_news', w:9, once:true, pri:1,
-    cond:s => s.country==='维多利亚' && s.year===1098 && s.month<=10 && s.age>=16 && s.place!=='伦蒂尼姆' && s.place!=='小丘郡' && !['军人','内卫'].includes(s.career),
+    cond:s => s.country==='维多利亚' && s.year===1098 && s.month<=10 && s.age>=16 && s.place!=='伦蒂尼姆' && s.place!=='小丘郡' && !careerIn(['军人','内卫'])(s),
     text:s => '战事传到了这边。报上说得很克制，码头上的人说得不克制：伦蒂尼姆被围了，小丘郡出了事，卡拉顿的厂子停了。有人开始往那边去，也有人往回走。',
     choices:[
       { t:'去伦蒂尼姆', r:s => { s.place='伦蒂尼姆'; s.add({fars:2,will:1}); return '你去了伦蒂尼姆。进城的时候，岗哨换了人，查证件的那位没抬头。'; } , when:s => s.place!=='伦蒂尼姆' },
@@ -9827,19 +10098,19 @@ const VIC_EVENTS_MISC             = [
   },
 {
     id:'vic_war_outbreak', w:14, once:true, pri:3, month:9,
-    cond:s => s.country==='维多利亚' && s.year===1097 && s.age>=13 && !['军人','内卫'].includes(s.career),
+    cond:s => s.country==='维多利亚' && s.year===1097 && s.age>=13 && !careerIn(['军人','内卫'])(s),
     text:s => '秋天，消息一个接一个地来：萨卡兹进了伦蒂尼姆，小丘郡出了事，各处都在调兵。街上贴了告示，说要人。',
     choices:[
       { t:'去伦蒂尼姆', r:s => { s.place='伦蒂尼姆'; s.add({will:2,fars:1}); return '你去了伦蒂尼姆。进城那天，城门只开了一扇。'; } , when:s => s.place!=='伦蒂尼姆' },
       { t:'去小丘郡', r:s => { s.place='小丘郡'; s.add({will:2}); if (s.has('fought_' + s.year)) return '今年你已经打过一场了。这边的事，你只听说。'; s.startCampaign('small_hill'); return '你去了小丘郡。街上有人在搬东西，也有人往相反的方向走。'; } , when:s => s.place!=='小丘郡' },
       { t:'留在小丘郡，去街上看看', r:s => { s.add({will:1}); if (s.has('fought_' + s.year)) return '今年你已经打过一场了。这边的事，你只听说。'; s.startCampaign('small_hill'); return '你上了街。街上有人在搬东西，也有人往相反的方向走。'; } , when:s => s.place==='小丘郡' },
-      { t:'去报名参军', roles:['civilian','student','noble','infected','retired'], when:s => !['军人','内卫','干员'].includes(s.career), r:s => { s.setCareer('军人',0); s.place='小丘郡'; s.add({vit:2,will:2}); if (s.has('fought_' + s.year)) return '今年你已经打过一场了。这边的事，你只听说。'; s.startCampaign('small_hill_siege'); return '你在征兵处写了名字，当天就被编进了一个连。'; } , when:s => s.career!=='军人' },
+      { t:'去报名参军', roles:['civilian','student','noble','infected','retired'], when:s => !careerIn(['军人','内卫','干员'])(s), r:s => { s.setCareer('军人',0); s.place='小丘郡'; s.add({vit:2,will:2}); if (s.has('fought_' + s.year)) return '今年你已经打过一场了。这边的事，你只听说。'; s.startCampaign('small_hill_siege'); return '你在征兵处写了名字，当天就被编进了一个连。'; } , when:s => s.career!=='军人' },
       { t:'留下来，看看再说', r:s => { s.add({fars:3,will:1}); return '你留下了。消息一天比一天多，你听着，没动。'; } }
     ]
   },
 {
     id:'vic_war_1098', w:10, once:true, pri:3,
-    cond:s => s.country==='维多利亚' && s.month>=7 && s.month<=10 && s.year===1098 && s.age>=14 && !['军人','内卫','干员'].includes(s.career),
+    cond:s => s.country==='维多利亚' && s.month>=7 && s.month<=10 && s.year===1098 && s.age>=14 && !careerIn(['军人','内卫','干员'])(s),
     text:s => '仗打了一年。街上的告示换了几次，征兵的人开始挨家敲门。有人问你：到底去不去。',
     choices:[
       { t:'去伦蒂尼姆', r:s => { s.place='伦蒂尼姆'; s.add({will:2}); if (s.has('fought_' + s.year)) return '今年你已经打过一场了。这边的事，你只听说。'; return '你收拾了东西就走。路上遇到的人，都往一个方向去。'; } , when:s => s.place!=='伦蒂尼姆' },
@@ -9877,7 +10148,7 @@ const VIC_EVENTS_MISC             = [
 const VIC_EVENTS_REUNION             = [
 {
     id:'reunion_londinium', w:8, once:true, pri:1, month:8,
-    cond:s => s.country==='维多利亚' && s.year===1098 && s.month===8 && s.age>=16 && (s.has('reunion') || ['整合运动','游击队员'].includes(s.career) || (s.infected && s.country==='维多利亚')),
+    cond:s => s.country==='维多利亚' && s.year===1098 && s.month===8 && s.age>=16 && (s.has('reunion') || careerIn(['整合运动','游击队员'])(s) || (s.infected && s.country==='维多利亚')),
     text:s => '九带着人进了伦蒂尼姆。他们说这次收的不只是感染者：城里的穷人、被赶出厂的工人，都算。口号也换了——受压迫的不只是感染者。',
     choices:[
       { t:'跟着进城', r:s => { s.place='伦蒂尼姆'; s.leaveCareer(); s.setCareer('整合运动',0); s.flag('reunion'); s.add({will:3,fame:2}); s.startCampaign('reunion_londinium_camp'); return '你进了城。袖标是橙色的，戴的人比你想的多。'; }},
@@ -9887,7 +10158,7 @@ const VIC_EVENTS_REUNION             = [
   },
 {
     id:'reunion_vic_selfsave', w:6, once:false,
-    cond:s => s.country==='维多利亚' && (s.has('reunion') || s.career==='整合运动') && s.year>=1098 && s.year<=1100 && s.age>=16 && atPlace(['伦蒂尼姆','卡拉顿','小丘郡'])(s),
+    cond:s => s.country==='维多利亚' && (s.has('reunion') || s.career==='整合运动') && inYears(1098, 1100)(s) && s.age>=16 && atPlace(['伦蒂尼姆','卡拉顿','小丘郡'])(s),
     text:s => '药只有一批。先到的是自救军，后到的是你们。管药的人说：都是感染者，你们自己商量。两边的人都看着你。',
     choices:[
       { t:'按人头分', r:s => { s.add({will:2,fame:1}); return '你按人头把药分了。自救军那边有人点头，也有人一直盯着你的手。'; } },
@@ -9897,7 +10168,7 @@ const VIC_EVENTS_REUNION             = [
   },
 {
     id:'reunion_vic_court', w:6, once:false,
-    cond:s => s.country==='维多利亚' && (s.has('reunion') || s.career==='整合运动') && s.year>=1098 && s.year<=1100 && s.age>=16 && atPlace(['伦蒂尼姆'])(s),
+    cond:s => s.country==='维多利亚' && (s.has('reunion') || s.career==='整合运动') && inYears(1098, 1100)(s) && s.age>=16 && atPlace(['伦蒂尼姆'])(s),
     text:s => '王庭军的人在街口设了卡，查袖标。轮到你们的时候，带队的看了一眼橙色，说：这不是萨卡兹的东西。',
     choices:[
       { t:'把袖标摘了，过去', r:s => { s.add({will:-1,fars:2}); return '你把袖标摘了，塞进兜里。过去之后，没人再提。'; } },
@@ -9907,7 +10178,7 @@ const VIC_EVENTS_REUNION             = [
   },
 {
     id:'reunion_vic_split', w:6, once:false,
-    cond:s => s.country==='维多利亚' && s.career==='整合运动' && s.year>=1098 && s.year<=1100 && s.age>=16,
+    cond:s => s.country==='维多利亚' && s.career==='整合运动' && inYears(1098, 1100)(s) && s.age>=16,
     text:s => '营地里分成两拨：一拨跟着九，说要在这座城里站住；一拨是塔露拉那时候的老人，说站住也没用。他们问你站哪边。',
     choices:[
       { t:'站九这边', r:s => { s.flag('reunion_nine'); s.add({fars:2,will:2}); return '你说：先活下来。九的人点头，老人那边没说话。'; } },
@@ -9917,11 +10188,11 @@ const VIC_EVENTS_REUNION             = [
   },
 {
     id:'reunion_after_vic', w:6, once:true, pri:1,
-    cond:s => s.country==='维多利亚' && s.career==='整合运动' && s.year>=1099 && s.year<=1103 && s.age>=16,
+    cond:s => s.country==='维多利亚' && s.career==='整合运动' && inYears(1099, 1103)(s) && s.age>=16,
     text:s => '仗打完了，整合运动在维多利亚就尴尬起来。城里的人记得橙色袖标，也记得他们在打仗的时候做过什么。有人说该走，有人说该留下来做事。',
     choices:[
       { t:'留下来，把袖标摘了做事', r:s => { s.leaveCareer(); s.setCareer('流民',0); s.add({will:3,know:2}); return '你把袖标收进包里。城里的事，可以不用袖标去做。'; } },
-      { t:'回乌萨斯', r:s => { s.country='乌萨斯'; s.place='乌卡边境'; s.settlement='wild'; s.add({fars:3,will:2}); return '你上了路。走到边境，风就变了。'; } },
+      { t:'回乌萨斯', r:s => { s.district=''; s.country='乌萨斯'; s.place='乌卡边境'; s.settlement='wild'; s.add({fars:3,will:2}); return '你上了路。走到边境，风就变了。'; } },
       { t:'继续跟着队伍', r:s => { s.add({fame:2,will:2}); return '你留了下来。队伍比从前小，理由还是那些理由。'; } },
     ]
   }
@@ -9935,7 +10206,7 @@ const VIC_EVENTS_REUNION             = [
 const VIC_EVENTS_SELFS             = [
 {
     id:'vic_selfsave_swear', w:8, once:true, pri:1,
-    cond:s => s.country==='维多利亚' && s.has('joint_selfsave') && s.year>=1098 && s.year<=1099 && s.career!=='自救军',
+    cond:s => s.country==='维多利亚' && s.has('joint_selfsave') && inYears(1098, 1099)(s) && s.career!=='自救军',
     text:s => '费斯特把一份名单摊在桌上。上面的名字有一半被划掉了。他说：现在退出去还来得及，名字划掉就划掉了。',
     choices:[
       { t:'留下，把名字写上', r:s => { s.leaveCareer(); s.setCareer('自救军',0); s.add({will:4,fame:2}); return '你把名字写在最后。洛洛看了一眼，说：那就这么定了。'; } },
@@ -9986,7 +10257,7 @@ const VIC_EVENTS_SELFS             = [
     ] },
 {
     id:'vic_selfsave_after_veterans', w:8, once:true, pri:2, month:12,
-    cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year===1098 && ['军人','自救军'].includes(s.career),
+    cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year===1098 && careerIn(['军人','自救军'])(s),
     text:s => '亚历山德莉娜议长在酒馆里见了典范军的退役兵，拒绝了他们保留番号的请求。有人拍了桌子，也有人只是坐着。同一天，她在街上打了要求把配给多分给重建街区的停工工人。',
     choices:[
       { t:'去酒馆听', r:s => { s.add({know:2,fars:2,will:1}); return '你站在门口。里面的人说：番号没了，死的人算什么。'; } },
@@ -10034,7 +10305,7 @@ const VIC_EVENTS_TARA             = [
   },
 {
     id:'vic_tara_neighbor', w:6, once:true,
-    cond:s => s.country==='维多利亚' && s.year>=1097 && s.year<=1103 && s.age>=14,
+    cond:s => s.country==='维多利亚' && inYears(1097, 1103)(s) && s.age>=14,
     text:s => '巷子那头在砸门。被砸的是个塔拉人，平时在货场扛包，说话带口音。砸门的人说：这种人早该搬走。',
     choices:[
       { t:'把他藏到自家柴房', r:s => { s.add({will:3,fame:2,vit:-1}); s.flag('hid_tara'); if (s.chance(0.25)) { s.add({wealth:-4,fame:-3}); return '搜的人进来看了柴房。你说是自家杂物，他们翻了翻，走了——顺手拿走了你半袋面。'; } return '他在柴房待了两天，趁夜走了。走时说了句你听不懂的话。'; } },
@@ -10054,7 +10325,7 @@ const VIC_EVENTS_TARA             = [
   },
 {
     id:'tara_refugee', w:6, once:true,
-    cond:s => s.country==='维多利亚' && s.year>=1097 && s.year<=1099 && s.age>=14 &&
+    cond:s => s.country==='维多利亚' && inYears(1097, 1099)(s) && s.age>=14 &&
               atPlace(['乡下', '无名村庄', '无名小镇', '小丘郡', '卡拉顿'])(s),
     text:s => '路上遇到一队塔拉流民。领头的是个背账本的医生，他说：做了亏心事，我就总觉得要记下来。后面跟着的人里，有孩子，也有伤员。',
     choices:[
@@ -10065,7 +10336,7 @@ const VIC_EVENTS_TARA             = [
   },
 {
     id:'tara_deep_pool', w:7, once:true, pri:1,
-    cond:s => s.country==='维多利亚' && s.year>=1095 && s.year<=1098 && !(s.year===1098 && s.month>=11) && s.age>=16 &&
+    cond:s => s.country==='维多利亚' && inYears(1095, 1098)(s) && !(s.year===1098 && s.month>=11) && s.age>=16 &&
               atPlace(['小丘郡', '卡拉顿', '乡下', '无名小镇', '斯塔福德'])(s) && s.career!=='深池',
     text:s => '有人带话给你：城外的林子里有场集会，去的人都是塔拉人。带话的人说，他们自称深池。',
     choices:[
@@ -10077,7 +10348,7 @@ const VIC_EVENTS_TARA             = [
 {
     id:'tara_return', w:8, once:true, pri:1,
     cond:s => s.country==='维多利亚' && s.year===1098 && s.month>=9 && s.age>=15 &&
-              atPlace(['小丘郡', '卡拉顿', '乡下', '无名小镇', '斯塔福德'])(s) && !['军人','内卫','干员','深池'].includes(s.career) && !s.has('fought_' + s.year),
+              atPlace(['小丘郡', '卡拉顿', '乡下', '无名小镇', '斯塔福德'])(s) && !careerIn(['军人','内卫','干员','深池'])(s) && !s.has('fought_' + s.year),
     text:s => '塔拉光复了。报童在街口喊：塔拉领土全部光复，夏末节前全境恢复和平。有人当场就哭了，也有人在收拾行李。',
     choices:[
       { t:'回塔拉去', r:s => { s.place='纳斯尔纱'; s.startCampaign('tara_home'); s.add({will:2}); return '你跟着人流往回走。路上的人越来越多，说的话你也听得懂。'; }},
@@ -10096,7 +10367,7 @@ const VIC_EVENTS_TARA             = [
   },
 {
     id:'deep_pool_deadmire', lifecycle:{ to: [1100, 12] }, w:8, once:true, pri:2,
-    cond:s => s.country==='维多利亚' && s.career==='深池' && s.year>=1098 && s.year<=1100 && s.age>=18,
+    cond:s => s.country==='维多利亚' && s.career==='深池' && inYears(1098, 1100)(s) && s.age>=18,
     text:s => '见面时她没穿礼服，桌上摊着一张塔拉地图。她说：在深池，叫我首领就行。然后她抬手，指尖亮起一小簇火。',
     choices:[
       { t:'把手伸过去', r:s => { s.add({arts:8,vit:-3,will:3,fame:2}); s.flag('dp_fire'); s.infect(6); return '火苗燎过掌心，烫了一下就灭了。从那天起，掌心那块烫痕一直没有消。'; } },
@@ -10106,7 +10377,7 @@ const VIC_EVENTS_TARA             = [
   },
 {
     id:'dead_mire_reckoning', lifecycle:{ from: [1099, 1], to: [1102, 12] }, w:7, once:true, pri:2,
-    cond:s => s.country==='维多利亚' && s.has('dp_fire') && s.age>=16 && s.year>=1099 && s.year<=1102,
+    cond:s => s.country==='维多利亚' && s.has('dp_fire') && s.age>=16 && inYears(1099, 1102)(s),
     text:s => '伤口一直不好。白天还能压住，夜里发烫，像有火在皮下走。你开始分不清哪些念头是自己的，哪些是深池要你变成的样子。',
     choices:[
       { t:'让它继续烧', r:s => { s.flag('dp_fire_high'); s.add({arts:6,vit:-5,will:3}); s.infect(8); if (s.risk(0.2)) { s.die('被自己的火燃尽'); return '你没有停。火从里面烧到了外面。'; } return '你没让它停。火更亮了，你也更轻了。'; } },
@@ -10159,7 +10430,7 @@ const VIC_EVENTS_TARA             = [
   },
 {
     id:'fire_return_rite', lifecycle:{ to: [1102, 12] }, w:9, once:true, pri:2,
-    cond:s => s.country==='维多利亚' && s.has('dp_fire') && s.age>=16 && s.year>=1099 && s.year<=1102 &&
+    cond:s => s.country==='维多利亚' && s.has('dp_fire') && s.age>=16 && inYears(1099, 1102)(s) &&
               atPlace(['纳斯尔纱', '小丘郡', '乡下', '无名小镇', '卡拉顿', '斯塔福德'])(s),
     text:s => '你打听到守灵人的聚落。他们不问你来做什么，只等你说完，才开口：还火是给死人的。你要还，就等下一场葬礼——跟着走完，别出声，也别回头看。',
     choices:[
@@ -10181,7 +10452,7 @@ const VIC_EVENTS_TARA             = [
   },
 {
     id:'dead_mire_execution', w:3, once:true, pri:1,
-    cond:s => s.country==='维多利亚' && s.has('dp_fled') && s.has('dp_officer') && s.year>=1099 && s.year<=1103,
+    cond:s => s.country==='维多利亚' && s.has('dp_fled') && s.has('dp_officer') && inYears(1099, 1103)(s),
     text:s => '夜里有人敲门。门口站着两个穿深色外套的人，没带武器。他们说：首领要见你，只问几句话。巷口有人提着一盏灯等。',
     choices:[
       { t:'跟他们走', r:s => { if (s.risk(0.8)) { s.die('被深池处理'); return '你跟着灯走。走进巷子深处，灯灭了。'; } s.add({will:-3,fame:-3,wealth:-2}); s.flag('dp_spared'); return '你被带到一间没有窗的屋子。首领坐在桌后，问了几个名字。最后说：走吧，别再回来。'; } },
@@ -10211,8 +10482,8 @@ const VIC_EVENTS_TARA             = [
       { t:'只烧一半', r:s => { s.add({will:1,know:2}); if (s.risk(0.2)) { s.add({fame:-2}); return '你留了一半。上面的人问起来，你说没找到钥匙。'; } return '你烧了一半。剩下的一半，后来被人搬空了。'; } }
     ] },
 {
-    id:'deep_pool_ledger', lifecycle:{ from: [1099, 1], to: [1100, 12] }, w:7, once:true, pri:1,
-    cond:s => s.country==='维多利亚' && s.career==='深池' && s.has('deep_pool') && s.year>=1099 && s.year<=1100 && s.age>=16 && (s.has('dp_spared') || s.has('dp_escaped') || s.has('dp_copy2') || s.has('dp_asked') || s.has('deep_contact')),
+    id:'deep_pool_ledger', lifecycle:{ from: [1098, 11], to: [1098, 12] }, w:7, once:true, pri:1,
+    cond:s => s.country==='维多利亚' && s.career==='深池' && s.has('deep_pool') && inYears(1098, 1098)(s) && s.age>=16 && (s.has('dp_spared') || s.has('dp_escaped') || s.has('dp_copy2') || s.has('dp_asked') || s.has('deep_contact')),
     text:s => {
       if (s.has('dp_spared')) return '有人来找你，是你放走过的那一个。他说名单上有你的名字，是他自己划掉的。';
       if (s.has('dp_escaped')) return '你逃出来的那条路，现在被堵上了。有人在墙上画了一个记号，是深池的。';
@@ -10267,7 +10538,7 @@ const VIC_EVENTS_TARA             = [
   },
 {
     id:'tara_after', w:6, once:true, pri:1,
-    cond:s => s.country==='维多利亚' && s.year>=1099 && s.year<=1103 && s.age>=16 && s.month>=3 && s.month<=5 && atPlace(['小丘郡','纳斯尔纱','卡拉顿','乡下','无名小镇','斯塔福德'])(s),
+    cond:s => s.country==='维多利亚' && inYears(1099, 1103)(s) && s.age>=16 && s.month>=3 && s.month<=5 && atPlace(['小丘郡','纳斯尔纱','卡拉顿','乡下','无名小镇','斯塔福德'])(s),
     text:s => { const n = Math.max(1, s.year - 1098); const nth = ['第一个','第二个','第三个','第四个','第五个'][Math.min(4, n - 1)]; return '塔拉独立后的' + nth + '春天。威灵顿公爵的人来清点田亩，数目和从前差不多，只是换了一面旗。老兵在酒馆里说：独立是独立了，地还是那些地。'; },
     choices:[
       { t:'下地干活', r:s => { s.add({vit:2,will:2,wealth:1}); return '你下地干了一季。收成不好不坏。'; } },
@@ -10296,7 +10567,7 @@ const VIC_EVENTS_WAR             = [
 {
     id:'vic_sarkaz_retreat', w:9, once:true, pri:1,
     cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year===1098 && s.month===10 && s.age>=15 &&
-              (s.race.n==='萨卡兹' || ['佣兵','王庭军'].includes(s.career)),
+              (s.race.n==='萨卡兹' || careerIn(['佣兵','王庭军'])(s)),
     text:s => '十月，营地里开始烧东西。撤退令下来了，能走的都走，走不了的留下。有人在问：骸骨够不够。',
     choices:[
       { t:'跟着队伍撤', r:s => { s.startCampaign('sarkaz_retreat'); s.add({will:1}); return '你收拾了东西。队伍已经在往城外排了。'; } },
@@ -10326,7 +10597,7 @@ const VIC_EVENTS_WAR             = [
   },
 {
       id:'student_royal_tomb', w:12, once:true, pri:3, month:7,
-      cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year===1098 && ['学者','学生','文官','商人'].includes(s.career) && s.age>=16 && !s.has('fought_' + s.year),
+      cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year===1098 && careerIn(['学者','学生','文官','商人'])(s) && s.age>=16 && !s.has('fought_' + s.year),
       text:s => '阿勒黛把地图摊在桌上：诸王长眠之所就在城里，国剑也在下面。她说：要去，就趁现在。',
       choices:[
         { t:'跟着下去', r:s => { s.add({will:3}); s.startCampaign('royal_tomb'); return '你跟着下了墓道。下面的路比上面窄。'; } },
@@ -10336,7 +10607,7 @@ const VIC_EVENTS_WAR             = [
     },
 {
       id:'vic_ghost_hat', w:12, once:true, pri:3, month:9,
-      cond:s => s.country==='维多利亚' && s.year===1098 && ['商人','文官','议员'].includes(s.career) && s.age>=16 && atPlace(['伦蒂尼姆','开斯特','高多汀','港口城','乡下','无名小镇','某座移动城市'])(s),
+      cond:s => s.country==='维多利亚' && s.year===1098 && careerIn(['商人','文官','议员'])(s) && s.age>=16 && atPlace(['伦蒂尼姆','开斯特','高多汀','港口城','乡下','无名小镇','某座移动城市'])(s),
       text:s => '一个戴灰礼帽的人找到你，说开斯特公爵有一封信要送出城，问你要不要接这趟。',
       choices:[
         { t:'接这趟', r:s => { s.add({know:1}); s.startCampaign('ghost_hat'); return '你接了信。信封上没有名字。'; } },
@@ -10346,7 +10617,7 @@ const VIC_EVENTS_WAR             = [
     },
 {
       id:'student_steamknight', w:14, once:true, pri:3, month:10,
-      cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year===1098 && ['工人','学者','学生','商人'].includes(s.career) && s.age>=16,
+      cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year===1098 && careerIn(['工人','学者','学生','商人'])(s) && s.age>=16,
       text:s => '十月的伦蒂尼姆，各方的人都在往圣王会西部大堂前赶。工坊里最后两副蒸汽甲胄还立在原处。',
       choices:[
         { t:'跟着队伍往大堂走', r:s => { s.add({will:2,fame:1}); s.startCampaign('steam_knight'); return '你跟着走。街上的人比你想的多。'; } },
@@ -10356,7 +10627,7 @@ const VIC_EVENTS_WAR             = [
     },
 {
       id:'vic_parliament_vote', w:12, once:true, pri:3, month:12,
-      cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year===1098 && ['议员','文官','商人','学者'].includes(s.career) && s.age>=18,
+      cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year===1098 && careerIn(['议员','文官','商人','学者'])(s) && s.age>=18,
       text:s => '十二月，西涅塞德大堂要开一场大会。有人说王冠不见了，有人说王冠从来就不算什么。',
       choices:[
         { t:'去大堂外听', r:s => { s.add({will:2,know:1}); s.startCampaign('parliament_vote'); return '你去了。大堂外面站满了人。'; } },
@@ -10413,7 +10684,7 @@ const VIC_EVENTS_WAR             = [
     id:'vic_joint_1098', w:14, once:true, pri:3, month:7, must:1098,
     cond:s => s.country==='维多利亚' && s.year===1098 && s.age>=16 &&
               (s.place==='伦蒂尼姆' || s.career==='军人' || (s.career==='深池' && atPlace(['小丘郡','卡拉顿','纳斯尔纱','乡下','无名小镇','斯塔福德'])(s))) &&
-              ['军人','自救军','深池','王庭军','工人','学生','流民','商人','学者','文官','议员','整合运动',''].includes(s.career),
+              careerIn(['军人','自救军','深池','王庭军','工人','学生','流民','商人','学者','文官','议员','整合运动',''])(s),
     text:s => s.career==='军人'
       ? '七月，命令下来了：伦蒂尼姆要打。你的部队正往城里开，路上不断有别的番号汇进来。城外的公爵军、城里的萨卡兹、巷子里的自救军——每个人都在等第一声炮响。'
       : '七月，伦蒂尼姆的仗要打起来了。城外公爵的军队越聚越多，城里的萨卡兹岗哨没有撤，自救军在巷子里发名单，深池的人从塔拉来，城防军的名册被重新翻了出来，王庭的军团还守在原来的营房里。这座城里的每一个人，都在从自己的位置上看这场仗。',
@@ -10455,7 +10726,7 @@ const VIC_EVENTS_WAR             = [
 
 
 
-const EV41 = [
+const EV42 = [
   ...VIC_EVENTS_MISC,
   ...VIC_EVENTS_DUKES,
   ...VIC_EVENTS_WAR,
@@ -10467,7 +10738,7 @@ const EV41 = [
 ];
 
 
-const EVENTS = [...EV0, ...EV1, ...EV2, ...EV3, ...EV4, ...EV5, ...EV6, ...EV7, ...EV8, ...EV9, ...EV10, ...EV11, ...EV12, ...EV13, ...EV14, ...EV15, ...EV16, ...EV17, ...EV32, ...EV41];
+const EVENTS = [...EV0, ...EV1, ...EV2, ...EV3, ...EV4, ...EV5, ...EV6, ...EV7, ...EV8, ...EV9, ...EV10, ...EV11, ...EV12, ...EV13, ...EV14, ...EV15, ...EV16, ...EV17, ...EV18, ...EV33, ...EV42];
 
 /* 种子随机数：同 seed + 同选择 = 同人生 */
 
@@ -11016,11 +11287,13 @@ function dailyLine(s       )         {
   } else if (!child && s.country === '乌萨斯' && s.place && DISTRICTS_DAILY[s.place]) {
     for (const d of DISTRICTS_DAILY[s.place]) pool.push(d);
   }
-  /* 城市标签的日常句：同类城市有同类的一天 */
-  /* tagsOf 返回的是 CITY_PROFILES 里的共享数组，必须拷贝再 push（否则跨局污染） */
-  const cityTags = [...tagsOf(s.place)];
-  for (const t of RANDOM_TAG_POOL) if (s.has('tag_' + t)) cityTags.push(t);
-  for (const tag of cityTags) for (const d of (TAG_DAILY[tag] || [])) pool.push(d);
+  /* 城市标签的日常句：同类城市有同类的一天。幼儿不读城市标签，避免 1 岁看到港口/账房/征兵。 */
+  if (!child) {
+    /* tagsOf 返回的是 CITY_PROFILES 里的共享数组，必须拷贝再 push（否则跨局污染） */
+    const cityTags = [...tagsOf(s.place)];
+    for (const t of RANDOM_TAG_POOL) if (s.has('tag_' + t)) cityTags.push(t);
+    for (const tag of cityTags) for (const d of (TAG_DAILY[tag] || [])) pool.push(d);
+  }
 
   if (!child && s.age >= 13) {
     const settle = settlementOf(s);
@@ -11195,11 +11468,11 @@ const BRIGHT_EVENTS = new Set(['promo_ceremony', 'promo_exam', 'gododdin_envoy',
 const HOSTILE_POLICY = new Set(['purge', 'quarantine', 'restricted']);
 
 /* 希尔达追随者：只能跟着队伍行动，其他事件一律不刷 */
-const HILDA_EVENTS = new Set(['hilda_convoy', 'hilda_kingdom', 'hilda_leave', 'hilda_move', 'hilda_song', 'hilda_child', 'hilda_winter', 'hilda_mourn', 'hilda_search', 'hilda_march_1101', 'infected_sweep',
+const HILDA_EVENTS = new Set(['echo_hilda', 'hilda_convoy', 'hilda_kingdom', 'hilda_leave', 'hilda_move', 'hilda_song', 'hilda_child', 'hilda_winter', 'hilda_mourn', 'hilda_search', 'hilda_march_1101', 'infected_sweep',
   'body_breakdown', 'payday_feast', 'witness_death', 'arts_work']);
 
 /* 阵营事件的白名单前缀；特殊职业只刷这些 + 少数个人事件 */
-const FACTION_EVENT = /^(reunion_|tulin_|tara_|deep_pool|hilda_|miner_|student_|blade_|court_|vic_selfsave|vic_sarkaz|deep_pool_|dead_mire|fire_return|tara_nasrsha|zerograd_joint_|ursus_saint_enters|time_forward|ursus_1102_capital)/;
+const FACTION_EVENT = /^(echo_|reunion_|tulin_|tara_|deep_pool|hilda_|miner_|student_|blade_|court_|vic_selfsave|vic_sarkaz|deep_pool_|dead_mire|fire_return|tara_nasrsha|zerograd_joint_|ursus_saint_enters|time_forward|ursus_1102_capital)/;
 const PERSONAL_OK = new Set(['body_breakdown', 'payday_feast', 'witness_death', 'med_cost',
   'old_body', 'friend_death', 'infected_checkup', 'infected_jobless', 'infected_sweep']);
 
@@ -11959,10 +12232,36 @@ function tick(s       )             {
  
 
 const ENDINGS               = [
-  { id: 'retired_taught', test: s => s.has('retired') && s.has('legacy_taught'), title: '教出来的人', text: '你收了手，但手艺没有跟着收。那些学会的人散在各处，偶尔会想起你。' },
-  { id: 'retired_written', test: s => s.has('retired') && s.has('legacy_written'), title: '留下的字', text: '你退了休，把剩下的日子写成了几本册子。后来有人翻到，读得很慢。' },
-  { id: 'retired_home', test: s => s.has('retired') && s.has('last_home'), title: '回到起点', text: '你绕了一大圈，最后又回到了出生地。房子比记忆里小，但门还认得你。' },
-  { id: 'retired', test: s => s.has('retired'), title: '收了手的人', text: '你活到了不用再赶路的时候。没有仪式，没有名单，只有一天接一天的早晨。' },
+  /* 禁档：只在活着时读取，死亡时不压过阵亡/意外 */
+  { id: 'death_war', test: s => !s.alive && /阵亡|战死|牺牲|死在|倒在|没回来|断后|推进里/.test(s.deathCause), title: '阵亡', text: '你死在战场上。名单上你的名字后面画了一个圈，后来那个圈也被雨水泡花了。' },
+  { id: 'death_clearance', test: s => !s.alive && /清算|处理|处决|叛军|俘虏|判死/.test(s.deathCause), title: '被清算的人', text: '你被从名单上划掉了。没有人来解释为什么，也没有人来收走你的名字。' },
+  { id: 'death_illness', test: s => !s.alive && /病|感染|伤口|肺|矿石/.test(s.deathCause), title: '死于病与伤', text: '伤口或病没有给你更多时间。最后几天，你听见的声音越来越远。' },
+  { id: 'death_disaster', test: s => !s.alive && /天灾|余波|崩塌|埋住|火里|烧尽|塌方|矿井/.test(s.deathCause), title: '死在天灾里', text: '天灾没有名字，也没有名单。你只是被它顺手带走的其中一个。' },
+
+  { id: 'forbidden_burned', test: s => s.alive && s.has('forbidden_burned'), title: '烧掉的那一页', text: '你把那一页烧了。后来很多年，你都记得火苗卷过纸边时，那个名字最后消失的样子。' },
+  { id: 'forbidden_seeking', test: s => s.alive && s.has('forbidden_seeking'), title: '查到底的人', text: '你查到了没有人想让你查到的地方。最后的记录停在一个没有编号的房间里。' },
+  { id: 'forbidden_turned_in', test: s => s.alive && s.has('forbidden_turned_in'), title: '配合调查', text: '档案交上去之后，你的名字被写进了另一本册子。那本册子没有编号，也没有归还日期。' },
+
+  /* 55 岁的“最后一件事”优先于 45/48 岁的退休安排 */
+  { id: 'last_person', test: s => s.alive && s.has('retired') && s.has('last_person'), title: '最后见到的人', text: '你去找了那个人。他到门口的时候，你先认出了他的脚步声。' },
+  { id: 'last_work', test: s => s.alive && s.has('retired') && s.has('last_work'), title: '做完的那件事', text: '你把那件事做完了。没有人要求，你只是不想让它半途而废。' },
+  { id: 'last_stay', test: s => s.alive && s.has('retired') && s.has('last_stay'), title: '留在原地', text: '你留在了原地。日子一天天过去，没有哪一天特别重要。' },
+  { id: 'retired_home', test: s => s.alive && s.has('retired') && s.has('last_home'), title: '回到起点', text: '你绕了一大圈，最后又回到了出生地。房子比记忆里小，但门还认得你。' },
+
+  /* 48 岁“留下什么” */
+  { id: 'retired_taught', test: s => s.alive && s.has('retired') && s.has('legacy_taught'), title: '教出来的人', text: '你收了手，但手艺没有跟着收。那些学会的人散在各处，偶尔会想起你。' },
+  { id: 'retired_written', test: s => s.alive && s.has('retired') && s.has('legacy_written'), title: '留下的字', text: '你退了休，把剩下的日子写成了几本册子。后来有人翻到，读得很慢。' },
+  { id: 'legacy_given', test: s => s.alive && s.has('retired') && s.has('legacy_given'), title: '交出去的人', text: '你把手上剩下的东西交了出去。交出去那天，你在门口站了很久。' },
+  { id: 'legacy_none', test: s => s.alive && s.has('retired') && s.has('legacy_none'), title: '什么也不留', text: '你把东西处理干净。你不欠谁，也不想让谁欠你。' },
+
+  /* 45 岁“住哪” */
+  { id: 'retired_city', test: s => s.alive && s.has('retired') && s.has('retire_city'), title: '城里的余生', text: '你留在城里，替人跑腿、修东西，偶尔帮人看一页账。钱不多，但每天有人跟你说话。' },
+  { id: 'retired_country', test: s => s.alive && s.has('retired') && s.has('retire_country'), title: '乡下的地', text: '你在乡下租了一小块地。第一年种得不好，第二年就知道了。' },
+  { id: 'retired_friend', test: s => s.alive && s.has('retired') && s.has('retire_friend'), title: '还有人在', text: '你去找了几个老朋友。有的人还在，有的人只留下一个地址。' },
+
+  { id: 'elite', test: s => s.has('elite'), title: '精英干员', text: '你的名字被写进了一份不公开的名单。名单上的人，都不在了。' },
+  { id: 'retired', test: s => s.alive && s.has('retired'), title: '收了手的人', text: '你活到了不用再赶路的时候。没有仪式，没有名单，只有一天接一天的早晨。' },
+
   { id: 'elite', test: s => s.has('elite'), title: '精英干员', text: '你的名字被写进了一份不公开的名单。名单上的人，都不在了。' },
   { id: 'champ', test: s => s.career === '骑士' && s.careerTier >= 3, title: '冠军骑士', text: '竞技场的灯灭之后，你听见的掌声比任何时候都久。' },
   { id: 'tycoon', test: s => s.career === '商人' && s.careerTier >= 3, title: '商队之主', text: '你的车队过境时，关卡的人会提前把杆抬起来。' },
@@ -12014,9 +12313,14 @@ const BY_CAUSE                                                  = {
   }
 };
 
+const POSTCANON_CAUSE = '此后的事，史书上还没有写';
+const DEATH_IDS = new Set(['fallen', 'accident', 'death_war', 'death_illness', 'death_clearance', 'death_disaster', 'death_unknown']);
+
 function makeEnding(s       )         {
   let e                                         = null;
+  const deathOnly = !s.alive && s.deathCause !== POSTCANON_CAUSE;
   for (const x of ENDINGS) {
+    if (deathOnly && !DEATH_IDS.has(x.id)) continue;
     try { if (x.test(s)) { e = { title: x.title, text: x.text }; break; } } catch (err) { /* 跳过坏规则 */ }
   }
   if (!e) {
