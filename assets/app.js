@@ -13546,7 +13546,8 @@ function renderMap(s       , local = false)         {
   parts.push('<line x1="' + cx + '" y1="' + (cy - ring * 5) + '" x2="' + cx + '" y2="' + (cy - ring * 4.5) + '" class="radar-mark"/>');
   parts.push('</g>');
   const cells = MAP_HEX_CELLS.filter(cell => !local || cell.country === s.country);
-  const sparseK = !local && cells.filter(cell => cell.country === '谢拉格').length < 6;
+  const sparseK = cells.filter(cell => cell.country === '谢拉格').length < 6;
+  const keepKLabels = new Set(['图里卡姆', '蔓珠院', '布里格关口', '布朗陶货栈']);
   for (const cell of cells) {
     parts.push('<polygon class="map-hex terr-' + (COUNTRY_CLASS[cell.country] || '') + '" points="' + hexPoints(cell.x, cell.y, 30) + '"/>');
   }
@@ -13598,7 +13599,7 @@ function renderMap(s       , local = false)         {
     const lx = n.x + (n.labelDx ?? 7);
     const ly = n.y + (n.labelDy ?? 3.5);
     const anchor = n.labelAnchorEnd ? ' text-anchor="end"' : '';
-    const label = (active || nearHere || (sparseK && n.country === '谢拉格' && !n.major)) ? '' : '<text class="map-node-label" x="' + lx + '" y="' + ly + '"' + anchor + '>' + esc(nodeName) + '</text>';
+    const label = (active || nearHere || (sparseK && n.country === '谢拉格' && !n.major && !keepKLabels.has(n.id))) ? '' : '<text class="map-node-label" x="' + lx + '" y="' + ly + '"' + anchor + '>' + esc(nodeName) + '</text>';
     parts.push('<g class="' + cls + '"><circle cx="' + n.x + '" cy="' + n.y + '" r="' + r + '"/>' + label + '</g>');
   }
   for (const d of MAP_DECOR) {
