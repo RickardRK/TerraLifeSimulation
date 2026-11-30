@@ -7,7 +7,7 @@
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
 <title>泰拉一生 · Born in Terra</title>
-<link rel="stylesheet" href="./assets/styles.css?v=2377d348" />
+<link rel="stylesheet" href="./assets/styles.css?v=5f735c00" />
 </head>
 <body>
 <div class="crt-overlay" aria-hidden="true"></div>
@@ -69,7 +69,7 @@
       <div>泰拉历 <b id="h-year">—</b></div>
       <div>国家 <b id="h-country">—</b> · 阶层 <b id="h-estate">—</b> · 种族 <b id="h-race">—</b></div>
       <div>职业 <b id="h-career">—</b></div>
-      <div class="hbuild">构建 <b id="h-build">2026-11-29 00:13:39 UTC+08 · 2377d348</b></div>
+      <div class="hbuild">构建 <b id="h-build">2026-11-30 08:33:48 UTC+08 · 5f735c00</b></div>
     </div>
     <div class="inf status-badge">
       <span class="pulse-dot"></span>
@@ -83,6 +83,12 @@
     <aside id="stats"></aside>
     <main id="log"></main>
   </div>
+
+      <aside id="map-panel" aria-label="泰拉关系地图">
+      <div class="map-head"><span>TERRA // 观测图</span><b id="map-year">—</b><button id="btn-map" class="map-open" title="展开地图">⤢</button></div>
+      <div id="map-svg"></div>
+      <div class="map-foot"><span id="map-place">—</span><span class="map-legend"><i class="lg-here"></i>当前位置 <i class="lg-ghost"></i>不可达</span></div>
+    </aside>
 
   <div id="choice" class="hidden">
     <div class="ev" id="choice-text"></div>
@@ -98,6 +104,16 @@
     <button class="sp" id="btn-abandon">放弃这一生</button>
     <div class="seedbox" id="seedbox"></div>
   </footer>
+</section>
+
+<!-- 全屏地图 -->
+<section id="map-overlay" class="hidden" aria-label="泰拉地图">
+  <div class="map-overlay-head">
+    <div><span class="console-label">TERRA // STRATEGIC OVERVIEW</span><b id="map-overlay-title">观测图</b></div>
+    <button id="btn-map-close" class="sp">关闭</button>
+  </div>
+  <div id="map-overlay-svg"></div>
+  <div class="map-overlay-foot"><span id="map-overlay-place">—</span><span>示意关系图 · 非精确国界</span></div>
 </section>
 
 <!-- 结局 -->
@@ -123,6 +139,6 @@
   </div>
 </section>
 
-<script src="./assets/app.js?v=2377d348"></script>
+<script src="./assets/app.js?v=5f735c00"></script>
 </body>
 </html>

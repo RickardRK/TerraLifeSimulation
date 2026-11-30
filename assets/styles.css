@@ -262,3 +262,246 @@ footer#ctrl{
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+
+/* ───────── 关系地图 ───────── */
+#map-panel{
+  width:330px;flex:0 0 330px;display:flex;flex-direction:column;min-height:0;
+  border-right:1px solid var(--c-border);
+  background:linear-gradient(180deg,#0b1114,#080c0f 70%);
+  position:relative;overflow:hidden;
+}
+#map-panel::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(57,255,116,.025) 0 1px,transparent 1px 4px);
+  opacity:.5;
+}
+.map-head{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 12px;border-bottom:1px solid var(--c-border);
+  font-size:9px;letter-spacing:.16em;color:var(--muted);
+  background:linear-gradient(180deg,#11181c,#0b1114);
+}
+.map-head b{color:var(--crt-green-soft);font-weight:400;letter-spacing:.08em}
+#map-svg{flex:1;min-height:0;padding:6px 4px}
+.map-svg{width:100%;height:100%;display:block}
+.map-bg{fill:#080d10}
+.map-neighbor{
+  fill:#64747c;font-size:10px;letter-spacing:.14em;text-anchor:middle;
+  opacity:.65;font-family:var(--font-vintage)
+}
+.map-edge{stroke:#2c3d3c;stroke-width:1;opacity:.55}
+.map-route{stroke:#ff8822;stroke-width:1.2;stroke-dasharray:4 5;opacity:.55}
+.map-node circle{fill:#45565c;stroke:#0a1113;stroke-width:1}
+.map-node.ursus circle{fill:#9b6b44}
+.map-node.victoria circle{fill:#6d7d9a}
+.map-node.kjerag circle{fill:#4f8f7c}
+.map-node.major circle{stroke:rgba(230,235,237,.35);stroke-width:1}
+.map-node-label{
+  fill:#aebdc0;font-size:8.5px;letter-spacing:.04em;
+  paint-order:stroke;stroke:#080d10;stroke-width:2.5;stroke-linejoin:round;
+  font-family:var(--font-mono)
+}
+.map-node.major .map-node-label{fill:#e6ebed;font-size:10px}
+.map-node.here circle{fill:var(--crt-green);stroke:#eaffef;stroke-width:1.2}
+.map-here .here-ring{fill:none;stroke:rgba(57,255,116,.35);stroke-width:1;animation:mapPulse 2.4s ease-out infinite}
+.map-here .here-dot{fill:var(--crt-green);stroke:#eaffef;stroke-width:1}
+.map-here .here-label{
+  fill:#b8ffcb;font-size:11px;letter-spacing:.08em;
+  paint-order:stroke;stroke:#080d10;stroke-width:3;stroke-linejoin:round;
+  font-family:var(--font-vintage)
+}
+@keyframes mapPulse{0%{r:8;opacity:.9}70%{r:20;opacity:0}100%{r:20;opacity:0}}
+.map-crest{opacity:.8}
+.map-crest .crest-ring{fill:rgba(8,13,16,.8);stroke:rgba(157,255,184,.25);stroke-width:1}
+.map-crest path{fill:none;stroke:#9dffb8;stroke-width:1.2;stroke-linejoin:round}
+.map-crest .crest-line{stroke-width:1;opacity:.7}
+.crest-victoria path{stroke:#9fb3d6}
+.crest-kjerag path{stroke:#7fd6b4}
+.map-foot{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  padding:8px 12px 10px;border-top:1px solid var(--c-border);
+  font-size:9px;color:var(--muted);letter-spacing:.05em;
+  background:#0a1013;position:relative;z-index:2
+}
+#map-place{
+  color:var(--crt-green-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  max-width:210px
+}
+.map-legend{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.lg-here{width:6px;height:6px;border-radius:50%;background:var(--crt-green);display:inline-block}
+@media (max-width:1180px){
+  #map-panel{width:270px;flex-basis:270px}
+  .map-node-label{font-size:8px}
+}
+@media (max-width:980px){
+  #map-panel{display:none}
+}
+
+
+#btn-map.map-open{
+  margin-left:auto;background:transparent;border:1px solid var(--c-border);color:var(--crt-green-soft);
+  font:10px var(--font-mono);padding:2px 6px;cursor:pointer;letter-spacing:0
+}
+#btn-map.map-open:hover{border-color:var(--crt-green);color:var(--crt-green)}
+#map-overlay{
+  position:fixed;inset:0;z-index:900;display:flex;flex-direction:column;
+  background:radial-gradient(ellipse at 50% 20%,rgba(57,255,116,.08),transparent 55%),#060a0c;
+  padding:22px 28px 18px;
+}
+#map-overlay.hidden{display:none}
+.map-overlay-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:1px solid var(--c-border);padding-bottom:10px}
+.map-overlay-head b{display:block;font-family:var(--font-vintage);font-size:24px;letter-spacing:.12em;color:var(--paper);font-weight:400;margin-top:4px}
+#map-overlay-svg{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:10px 0}
+#map-overlay-svg .map-svg{width:100%;height:100%;max-height:100%}
+.map-overlay-foot{display:flex;justify-content:space-between;border-top:1px solid var(--c-border);padding-top:8px;color:var(--muted);font-size:10px;letter-spacing:.1em}
+#map-overlay-place{color:var(--crt-green-soft)}
+@media (max-width:700px){
+  #map-overlay{padding:12px}
+  .map-overlay-head b{font-size:18px}
+}
+
+#map-panel{cursor:pointer}
+#map-panel .map-head span::after{content:" · 点击展开";font-size:8px;color:#4e625f;letter-spacing:.02em}
+
+.map-flag{opacity:.55;filter:drop-shadow(0 0 5px rgba(157,255,184,.22))}
+
+#map-panel{width:380px;flex-basis:380px}
+#map-svg{flex:0 0 auto;min-height:0;padding:10px 6px 0;display:block}
+#map-svg .map-svg{width:100%;height:auto;display:block}
+#map-overlay-svg .map-svg{height:100%}
+@media (max-width:1180px){#map-panel{width:320px;flex-basis:320px}}
+
+
+/* ───────── UI 迁移：地图到右侧，选择框只占日志区 ───────── */
+#map-panel{width:400px;flex:0 0 400px;border-right:0;border-left:1px solid var(--c-border)}
+#choice{left:278px;right:424px;width:auto;transform:none}
+.map-bg{fill:#070c0e}
+.map-territory{
+  fill:rgba(57,255,116,.028);
+  stroke:rgba(157,255,184,.20);
+  stroke-width:1.2;stroke-dasharray:5 7;stroke-linejoin:round;
+  vector-effect:non-scaling-stroke;
+}
+.map-territory.terr-ursus{fill:rgba(255,136,34,.04);stroke:rgba(255,136,34,.28)}
+.map-territory.terr-victoria{fill:rgba(142,170,220,.04);stroke:rgba(142,170,220,.25)}
+.map-territory.terr-kjerag{fill:rgba(79,143,124,.05);stroke:rgba(127,214,180,.26)}
+.map-radar .radar-ring{fill:none;stroke:rgba(57,255,116,.11);stroke-width:1;stroke-dasharray:1 5}
+.map-radar .radar-axis{stroke:rgba(57,255,116,.10);stroke-width:1}
+.map-radar .radar-sector{fill:url(#radarsweep);opacity:.75}
+.map-radar .radar-mark{stroke:rgba(157,255,184,.65);stroke-width:1.5}
+.map-svg .map-bg{filter:none}
+#map-panel::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:radial-gradient(circle at 50% 46%,transparent 0 24%,rgba(57,255,116,.035) 24.3%,transparent 24.8%,transparent 44%,rgba(57,255,116,.025) 44.3%,transparent 44.8%);
+  mix-blend-mode:screen;
+}
+#map-panel .map-head,#map-panel .map-foot{position:relative;z-index:2}
+#map-svg{position:relative;z-index:1}
+@media (max-width:1320px){
+  #map-panel{width:360px;flex-basis:360px}
+  #choice{left:270px;right:380px}
+}
+@media (max-width:1180px){
+  #map-panel{width:320px;flex-basis:320px}
+  #choice{left:260px;right:340px}
+}
+@media (max-width:980px){
+  #map-panel{display:none}
+  #choice{left:260px;right:20px}
+}
+@media (max-width:700px){
+  #choice{left:12px;right:12px}
+}
+
+
+/* 地图缩略卡：右下角浮动，不占侧栏；点击展开全屏 */
+#map-panel{
+  position:absolute;right:18px;bottom:76px;width:460px;height:430px;
+  flex:none;min-height:0;display:flex;flex-direction:column;
+  border:1px solid var(--c-border-light);border-left:3px solid var(--crt-green);
+  border-radius:4px;background:linear-gradient(180deg,#0b1114,#070b0e 70%);
+  box-shadow:0 18px 50px rgba(0,0,0,.85),0 0 24px rgba(57,255,116,.08);
+  z-index:16;overflow:hidden;
+}
+#map-svg{flex:1;min-height:0;padding:8px 6px 0;display:block;overflow:hidden}
+#map-svg .map-svg{width:100%;height:100%;display:block}
+#map-panel .map-foot{padding:7px 12px 9px}
+#choice{left:270px;right:24px}
+@media (max-width:1320px){
+  #map-panel{width:410px;height:390px}
+}
+@media (max-width:1180px){
+  #map-panel{width:360px;height:350px}
+  #choice{left:260px;right:20px}
+}
+@media (max-width:980px){
+  #map-panel{display:none}
+  #choice{left:24px;right:24px}
+}
+
+
+/* 选择框与右下地图卡并排：选择框只占日志左侧，不遮地图 */
+#choice{right:500px;left:270px;width:auto}
+@media (max-width:1320px){#choice{right:450px}}
+@media (max-width:1180px){#choice{right:400px;left:260px}}
+@media (max-width:980px){#choice{right:24px;left:24px}}
+
+
+/* 公爵领、历史废墟、装饰点 */
+.map-duchy{fill:rgba(142,170,220,.09);stroke:rgba(142,170,220,.34);stroke-width:1;stroke-dasharray:2 4;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.map-duchy.current{fill:rgba(157,255,184,.11);stroke:rgba(157,255,184,.7);stroke-dasharray:4 3}
+.map-duchy-label.current{fill:#b7ffd0}
+.map-duchy-label{fill:#8fa5b2;font-size:7.5px;letter-spacing:.04em;text-anchor:middle;paint-order:stroke;stroke:#080d10;stroke-width:2.5;stroke-linejoin:round}
+.map-node.ruin circle{fill:#4a2a2a;stroke:#ff6655;stroke-width:1}
+.map-node.ruin .map-node-label{fill:#b8847e}
+.map-decor{fill:#5b6a72;opacity:.45}
+
+.lg-ghost{width:5px;height:5px;border-radius:50%;background:#5b6a72;display:inline-block;opacity:.7;margin-left:4px}
+
+#map-panel .map-head span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#map-panel .map-head b{margin:0 6px 0 8px}
+
+
+/* 六边形国家范围 / 线形扫描 */
+.map-hex{
+  stroke:rgba(157,255,184,.16);stroke-width:.8;stroke-linejoin:round;
+  vector-effect:non-scaling-stroke;
+}
+.map-hex.terr-ursus{fill:rgba(255,136,34,.055);stroke:rgba(255,136,34,.20)}
+.map-hex.terr-victoria{fill:rgba(142,170,220,.055);stroke:rgba(142,170,220,.20)}
+.map-hex.terr-kjerag{fill:rgba(79,143,124,.065);stroke:rgba(127,214,180,.22)}
+.radar-sweep-line{
+  stroke:rgba(157,255,184,.78);stroke-width:1.25;
+  filter:drop-shadow(0 0 4px rgba(57,255,116,.65));
+}
+
+.map-hex{stroke:rgba(157,255,184,.10);stroke-width:.6}
+.map-hex-border{stroke-width:1.4;vector-effect:non-scaling-stroke}
+.map-hex-border.terr-ursus{stroke:rgba(255,136,34,.75)}
+.map-hex-border.terr-victoria{stroke:rgba(142,170,220,.7)}
+.map-hex-border.terr-kjerag{stroke:rgba(127,214,180,.72)}
+.radar-sweep-line{stroke:rgba(157,255,184,.42);stroke-dasharray:2 5}
+
+
+/* 按世界图颜色：乌萨斯红、维多利亚橙、谢拉格青 */
+.map-hex.terr-ursus{fill:rgba(216,65,65,.075);stroke:rgba(255,90,90,.18)}
+.map-hex-border.terr-ursus{stroke:rgba(255,92,92,.82)}
+.map-hex.terr-victoria{fill:rgba(255,145,55,.07);stroke:rgba(255,170,90,.18)}
+.map-hex-border.terr-victoria{stroke:rgba(255,165,80,.82)}
+.map-hex.terr-kjerag{fill:rgba(79,160,150,.07);stroke:rgba(127,225,210,.20)}
+.map-hex-border.terr-kjerag{stroke:rgba(127,225,210,.75)}
+
+
+/* 轮廓 + 六边形纹理填充 */
+.country-fill{opacity:.13}
+.country-fill.terr-ursus{fill:#d84a4a}
+.country-fill.terr-victoria{fill:#ff9a3c}
+.country-fill.terr-kjerag{fill:#4fb8a8}
+.country-outline{fill:none;stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.country-outline.terr-ursus{stroke:rgba(255,110,110,.9)}
+.country-outline.terr-victoria{stroke:rgba(255,175,80,.9)}
+.country-outline.terr-kjerag{stroke:rgba(130,235,215,.9)}
+.country-hex{pointer-events:none}
+.hex-grid-path{fill:none;stroke:rgba(255,255,255,.11);stroke-width:.65;stroke-linejoin:round}
+.country-hex .hex-grid-path{stroke:rgba(255,255,255,.13)}

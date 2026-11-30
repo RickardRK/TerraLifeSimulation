@@ -43,11 +43,11 @@ const RACES         =  [
   { n:'杜林',       m:{ know:4, arts:4 },       d:'矮人。住在地底城市，手上一把好活。' },
   { n:'阿斯兰',     m:{ fame:6, will:3 },       d:'狮。维多利亚的王族血统，源头在萨尔贡。' },
   { n:'安努拉',     m:{ fars:4, arts:2 },        d:'蛙。萨尔贡的雨林和玻利瓦尔的沼泽里最多。' },
-  { n:'德拉克',     m:{ vit:5, fame:3 },        d:'西境的龙。维多利亚旧王座的影子。' },
+  { n:'德拉克',     m:{ vit:5, fame:3, arts:5 }, d:'西境的龙。维多利亚旧王座的影子。' },
   { n:'卡特斯',     m:{ fars:5, will:1 },        d:'兔。跑得快，胆子不一定大。雷姆必拓随处可见。' },
   { n:'丰蹄',       m:{ vit:6, know:1 },        d:'牛与驼。米诺斯的骄傲，扛得动也吃得苦。' },
   { n:'札拉克',     m:{ fars:5, know:2 },        d:'啮齿类。在哪儿都能活，在哪儿都不起眼。' },
-  { n:'萨弗拉',     m:{ fars:3, will:3 },        d:'蜥蜴。萨尔贡和矿场里居多。' },
+  { n:'萨弗拉',     m:{ fars:3, will:3 },        d:'蜥蜴。萨尔贡居多。' },
   { n:'阿纳缇',     m:{ fars:4, know:4 },        d:'鼬。山里的手艺人，哥伦比亚的工程师不少。' },
   { n:'瑞柏巴',     m:{ vit:5, fars:1 },          d:'鬣狗。萨尔贡的佣兵与拾荒人多半是这一族。' },
   { n:'曼提柯',     m:{ fars:5, arts:2 },        d:'蝎尾狮身。别人多半只在传闻里见过。' },
@@ -62,10 +62,19 @@ const RACES         =  [
 ];
 
 
+/* 国家职业池：唯一来源。LOCAL_CAREERS 提供职业定义，这里只列该国开放哪些职业。
+   事件 setter / 本地表 / country 列表 / pack careerIds 必须从这里对齐。 */
+const COUNTRY_CAREER_POOLS                           = {
+  '乌萨斯': ['军人', '矿工', '农人', '工人', '文官', '商人', '学者'],
+  '维多利亚': ['工人', '矿工', '农人', '学者', '商人', '军人', '议员']
+};
+
+
                                         
 
+
 /** 首批可玩国家：其余国家的数据/事件保留，但 UI 与随机开局不选。 */
-const PLAYABLE_COUNTRIES = ['乌萨斯', '维多利亚']         ;
+const PLAYABLE_COUNTRIES = ['乌萨斯', '维多利亚', '谢拉格']         ;
 
 const COUNTRIES                          =  {
   '乌萨斯': {
@@ -76,7 +85,7 @@ const COUNTRIES                          =  {
     open: 0.12,
     danger:4, group:'north',
     mods:{ vit:6, will:4, arts:-2, wealth:-1 },
-    careers:['矿工','军人','农人','工人','工匠'],
+    careers: COUNTRY_CAREER_POOLS['乌萨斯'],
     infectedPolicy:'purge',
     desc:'雪原上的帝国。征召、矿难、纠察，三样东西一样频繁。',
     daily:['街口设了卡，进出的人都要报名字。','面包又涨价了，队伍排到了街区另一头。','军警厅门口贴了新告示，但看的人不多。']
@@ -91,7 +100,7 @@ const COUNTRIES                          =  {
     open: 0.2,
     danger:3, group:'west',
     mods:{ know:3, wealth:2 },
-    careers:['工人','矿工','学者','商人','农人'],
+    careers: COUNTRY_CAREER_POOLS['维多利亚'],
     infectedPolicy:'quarantine',
     desc:'蒸汽、工厂与王座。机器日夜不停，人也是。',
     daily:['工厂的汽笛比教堂的钟还准时。','街角有人在发传单，讲的是工人的权利。','报纸头版还是王位的事，没什么新鲜的。','雨下个不停，烟囱把天染成灰黄色。']
@@ -215,19 +224,6 @@ const COUNTRIES                          =  {
     desc:'圣城。钟声、铳械、公证所，还有全泰拉最好的甜品。',
     daily:['晨祷的钟敲过，街上才开始有人。','公证所门口排着队，抱着骨灰盒的那位站了很久。','甜品铺子出了新口味，排队的人比公证所还多。','两个萨科塔在街角吵起来，过一会儿就响起了爆炸声。','万国信使的驮兽车停在驿站，车帘一直没拉开。']
   },
-  '谢拉格': {
-    climate:'cold',
-    settlements:{town:0.7, wild:0.3},
-
-    races: {"乌萨斯":6,"沃尔珀":5,"埃拉菲亚":5,"依特拉":4,"菲林":3},
-    open: 0.08,
-    danger:3, group:'north',
-    mods:{ vit:5, will:4, wealth:-1 },
-    careers:['牧民','卫士','修士','工匠','商人'],
-    infectedPolicy:'mixed',
-    desc:'雪山、耶拉冈德与三族议会。缆车、铁路和旧信仰挤在同一条山道上。',
-    daily:['蔓珠院的钟响了，好多人去山上朝圣。','商队过了山口，驮兽身上全是雪。','三族议会在开会，吵的是要不要再修一条铁路。','圣女的画像挂在新开的铺子门口，旁边的价签还没写好。']
-  },
   '炎': {
     climate:'temperate',
     settlements:{mobile:0.55, town:0.45},
@@ -308,19 +304,454 @@ const COUNTRIES                          =  {
     daily:['风从早刮到晚，沙子钻进每一个缝。','远处有移动城市的影子，有很多人朝那里去了。','夜里生火要小心，光和烟都会招东西。','一支商队从旁边过，没打招呼。']
   },
   '谢拉格': {
-    places:['图里卡姆','圣山','蔓珠院','谷地','矿区','银心湖','弗根山','三号站台','科林斯镇','乡下','无名村庄','无名小镇'],
+    places:['图里卡姆','希瓦艾什领地','佩尔罗契领地','布朗陶领地','山区','圣山','蔓珠院','谷地','矿区','银心湖','弗根山','三号站台','布里格关口','科林斯镇','佩尔罗契山麓','布朗陶货栈','雪线猎村','猎场','乡下','无名村庄','无名小镇'],
     climate:'cold',
-    settlements:{mobile:0, town:0.45, wild:0.55},
+    settlements:{mobile:0, town:0.4, wild:0.6},
     races:{"菲林":6,"乌萨斯":4,"沃尔珀":3,"鲁珀":2,"卡特斯":1,"萨卡兹":1},
     open:0.05,
     danger:2, group:'snow',
     mods:{vit:3,will:3,know:2,wealth:-1},
-    careers:['牧民','猎人','矿工','工人','商人','修士','信使','卫士','公司职员'],
+    careers:['牧民','猎人','工人','商人','修士','信使','卫士','公司职员'],
     infectedPolicy:'mixed',
-    desc:'雪山、圣山与三族共治。千年无天灾，直到 1101。',
-    daily:['圣山的钟声从山脚传到牧场，雪把声音压得很低。','驮兽队在站台卸货，铜铃响了一路。','蔓珠院的修士从街上过，没人敢挡路。','火车进站时，整个镇子的窗户都在响。']
+    desc:'雪山、图里卡姆与三族共治。希瓦艾什、佩尔罗契、布朗陶各据一方，山民住在雪线以上。',
+    daily:['图里卡姆的火车进站，三家的车队都停在站前。','圣山的钟声从山脚传到牧场，雪把声音压得很低。','山区下来的猎人用雪兔换盐，没人问他们属于哪一家。','蔓珠院的修士从街上过，没人敢挡路。','布朗陶的账房在货栈核货，希瓦艾什的工人从旁边过。']
   }
 };
+
+/* 乌萨斯地理/出身常量：从 misc.ts 抽出，供 CountryPack 和旧代码共用。 */
+const URSUS_DISTRICTS = ['圣骏堡', '切尔诺伯格', '泽尔格勒', '布列斯克', '远北矿区', '乌卡边境', '苔原', '乡下', '新城', '无名村庄', '无名小镇', '某座移动城市'];
+
+
+const MOBILE_PLACES = ['圣骏堡', '切尔诺伯格'];
+
+const URSUS_BIRTH_PLACES = ['无名村庄','无名村庄','无名小镇','无名小镇','某座移动城市','乡下','乡下','苔原','乌卡边境','远北矿区','圣骏堡','切尔诺伯格'];
+
+const DISTRICTS_DAILY                           = {
+  '圣骏堡': ['宫墙外的钟一天响三次，宫里的事没人说得清。', '面包房门口排着队，队伍里有穿军装的。', '街口设了卡，排队的人把帽子都压得很低。'],
+  '切尔诺伯格': ['厂区的灯一直亮到后半夜，换班的人排着队出厂门。', '城外的地块又在挪，说是要避开天灾区。'],
+  '远北矿区': ['极夜还没过去，换班的人打着手电走。', '井口的风带着硫味，吸一口就想咳。', '矿区的喇叭又在念伤亡名单，念到一半停了电。'],
+  '乌卡边境': ['关卡开了半天又关了，商队堵在路上。', '驻军换防，镇上难得热闹一天。'],
+  '苔原': ['雪化了一层又冻上，走一步滑半步。', '牧人赶着驮兽群往南，说今年的风不对劲。'],
+  '卡拉顿': ['源石锅炉的轰鸣声一天到晚不停，烟囱上方的烟没散过。', '感染者工厂换班的时候，街上一下子挤满了人。'],
+  '小丘郡': ['郡里的轻工厂早早开了门，烟不大，但一直在冒。', '去伦蒂尼姆的车一天两班，晚的那班总有人赶不上。'],
+  '伦蒂尼姆': ['城门口排着队，进出的都要报名字。', '圣王会那边又贴了新告示，看的人不多。'],
+  '无名村庄': ['村里的牙兽叫了一夜，早上看，少了两只羽兽。', '谁家娶媳妇，半个村子都去了。'],
+  '无名小镇': ['镇上的集市一个月开两次，卖的东西都差不多。', '镇口的路牌被风刮掉了，没人重钉。'],
+  '某座移动城市': ['你在这里生活了这么久，也没听人说过这座城叫什么名字。', '城在册子上有个编号，没人念过它的名字。', '城挪过三次，每次都有人下错站。'],
+  '乡下': ['地里的活不等人，天不亮就得下田。', '村里来了收粮的，价钱压得很低。', '雪压塌了半边屋顶，一家人挤在炉子边上。'],
+  '新城': ['新城的楼还没盖完，脚手架一直没拆。', '旧城那边还封着，说是要清污染，谁都不许进。'],
+  '泽尔格勒': ['城里到处是研究所的牌子，门口都有人站岗。', '招工的人说，来这里干活的人，体检要过三遍。'],
+  '布列斯克': ['女大公的施粥棚每天开两个时辰，队伍从广场排到河边。', '城里的墙上刷着「仁慈」两个字，刷得很新。']
+};
+
+/* 乌萨斯的地区清单（迁移用） */
+
+/* 世界事件的「彩蛋」：年份对得上时，偶尔混进日常句——不写日期，只写听说 */
+
+
+/* 谢拉格身份与地理：三大家族为主，非家族/山民为辅。
+   canon：图里卡姆是最大城市与对外关口（实质首都），希瓦艾什/佩尔罗契/布朗陶三族领地，
+   圣山/蔓珠院是宗教中心，不是第四家族领地。 */
+                                                               
+
+                               
+               
+                                          
+                        
+                   
+                               
+                         
+               
+ 
+
+const KJ_FAMILIES                                                      = [
+  { key: '希瓦艾什', name: '希瓦艾什家', desc: '铁路、工厂与图里卡姆。恩希欧迪斯把谢拉格往外面推。' },
+  { key: '佩尔罗契', name: '佩尔罗契家', desc: '北部的平原、溪地与大半湖区，三族中面积最大；旧军与圣山护卫也归他们。' },
+  { key: '布朗陶', name: '布朗陶家', desc: '西部林地与毛皮是底子，货栈和账本是手段。菈塔托丝知道每一车货从哪来。' },
+  { key: '山民', name: '山民', desc: '雪线以上的猎人、向导和在三族以外的人。' }
+];
+
+const KJ_REGIONS                 = [
+  { name: '图里卡姆', kind: 'capital', places: ['图里卡姆', '图里卡姆工业区', '图里卡姆关口', '三号站台'], birthPlaces: ['图里卡姆', '图里卡姆工业区', '图里卡姆关口', '三号站台'], desc: '谢拉格最大的城市、唯一对外关口与喀兰贸易总部；地处希瓦艾什领地东南部，三族都在这里有铺面。' },
+  { name: '希瓦艾什领地', kind: 'family', family: '希瓦艾什', places: ['谷地', '矿区', '银心湖', '布里格关口'], birthPlaces: ['谷地', '矿区', '银心湖'], desc: '东南部的谷地与矿区，铁路与工厂最密；谷地和矿区的统辖权是 1097 年议会的焦点。' },
+  { name: '佩尔罗契领地', kind: 'family', family: '佩尔罗契', places: ['佩尔罗契山麓', '佩尔罗契平原', '溪地', '佩尔罗契湖区', '圣山', '蔓珠院', '弗根山'], birthPlaces: ['佩尔罗契山麓', '佩尔罗契平原', '溪地', '佩尔罗契湖区', '弗根山'], desc: '北部的平原、溪地与大半湖区，三族中面积最大；圣山与蔓珠院在此，佩尔罗契家提供护卫。' },
+  { name: '布朗陶领地', kind: 'family', family: '布朗陶', places: ['布朗陶林地', '布朗陶货栈', '科林斯镇', '布朗陶湖畔'], birthPlaces: ['布朗陶林地', '布朗陶货栈', '科林斯镇', '布朗陶湖畔'], desc: '西部林地与毛皮是底子，货栈和账本是手段；货从这儿进，账也从这儿过。' },
+  { name: '山区', kind: 'mountain', places: ['雪线猎村', '猎场', '无名村庄', '无名小镇'], desc: '雪线以上。山民、猎人和传说中的山雪鬼都在这片山里。' }
+];
+
+const KJ_REGION_NAMES = KJ_REGIONS.map(r => r.name);
+const KJ_ALL_PLACES = [...new Set(KJ_REGIONS.flatMap(r => r.places))];
+const KJ_PLACE_REGION                         = Object.fromEntries(
+  KJ_REGIONS.flatMap(r => r.places.map(p => [p, r.name]                    ))
+);
+const KJ_PLACE_SETTLEMENT                                  = {
+  '图里卡姆': 'town', '图里卡姆工业区': 'town', '图里卡姆关口': 'town', '三号站台': 'town',
+  '谷地': 'wild', '矿区': 'wild', '银心湖': 'wild',
+  '佩尔罗契山麓': 'wild', '佩尔罗契平原': 'wild', '溪地': 'wild', '佩尔罗契湖区': 'wild', '弗根山': 'wild',
+  '圣山': 'wild', '蔓珠院': 'wild',
+  '布朗陶林地': 'wild', '布朗陶货栈': 'town', '布里格关口': 'town', '科林斯镇': 'town', '布朗陶湖畔': 'wild',
+  '雪线猎村': 'wild', '猎场': 'wild', '无名村庄': 'wild', '无名小镇': 'town'
+};
+
+/** 圣山/蔓珠院是宗教圣地，不作为出生点或普通迁移目的地。 */
+const KJ_SACRED_PLACES = ['圣山', '蔓珠院'];
+const KJ_MIGRATION_PLACES = [...new Set([
+  ...KJ_REGION_NAMES,
+  ...KJ_ALL_PLACES.filter(p => !KJ_SACRED_PLACES.includes(p))
+])];
+
+                                 
+                       
+                             
+                      
+                   
+                
+ 
+
+/* 三大家族 70%，山民 30%。
+   家族出身不等于贵族：依附民/佃户/工匠占多数，嫡系旁支才是贵族。
+   出生点只取居住地，圣山/蔓珠院由事件进入，不作为随机出生地。 */
+function rollKjeragIdentity(rng              , pick                  )                 {
+  const roll = rng();
+  let family              ;
+  if (roll < 0.24) family = '希瓦艾什';
+  else if (roll < 0.47) family = '佩尔罗契';
+  else if (roll < 0.70) family = '布朗陶';
+  else family = '山民';
+
+  if (family === '山民') {
+    const r = KJ_REGIONS.find(x => x.kind === 'mountain') ;
+    return { family, estate: '平民', wealthLevel: 0 + Math.floor(rng() * 3), district: r.name, place: pick(r.birthPlaces || r.places) };
+  }
+
+  const home = KJ_REGIONS.find(r => r.family === family) ;
+  const capital = KJ_REGIONS.find(r => r.kind === 'capital') ;
+  const r = rng() < 0.25 ? capital : home;
+  const tier = rng();
+  let estate                          ;
+  let wealthLevel        ;
+  if (tier < 0.12) {
+    estate = '贵族';
+    wealthLevel = 5 + Math.floor(rng() * 4);
+  } else if (tier < 0.85) {
+    estate = '平民';
+    wealthLevel = 1 + Math.floor(rng() * 3);
+  } else {
+    estate = '贫民';
+    wealthLevel = 0;
+  }
+  return { family, estate, wealthLevel, district: r.name, place: pick(r.birthPlaces || r.places) };
+}
+
+function kjeragFamilyLabel(family        )         {
+  return family ? (family === '山民' ? '山民' : family + '家') : '山民';
+}
+
+
+                                                     
+
+                            
+                   
+                 
+                  
+                           
+                       
+                      
+                  
+ 
+
+                                   
+                     
+                 
+ 
+
+                             
+               
+                                                    
+                  
+                   
+                
+ 
+
+                                  
+                                                                                                 
+                                              
+                                                                
+                                            
+                                                                      
+                                 
+                                                                        
+                                    
+ 
+
+                                   
+                        
+                                       
+                                
+                                                                      
+                                       
+                                                    
+                                   
+                      
+                          
+                                        
+                                       
+                                         
+                                     
+                                                
+                           
+                                      
+                               
+                                            
+ 
+
+                                 
+                                          
+                                                                        
+                              
+                                        
+                          
+                                           
+                                    
+                                                                  
+ 
+
+                              
+             
+                                
+               
+                    
+                             
+                               
+                       
+                         
+                                
+                                                        
+                              
+                       
+                           
+ 
+
+
+
+                                            
+
+const KJERAG_PACK              = {
+  id: 'kjerag',
+  name: '谢拉格',
+  playable: true,
+  eventPrefix: 'kjerag_',
+  identity: {
+    rollBirth: (rng, pick) => rollKjeragIdentity(rng, pick)
+  },
+  geography: {
+    regions: KJ_REGIONS.map(r => ({ name: r.name, kind: r.kind, family: r.family, places: r.places, desc: r.desc })),
+    ownsPlace: (place) => [...KJ_REGION_NAMES, ...KJ_ALL_PLACES].includes(place),
+    exilePlace: '无名村庄',
+    placesAt: () => [...new Set([...KJ_REGION_NAMES, ...KJ_ALL_PLACES])],
+    migrationPlaces: () => [...KJ_MIGRATION_PLACES],
+    initialSettlement: (place) => KJ_PLACE_SETTLEMENT[place] || 'wild',
+    settlementOf: (place) => KJ_PLACE_SETTLEMENT[place],
+    dailyLines: (s) => s.settlement === 'wild' ? [
+      '风从雪线那边刮过来，带着碎冰，打在脸上像细针。',
+      '雪把路盖住了，没人知道下面踩的是石头还是空洞。',
+      '山里的夜长，火堆边的人说话都压得很低。'
+    ] : []
+  },
+  careerIds: ['牧民','猎人','工人','商人','修士','信使','卫士','公司职员'],
+  timeline: { openness: 0.2, neighbors: ['维多利亚','哥伦比亚','卡西米尔','莱塔尼亚'] },
+  campaignIds: ['kjerag_assembly']
+};
+
+
+                                            
+                                            
+
+
+
+
+
+const URSUS_PACK              = {
+  id: 'ursus',
+  name: '乌萨斯',
+  playable: true,
+  eventPrefix: 'ursus_',
+  careerIds: [...COUNTRY_CAREER_POOLS['乌萨斯']],
+  timeline: { openness: 0.3, neighbors: ['萨米','卡西米尔','莱塔尼亚','炎'] },
+  campaignIds: ['zerograd_joint','chernobog','zerograd','zerograd_taint','zerograd_mutation','katorga','chernobog_civil','tulin_camp','miner_camp','blade_camp','north_mine','bloodpeak','rebellion','peterheim','katorga_wall','uka_farm','capital_coup','new_ursus_order','hilda_march','coffin_lab','forward'],
+  identity: {
+    rollBirth: (rng, pick, opts) => {
+      let district = pick(URSUS_BIRTH_PLACES);
+      if (district === '切尔诺伯格' && (opts?.birthYear || 0) >= 1097) district = '新城';
+      return { district };
+    },
+    forcedRace: (rng, estate) => estate === '贵族' && rng() > 0.08 ? '乌萨斯' : '',
+    careerStartTier: (career, estate) => career === '军人' && estate === '贵族' ? 1 : 0,
+    birthTags: (rng, district) => ['某座移动城市','无名小镇'].includes(district)
+      ? [RANDOM_TAG_POOL[Math.floor(rng() * RANDOM_TAG_POOL.length)]]
+      : []
+  },
+  history: {
+    normalizePlace: (s, phase) => {
+      if (phase === 'early') {
+        if (s.alive && !s.campaign && s.place === '泽尔格勒' && s.year < 1101 &&
+            !s.has('zerograd') && !s.has('tulin') && !['图林追随者','整合运动'].includes(s.career)) {
+          s.place = '乡下';
+        }
+        return;
+      }
+      if (phase === 'late') {
+        if (s.alive && !s.campaign && s.place === '切尔诺伯格' &&
+            (s.year > 1097 || (s.year === 1097 && s.month >= 2))) {
+          s.place = '新城';
+          s.settlement = 'town';
+          if (!s.has('moved_chernobog')) {
+            s.flag('moved_chernobog');
+            s.logYear('切尔诺伯格已经不能住人。你搬到了旧城旁的新城。', 'milestone');
+          }
+        }
+        if (s.place === '泽尔格勒' && (s.year >= 1103 || (s.year === 1102 && s.month >= 2))) s.place = '乡下';
+      }
+      if (phase === 'year' && s.place === '泽尔格勒' && (s.year >= 1103 || (s.year === 1102 && s.month >= 2))) s.place = '乡下';
+    },
+    yearWar: (s) => {
+      if (s.alive && s.career === '军人' && s.year >= 1094 && s.year <= 1103) {
+        const p = 0.02 + (s.year >= 1101 ? 0.03 : 0) + (s.stats.vit < 30 ? 0.02 : 0);
+        if (s.chance(p)) return '阵亡于乌萨斯的战事';
+      }
+      return null;
+    },
+    assignArmy: (s) => {
+      if (s.career === '军人' && !s.army && s.age >= 21) {
+        const alive = ARMIES.filter(a => !a.until || s.year <= a.until);
+        const a = alive[Math.floor(s.rng() * alive.length)];
+        return { army: a.id, log: '军务处把你分到了' + a.id + '。' + a.desc };
+      }
+      return null;
+    }
+  },
+  geography: {
+    regions: [{ name: '乌萨斯', kind: 'other', places: URSUS_DISTRICTS }],
+    placesAt: (year) => URSUS_DISTRICTS.filter(d => {
+      if (d === '新城') return year >= 1097;
+      if (d === '切尔诺伯格') return year <= 1096;
+      if (d === '泽尔格勒') return year >= 1101 && year <= 1102;
+      return true;
+    }),
+    isMobile: (place) => MOBILE_PLACES.includes(place),
+    ownsPlace: (place) => URSUS_DISTRICTS.includes(place),
+    foreignOwnsPlace: (place) => ['圣骏堡','切尔诺伯格','泽尔格勒','布列斯克','远北矿区','苔原','乌卡边境'].includes(place),
+    dailyLines: (s) => {
+      if (s.place === '泽尔格勒' && (s.year >= 1103 || (s.year === 1102 && s.month >= 2))) return ['石墙塌了一半，剩下的部分还在发烫。', '城里没有人，只有没关掉的机器在响。'];
+      if (s.place === '切尔诺伯格' && s.year >= 1097) return ['废墟里没什么活物，除了人。', '风把灰吹进屋里，早上要扫一遍。'];
+      if (s.place && DISTRICTS_DAILY[s.place]) return [...DISTRICTS_DAILY[s.place]];
+      return [];
+    },
+    initialSettlement: (place) => MOBILE_PLACES.includes(place) ? 'mobile' : (place === '苔原' || !place ? 'wild' : 'town'),
+    settlementOf: (place, s        ) => {
+      if (MOBILE_PLACES.includes(place) || place === '某座移动城市' || s?.settlement === 'mobile') return 'mobile';
+      if (['苔原','远北矿区','乌卡边境','乡下','无名村庄'].includes(place)) return 'wild';
+      if (!place) return 'wild';
+      return 'town';
+    }
+  }
+};
+
+
+                                            
+
+
+
+
+
+const DUCHY_BIAS                         = {
+  '开斯特': 1, '卡文迪许': 1, '坎伯兰': 1,
+  '高多汀': 0, '温德米尔': 0, '威灵顿': 0, '斯塔福德': 0,
+  '乡下': -1, '无名村庄': -1, '无名小镇': 0, '某座移动城市': 0
+};
+
+const VICTORIA_PACK              = {
+  id: 'victoria',
+  name: '维多利亚',
+  playable: true,
+  eventPrefix: 'vic_',
+  careerIds: [...COUNTRY_CAREER_POOLS['维多利亚']],
+  timeline: { openness: 0.65, neighbors: ['谢拉格','莱塔尼亚'] },
+  campaignIds: ['small_hill','small_hill_siege','reunion_londinium_camp','small_hill_deep','royal_tomb','ghost_hat','steam_knight','parliament_vote','londinium_joint','steam_armor','londinium_after','tara_rise','karatown','tara_home','tara_coup','deep_pool_camp','sarkaz_retreat','londinium_1099'],
+  identity: {
+    rollBirth: (rng, pick, opts) => {
+      /* 保留旧行为：有外部 place 时先落到“乡下”，随后由 createLife 覆盖；
+         没有 place 才抽 VICTORIA_PLACES。 */
+      if (opts?.place) return { district: '乡下' };
+      return { district: VICTORIA_PLACES[Math.floor(rng() * VICTORIA_PLACES.length)] };
+    },
+    birthTags: (rng, district) => ['某座移动城市','无名小镇'].includes(district)
+      ? [RANDOM_TAG_POOL[Math.floor(rng() * RANDOM_TAG_POOL.length)]]
+      : []
+  },
+  history: {
+    monthlyWar: (s) => {
+      if (s.alive && s.career === '军人' && s.year === 1098 && s.month >= 7 && s.month <= 10) {
+        const p = 0.04 + (s.stats.vit < 30 ? 0.02 : 0);
+        if (s.chance(p)) return '阵亡于维多利亚的战事';
+      }
+      return null;
+    },
+    assignArmy: (s) => {
+      if (s.career === '军人' && !s.army && s.age >= 21) {
+        return { army: '城防军', log: '城防军的册子把你补了进去。你没有选公爵，先守着这座城。' };
+      }
+      return null;
+    }
+  },
+  geography: {
+    regions: [{ name: '维多利亚', kind: 'other', places: COUNTRIES['维多利亚'].places || [] }],
+    placesAt: () => [...(COUNTRIES['维多利亚'].places || [])],
+    wealthBias: (district) => DUCHY_BIAS[district] || 0,
+    isMobile: () => true,
+    ownsPlace: (place) => !!place && (place.includes('·') || (COUNTRIES['维多利亚'].places || []).includes(place)),
+    foreignOwnsPlace: (place) => !!place && place.includes('·'),
+    dailyLines: (s) => {
+      if (!s.place) return [];
+      const region = regionOf(s.place);
+      return VICTORIA_DAILY[region] ? [...VICTORIA_DAILY[region]] : [];
+    }
+  }
+};
+
+
+                                           
+
+
+
+
+                                           
+
+const PACKS                              = {
+  '谢拉格': KJERAG_PACK,
+  '乌萨斯': URSUS_PACK,
+  '维多利亚': VICTORIA_PACK
+};
+
+function getPack(country        )                          {
+  return PACKS[country];
+}
+
+/** 地名属于哪个国家 pack；没有归 pack 的地名返回 undefined。 */
+function placeOwner(place        , currentCountry         )                     {
+  if (!place) return undefined;
+  /* 先看当前国家自己的地名：乡下/无名村庄这种通用名可能被多个 pack 声明 */
+  if (currentCountry) {
+    const current = PACKS[currentCountry];
+    if (current?.geography?.ownsPlace?.(place)) return currentCountry;
+  }
+  for (const [country, pack] of Object.entries(PACKS)) {
+    if (country === currentCountry) continue;
+    if (pack.geography?.foreignOwnsPlace?.(place)) return country;
+  }
+  return undefined;
+}
+
 
                                        
 
@@ -372,8 +803,6 @@ const CAREERS                         =  {
   '公司职员':{ stages:['文员','职员','部门主管','经理'],            stat:'know', pay:3, desc:'报表、指标、和你没关系的大生意。' },
   '深潜员': { stages:['见习深潜员','深潜员','深潜队长','首席深潜员'],stat:'know', pay:3, rare:1, desc:'往下走七十二小时，再上来。' },
   '水手':   { stages:['见习','水手','舵手','船长'],                 stat:'vit',  pay:2, desc:'船比人可靠。' },
-  '教官':   { stages:['助教','教官','总教官','教头'],                 stat:'know', pay:2, desc:'把命换来的东西教出去。' },
-  '顾问':   { stages:['随队顾问','顾问','首席顾问','幕僚'],           stat:'know', pay:3, desc:'不亲自下场，但每句话都值钱。' },
   '工头':   { stages:['带班','工头','总管','把总'],                   stat:'will', pay:2, desc:'站在工人和上头之间的那个位置。' },
   '深海猎人': { stages:['见习猎人','深海猎人','猎队长','深海猎人头领'], stat:'vit', pay:3, rare:1, desc:'下去的人，回来的比不回来的少。' },
   '起义矿工': { stages:['罢工矿工','起义矿工','矿工代表','矿工领袖'], stat:'will', pay:1, desc:'矿灯戴在头上，名单记在心里。' },
@@ -406,7 +835,7 @@ const CAREER_TYPE                             = {
   '商人': 'trade', '工匠': 'trade', '矿工': 'trade', '农人': 'trade', '牧民': 'trade',
   '渔民': 'trade', '信使': 'trade', '拾荒': 'trade', '工人': 'trade', '研究员': 'trade',
   '学者': 'politics', '医者': 'politics', '教师': 'politics', '拓荒者': 'trade',
-  '公司职员': 'trade', '深潜员': 'trade', '顾问': 'trade', '教官': 'trade', '竞技经纪': 'trade',
+  '公司职员': 'trade', '深潜员': 'trade', '竞技经纪': 'trade',
 
   /* 政治 */
   '文官': 'politics', '议员': 'politics', '乐师': 'trade', '术师': 'trade',
@@ -490,8 +919,6 @@ const LOCAL_CAREERS                                = {
       gate:{stat:'will',min:30}, places:['乡下','谷地','矿区','银心湖','弗根山','无名村庄','无名小镇'], note:'牧兽比人更认得山路。' },
     { id:'猎人', local:'猎队', stages:['猎童','猎人','老猎人','猎队长'], pay:[1,2,3,5], stat:'fars', type:'trade',
       gate:{stat:'fars',min:35}, places:['弗根山','圣山','林地','乡下','无名村庄'], note:'圣猎是仪式，也是真的会死人。' },
-    { id:'矿工', local:'矿上', stages:['矿工学徒','矿工','老矿工','矿脉领班'], pay:[1,2,3,5], stat:'vit', type:'trade',
-      gate:{stat:'vit',min:40}, places:['矿区','图里卡姆','谷地','无名小镇'], note:'希瓦艾什的矿，后来不只是在挖矿。' },
     { id:'工人', local:'铁路上', stages:['临时工','铁路工','技工','工段长'], pay:[1,2,3,5], stat:'vit', type:'trade',
       gate:{stat:'vit',min:35}, places:['图里卡姆','三号站台','矿区','谷地','科林斯镇'], note:'铁路把谢拉格从雪山里拖出来。' },
     { id:'商人', local:'商队', stages:['驮兽帮工','行商','商人','商队主'], pay:[1,3,5,8], stat:'know', type:'trade',
@@ -503,7 +930,7 @@ const LOCAL_CAREERS                                = {
     { id:'卫士', local:'领民战士', stages:['民兵','卫士','卫队长','山门守将'], pay:[1,2,3,5], stat:'vit', type:'combat',
       gate:{stat:'vit',min:40}, places:['圣山','图里卡姆','谷地','矿区','科林斯镇'], note:'三族的兵，守的是各自的门。' },
     { id:'公司职员', local:'喀兰贸易', stages:['文员','职员','部门主管','经理'], pay:[2,4,6,9], stat:'know', type:'trade',
-      gate:{stat:'know',min:40}, places:['图里卡姆','三号站台','矿区'], note:'账本、车皮、矿石，和一份不能问的合同。' }
+      gate:{stat:'know',min:40}, places:['图里卡姆','图里卡姆工业区','三号站台'], note:'账本、车皮、矿石，和一份不能问的合同。' }
   ]
 };
 
@@ -516,7 +943,7 @@ function localCareer(country        , id        )                          {
 
 /* 战役：进入后时间放慢到「天」，按 PRTS 时间线推进。
    每个阶段有正文与选项，选项改变兵力/补给/位置，走完回到月度时间。 */
-                                           
+                                                         
 
 const CAMPAIGNS_URSUS                              = {
   zerograd_joint: {
@@ -872,7 +1299,7 @@ const CAMPAIGNS_URSUS                              = {
         text: '新的一年，一月三日。墙外堆着东西，一层层垫上去——那是伊戈尔大帝的雕像，被推倒了，砸成几块。第一批人踩着它往上爬。墙那一面是有人的，隔着水泥能听见声音。',
         choices: [
           { t: '从缺口挤进去', r: s => { s.add({ vit: -4, will: 4, fame: 3 }); s.flag('kt_climb'); if (s.risk(0.3)) { s.die('死在卡托加的墙下'); return '你挤到一半，墙塌了一截。'; } return '你从缺口挤进去。里面的人扶着你的手，把你往里拽。'; } },
-          { t: '在下面递工具', r: s => { s.add({ vit: -3, will: 3 }); s.flag('kt_base'); s.expose(4); return '你在下面递工具。手被磨破了很多次，天黑时已经不听使唤。'; } },
+          { t: '在下面递工具', r: s => { s.add({ vit: -3, will: 3 }); s.flag('kt_base'); return '你在下面递工具。手被磨破了很多次，天黑时已经不听使唤。'; } },
           { t: '去找工具砸锁', r: s => { s.add({ know: 2, fars: 3 }); s.flag('kt_lock'); return '你找到一把撬棍。锁开了，门后面是一整条街的人。'; } }
         ]
       },
@@ -993,6 +1420,7 @@ const CAMPAIGNS_URSUS                              = {
     intensity: 4,
     year: 1101,
     month: 10,
+    onEnd: (s) => { s.flag('miner_camp_done'); },
     stages: [
       {
         text: '队伍沿着铁路往圣骏堡走。人越走越多，粮越走越少。带队的说：到了城下就有人接应。',
@@ -1154,41 +1582,41 @@ const CAMPAIGNS_URSUS                              = {
     id: 'rebellion',
     name: '大叛乱',
     intensity: 4,
-    year: 1077,
-    month: 4,
+    year: 1074,
+    month: 12,
     stages: [
       {
-        text: '大叛乱打了三年。你们连从卡西米尔前线回来，圣骏堡的城门关着，城头挂的旗换了又换。',
+        text: '1074 年冬，第六集团军占领格里高利省，把省议会全员以军法处死。命令传到你们营：收拾行装，向圣骏堡开拔。',
         choices: [
-          { t: '按命令进城平叛', r: s => { s.add({fame:3,vit:-2,will:2}); return '你们进了城。街上的雪是灰的，没有人出来看。'; } },
-          { t: '去议会那边问问', r: s => { s.add({know:3,fars:2}); return '议会的人说：这只是一场误会。你看着他，他不再说话。'; } },
-          { t: '装病留在城外', r: s => { s.add({fars:2,will:1,fame:-2}); return '你留在了城外。城里的事，你是从运粮的人嘴里听说的。'; } },
+          { t: '跟着第六集团军走', roles: ['soldier'], r: s => { s.add({fame:2,will:2,vit:-1}); s.flag('rb_sixth'); return '你们连夜出发。路边的村子门窗紧闭，没有人出来看。'; } },
+          { t: '把消息送给第五集团军', r: s => { s.add({fars:3,will:3,fame:-2}); s.flag('rb_report'); if (s.chance(0.3)) { s.add({vit:-5}); return '你绕小路把信送了出去。回营时，营门口已经换了岗。'; } return '信送到了。你不知道它最后落在谁手里。'; } },
+          { t: '称病，留在营地', r: s => { s.add({fars:2,will:1,fame:-1}); s.flag('rb_stay'); return '你留在了营地。前线的消息一天比一天乱。'; } }
         ]
       },
       {
-        text: '研究所封了。名单上的人一个接一个没了，活下来的几个改了名字。',
+        text: '年末，第五集团军在圣骏堡城外迎面撞上第六、第八集团军。雪地上摆不开阵，命令一层层传下来，最后只剩下两个字：顶住。',
         choices: [
-          { t: '按命令封锁研究所', r: s => { s.add({will:2,fame:1,know:-1}); return '你守在门口。里面的人出来的时候，都低着头。'; } },
-          { t: '给里面的熟人递个消息', r: s => { s.add({will:4,fame:-2}); if (s.risk(0.2)) { s.add({vit:-4}); return '你递进去一张纸条。当天夜里，你被叫去问话，挨了一顿打。'; } return '纸条递进去了。第二天，那几个人没有出现在名单上。'; } },
-          { t: '把名单烧了', r: s => { s.add({will:3,know:2,fame:-3}); if (s.risk(0.3)) { s.add({vit:-5}); return '你烧了名单。火还没灭，就有人敲门。'; } return '名单烧了。你看着火，想起那些名字，一个也没有记住。'; } },
+          { t: '守住自己这一段', roles: ['soldier'], r: s => { s.add({vit:-3,will:3,fame:2}); if (s.chance(0.25)) { s.die('死在大叛乱的第一场会战'); return '你没有等到换防。'; } return '你们守住了。撤下去的时候，阵地上还站着的人不到一半。'; } },
+          { t: '带人往城边撤', r: s => { s.add({fars:3,will:2,fame:-2}); return '你带着几个人退到城墙根下。后面的人没有跟上来。'; } },
+          { t: '去找能主事的人', r: s => { s.add({know:3,fars:2}); return '你找到一个参谋。他看了你一眼，说：现在没有人能主事。'; } }
         ]
       },
       {
-        text: '第六集团军的旗子收了。军务处让你们选：换番号留下，还是回家。',
+        text: '第二年春天，第二、第七集团军从卡西米尔前线回援。战火沿着铁路烧遍乌萨斯，圣骏堡的城门关了整整一个冬天。',
         choices: [
-          { t: '换个番号留下', roles:['soldier'], r: s => { s.add({wealth:2,will:2,fame:1}); return '你换了番号。新旗子跟旧的差不多，只是少了一道边。'; } },
-          { t: '回家', r: s => { s.leaveCareer(); s.setCareer('流民',0); s.add({will:4,fars:2}); return '你回了家。走到村口，家里人认了你半天。'; } },
-          { t: '去问一句：那些被裁掉的人呢', r: s => { s.add({know:3,will:2,fame:-1}); return '没有人回答你。册子翻过去一页，就再没翻回来。'; } },
+          { t: '随援军回师', roles: ['soldier'], r: s => { s.add({fame:3,will:2,vit:-2}); s.flag('rb_return'); return '你们从西边回来。沿途的车站都停了，铁轨上全是雪。'; } },
+          { t: '留在原地守粮道', r: s => { s.add({know:2,will:2,wealth:-1}); return '你留下来守粮道。前线缺的不是人，是能送到嘴里的东西。'; } },
+          { t: '趁乱把家里人送走', r: s => { s.add({fars:4,will:2,wealth:-2}); s.flag('rb_family'); return '你把家里人送上了往北的车。车开走以后，你在站台上站了很久。'; } }
         ]
       },
       {
-        text: '册子上，你们这一支被划掉了。宫里的新皇那年还小。后来宫里的事，你们只听说。',
+        text: '1076 年冬，叛乱平定。第六、第八集团军的军旗被收走，番号等着清算；活下来的人先要学会怎么在名册上消失。',
         choices: [
-          { t: '把军装收进箱底', roles:['soldier'], r: s => { s.add({will:3,fars:2}); return '你把军装收好。很多年后拿出来，扣子已经锈了。'; } },
-          { t: '把这段事讲给村里人听', r: s => { s.add({fame:2,know:2}); return '你讲了几次。第一次有人听，后面几次没人信了。'; } },
-          { t: '去找当年的同僚', r: s => { s.add({fars:3,know:1}); return '你找了几个。有的还在，有的已经不在册子上了。'; } },
+          { t: '交出兵籍，回地方', roles: ['soldier'], r: s => { s.leaveCareer(); s.setCareer('流民',0); s.add({will:3,fars:2}); return '你把军装叠好，交回去。走出营门的时候，没有人送你。'; } },
+          { t: '留下来等整编', roles: ['soldier'], r: s => { s.add({will:2,fame:-1}); s.flag('rb_wait'); return '你留在了营里。整编的册子一本一本往下发，你的名字在很后面。'; } },
+          { t: '去打听那些被裁掉的人', r: s => { s.add({know:3,fars:2,fame:-1}); return '你问了几个人。有人让你别问，有人自己也想知道。'; } }
         ]
-      },
+      }
     ]
   },
   peterheim: {
@@ -1483,10 +1911,237 @@ const CAMPAIGNS_URSUS                              = {
 
 };
 
+const CAMPAIGNS_FORWARD                              = {
+  forward: {
+    id: 'forward',
+    name: '时间啊，向前！',
+    intensity: 3,
+    year: 1102,
+    month: 3,
+    perspOf: (career        , s      ) => career === '学生' ? 'student' : (s && s.estate === '贵族') ? 'noble' : career === '整合运动' ? 'reunion' : career === '图林追随者' ? 'tulin' : career === '军人' ? 'army' : null,
+    stages: [
+      {
+        text: '三月，圣骏堡的冬天还没结束。巴别尔大街的老剧院外，学生谢尔戈被特辖局逼上露台，把罢工报纸撒向人群；卡托加区的工人继续停工，第五仓库的物资被工会悄悄转移。城里同时传来贵族府邸被查、特辖局挨家抓人的消息。',
+        choices: [
+          { t: '去卡托加，看看还能不能帮上忙', r: s => { s.flag('fw_katorga'); s.add({ will: 2, fame: 1 }); return '你走到卡托加。墙上的字还没干，门口已经有人在排队领东西。'; } },
+          { t: '去第五仓库附近接应', r: s => { s.flag('fw_warehouse'); s.add({ fars: 2, vit: -1 }); return '仓库外面躺着一排空箱子。有人从后墙翻出来，把一卷名单塞进你手里。'; } },
+          { t: '先送家里人出城', r: s => { s.flag('fw_family_out'); s.add({ fars: 3, will: 2 }); return '你把家里人送到城外的亲戚家，自己又回了城。城门口已经多了两道岗。'; } }
+        ]
+      },
+      {
+        text: '谢尔戈的死让各工会联合罢工。学生联合大会在铁河区秘密开会；特辖局追查卡特琳娜名单上的线人。罗德岛在安排感染者从卡托加出口出城；城外又传来消息：整合运动的残部和第一集团军达成了协议，正往圣骏堡开来。',
+        choices: [
+          { t: '帮工人把剩下的东西藏起来', r: s => { s.flag('fw_hide'); s.add({ fame: 2, fars: 2 }); return '你把箱子和名单分开藏。第二天来搜的人只找到几只空袋。'; } },
+          { t: '跟罗德岛的人去安排出城', r: s => { s.flag('fw_rhodes_route'); s.add({ know: 2, will: 2 }); return '你跟着走了两趟水渠。路上的人很多，但没有人大声说话。'; } },
+          { t: '去城墙上看联合军到哪了', r: s => { s.flag('fw_wall_watch'); s.add({ fars: 3, know: 1 }); return '你看见远处有一条很长的队伍。旗子不多，但走得很稳。'; } }
+        ]
+      },
+      {
+        text: '联合军到了城外。整合运动从东侧城门入城，第一集团军随后从南侧压住城防；特辖局在铁河区和第五仓库设卡，贵族们开始烧信件、转移财产，工厂停了，面包房门口排到街角。',
+        choices: [
+          { t: '给进城的人带路', r: s => { s.flag('fw_guide'); s.add({ fame: 3, will: 2 }); return '你带着一支小队穿过两条巷子。他们记住了你的门牌号，说以后会还。'; } },
+          { t: '去救被压在街垒下面的人', r: s => { s.flag('fw_rescue'); s.add({ vit: -3, fame: 3, will: 2 }); return '你搬开石块，拖出两个人。第三个只听见声音，没能拖出来。'; } },
+          { t: '留在地窖里等外面安静', r: s => { s.flag('fw_shelter'); s.add({ will: 2, fars: 1 }); return '地窖里挤了上百人。有人数数，数到一半，外面忽然更响了。'; } }
+        ]
+      },
+      {
+        text: '第一集团军突然调转方向，对刚进城的整合运动动手。协议成了一张废纸；第五集团军和罗德岛在街口顶住，圣骏堡变成一场巷战。学生把谢尔戈的名字印上新的传单，贵族府邸门口挤满讨说法的人。',
+        choices: [
+          { t: '护着平民往地下走', r: s => { s.flag('fw_protect'); s.add({ fame: 3, will: 3, vit: -2 }); return '你把一群人领进旧仓库。门关上以后，外面的脚步来来回回走了很久。'; } },
+          { t: '跟整合运动一起往城外撤', r: s => { s.flag('fw_withdraw'); s.add({ fars: 3, will: 2 }); return '你跟着橙色袖标往西走。走到城门时，身后已经烧红了半边天。'; } },
+          { t: '去找第五集团军的人', r: s => { s.flag('fw_fifth'); s.add({ know: 3, fars: 2 }); return '第五集团军的人在街口架起防线。他们没问你属于哪一边，只让你把伤员往里送。'; } }
+        ]
+      },
+      {
+        text: '皇宫区起火。费奥多尔、圣愚纳斯塔霞、塔露拉和米拉娜的消息混在一起，没人说得清哪一条是真的；旧贵族的旗和旧帝国的旗一起在火里落了下来。',
+        choices: [
+          { t: '去皇宫外救人', r: s => { s.flag('fw_palace_rescue'); s.add({ vit: -3, fame: 4, will: 3 }); if (s.risk(0.3)) { s.add({ vit: -5 }); return '你冲进火场，背出一个人，又被落下的梁挡住。后来是别人把你拖出来的。'; } return '你从宫墙外拖出三个人。天亮时，你已经不记得他们的脸。'; } },
+          { t: '躲进地下室，等火过去', roles:['civilian','student','noble','infected','retired'], r: s => { s.flag('fw_hide_fire'); s.add({ vit: -1, will: 2 }); return '你在地下室坐到天亮。外面安静下来以后，门缝里都是灰。'; } },
+          { t: '去广场，看最后是谁在管事', r: s => { s.flag('fw_square'); s.add({ fars: 3, know: 2 }); return '广场上换了三拨人。最后一拨没有旗，也没有口号，只是开始搬尸体。'; } }
+        ]
+      },
+      {
+        text: '天亮，大火熄灭。乌萨斯的帝国时代结束，新政府还没有名字；学生准备复课，贵族府邸门口有人在挨个念名字：有人被带走，有人交出了庄园契书；工人开始清理街道。',
+        choices: [
+          { t: '留在城里，参与重建', r: s => { s.flag('fw_rebuild'); s.add({ fame: 2, will: 2, wealth: -1 }); return '你留下来搬石头。第一天结束时，街角清出了一条能走人的路。'; } },
+          { t: '离开圣骏堡，去别处生活', r: s => { s.place = '乡下'; s.flag('fw_leave'); s.add({ fars: 3, will: 2 }); return '你出了城。回头看时，城墙上的旗已经没有了。'; } },
+          { t: '去找失散的同伴', r: s => { s.flag('fw_find'); s.add({ fars: 3, fame: 1, will: 2 }); return '你沿着伤员被送走的方向一路问。有人说见过，有人说没有。'; } }
+        ]
+      }
+    ]
+  }
+};
+
+const FORWARD_PERSPECTIVE_CHOICES                                                       = [
+  {
+    reunion: [
+      { t: '去卡托加找九留下的记号', r: s => { s.flag('fw_reunion_mark'); s.add({ fars: 2, know: 1, will: 2 }); return '你只在墙根找到一截白色花枝，墙快塌了。'; } },
+      { t: '跟雷德的人去接应仓库', r: s => { s.flag('fw_reunion_rede'); s.add({ fame: 2, will: 2, vit: -1 }); return '雷德的人从后墙翻进去。你留在外面接应，把出来的人一个个带走。'; } }
+    ],
+    tulin: [
+      { t: '按图林的记号找米拉娜', r: s => { s.flag('fw_tulin_milana'); s.add({ know: 2, fame: 2 }); return '记号留在旧书摊的桌脚。你顺着找到米拉娜时，她正在把一叠名单分成三份。'; } },
+      { t: '把卡德尔的人带进卡托加出口', r: s => { s.flag('fw_tulin_kadel'); s.add({ fars: 3, will: 2 }); return '你带着他们从水渠进城。卡德尔走在最后，把水面上的脚印一处处抹掉。'; } }
+    ],
+    army: [
+      { t: '按城防军和卫戍军团的命令封锁仓库', r: s => { s.flag('fw_army_block'); s.add({ fame: 2, will: 1, fame: 0 }); return '你带人封了路口。仓库里面的人没有出来，外面的人也没有进去。'; } },
+      { t: '把调令拿去给第五集团军看', r: s => { s.flag('fw_army_fifth'); s.add({ know: 3, fars: 2 }); return '第五集团军的军官看完调令，只问了一句：这命令是谁签的。'; } }
+    ]
+  },
+  {
+    reunion: [
+      { t: '去卡托加出口接应九和西尔卡', r: s => { s.flag('fw_reunion_evac'); s.add({ fame: 3, will: 3, vit: -1 }); return '你在水渠口等到天亮。九走在最前面，肩上还背着一个走不动的人。'; } },
+      { t: '帮塔露拉把话带进城里', r: s => { s.flag('fw_reunion_talulah'); s.add({ fars: 3, will: 2 }); return '你把话传给三处联络点。最后一处的人听完，把橙色袖标翻到里面。'; } }
+    ],
+    tulin: [
+      { t: '帮罗德岛安排感染者出城', r: s => { s.flag('fw_tulin_rhodes'); s.add({ fame: 2, will: 3, vit: -1 }); return '你跟着医疗队走了一趟水渠。有人走不动，你就把他背到下一个出口。'; } },
+      { t: '去查第一集团军的调动', r: s => { s.flag('fw_tulin_watch'); s.add({ know: 3, fars: 2 }); return '你在城墙下看了很久。第一集团军的旗号换了两次，第二回换得很快。'; } }
+    ],
+    army: [
+      { t: '跟城防军去接应联合军', r: s => { s.flag('fw_army_joint'); s.add({ fame: 2, will: 2 }); return '你站在欢迎队伍里。来的队伍没有旗，只有很多人。'; } },
+      { t: '拒绝向罢工工人动手', r: s => { s.flag('fw_army_refuse'); s.add({ will: 3, fame: -1 }); return '你把武器放低。带队的军官看了你一眼，没有当场追究。'; } }
+    ]
+  },
+  {
+    reunion: [
+      { t: '给进城的整合运动带路', r: s => { s.flag('fw_reunion_guide'); s.add({ fame: 3, will: 2, know: 1 }); return '你带着他们穿过两条巷子。走到第三个路口时，前面已经有人把路障推开了。'; } },
+      { t: '守住外城的撤退口', r: s => { s.flag('fw_reunion_hold'); s.add({ vit: -3, will: 3, fame: 2 }); return '你守在撤退口，把一批批人送出去。最后一批人过去时，天已经黑了。'; } }
+    ],
+    tulin: [
+      { t: '给联合军带路，避开特辖局的卡', r: s => { s.flag('fw_tulin_guide'); s.add({ fars: 3, know: 2 }); return '你带着队伍绕开三个卡口。有人问你为什么认得这些路，你说以前送过信。'; } },
+      { t: '在街口把伤员分出去', r: s => { s.flag('fw_tulin_triage'); s.add({ know: 2, fame: 2, will: 2 }); return '你把伤员分成两列：能走的往西，不能走的往地下室。没有人争。'; } }
+    ],
+    army: [
+      { t: '按协议压住外城城防', r: s => { s.flag('fw_army_hold'); s.add({ fame: 2, will: 2, vit: -1 }); return '你按命令守住城防。第一集团军的旗就在不远处，和你同一边。'; } },
+      { t: '去第五集团军的联络点', r: s => { s.flag('fw_army_liaison'); s.add({ know: 3, fars: 2 }); return '第五集团军的人没有多说，只给了你一张新的通行口令。'; } }
+    ]
+  },
+  {
+    reunion: [
+      { t: '护着伤员往城外撤', r: s => { s.flag('fw_reunion_wounded'); s.add({ vit: -3, fame: 3, will: 2 }); return '你背着人往西走。身后的街口不断传来响声，谁也没有回头。'; } },
+      { t: '接应被第一集团军切断的人', r: s => { s.flag('fw_reunion_cut'); s.add({ fars: 3, will: 3, fame: 2 }); return '你从侧巷摸回去，找到十几个人。带他们出来时，第一集团军的岗哨已经换了方向。'; } }
+    ],
+    tulin: [
+      { t: '把图林的旧部带出巷战', r: s => { s.flag('fw_tulin_old'); s.add({ fame: 3, will: 3, vit: -2 }); return '你带着他们从屋顶走。最后一个人跳下来时，巷子两头都有人。'; } },
+      { t: '去找米拉娜', r: s => { s.flag('fw_tulin_find_milana'); s.add({ fars: 3, know: 2 }); return '你在临时救护所找到米拉娜。她看见你，只问了一句：还有多少人没出来。'; } }
+    ],
+    army: [
+      { t: '拒绝向整合运动动手', r: s => { s.flag('fw_army_standdown'); s.add({ will: 4, fame: -1 }); return '你把命令压下去。旁边的伍长看了你一眼，也把武器放低了。'; } },
+      { t: '跟第五集团军一起反制第一集团军', r: s => { s.flag('fw_army_fifth2'); s.add({ fame: 3, will: 3, vit: -2 }); return '你跟着第五集团军的人调转方向。第一集团军的阵线没撑多久就散了。'; } }
+    ]
+  },
+  {
+    reunion: [
+      { t: '去皇宫外找米拉娜和塔露拉', r: s => { s.flag('fw_reunion_palace'); s.add({ fars: 3, will: 2, fame: 1 }); return '你在宫墙外看见两个白发的身影。一个往里走，另一个在阶前停下。'; } },
+      { t: '守住退路，让里面的人能出来', r: s => { s.flag('fw_reunion_exit'); s.add({ vit: -2, fame: 3, will: 3 }); return '你守住宫墙外的小门。出来的人一批接一批，你只认得其中的几张脸。'; } }
+    ],
+    tulin: [
+      { t: '去皇宫附近找米拉娜', r: s => { s.flag('fw_tulin_palace'); s.add({ fars: 3, will: 2 }); return '你沿着伤员指的方向走。皇宫那边火烧得很高，米拉娜的名字被很多人同时提起。'; } },
+      { t: '把最后一批伤员撤下去', r: s => { s.flag('fw_tulin_last'); s.add({ vit: -3, will: 3, fame: 2 }); return '你把最后一批人送进地下室。门关上时，外面的火光照亮了整条街。'; } }
+    ],
+    army: [
+      { t: '守住皇宫外围，不再听城防军和卫戍军团的命令', r: s => { s.flag('fw_army_palace_hold'); s.add({ vit: -3, will: 3, fame: 2 }); return '你守在外围，没有再往前。第一集团军的传令兵来了三次，你都没有动。'; } },
+      { t: '把武器交给第五集团军，去救火', r: s => { s.flag('fw_army_fire'); s.add({ will: 4, fame: 2, vit: -2 }); return '你把武器放在地上，跟第五集团军的人一起去抬水。'; } }
+    ]
+  },
+  {
+    reunion: [
+      { t: '带剩下的人离开圣骏堡', r: s => { s.flag('fw_reunion_leave'); s.add({ fars: 3, will: 2, fame: 1 }); return '你带着人从西边的卡托加出口出城。走到城外，才有人开始问以后去哪。'; } },
+      { t: '留在城里，把名字记下来', r: s => { s.flag('fw_reunion_names'); s.add({ know: 3, will: 2, fame: 2 }); return '你留在城里，把能记住的名字写下来。写了三天，纸不够了。'; } }
+    ],
+    tulin: [
+      { t: '带剩下的人离开', r: s => { s.flag('fw_tulin_leave_city'); s.add({ fars: 3, will: 3, vit: -1 }); return '你带着人从卡托加出口出城。有人回头看了一眼，你没有。'; } },
+      { t: '留在城里，把图林的名字写下来', r: s => { s.flag('fw_tulin_names'); s.add({ know: 4, will: 2, fame: 1 }); return '你不仅仅写了她的名字。又写满了半本。写到最后，手已经不听使唤了。'; } }
+    ],
+    army: [
+      { t: '去新军登记，换一个番号', roles:['soldier'], r: s => { s.flag('fw_army_new'); s.add({ fame: 2, will: 2, wealth: 1 }); return '登记的人收了你的旧证件，发了一张新的。你看了很久才收起来。'; } },
+      { t: '脱下军装，离开圣骏堡', roles:['soldier'], r: s => { s.flag('fw_army_leave'); s.place = '乡下'; s.add({ fars: 3, will: 2 }); return '你把军装叠好，放进柜子最底层。窗外的城还在响。'; } }
+    ]
+  }
+];
+
+const FORWARD_STUDENT_CHOICES          = [
+  [
+    { t: '去巴别尔大街老剧院找谢尔戈', r: s => { s.flag('fw_student_theatre'); s.add({ fame: 2, will: 2, fars: 1 }); return '你赶到老剧院时，谢尔戈已经在露台上。你看见他把报纸撒向人群。'; } },
+    { t: '把刚印好的报纸藏进书箱', roles:['student'], r: s => { s.flag('fw_student_papers'); s.add({ know: 2, fars: 2 }); return '你把报纸一叠叠压进书箱。特辖局来查时，只翻到几本旧课本。'; } }
+  ],
+  [
+    { t: '去铁河区参加学生联合大会', roles:['student'], r: s => { s.flag('fw_student_meeting'); s.add({ know: 3, fame: 2 }); return '会场在一间废弃的印刷所里。有人在墙上写下谢尔戈的名字，然后所有人站起来。'; } },
+    { t: '给奥尔佳送一封信', r: s => { s.flag('fw_student_olga'); s.add({ fame: 2, will: 2 }); return '你把信送到奥尔佳手里。她看完之后，把信纸折得很小很小。'; } }
+  ],
+  [
+    { t: '给进城的联合军带路，避开特辖局', r: s => { s.flag('fw_student_guide'); s.add({ fars: 3, know: 2, fame: 1 }); return '你带着他们穿过学校后面的小巷。有人认得你，但没有喊出你的名字。'; } },
+    { t: '把谢尔戈的报纸继续传下去', roles:['student'], r: s => { s.flag('fw_student_leaflet'); s.add({ fame: 3, will: 3 }); return '你把报纸塞进每一扇能塞进去的门缝。第二天，街上有人开始念上面的句子。'; } }
+  ],
+  [
+    { t: '把谢尔戈的名字印上新的传单', roles:['student'], r: s => { s.flag('fw_student_print'); s.add({ know: 2, fame: 3, will: 2 }); return '油墨不够，你只印了三百份。三百份里，有一份被贴到了特辖局门口。'; } },
+    { t: '去救被抓进特辖局的学生', roles:['student'], r: s => { s.flag('fw_student_rescue'); s.add({ will: 3, vit: -2, fame: 2 }); return '你们在巷口拦住押送的人。门开的时候，里面的人几乎站不住。'; } }
+  ],
+  [
+    { t: '去皇宫外记录这一夜', r: s => { s.flag('fw_student_record'); s.add({ know: 4, fars: 2 }); return '你躲在宫墙外的阴影里，把看到的每一件事写下来。写到后面，纸不够了。'; } },
+    { t: '去找奥尔佳，把学生带走', roles:['student'], r: s => { s.flag('fw_student_olga2'); s.add({ fame: 2, will: 3, vit: -1 }); return '你找到奥尔佳时，她还站在原地。你拉住她的手，她没有挣开。'; } }
+  ],
+  [
+    { t: '留下来，把学校重新开起来', roles:['student'], r: s => { s.flag('fw_student_school'); s.add({ know: 3, fame: 2, will: 2 }); return '教室的窗子碎了，你把桌子重新摆好。第二天来了七个学生。'; } },
+    { t: '离开圣骏堡，继续把报纸办下去', roles:['student'], r: s => { s.place = '乡下'; s.flag('fw_student_leave'); s.add({ fars: 3, will: 2, know: 1 }); return '你带着油印机和一箱纸出城。走到第一个村庄时，你把第一份报纸贴在墙上。'; } }
+  ]
+];
+
+const FORWARD_NOBLE_CHOICES          = [
+  [
+    { t: '去宫里向皇女表忠', roles: ['noble'], r: s => { s.flag('fw_noble_pledge'); s.add({ know: 2, fame: 1 }); if (s.risk(0.25)) { s.flag('fw_noble_listed'); s.add({ wealth: -3, fame: -2, will: 2 }); return '你在偏厅等到天黑。名单念到你的姓氏时，没有人抬头；第二天，府里的两间库房被封了。'; } return '你递上名帖，说了该说的话。出来时，街上的旗已经换了。'; } },
+    { t: '把族谱和与瓦西里的信烧掉', roles: ['noble'], r: s => { s.flag('fw_noble_burn'); s.add({ fars: 3, will: 1 }); return '你把族谱和信一封封丢进壁炉。火光里，父亲的名字先黑了。'; } },
+    { t: '先把现钱和地契送出城', roles: ['noble'], r: s => { s.flag('fw_noble_move'); s.add({ fars: 3, know: 1, wealth: -1 }); return '管家连夜出城。第二天，特辖局的人来问：府里少了几口箱子。'; } }
+  ],
+  [
+    { t: '按女大公的摊派交精炼源石', roles: ['noble'], r: s => { s.flag('fw_noble_paid'); s.add({ fame: 2, wealth: -3, will: 1 }); return '你把仓库里的精炼源石交了出去。来收的人点了数，在本子上画了一个圈。'; } },
+    { t: '拖一拖，把仓库的账做薄', roles: ['noble'], r: s => { s.flag('fw_noble_delay'); s.add({ know: 2, fars: 2 }); if (s.risk(0.3)) { s.flag('fw_noble_listed'); s.add({ wealth: -3, fame: -2 }); return '账本还没合上，特辖局的人就到了。他们不看账，只问你为什么拖。'; } return '你把账拖了三天。第四天来的人说：下不为例。'; } },
+    { t: '去特辖局打听失踪名单', roles: ['noble'], r: s => { s.flag('fw_noble_inquiry'); s.add({ know: 3, fars: 2 }); if (s.risk(0.25)) { s.flag('fw_noble_listed'); s.add({ fame: -2, will: 2 }); return '你在走廊里看见自己的姓被写在一页新纸上。你没有再问第二遍。'; } return '你只问到几个名字。回家的路上，你觉得每条街都比平时安静。'; } }
+  ],
+  [
+    { t: '开门，让特辖局和第四集团军搜府', roles: ['noble'], r: s => { s.flag('fw_noble_search'); s.add({ fame: -1, will: 2, wealth: -2 }); if (s.risk(0.2)) { s.flag('fw_noble_listed'); s.add({ fame: -3, will: 2 }); return '他们带走了两个管事，也在名单上添了你的名字。'; } return '他们搜了两个时辰。走的时候，把门留在了半开的位置。'; } },
+    { t: '遣散仆役，烧掉最后几页名单', roles: ['noble'], r: s => { s.flag('fw_noble_clean'); s.add({ fars: 3, will: 2, wealth: -1 }); return '你把最后几页名单烧了，给每个人发了三个月的工钱。有人走前回头看了一眼。'; } },
+    { t: '从后门把家人送去别院', roles: ['noble'], r: s => { s.flag('fw_noble_family_hide'); s.add({ fars: 3, wealth: -2 }); if (s.risk(0.2)) { s.flag('fw_noble_listed'); s.add({ fame: -2, will: 2 }); return '家人在别院落脚，但路上有人认出了车。第二天，特辖局来问车去的方向。'; } return '家人从后门走。你留下，把前厅的灯点着。'; } }
+  ],
+  [
+    { t: '把府邸让给第四集团军，换一家人平安', roles: ['noble'], r: s => { s.flag('fw_noble_let'); s.add({ will: 2, fame: -1, wealth: -2 }); return '你把钥匙交出去。带队的军官看了你一眼，说：算你识相。'; } },
+    { t: '拒绝第四集团军征用府邸', roles: ['noble'], r: s => { s.flag('fw_noble_refuse'); s.add({ will: 3, fame: 2 }); if (s.risk(0.3)) { s.flag('fw_noble_listed'); s.add({ fame: -3, wealth: -3 }); return '你把门关上。夜里，他们从后墙进来，把你带走了。'; } return '你把门关上。外面的人骂了几句，最终去了隔壁。'; } },
+    { t: '把家里的粮和药分给街坊', roles: ['noble'], r: s => { s.flag('fw_noble_share'); s.add({ fame: 4, will: 3, wealth: -3 }); return '你把仓库打开。街坊排了很长的队，没有人说话。'; } }
+  ],
+  [
+    { t: '去戈尔奇科夫府找家人', roles: ['noble'], r: s => { s.flag('fw_noble_gorky'); s.add({ fars: 2, will: 2 }); return '戈尔奇科夫府的门半开着。里面的人看见你，先问：你是来要人，还是来交东西的？'; } },
+    { t: '去特辖局要人', roles: ['noble'], r: s => { s.flag('fw_noble_save'); s.add({ will: 3, fame: 1 }); if (s.risk(0.3)) { s.flag('fw_noble_listed'); s.add({ fame: -3, wealth: -2 }); return '你等了一夜，最后等到一张写着「查无此人」的纸。'; } return '你要到了一个名字和一个地址。足够你找到人了。'; } },
+    { t: '留在府里，等新政府来敲门', roles: ['noble'], r: s => { s.flag('fw_noble_wait'); s.add({ know: 2, fars: 2 }); return '你把账本放在桌上，把门打开。来的人看了一眼，没有立刻说话。'; } }
+  ],
+  [
+    { t: '去新政府登记，交出家产和庄园契书', roles: ['noble'], r: s => { s.flag('fw_noble_register'); s.add({ fame: 2, will: 2, wealth: -3 }); return '登记的人一条条念你的产业。念到最后，你签了字。'; } },
+    { t: '带家人离开圣骏堡', roles: ['noble'], r: s => { s.place = '乡下'; s.flag('fw_noble_leave'); s.add({ fars: 4, will: 2, wealth: -1 }); return '你只带了一个箱子出城。城门登记簿上，你写了一个陌生的姓。'; } },
+    { t: '留在城里，等失踪名单贴出来', roles: ['noble'], r: s => { s.flag('fw_noble_stay'); s.add({ know: 2, fars: 2, will: 2 }); if (s.risk(0.25)) { s.flag('fw_noble_listed'); s.add({ fame: -3, wealth: -2 }); return '名单贴出来时，你的名字在第三行。你先回了家，把门锁上。'; } return '名单贴出来时，没有你的名字。你站在墙下看了很久，才转身回家。'; } }
+  ]
+];
+
+const fwDef = CAMPAIGNS_FORWARD.forward;
+fwDef.stages.forEach((st, i) => {
+  const x = FORWARD_PERSPECTIVE_CHOICES[i];
+  const student = FORWARD_STUDENT_CHOICES[i];
+  const noble = FORWARD_NOBLE_CHOICES[i];
+  st.choicesBy = {
+    ...(st.choicesBy || {}),
+    ...(x ? { reunion: x.reunion, tulin: x.tulin, army: x.army } : {}),
+    ...(student ? { student } : {}),
+    ...(noble ? { noble } : {})
+  };
+});
+
 
 /* 战役：进入后时间放慢到「天」，按 PRTS 时间线推进。
    每个阶段有正文与选项，选项改变兵力/补给/位置，走完回到月度时间。 */
-                                           
+                                                         
+
+/* 在役军人在 1099 年不是退伍兵：给一个不要求退役视角的通用选项组。 */
+const SERVING_CHOICES = [
+  { t: '随部队留在城外', r: (s     ) => { s.add({will:2,fame:1}); return '你留在城外。城里的告示换了，营地还没有。'; } },
+  { t: '去军营报到', r: (s     ) => { s.add({know:2,will:2}); return '你去报到。名册上你的名字还在，番号也还在。'; } }
+];
 
 const CAMPAIGNS_VICTORIA                              = {
 
@@ -1843,7 +2498,7 @@ const CAMPAIGNS_VICTORIA                              = {
     month: 7,
     perspOf: (career, s) => {
       const DUKE = ['温德米尔公爵领','威灵顿公爵领','开斯特公爵领','高多汀公爵领'];
-      if (career === '军人') return (s && DUKE.includes(s.army)) ? 'duke' : 'guard';
+      if (career === '军人') return (s && s.careerTier >= 2 && DUKE.includes(s.army)) ? 'duke' : 'guard';
       if (career === '自救军') return 'selfsave';
       if (career === '深池') return 'deep';
       if (career === '王庭军') return 'court';
@@ -2111,7 +2766,8 @@ const CAMPAIGNS_VICTORIA                              = {
     year: 1098,
     month: 12,
     perspOf: (career, s) => {
-      if (['军人','自救军'].includes(career)) return 'veteran';
+      if (career === '军人') return (s && s.has('retired')) ? 'veteran' : 'serving';
+      if (career === '自救军') return 'veteran';
       if (['议员','文官'].includes(career)) return 'council';
       if (career === '商人') return 'trade';
       if (career === '学者') return 'mind';
@@ -2126,6 +2782,7 @@ const CAMPAIGNS_VICTORIA                              = {
           { t: '回自己原来的住处看看', r: s => { s.add({fars:2,will:2}); return '你的房子还在，窗玻璃碎了，门被人撬开过。你把门重新钉上。'; } },
         ],
         choicesBy: {
+          serving: SERVING_CHOICES,
           veteran: [
             { t: '去营房报到', r: s => { s.add({will:2,fame:1}); return '营房里空了一半的床位。登记的人看了你一眼，说：先等着。'; } },
             { t: '去酒馆听退役兵的消息', r: s => { s.add({know:2,fars:2}); return '酒馆里坐满了穿旧军装的人。没人提番号，都在说抚恤和药。'; } },
@@ -2144,6 +2801,7 @@ const CAMPAIGNS_VICTORIA                              = {
           { t: '去疗养院帮忙', r: s => { s.add({fame:2,will:2,vit:-2}); s.expose(6); return '疗养院里连走廊都摆着床。你帮着抬了一下午人。'; } },
         ],
         choicesBy: {
+          serving: SERVING_CHOICES,
           veteran: [
             { t: '把配给让给伤员', r: s => { s.add({fame:2,will:3,vit:-1}); return '你把自己那份放了回去。旁边的人看了你一眼，没说什么。'; } },
             { t: '去疗养院找老战友', r: s => { s.add({fars:2,know:1}); if (s.risk(0.1)) { s.add({vit:-2}); return '你找到了两个，还有一个的床位已经空了。'; } return '你找到了老战友。他问你外面的仗打完了没有，你说打完了。'; } },
@@ -2162,6 +2820,7 @@ const CAMPAIGNS_VICTORIA                              = {
           { t: '回家', r: s => { s.add({will:1,wealth:1}); return '你回了家。外面的风声过了很久才停。'; } },
         ],
         choicesBy: {
+          serving: SERVING_CHOICES,
           veteran: [
             { t: '去议会厅外等消息', r: s => { s.add({know:2,fars:2}); return '厅外的长椅上坐着人。有人低声说：这次公决，怕是又要死一个。'; } },
             { t: '去找铣痕', r: s => { s.add({fars:3,know:2,fame:-1}); if (s.risk(0.25)) { s.add({vit:-4}); return '你按传闻走到地下工厂附近。有人在暗处用弩指着你。'; } return '你见到了她。她问你为什么来。你说不上来。'; } },
@@ -2173,13 +2832,14 @@ const CAMPAIGNS_VICTORIA                              = {
         }
       },
       {
-        text: '十二月二十一日，亚历山德莉娜议长在酒馆见了典范军的退役兵，拒绝了他们保留番号的请求；同一天，她在街上打了要求把配给多分给重建街区的停工工人。城里开始分不清谁在替谁说话。',
+        text: '十二月二十一日，亚历山德莉娜议长在酒馆见了典范军的退役兵，答应永久保留他们的番号；同一天，她与替停工工厂请愿的工厂主马修争执，一拳打在他鼻梁上。城里开始分不清谁在替谁说话。',
         choices: [
           { t: '去酒馆听', r: s => { s.add({know:2,fars:1}); return '酒馆里挤满了穿旧军装的人。有人拍桌子，也有人一直不说话。'; } },
           { t: '去街上看看', r: s => { s.add({fars:2,will:1}); return '街口围了一圈人。你挤进去的时候，事情已经散了。'; } },
           { t: '留在家里', r: s => { s.add({will:1,wealth:1}); return '你留在家里。外面的声音一直响到天黑。'; } },
         ],
         choicesBy: {
+          serving: SERVING_CHOICES,
           veteran: [
             { t: '去退役兵那边', r: s => { s.add({fame:2,will:3}); return '你站在人群里。有人问你：番号没了，我们还算什么。你答不上来。'; } },
             { t: '去议长那边', r: s => { s.add({know:3,fame:1,will:-1}); return '她坐在酒馆最里面。她说：维多利亚不能一直养着一支只会打仗的军队。'; } },
@@ -2198,6 +2858,7 @@ const CAMPAIGNS_VICTORIA                              = {
           { t: '去诺伯特区', r: s => { s.place='伦蒂尼姆'; s.add({fars:2,will:2}); return '你去了诺伯特区。街口有人在挂新的牌子。'; } },
         ],
         choicesBy: {
+          serving: SERVING_CHOICES,
           veteran: [
             { t: '去给林奇和死在城里的人点一盏灯', r: s => { s.add({will:4,fame:1}); return '你把灯放在墙根。旁边已经放了几盏，有些还亮着。'; } },
             { t: '去典范军的名册上找名字', r: s => { s.add({know:3,will:2}); return '名册很长。你找到自己的名字，也找到几个不在了的。'; } },
@@ -2230,6 +2891,7 @@ const CAMPAIGNS_VICTORIA                              = {
           { t: '留在家里', r: s => { s.add({will:1,wealth:1}); return '你留在家里。外面的声音比去年小了很多。'; } },
         ],
         choicesBy: {
+          serving: SERVING_CHOICES,
           veteran: [
             { t: '去给死的人点一盏灯', r: s => { s.add({will:3,fame:1}); return '你把灯放在墙根。已经有很多盏了，有些还亮着。'; } },
             { t: '去退伍兵登记处', r: s => { s.add({know:2,wealth:1,will:-1}); return '登记处排着队。表格上问你会什么，你写了「打仗」。'; } },
@@ -2248,6 +2910,7 @@ const CAMPAIGNS_VICTORIA                              = {
           { t: '回去做自己的事', r: s => { s.add({wealth:1,will:1}); return '你回去了。议会的事，离你很远，又好像很近。'; } },
         ],
         choicesBy: {
+          serving: SERVING_CHOICES,
           veteran: [
             { t: '去问问抚恤的事', r: s => { s.add({know:2,will:2}); return '管抚恤的人说：名单还在核。你问什么时候核完，他说：等通知。'; } },
             { t: '去典范军的旧部看看', r: s => { s.add({fars:2,fame:1}); return '旧部还在。有人问你：番号的事，还有没有下文。'; } },
@@ -2266,6 +2929,7 @@ const CAMPAIGNS_VICTORIA                              = {
           { t: '去药房排队', r: s => { s.add({vit:-1,wealth:-1}); return '药房说抑制剂要等。你排了半天，只买到一点止咳药。'; } },
         ],
         choicesBy: {
+          serving: SERVING_CHOICES,
           veteran: [
             { t: '去工地上带一班人', r: s => { s.add({fame:3,will:2,vit:-2}); return '你带了一班人。他们说你比工头讲道理，就是太严。'; } },
             { t: '去问药的事', r: s => { s.add({know:2,fars:2}); return '药的事绕了几道弯，最后绕回同一句话：等。'; } },
@@ -2284,6 +2948,7 @@ const CAMPAIGNS_VICTORIA                              = {
           { t: '把这几年的事记下来', r: s => { s.add({know:3,will:3}); return '你记了满满一本。有些名字只记得一半。'; } },
         ],
         choicesBy: {
+          serving: SERVING_CHOICES,
           veteran: [
             { t: '去给死的人再点一盏灯', r: s => { s.add({will:3,fame:1}); return '灯还是放在墙根。今年的风小一点。'; } },
             { t: '去名册上找自己的名字', r: s => { s.add({know:2,will:2}); s.retiredFrom='军人'; s.leaveCareer(); s.flag('retired'); return '名册换了一本。你的名字在，旁边写着「退役」。'; } },
@@ -2298,10 +2963,62 @@ const CAMPAIGNS_VICTORIA                              = {
   },
 };
 
+const CAMPAIGNS_SARKAZ                              = {
+  sarkaz_retreat: {
+    id: 'sarkaz_retreat',
+    name: '萨卡兹大撤军',
+    intensity: 3,
+    year: 1098,
+    month: 10,
+    stages: [
+      {
+        text: '撤退令下来了。营地里有人在烧东西，也有人坐着不动。上头说：能走的都走，走不了的留下。',
+        choices: [
+          { t: '收拾东西，跟着撤', r: s => { s.add({ fars: 2, will: 1 }); s.flag('sr_go'); return '你把能带的都塞进包里。带不走的，堆在门口。'; } },
+          { t: '留下断后', r: s => { s.add({ vit: 2, will: 3, fame: 2 }); s.flag('sr_rear'); if (s.risk(0.35)) { s.die('死在伦蒂尼姆的断后阵地上'); return '你留下了。后来的事，你没能看见。'; } return '你带了十几个人断后，最后撤出来七个。'; } },
+          { t: '自己走，不跟他们', r: s => { s.add({ fars: 4, will: 1 }); s.flag('sr_alone'); return '你一个人走。队伍里没人拦你，也没人看你。'; } }
+        ]
+      },
+      {
+        text: '撤退要用「生命脊椎」——那些巨大的骸骨。伤员、老人、孩子，一个个往上抬。抬的人手不够，抬上去的位子也不够。',
+        choices: [
+          { t: '先把伤员抬上去', r: s => { s.add({ vit: -2, will: 3, fame: 2 }); s.flag('sr_lift'); return '你抬了二十几个。有一个在背上就没气了，你还是把他抬了上去。'; } },
+          { t: '只带自己人', r: s => { s.add({ will: -2, fars: 2 }); return '你只带了自己那一队。别人的伤员在下面喊，你没回头。'; } },
+          { t: '留下来照看走不了的', r: s => { s.add({ will: 4, fame: 3, vit: -3 }); s.flag('sr_stay'); if (s.risk(0.4)) { s.die('留在伦蒂尼姆，再没有离开'); return '你留下了。留下的人，大多没有后来。'; } return '你留下了，把他们挪到能挡风的地方。等你想走的时候，队伍已经远了。'; } }
+        ]
+      },
+      {
+        text: '队伍沿着河走。河面上漂着东西，河岸上的土是黑的。有人说：这片地已经浸满了血。',
+        choices: [
+          { t: '继续跟着走', r: s => { s.add({ will: 2, fars: 1 }); return '你跟着走。谁也没说话，只有骸骨的关节在响。'; } },
+          { t: '去河边洗把脸', r: s => { s.add({ vit: -1, know: 2 }); s.expose(6); return '你蹲下去。水面上的倒影不是你想看的样子。'; } },
+          { t: '回头看一眼城', r: s => { s.add({ will: 3, know: 2 }); s.flag('sr_look'); return '你回头看了一眼。城还在那儿，只是不再是你们的了。'; } }
+        ]
+      },
+      {
+        text: '河边有人在收尸，是一个年轻的萨卡兹姑娘。她把尸体一具具摆好，动作很轻。旁边的人没有说她的名字。',
+        choices: [
+          { t: '过去帮她', r: s => { s.add({ vit: -2, will: 3, fame: 2 }); s.flag('sr_help'); return '你帮她摆了一下午。她说了句谢谢，声音很小。'; } },
+          { t: '搜一搜有没有能用的东西', r: s => { s.add({ wealth: 2, will: -3 }); s.flag('sr_loot'); return '你从几具尸体上找到了干粮和一把刀。她看着你，没有说话。'; } },
+          { t: '走开', r: s => { s.add({ fars: 2, will: -1 }); return '你走开了。风把味道一直送到很远。'; } }
+        ]
+      },
+      {
+        text: '天快亮的时候，队伍停在一片空地上。有人说要往西走，有人说散了吧。你手里还攥着出发时带的东西。',
+        choices: [
+          { t: '跟着队伍往西', r: s => { s.flag('sr_west'); s.add({ fars: 3, will: 2 }); return '你跟着往西走。走出很远，才有人开始说话。'; } },
+          { t: '留下来，换个名字', r: s => { s.place = '乡下'; s.add({ fars: 4, will: 1 }); s.flag('sr_rename'); return '你留下了。名字换了，过去的事也就不提了。'; } },
+          { t: '回伦蒂尼姆', r: s => { s.place = '伦蒂尼姆'; s.leaveCareer(); s.setCareer('流民', 0); s.add({ vit: -2, will: 3, fame: 1 }); s.flag('sr_back'); return '你往回走。城门口查得很严，你把旧徽记留在城外。'; } }
+        ]
+      }
+    ]
+  }
+};
+
 
 /* 战役：进入后时间放慢到「天」，按 PRTS 时间线推进。
    每个阶段有正文与选项，选项改变兵力/补给/位置，走完回到月度时间。 */
-                                           
+                                                         
 
 const CAMPAIGNS_TARA                              = {
   tara_rise: {
@@ -2573,283 +3290,54 @@ const CAMPAIGNS_TARA                              = {
 };
 
 
-/* 战役：进入后时间放慢到「天」，按 PRTS 时间线推进。
-   每个阶段有正文与选项，选项改变兵力/补给/位置，走完回到月度时间。 */
-                                           
+                                                         
 
-const CAMPAIGNS_OTHER                              = {
-  forward: {
-    id: 'forward',
-    name: '时间啊，向前！',
-    intensity: 3,
-    year: 1102,
-    month: 3,
-    perspOf: (career        , s      ) => career === '学生' ? 'student' : (s && s.estate === '贵族') ? 'noble' : career === '整合运动' ? 'reunion' : career === '图林追随者' ? 'tulin' : career === '军人' ? 'army' : null,
-    stages: [
-      {
-        text: '三月，圣骏堡的冬天还没结束。巴别尔大街的老剧院外，学生谢尔戈被特辖局逼上露台，把罢工报纸撒向人群；卡托加区的工人继续停工，第五仓库的物资被工会悄悄转移。城里同时传来贵族府邸被查、特辖局挨家抓人的消息。',
-        choices: [
-          { t: '去卡托加，看看还能不能帮上忙', r: s => { s.flag('fw_katorga'); s.add({ will: 2, fame: 1 }); return '你走到卡托加。墙上的字还没干，门口已经有人在排队领东西。'; } },
-          { t: '去第五仓库附近接应', r: s => { s.flag('fw_warehouse'); s.add({ fars: 2, vit: -1 }); return '仓库外面躺着一排空箱子。有人从后墙翻出来，把一卷名单塞进你手里。'; } },
-          { t: '先送家里人出城', r: s => { s.flag('fw_family_out'); s.add({ fars: 3, will: 2 }); return '你把家里人送到城外的亲戚家，自己又回了城。城门口已经多了两道岗。'; } }
-        ]
-      },
-      {
-        text: '谢尔戈的死让各工会联合罢工。学生联合大会在铁河区秘密开会；特辖局追查卡特琳娜名单上的线人。罗德岛在安排感染者从卡托加出口出城；城外又传来消息：整合运动的残部和第一集团军达成了协议，正往圣骏堡开来。',
-        choices: [
-          { t: '帮工人把剩下的东西藏起来', r: s => { s.flag('fw_hide'); s.add({ fame: 2, fars: 2 }); return '你把箱子和名单分开藏。第二天来搜的人只找到几只空袋。'; } },
-          { t: '跟罗德岛的人去安排出城', r: s => { s.flag('fw_rhodes_route'); s.add({ know: 2, will: 2 }); return '你跟着走了两趟水渠。路上的人很多，但没有人大声说话。'; } },
-          { t: '去城墙上看联合军到哪了', r: s => { s.flag('fw_wall_watch'); s.add({ fars: 3, know: 1 }); return '你看见远处有一条很长的队伍。旗子不多，但走得很稳。'; } }
-        ]
-      },
-      {
-        text: '联合军到了城外。整合运动从东侧城门入城，第一集团军随后从南侧压住城防；特辖局在铁河区和第五仓库设卡，贵族们开始烧信件、转移财产，工厂停了，面包房门口排到街角。',
-        choices: [
-          { t: '给进城的人带路', r: s => { s.flag('fw_guide'); s.add({ fame: 3, will: 2 }); return '你带着一支小队穿过两条巷子。他们记住了你的门牌号，说以后会还。'; } },
-          { t: '去救被压在街垒下面的人', r: s => { s.flag('fw_rescue'); s.add({ vit: -3, fame: 3, will: 2 }); return '你搬开石块，拖出两个人。第三个只听见声音，没能拖出来。'; } },
-          { t: '留在地窖里等外面安静', r: s => { s.flag('fw_shelter'); s.add({ will: 2, fars: 1 }); return '地窖里挤了上百人。有人数数，数到一半，外面忽然更响了。'; } }
-        ]
-      },
-      {
-        text: '第一集团军突然调转方向，对刚进城的整合运动动手。协议成了一张废纸；第五集团军和罗德岛在街口顶住，圣骏堡变成一场巷战。学生把谢尔戈的名字印上新的传单，贵族府邸门口挤满讨说法的人。',
-        choices: [
-          { t: '护着平民往地下走', r: s => { s.flag('fw_protect'); s.add({ fame: 3, will: 3, vit: -2 }); return '你把一群人领进旧仓库。门关上以后，外面的脚步来来回回走了很久。'; } },
-          { t: '跟整合运动一起往城外撤', r: s => { s.flag('fw_withdraw'); s.add({ fars: 3, will: 2 }); return '你跟着橙色袖标往西走。走到城门时，身后已经烧红了半边天。'; } },
-          { t: '去找第五集团军的人', r: s => { s.flag('fw_fifth'); s.add({ know: 3, fars: 2 }); return '第五集团军的人在街口架起防线。他们没问你属于哪一边，只让你把伤员往里送。'; } }
-        ]
-      },
-      {
-        text: '皇宫区起火。费奥多尔、圣愚纳斯塔霞、塔露拉和米拉娜的消息混在一起，没人说得清哪一条是真的；旧贵族的旗和旧帝国的旗一起在火里落了下来。',
-        choices: [
-          { t: '去皇宫外救人', r: s => { s.flag('fw_palace_rescue'); s.add({ vit: -3, fame: 4, will: 3 }); if (s.risk(0.3)) { s.add({ vit: -5 }); return '你冲进火场，背出一个人，又被落下的梁挡住。后来是别人把你拖出来的。'; } return '你从宫墙外拖出三个人。天亮时，你已经不记得他们的脸。'; } },
-          { t: '躲进地下室，等火过去', roles:['civilian','student','noble','infected','retired'], r: s => { s.flag('fw_hide_fire'); s.add({ vit: -1, will: 2 }); return '你在地下室坐到天亮。外面安静下来以后，门缝里都是灰。'; } },
-          { t: '去广场，看最后是谁在管事', r: s => { s.flag('fw_square'); s.add({ fars: 3, know: 2 }); return '广场上换了三拨人。最后一拨没有旗，也没有口号，只是开始搬尸体。'; } }
-        ]
-      },
-      {
-        text: '天亮，大火熄灭。乌萨斯的帝国时代结束，新政府还没有名字；学生准备复课，贵族府邸门口有人在挨个念名字：有人被带走，有人交出了庄园契书；工人开始清理街道。',
-        choices: [
-          { t: '留在城里，参与重建', r: s => { s.flag('fw_rebuild'); s.add({ fame: 2, will: 2, wealth: -1 }); return '你留下来搬石头。第一天结束时，街角清出了一条能走人的路。'; } },
-          { t: '离开圣骏堡，去别处生活', r: s => { s.place = '乡下'; s.flag('fw_leave'); s.add({ fars: 3, will: 2 }); return '你出了城。回头看时，城墙上的旗已经没有了。'; } },
-          { t: '去找失散的同伴', r: s => { s.flag('fw_find'); s.add({ fars: 3, fame: 1, will: 2 }); return '你沿着伤员被送走的方向一路问。有人说见过，有人说没有。'; } }
-        ]
-      }
-    ]
-  },
-  sarkaz_retreat: {
-    id: 'sarkaz_retreat',
-    name: '萨卡兹大撤军',
-    intensity: 3,
-    year: 1098,
-    month: 10,
-    stages: [
-      {
-        text: '撤退令下来了。营地里有人在烧东西，也有人坐着不动。上头说：能走的都走，走不了的留下。',
-        choices: [
-          { t: '收拾东西，跟着撤', r: s => { s.add({ fars: 2, will: 1 }); s.flag('sr_go'); return '你把能带的都塞进包里。带不走的，堆在门口。'; } },
-          { t: '留下断后', r: s => { s.add({ vit: 2, will: 3, fame: 2 }); s.flag('sr_rear'); if (s.risk(0.35)) { s.die('死在伦蒂尼姆的断后阵地上'); return '你留下了。后来的事，你没能看见。'; } return '你带了十几个人断后，最后撤出来七个。'; } },
-          { t: '自己走，不跟他们', r: s => { s.add({ fars: 4, will: 1 }); s.flag('sr_alone'); return '你一个人走。队伍里没人拦你，也没人看你。'; } }
-        ]
-      },
-      {
-        text: '撤退要用「生命脊椎」——那些巨大的骸骨。伤员、老人、孩子，一个个往上抬。抬的人手不够，抬上去的位子也不够。',
-        choices: [
-          { t: '先把伤员抬上去', r: s => { s.add({ vit: -2, will: 3, fame: 2 }); s.flag('sr_lift'); return '你抬了二十几个。有一个在背上就没气了，你还是把他抬了上去。'; } },
-          { t: '只带自己人', r: s => { s.add({ will: -2, fars: 2 }); return '你只带了自己那一队。别人的伤员在下面喊，你没回头。'; } },
-          { t: '留下来照看走不了的', r: s => { s.add({ will: 4, fame: 3, vit: -3 }); s.flag('sr_stay'); if (s.risk(0.4)) { s.die('留在伦蒂尼姆，再没有离开'); return '你留下了。留下的人，大多没有后来。'; } return '你留下了，把他们挪到能挡风的地方。等你想走的时候，队伍已经远了。'; } }
-        ]
-      },
-      {
-        text: '队伍沿着河走。河面上漂着东西，河岸上的土是黑的。有人说：这片地已经浸满了血。',
-        choices: [
-          { t: '继续跟着走', r: s => { s.add({ will: 2, fars: 1 }); return '你跟着走。谁也没说话，只有骸骨的关节在响。'; } },
-          { t: '去河边洗把脸', r: s => { s.add({ vit: -1, know: 2 }); s.expose(6); return '你蹲下去。水面上的倒影不是你想看的样子。'; } },
-          { t: '回头看一眼城', r: s => { s.add({ will: 3, know: 2 }); s.flag('sr_look'); return '你回头看了一眼。城还在那儿，只是不再是你们的了。'; } }
-        ]
-      },
-      {
-        text: '河边有人在收尸，是一个年轻的萨卡兹姑娘。她把尸体一具具摆好，动作很轻。旁边的人没有说她的名字。',
-        choices: [
-          { t: '过去帮她', r: s => { s.add({ vit: -2, will: 3, fame: 2 }); s.flag('sr_help'); return '你帮她摆了一下午。她说了句谢谢，声音很小。'; } },
-          { t: '搜一搜有没有能用的东西', r: s => { s.add({ wealth: 2, will: -3 }); s.flag('sr_loot'); return '你从几具尸体上找到了干粮和一把刀。她看着你，没有说话。'; } },
-          { t: '走开', r: s => { s.add({ fars: 2, will: -1 }); return '你走开了。风把味道一直送到很远。'; } }
-        ]
-      },
-      {
-        text: '天快亮的时候，队伍停在一片空地上。有人说要往西走，有人说散了吧。你手里还攥着出发时带的东西。',
-        choices: [
-          { t: '跟着队伍往西', r: s => { s.flag('sr_west'); s.add({ fars: 3, will: 2 }); return '你跟着往西走。走出很远，才有人开始说话。'; } },
-          { t: '留下来，换个名字', r: s => { s.place = '乡下'; s.add({ fars: 4, will: 1 }); s.flag('sr_rename'); return '你留下了。名字换了，过去的事也就不提了。'; } },
-          { t: '回伦蒂尼姆', r: s => { s.place = '伦蒂尼姆'; s.leaveCareer(); s.setCareer('流民', 0); s.add({ vit: -2, will: 3, fame: 1 }); s.flag('sr_back'); return '你往回走。城门口查得很严，你把旧徽记留在城外。'; } }
-        ]
-      }
-    ]
-  },
+const CAMPAIGNS_KJERAG                              = {
+  kjerag_assembly: {
+  id: 'kjerag_assembly',
+  name: '圣山大典',
+  intensity: 4,
+  year: 1097,
+  month: 12,
+  stages: [
+    {
+      text: '十二月的圣山脚下，三族的车队把雪路压得发黑。希瓦艾什的人先到，佩尔罗契的人把兵器留在山口，布朗陶的人最后来，带着账本和酒。',
+      choices: [
+        { t: '站在希瓦艾什这一边', r: s => { s.flag('kj_side_enciodes'); s.add({know:2,fame:2,will:-1}); return '你站到了希瓦艾什的旗子下面。有人递给你一杯热酒。'; } },
+        { t: '站在佩尔罗契这一边', r: s => { s.flag('kj_side_aktos'); s.add({will:3,vit:1}); return '你站到了佩尔罗契的队列里。老兵们挪了挪，给你让出一块地方。'; } },
+        { t: '站在布朗陶这一边', r: s => { s.flag('kj_side_ratatos'); s.add({fars:2,know:2}); return '你站到了布朗陶的账房旁边。算盘声一直没停。'; } },
+        { t: '不站队，先看', r: s => { s.flag('kj_side_none'); s.add({fars:2,will:1}); return '你没有站到任何一面旗子下。雪落在肩上，谁也没有来赶你。'; } }
+      ]
+    },
+    {
+      text: '谷地的工厂停了半天。领民堵在门口，说矿区的病是希瓦艾什带来的；矿上的管事说，不干活，这个冬天谁都过不去。',
+      choices: [
+        { t: '帮领民说话', r: s => { s.flag('kj_valley_people'); s.add({fame:3,will:2,wealth:-1}); return '你站到人群前面。管事看了你一眼，把账本合上了。'; } },
+        { t: '帮矿上维持秩序', r: s => { s.flag('kj_valley_order'); s.add({will:2,fame:-1,vit:1}); return '你挡在矿口。有人骂你，有人往你脚边扔了一块石头。'; } },
+        { t: '去把两边管事的叫来', r: s => { s.flag('kj_valley_talk'); s.add({know:3,fars:2}); return '你把两边叫到一间空仓房里。门关上以后，声音低了下去。'; } }
+      ]
+    },
+    {
+      text: '圣猎的队伍上山。雪很深，老猎人说今年的兽比往年凶。蔓珠院的人走在最前，圣女恩雅也在队伍里——这是千年来第一次。',
+      choices: [
+        { t: '护在圣女周围', r: s => { s.flag('kj_hunt_saint'); s.add({vit:2,will:3,fame:2}); return '你跟在圣女侧后方。她走得很稳，没有回头看。'; }, when: s => s.family === '佩尔罗契' || ['卫士','修士'].includes(s.career) || s.has('kj_assembly_staff') },
+        { t: '在人群外维持秩序', r: s => { s.flag('kj_hunt_crowd'); s.add({will:2,fame:1}); return '你站在人群外，把往前挤的人挡回去。圣女从你面前走过，你没有伸手。'; }, when: s => !(s.family === '佩尔罗契' || ['卫士','修士'].includes(s.career) || s.has('kj_assembly_staff')) },
+        { t: '去追那头最凶的兽', r: s => { s.flag('kj_hunt_beast'); s.add({vit:4,fame:3}); if (s.risk(0.3)) { s.add({vit:-8}); return '兽倒在你面前，你也跪了下去。'; } return '兽倒在你面前。有人把你的名字喊了一遍。'; } },
+        { t: '留在后面照看伤员', r: s => { s.flag('kj_hunt_care'); s.add({will:2,fame:1,know:1}); return '你留在后面。雪把血迹盖得很快。'; } }
+      ]
+    },
+    {
+      text: '大典当天，圣山上的钟响了三遍。三族的兵在山道上对峙，圣女从雪里走下来，风雪在她身前分开。没有人下令，但武器一件件放低了。',
+      choices: [
+        { t: '放下武器', r: s => { s.flag('kj_end_peace'); s.add({will:3,fame:2}); return '你把武器放在雪地上。旁边的人也照做了。'; } },
+        { t: '护着自家人先走', r: s => { s.flag('kj_end_family'); s.add({fars:3,will:2}); return '你带着自家人从侧道下山。身后的钟声一直没有停。'; } },
+        { t: '跟着圣女走', r: s => { s.flag('kj_end_saint'); s.add({fame:3,will:2,know:1}); return '你跟着圣女往山下走。路两边的雪比别处薄。'; }, when: s => s.has('kj_hunt_saint') || s.family === '佩尔罗契' || ['卫士','修士'].includes(s.career) || s.has('kj_assembly_staff') },
+        { t: '跟着人群下山', r: s => { s.flag('kj_end_crowd'); s.add({fars:2,will:1}); return '你跟着人群往山下走。回头时，圣女还站在雪里，身形很小。'; }, when: s => !(s.has('kj_hunt_saint') || s.family === '佩尔罗契' || ['卫士','修士'].includes(s.career) || s.has('kj_assembly_staff')) }
+      ]
+    }
+  ]
+}
 };
-
-
-/* 《时间啊，向前！》的三类阵营视角：整合运动残部、图林追随者、乌萨斯军人。
-   来源锚点：act55side 01/02/05/06/10（九、雷德、图林、卡托加/圣骏堡）。
-   只使用这些段落里已经出现的地点与行动，不替角色发明新的行军方向。 */
-const FORWARD_PERSPECTIVE_CHOICES                                                       = [
-  {
-    reunion: [
-      { t: '去卡托加找九留下的记号', r: s => { s.flag('fw_reunion_mark'); s.add({ fars: 2, know: 1, will: 2 }); return '你只在墙根找到一截白色花枝，墙快塌了。'; } },
-      { t: '跟雷德的人去接应仓库', r: s => { s.flag('fw_reunion_rede'); s.add({ fame: 2, will: 2, vit: -1 }); return '雷德的人从后墙翻进去。你留在外面接应，把出来的人一个个带走。'; } }
-    ],
-    tulin: [
-      { t: '按图林的记号找米拉娜', r: s => { s.flag('fw_tulin_milana'); s.add({ know: 2, fame: 2 }); return '记号留在旧书摊的桌脚。你顺着找到米拉娜时，她正在把一叠名单分成三份。'; } },
-      { t: '把卡德尔的人带进卡托加出口', r: s => { s.flag('fw_tulin_kadel'); s.add({ fars: 3, will: 2 }); return '你带着他们从水渠进城。卡德尔走在最后，把水面上的脚印一处处抹掉。'; } }
-    ],
-    army: [
-      { t: '按城防军和卫戍军团的命令封锁仓库', r: s => { s.flag('fw_army_block'); s.add({ fame: 2, will: 1, fame: 0 }); return '你带人封了路口。仓库里面的人没有出来，外面的人也没有进去。'; } },
-      { t: '把调令拿去给第五集团军看', r: s => { s.flag('fw_army_fifth'); s.add({ know: 3, fars: 2 }); return '第五集团军的军官看完调令，只问了一句：这命令是谁签的。'; } }
-    ]
-  },
-  {
-    reunion: [
-      { t: '去卡托加出口接应九和西尔卡', r: s => { s.flag('fw_reunion_evac'); s.add({ fame: 3, will: 3, vit: -1 }); return '你在水渠口等到天亮。九走在最前面，肩上还背着一个走不动的人。'; } },
-      { t: '帮塔露拉把话带进城里', r: s => { s.flag('fw_reunion_talulah'); s.add({ fars: 3, will: 2 }); return '你把话传给三处联络点。最后一处的人听完，把橙色袖标翻到里面。'; } }
-    ],
-    tulin: [
-      { t: '帮罗德岛安排感染者出城', r: s => { s.flag('fw_tulin_rhodes'); s.add({ fame: 2, will: 3, vit: -1 }); return '你跟着医疗队走了一趟水渠。有人走不动，你就把他背到下一个出口。'; } },
-      { t: '去查第一集团军的调动', r: s => { s.flag('fw_tulin_watch'); s.add({ know: 3, fars: 2 }); return '你在城墙下看了很久。第一集团军的旗号换了两次，第二回换得很快。'; } }
-    ],
-    army: [
-      { t: '跟城防军去接应联合军', r: s => { s.flag('fw_army_joint'); s.add({ fame: 2, will: 2 }); return '你站在欢迎队伍里。来的队伍没有旗，只有很多人。'; } },
-      { t: '拒绝向罢工工人动手', r: s => { s.flag('fw_army_refuse'); s.add({ will: 3, fame: -1 }); return '你把武器放低。带队的军官看了你一眼，没有当场追究。'; } }
-    ]
-  },
-  {
-    reunion: [
-      { t: '给进城的整合运动带路', r: s => { s.flag('fw_reunion_guide'); s.add({ fame: 3, will: 2, know: 1 }); return '你带着他们穿过两条巷子。走到第三个路口时，前面已经有人把路障推开了。'; } },
-      { t: '守住外城的撤退口', r: s => { s.flag('fw_reunion_hold'); s.add({ vit: -3, will: 3, fame: 2 }); return '你守在撤退口，把一批批人送出去。最后一批人过去时，天已经黑了。'; } }
-    ],
-    tulin: [
-      { t: '给联合军带路，避开特辖局的卡', r: s => { s.flag('fw_tulin_guide'); s.add({ fars: 3, know: 2 }); return '你带着队伍绕开三个卡口。有人问你为什么认得这些路，你说以前送过信。'; } },
-      { t: '在街口把伤员分出去', r: s => { s.flag('fw_tulin_triage'); s.add({ know: 2, fame: 2, will: 2 }); return '你把伤员分成两列：能走的往西，不能走的往地下室。没有人争。'; } }
-    ],
-    army: [
-      { t: '按协议压住外城城防', r: s => { s.flag('fw_army_hold'); s.add({ fame: 2, will: 2, vit: -1 }); return '你按命令守住城防。第一集团军的旗就在不远处，和你同一边。'; } },
-      { t: '去第五集团军的联络点', r: s => { s.flag('fw_army_liaison'); s.add({ know: 3, fars: 2 }); return '第五集团军的人没有多说，只给了你一张新的通行口令。'; } }
-    ]
-  },
-  {
-    reunion: [
-      { t: '护着伤员往城外撤', r: s => { s.flag('fw_reunion_wounded'); s.add({ vit: -3, fame: 3, will: 2 }); return '你背着人往西走。身后的街口不断传来响声，谁也没有回头。'; } },
-      { t: '接应被第一集团军切断的人', r: s => { s.flag('fw_reunion_cut'); s.add({ fars: 3, will: 3, fame: 2 }); return '你从侧巷摸回去，找到十几个人。带他们出来时，第一集团军的岗哨已经换了方向。'; } }
-    ],
-    tulin: [
-      { t: '把图林的旧部带出巷战', r: s => { s.flag('fw_tulin_old'); s.add({ fame: 3, will: 3, vit: -2 }); return '你带着他们从屋顶走。最后一个人跳下来时，巷子两头都有人。'; } },
-      { t: '去找米拉娜', r: s => { s.flag('fw_tulin_find_milana'); s.add({ fars: 3, know: 2 }); return '你在临时救护所找到米拉娜。她看见你，只问了一句：还有多少人没出来。'; } }
-    ],
-    army: [
-      { t: '拒绝向整合运动动手', r: s => { s.flag('fw_army_standdown'); s.add({ will: 4, fame: -1 }); return '你把命令压下去。旁边的伍长看了你一眼，也把武器放低了。'; } },
-      { t: '跟第五集团军一起反制第一集团军', r: s => { s.flag('fw_army_fifth2'); s.add({ fame: 3, will: 3, vit: -2 }); return '你跟着第五集团军的人调转方向。第一集团军的阵线没撑多久就散了。'; } }
-    ]
-  },
-  {
-    reunion: [
-      { t: '去皇宫外找米拉娜和塔露拉', r: s => { s.flag('fw_reunion_palace'); s.add({ fars: 3, will: 2, fame: 1 }); return '你在宫墙外看见两个白发的身影。一个往里走，另一个在阶前停下。'; } },
-      { t: '守住退路，让里面的人能出来', r: s => { s.flag('fw_reunion_exit'); s.add({ vit: -2, fame: 3, will: 3 }); return '你守住宫墙外的小门。出来的人一批接一批，你只认得其中的几张脸。'; } }
-    ],
-    tulin: [
-      { t: '去皇宫附近找米拉娜', r: s => { s.flag('fw_tulin_palace'); s.add({ fars: 3, will: 2 }); return '你沿着伤员指的方向走。皇宫那边火烧得很高，米拉娜的名字被很多人同时提起。'; } },
-      { t: '把最后一批伤员撤下去', r: s => { s.flag('fw_tulin_last'); s.add({ vit: -3, will: 3, fame: 2 }); return '你把最后一批人送进地下室。门关上时，外面的火光照亮了整条街。'; } }
-    ],
-    army: [
-      { t: '守住皇宫外围，不再听城防军和卫戍军团的命令', r: s => { s.flag('fw_army_palace_hold'); s.add({ vit: -3, will: 3, fame: 2 }); return '你守在外围，没有再往前。第一集团军的传令兵来了三次，你都没有动。'; } },
-      { t: '把武器交给第五集团军，去救火', r: s => { s.flag('fw_army_fire'); s.add({ will: 4, fame: 2, vit: -2 }); return '你把武器放在地上，跟第五集团军的人一起去抬水。'; } }
-    ]
-  },
-  {
-    reunion: [
-      { t: '带剩下的人离开圣骏堡', r: s => { s.flag('fw_reunion_leave'); s.add({ fars: 3, will: 2, fame: 1 }); return '你带着人从西边的卡托加出口出城。走到城外，才有人开始问以后去哪。'; } },
-      { t: '留在城里，把名字记下来', r: s => { s.flag('fw_reunion_names'); s.add({ know: 3, will: 2, fame: 2 }); return '你留在城里，把能记住的名字写下来。写了三天，纸不够了。'; } }
-    ],
-    tulin: [
-      { t: '带剩下的人离开', r: s => { s.flag('fw_tulin_leave_city'); s.add({ fars: 3, will: 3, vit: -1 }); return '你带着人从卡托加出口出城。有人回头看了一眼，你没有。'; } },
-      { t: '留在城里，把图林的名字写下来', r: s => { s.flag('fw_tulin_names'); s.add({ know: 4, will: 2, fame: 1 }); return '你不仅仅写了她的名字。又写满了半本。写到最后，手已经不听使唤了。'; } }
-    ],
-    army: [
-      { t: '去新军登记，换一个番号', roles:['soldier'], r: s => { s.flag('fw_army_new'); s.add({ fame: 2, will: 2, wealth: 1 }); return '登记的人收了你的旧证件，发了一张新的。你看了很久才收起来。'; } },
-      { t: '脱下军装，离开圣骏堡', roles:['soldier'], r: s => { s.flag('fw_army_leave'); s.place = '乡下'; s.add({ fars: 3, will: 2 }); return '你把军装叠好，放进柜子最底层。窗外的城还在响。'; } }
-    ]
-  }
-];
-
-const FORWARD_STUDENT_CHOICES          = [
-  [
-    { t: '去巴别尔大街老剧院找谢尔戈', r: s => { s.flag('fw_student_theatre'); s.add({ fame: 2, will: 2, fars: 1 }); return '你赶到老剧院时，谢尔戈已经在露台上。你看见他把报纸撒向人群。'; } },
-    { t: '把刚印好的报纸藏进书箱', roles:['student'], r: s => { s.flag('fw_student_papers'); s.add({ know: 2, fars: 2 }); return '你把报纸一叠叠压进书箱。特辖局来查时，只翻到几本旧课本。'; } }
-  ],
-  [
-    { t: '去铁河区参加学生联合大会', roles:['student'], r: s => { s.flag('fw_student_meeting'); s.add({ know: 3, fame: 2 }); return '会场在一间废弃的印刷所里。有人在墙上写下谢尔戈的名字，然后所有人站起来。'; } },
-    { t: '给奥尔佳送一封信', r: s => { s.flag('fw_student_olga'); s.add({ fame: 2, will: 2 }); return '你把信送到奥尔佳手里。她看完之后，把信纸折得很小很小。'; } }
-  ],
-  [
-    { t: '给进城的联合军带路，避开特辖局', r: s => { s.flag('fw_student_guide'); s.add({ fars: 3, know: 2, fame: 1 }); return '你带着他们穿过学校后面的小巷。有人认得你，但没有喊出你的名字。'; } },
-    { t: '把谢尔戈的报纸继续传下去', roles:['student'], r: s => { s.flag('fw_student_leaflet'); s.add({ fame: 3, will: 3 }); return '你把报纸塞进每一扇能塞进去的门缝。第二天，街上有人开始念上面的句子。'; } }
-  ],
-  [
-    { t: '把谢尔戈的名字印上新的传单', roles:['student'], r: s => { s.flag('fw_student_print'); s.add({ know: 2, fame: 3, will: 2 }); return '油墨不够，你只印了三百份。三百份里，有一份被贴到了特辖局门口。'; } },
-    { t: '去救被抓进特辖局的学生', roles:['student'], r: s => { s.flag('fw_student_rescue'); s.add({ will: 3, vit: -2, fame: 2 }); return '你们在巷口拦住押送的人。门开的时候，里面的人几乎站不住。'; } }
-  ],
-  [
-    { t: '去皇宫外记录这一夜', r: s => { s.flag('fw_student_record'); s.add({ know: 4, fars: 2 }); return '你躲在宫墙外的阴影里，把看到的每一件事写下来。写到后面，纸不够了。'; } },
-    { t: '去找奥尔佳，把学生带走', roles:['student'], r: s => { s.flag('fw_student_olga2'); s.add({ fame: 2, will: 3, vit: -1 }); return '你找到奥尔佳时，她还站在原地。你拉住她的手，她没有挣开。'; } }
-  ],
-  [
-    { t: '留下来，把学校重新开起来', roles:['student'], r: s => { s.flag('fw_student_school'); s.add({ know: 3, fame: 2, will: 2 }); return '教室的窗子碎了，你把桌子重新摆好。第二天来了七个学生。'; } },
-    { t: '离开圣骏堡，继续把报纸办下去', roles:['student'], r: s => { s.place = '乡下'; s.flag('fw_student_leave'); s.add({ fars: 3, will: 2, know: 1 }); return '你带着油印机和一箱纸出城。走到第一个村庄时，你把第一份报纸贴在墙上。'; } }
-  ]
-];
-
-const FORWARD_NOBLE_CHOICES          = [
-  [
-    { t: '去宫里向皇女表忠', roles: ['noble'], r: s => { s.flag('fw_noble_pledge'); s.add({ know: 2, fame: 1 }); if (s.risk(0.25)) { s.flag('fw_noble_listed'); s.add({ wealth: -3, fame: -2, will: 2 }); return '你在偏厅等到天黑。名单念到你的姓氏时，没有人抬头；第二天，府里的两间库房被封了。'; } return '你递上名帖，说了该说的话。出来时，街上的旗已经换了。'; } },
-    { t: '把族谱和与瓦西里的信烧掉', roles: ['noble'], r: s => { s.flag('fw_noble_burn'); s.add({ fars: 3, will: 1 }); return '你把族谱和信一封封丢进壁炉。火光里，父亲的名字先黑了。'; } },
-    { t: '先把现钱和地契送出城', roles: ['noble'], r: s => { s.flag('fw_noble_move'); s.add({ fars: 3, know: 1, wealth: -1 }); return '管家连夜出城。第二天，特辖局的人来问：府里少了几口箱子。'; } }
-  ],
-  [
-    { t: '按女大公的摊派交精炼源石', roles: ['noble'], r: s => { s.flag('fw_noble_paid'); s.add({ fame: 2, wealth: -3, will: 1 }); return '你把仓库里的精炼源石交了出去。来收的人点了数，在本子上画了一个圈。'; } },
-    { t: '拖一拖，把仓库的账做薄', roles: ['noble'], r: s => { s.flag('fw_noble_delay'); s.add({ know: 2, fars: 2 }); if (s.risk(0.3)) { s.flag('fw_noble_listed'); s.add({ wealth: -3, fame: -2 }); return '账本还没合上，特辖局的人就到了。他们不看账，只问你为什么拖。'; } return '你把账拖了三天。第四天来的人说：下不为例。'; } },
-    { t: '去特辖局打听失踪名单', roles: ['noble'], r: s => { s.flag('fw_noble_inquiry'); s.add({ know: 3, fars: 2 }); if (s.risk(0.25)) { s.flag('fw_noble_listed'); s.add({ fame: -2, will: 2 }); return '你在走廊里看见自己的姓被写在一页新纸上。你没有再问第二遍。'; } return '你只问到几个名字。回家的路上，你觉得每条街都比平时安静。'; } }
-  ],
-  [
-    { t: '开门，让特辖局和第四集团军搜府', roles: ['noble'], r: s => { s.flag('fw_noble_search'); s.add({ fame: -1, will: 2, wealth: -2 }); if (s.risk(0.2)) { s.flag('fw_noble_listed'); s.add({ fame: -3, will: 2 }); return '他们带走了两个管事，也在名单上添了你的名字。'; } return '他们搜了两个时辰。走的时候，把门留在了半开的位置。'; } },
-    { t: '遣散仆役，烧掉最后几页名单', roles: ['noble'], r: s => { s.flag('fw_noble_clean'); s.add({ fars: 3, will: 2, wealth: -1 }); return '你把最后几页名单烧了，给每个人发了三个月的工钱。有人走前回头看了一眼。'; } },
-    { t: '从后门把家人送去别院', roles: ['noble'], r: s => { s.flag('fw_noble_family_hide'); s.add({ fars: 3, wealth: -2 }); if (s.risk(0.2)) { s.flag('fw_noble_listed'); s.add({ fame: -2, will: 2 }); return '家人在别院落脚，但路上有人认出了车。第二天，特辖局来问车去的方向。'; } return '家人从后门走。你留下，把前厅的灯点着。'; } }
-  ],
-  [
-    { t: '把府邸让给第四集团军，换一家人平安', roles: ['noble'], r: s => { s.flag('fw_noble_let'); s.add({ will: 2, fame: -1, wealth: -2 }); return '你把钥匙交出去。带队的军官看了你一眼，说：算你识相。'; } },
-    { t: '拒绝第四集团军征用府邸', roles: ['noble'], r: s => { s.flag('fw_noble_refuse'); s.add({ will: 3, fame: 2 }); if (s.risk(0.3)) { s.flag('fw_noble_listed'); s.add({ fame: -3, wealth: -3 }); return '你把门关上。夜里，他们从后墙进来，把你带走了。'; } return '你把门关上。外面的人骂了几句，最终去了隔壁。'; } },
-    { t: '把家里的粮和药分给街坊', roles: ['noble'], r: s => { s.flag('fw_noble_share'); s.add({ fame: 4, will: 3, wealth: -3 }); return '你把仓库打开。街坊排了很长的队，没有人说话。'; } }
-  ],
-  [
-    { t: '去戈尔奇科夫府找家人', roles: ['noble'], r: s => { s.flag('fw_noble_gorky'); s.add({ fars: 2, will: 2 }); return '戈尔奇科夫府的门半开着。里面的人看见你，先问：你是来要人，还是来交东西的？'; } },
-    { t: '去特辖局要人', roles: ['noble'], r: s => { s.flag('fw_noble_save'); s.add({ will: 3, fame: 1 }); if (s.risk(0.3)) { s.flag('fw_noble_listed'); s.add({ fame: -3, wealth: -2 }); return '你等了一夜，最后等到一张写着「查无此人」的纸。'; } return '你要到了一个名字和一个地址。足够你找到人了。'; } },
-    { t: '留在府里，等新政府来敲门', roles: ['noble'], r: s => { s.flag('fw_noble_wait'); s.add({ know: 2, fars: 2 }); return '你把账本放在桌上，把门打开。来的人看了一眼，没有立刻说话。'; } }
-  ],
-  [
-    { t: '去新政府登记，交出家产和庄园契书', roles: ['noble'], r: s => { s.flag('fw_noble_register'); s.add({ fame: 2, will: 2, wealth: -3 }); return '登记的人一条条念你的产业。念到最后，你签了字。'; } },
-    { t: '带家人离开圣骏堡', roles: ['noble'], r: s => { s.place = '乡下'; s.flag('fw_noble_leave'); s.add({ fars: 4, will: 2, wealth: -1 }); return '你只带了一个箱子出城。城门登记簿上，你写了一个陌生的姓。'; } },
-    { t: '留在城里，等失踪名单贴出来', roles: ['noble'], r: s => { s.flag('fw_noble_stay'); s.add({ know: 2, fars: 2, will: 2 }); if (s.risk(0.25)) { s.flag('fw_noble_listed'); s.add({ fame: -3, wealth: -2 }); return '名单贴出来时，你的名字在第三行。你先回了家，把门锁上。'; } return '名单贴出来时，没有你的名字。你站在墙下看了很久，才转身回家。'; } }
-  ]
-];
-
-const fwDef = CAMPAIGNS_OTHER.forward;
-fwDef.stages.forEach((st, i) => {
-  const x = FORWARD_PERSPECTIVE_CHOICES[i];
-  const student = FORWARD_STUDENT_CHOICES[i];
-  const noble = FORWARD_NOBLE_CHOICES[i];
-  st.choicesBy = {
-    ...(st.choicesBy || {}),
-    ...(x ? { reunion: x.reunion, tulin: x.tulin, army: x.army } : {}),
-    ...(student ? { student } : {}),
-    ...(noble ? { noble } : {})
-  };
-});
 
 
 /* 战役：进入后时间放慢到「天」，按 PRTS 时间线推进。
@@ -2864,7 +3352,9 @@ const CAMPAIGNS                              = {
   ...CAMPAIGNS_URSUS,
   ...CAMPAIGNS_VICTORIA,
   ...CAMPAIGNS_TARA,
-  ...CAMPAIGNS_OTHER,
+  ...CAMPAIGNS_FORWARD,
+  ...CAMPAIGNS_SARKAZ,
+  ...CAMPAIGNS_KJERAG,
 };
 
 
@@ -2961,6 +3451,11 @@ function regionOf(place        )         {
   const i = place.indexOf('·');
   return i === -1 ? place : place.slice(0, i);
 }
+
+const VICTORIA_DAILY                           = Object.fromEntries(
+  VICTORIA_DUCHIES.map(d => [d.name, d.daily])
+);
+
 
 
                                       
@@ -3140,7 +3635,7 @@ const OPENERS                                                       = {
   },
   forward: {
     combat: '你在人群边上，手按在腰上，不知道该不该动。',
-    labor: '厂子停了。你站在门口，看别人也站在门口。',
+    labor: '城里的活停了。你站在门口，看别人也站在门口。',
     mind: '你知道这一天会来。真到了，还是不知道说什么。',
     trade: '你先关了铺子的门，再去看街上发生了什么。',
     margin: '你跟着人群走，走到哪儿算哪儿。',
@@ -3702,10 +4197,18 @@ const NAME_POOL                            =  {
   sea:   { family:['深蓝','潮汐','汐见'],
            male:['伊斯梅尔','柯林','提尔'],
            female:['莉薇娅','赛拉','阿玛拉'] },
-  snow:  { family:['雪原','白峰','银岭','霜谷','灰岩','冷杉'],
-           male:['洛伦','恩佐','凯尔','阿德里安','诺曼','伊莱'],
-           female:['艾拉','莉亚','诺拉','瑟琳','薇拉','安妮'] }
+  /* 谢拉格：参考原作人名（恩希欧迪斯/诺希斯/马特洪/魏斯/洛拉/菈塔托丝）
+     与喜马拉雅地区（藏/尼泊尔）的常见名；不使用三大家族姓氏。 */
+  snow:  { family:['雪岭','白松','冰湖','石崖','风谷','牦岭','鹰崖','云杉','河谷'],
+           male:['丹增','洛桑','次仁','格桑','多吉','扎西','普布','阿旺','贡布','米玛','达瓦','滕巴','诺曼','恩佐'],
+           female:['卓玛','央金','拉姆','德吉','白玛','曲珍','梅朵','玉珍','桑吉','达娃','洛拉','诺拉'] }
 };
+
+
+
+
+
+
 
 
 
@@ -3737,7 +4240,7 @@ const DAILY_ADULT           =  [
   '认识的人里又走了一个，你没去送。',
   '你把攒下的钱数了两遍，还是不够。',
   '有人问你以后打算怎么办，你说再看看。',
-  '你去理了发，理发师问你要不要刮个脸，你说不用。',
+  '你去理了发，理发师问你要不要修一修，你说不用。',
   '你把坏掉的东西修了修，又能用一年。',
   '菜价涨了，你改吃便宜的那一种。',
   '下了一整个月的雨，屋子里的木头都发了霉。',
@@ -3755,7 +4258,7 @@ const DAILY_OLD           =  [
 
 const DAILY_WORLD           =  [
   '听说北边又起了天灾，路上多了一批逃难的人。',
-  '一支车队从镇上过，发了几张传单，没人当真。',
+  '一支车队从这儿过，发了几张传单，没人当真。',
   '又有一支勘探队没回来，报纸只登了一小块。',
   '有传闻说某位大人物死了，第二天又说没死。',
   '今年收成不好，官仓放了一回粮，排了三天队。'
@@ -3787,30 +4290,10 @@ const SETTLEMENT_DAILY                           = {
 };
 
 /* 乌萨斯各地区自己的日常句 */
-const DISTRICTS_DAILY                           = {
-  '圣骏堡': ['宫墙外的钟一天响三次，宫里的事没人说得清。', '面包房门口排着队，队伍里有穿军装的。', '街口设了卡，排队的人把帽子都压得很低。'],
-  '切尔诺伯格': ['厂区的灯一直亮到后半夜，换班的人排着队出厂门。', '城外的地块又在挪，说是要避开天灾区。'],
-  '远北矿区': ['极夜还没过去，换班的人打着手电走。', '井口的风带着硫味，吸一口就想咳。', '矿区的喇叭又在念伤亡名单，念到一半停了电。'],
-  '乌卡边境': ['关卡开了半天又关了，商队堵在路上。', '驻军换防，镇上难得热闹一天。'],
-  '苔原': ['雪化了一层又冻上，走一步滑半步。', '牧人赶着驮兽群往南，说今年的风不对劲。'],
-  '卡拉顿': ['源石锅炉的轰鸣声一天到晚不停，烟囱上方的烟没散过。', '感染者工厂换班的时候，街上一下子挤满了人。'],
-  '小丘郡': ['郡里的轻工厂早早开了门，烟不大，但一直在冒。', '去伦蒂尼姆的车一天两班，晚的那班总有人赶不上。'],
-  '伦蒂尼姆': ['城门口排着队，进出的都要报名字。', '圣王会那边又贴了新告示，看的人不多。'],
-  '无名村庄': ['村里的牙兽叫了一夜，早上看，少了两只羽兽。', '谁家娶媳妇，半个村子都去了。'],
-  '无名小镇': ['镇上的集市一个月开两次，卖的东西都差不多。', '镇口的路牌被风刮掉了，没人重钉。'],
-  '某座移动城市': ['你在这里生活了这么久，也没听人说过这座城叫什么名字。', '城在册子上有个编号，没人念过它的名字。', '城挪过三次，每次都有人下错站。'],
-  '乡下': ['地里的活不等人，天不亮就得下田。', '村里来了收粮的，价钱压得很低。', '雪压塌了半边屋顶，一家人挤在炉子边上。'],
-  '新城': ['新城的楼还没盖完，脚手架一直没拆。', '旧城那边还封着，说是要清污染，谁都不许进。'],
-  '泽尔格勒': ['城里到处是研究所的牌子，门口都有人站岗。', '招工的人说，来这里干活的人，体检要过三遍。'],
-  '布列斯克': ['女大公的施粥棚每天开两个时辰，队伍从广场排到河边。', '城里的墙上刷着「仁慈」两个字，刷得很新。']
-};
 
-/* 乌萨斯的地区清单（迁移用） */
-
-/* 世界事件的「彩蛋」：年份对得上时，偶尔混进日常句——不写日期，只写听说 */
 const WORLD_EGGS                                           = [
   { y: 1100, t: '有人在酒桌上说，哥伦比亚把一座园子送上了天，说得跟真的一样。' },
-  { y: 1101, c: ['谢拉格'], t: '山里的人说，他们祖辈没见过那样的天。' },
+  { y: 1101, c: ['谢拉格'], t: '山里的人说，他们的祖辈都没见过耶拉冈德显灵的奇迹。' },
   { y: 1101, c: ['玻利瓦尔', '哥伦比亚'], t: '车站里全是往北走的人，票早卖完了。' },
   { y: 1101, c: ['乌萨斯'], t: '有人在传远北那边封了路，说得含糊，问的人也就没再问。' },
   { y: 1101, c: ['乌萨斯'], t: '酒馆里有人提起雷尔金，说那名字未必是真名，谁站在那个位置谁就叫这个。' },
@@ -3820,20 +4303,9 @@ const WORLD_EGGS                                           = [
   { y: 1102, c: ['乌萨斯'], t: '报上开始用「新乌萨斯」这个词，念起来有点绕。' }
 ];
 
-
-
-/* 维多利亚公爵领的日常句 */
-const VICTORIA_DAILY                           = Object.fromEntries(
-  VICTORIA_DUCHIES.map(d => [d.name, d.daily])
-);
-
-const URSUS_DISTRICTS = ['圣骏堡', '切尔诺伯格', '泽尔格勒', '布列斯克', '远北矿区', '乌卡边境', '苔原', '乡下', '新城', '无名村庄', '无名小镇', '某座移动城市'];
-
 const SEASONS = ['春', '夏', '秋', '冬'];
 
 /* 乌萨斯境内的移动城市：会自己挪开，天灾撞上的概率低得多 */
-const MOBILE_PLACES = ['圣骏堡', '切尔诺伯格'];
-
 /* 季节专属日常句：按气候分，寒带才写雪 */
 const SEASON_DAILY_COLD                           = {
   0: ['开春了，路边的雪化成一摊一摊的黑水。', '种子涨价了，说是去年的收成不好。'],
@@ -3866,9 +4338,17 @@ const SEASON_DAILY                                           = {
 
 
 /* 某个国家在某一年还存在哪些地方。country 可省略（兼容旧的 placesAt(year) 调用，默认乌萨斯）。 */
+function migrationPlacesAt(country        , year        )           {
+  const pack = getPack(country);
+  if (pack?.geography?.migrationPlaces) return pack.geography.migrationPlaces();
+  return placesAt(country, year);
+}
+
 function placesAt(countryOrYear                 , maybeYear         )           {
   const country = typeof countryOrYear === 'string' ? countryOrYear : '乌萨斯';
   const year = typeof countryOrYear === 'number' ? countryOrYear : (maybeYear ?? 1103);
+  const pack = getPack(country);
+  if (pack?.geography?.placesAt) return pack.geography.placesAt(year);
   if (country === '乌萨斯') {
     return URSUS_DISTRICTS.filter(d => {
       if (d === '新城') return year >= 1097;
@@ -3877,6 +4357,7 @@ function placesAt(countryOrYear                 , maybeYear         )           
       return true;
     });
   }
+  if (country === '谢拉格') return [...KJ_ALL_PLACES];
   const c = COUNTRIES[country]       ;
   if (c && Array.isArray(c.places) && c.places.length) return [...c.places];
   return ['乡下', '无名村庄', '无名小镇', '某座移动城市'];
@@ -3884,6 +4365,7 @@ function placesAt(countryOrYear                 , maybeYear         )           
 
 
 /** 按城市标签给的日常句：同一句「今天」在不同类城市里长得不一样 */
+
 const TAG_DAILY                           = {
   trade: [
     '货场那边在装车，木板被压得吱呀响。',
@@ -3923,7 +4405,9 @@ const TAG_DAILY                           = {
 };
 
 
+
                                                 
+
 
 
 /* 统一迁移事件：国内随机两个目的地 + 留在原地 + 可选跨国。
@@ -3934,6 +4418,8 @@ const TAG_DAILY                           = {
                                          
                 
                
+                  
+                   
  
 
 function settlementForPlace(country        , place        )                             {
@@ -3947,14 +4433,14 @@ function settlementForPlace(country        , place        )                     
     if (['乡下', '无名村庄'].includes(place)) return 'wild';
     return 'town';
   }
+  if (country === '谢拉格') return KJ_PLACE_SETTLEMENT[place] || 'wild';
   return 'town';
 }
 
-function stableIndex(seed        , n        )         {
+function stableIndex(seed        )         {
   let h = 2166136261;
-  const s = seed + '|' + n;
-  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
-  return (h >>> 0) % n;
+  for (let i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
 }
 
 function makeMigrationEvent(opts   
@@ -3963,7 +4449,11 @@ function makeMigrationEvent(opts
                
                             
                            
+                              
                           
+                                  
+                         
+                   
                                         
                          
  )           {
@@ -3973,18 +4463,27 @@ function makeMigrationEvent(opts
     once: false,
     cond: s => s.country === opts.country &&
       s.age >= (opts.age ?? 18) &&
-      !(opts.excludeCareers ?? ['军人', '内卫']).includes(s.career),
+      !(opts.excludeCareers ?? ['军人', '内卫']).includes(s.career) &&
+      s.year - (s.lastMoveYear || 0) >= (opts.cooldownYears ?? 3) &&
+      s.year >= (opts.minYear ?? 0),
     text: s => s.place
       ? `你在${s.place}住了很久。有人劝你换个地方：这里还能待，但看得见的活越来越少。`
       : `你在${opts.country}境内漂着，还没找到能待下去的地方。`,
     choices: s => {
-      const all = (opts.destinations ?? placesAt(opts.country, s.year))
+      const all = (opts.destinations ?? migrationPlacesAt(opts.country, s.year))
         .filter(d => d !== s.place && !(opts.excludeAfter && opts.excludeAfter[d] && s.year >= opts.excludeAfter[d]));
       const pool = all.length ? all : [opts.placeFallback ?? '乡下'];
       const picked           = [];
-      for (let i = 0; i < 2 && pool.length; i++) {
-        const idx = stableIndex(s.seed + '|' + opts.id + '|' + s.year + '|' + s.month + '|' + s.place, i);
-        picked.push(pool.splice(idx % pool.length, 1)[0]);
+      /* 可选的优先目的地（例如维多利亚的塔拉城市） */
+      for (const d of (opts.priorityDestinations ?? [])) {
+        if (pool.includes(d) && picked.length === 0) picked.push(d);
+      }
+      for (let i = 0; i < 2 && pool.length && picked.length < 2; i++) {
+        const candidates = pool.filter(x => !picked.includes(x));
+        if (!candidates.length) break;
+        const idx = stableIndex(s.seed + '|' + opts.id + '|' + s.year + '|' + s.month + '|' + s.place + '|' + i);
+        const take = candidates[idx % candidates.length];
+        picked.push(take);
       }
       const out = [
         { t: '留在原地，哪儿也不去', r: (st       ) => { st.add({ will: 2 }); return '你留下了。第二年，劝你的那个人走了。'; } },
@@ -3994,24 +4493,35 @@ function makeMigrationEvent(opts
             st.district = '';
             st.place = p;
             st.settlement = settlementForPlace(opts.country, p);
+            st.lastMoveYear = st.year;
             st.flag('moved');
             st.add({ wealth: -2, will: 2, [i === 0 ? 'fars' : 'know']: 1 });
             return '你搬到了' + p + '。新地方的规矩要重新学一遍。';
           }
         }))
       ];
-      if (opts.abroad) {
-        const ab = opts.abroad;
+      const abroads = opts.abroads ?? (opts.abroad ? [opts.abroad] : []);
+      const BOUND = ['军人','文官','议员','骑士','铳骑','卫士','藩士','镖师','王庭侍从','公证人','修士'];
+      for (const ab of abroads) {
         out.push({
           t: '干脆出国，去' + ab.label,
           r: (st       ) => {
+            const oldCareer = st.career;
             st.country = ab.country;
             st.district = '';
             st.place = ab.place;
             st.settlement = ab.settlement;
+            st.lastMoveYear = st.year;
             st.flag('moved');
+            if (oldCareer && BOUND.includes(oldCareer)) {
+              st.leaveCareer();
+              st.setCareer(oldCareer === '军人' || oldCareer === '骑士' ? '佣兵' : '流民', 0);
+              st.logYear('你离开了原来的国家，' + oldCareer + '的身份不再作数。', 'milestone');
+            } else if (oldCareer) {
+              st.careerCountry = ab.country;
+            }
             st.add({ wealth: -3, will: 3, fame: -1 });
-            return ab.text;
+            return (ab.transit ? ab.transit + ' ' : '') + ab.text;
           }
         });
       }
@@ -4024,18 +4534,35 @@ function makeMigrationEvent(opts
                                               
 
 const TIMELINE_RAW                  = [
+  /* 11 世纪初：只补可查证、且对模拟世界有意义的节点；个人轶事标记 personal，不播报。 */
+  { y:1007, t:'索雷城建立。', alt:'玻利瓦尔那边，有座城立起来了。', c:['玻利瓦尔'], scope:'regional' },
+  { y:1011, t:'拉特兰与伊比利亚合资修建可移动大型综合设施「安布罗修修道院」。', alt:'拉特兰和伊比利亚合建了一座移动修道院。', c:['拉特兰','伊比利亚'], scope:'global' },
+  { y:1011, m:6, t:'维多利亚议会通过《义务法案》，对开拓区征收重税。', alt:'维多利亚的议会给边地加了一笔税。', c:['维多利亚','哥伦比亚'], scope:'regional' },
+  { y:1016, t:'维多利亚税务特使在开拓区遇袭，边境领公爵提伯特镇压开拓军，哥伦比亚独立战争爆发。', alt:'维多利亚的边地打起来了，商队说那边已经不听伦蒂尼姆的命令了。', c:['维多利亚','哥伦比亚'], scope:'global' },
+  { y:1017, t:'哥伦比亚在高卢支持下脱离维多利亚统治。', alt:'哥伦比亚宣布独立。', c:['维多利亚','哥伦比亚'], scope:'global' },
+  { y:1020, t:'维多利亚的高多汀公爵资助高卢探险家皮埃尔·勒罗伊，在萨尔贡发现「塔尔萨萨古镇」。', alt:'有个维多利亚贵族出钱，让人在萨尔贡找到了一座旧城。', c:['维多利亚','萨尔贡'], scope:'regional' },
+  { y:1021, t:'特里蒙大学创立。', alt:'哥伦比亚办了一所大学。', c:['哥伦比亚'], scope:'global' },
+  { y:1026, t:'哥伦比亚独立战争老兵「桥夹」克里夫创立黑钢。', alt:'有一家叫黑钢的佣兵公司正式开业。', c:['哥伦比亚'], scope:'global' },
+  { y:1029, m:8, t:'高卢向莱塔尼亚宣战，高卢-莱塔尼亚战争爆发。', alt:'高卢和莱塔尼亚打起来了。', c:['高卢','莱塔尼亚'], scope:'global' },
+  { y:1030, m:6, t:'维多利亚与乌萨斯加入战局，高卢-莱塔尼亚战争扩大为四国战争。', alt:'维多利亚和乌萨斯也卷进了高卢那边的仗。', c:['高卢','莱塔尼亚','维多利亚','乌萨斯'], scope:'global' },
+  { y:1031, m:10, t:'四皇会战，高卢皇帝科西嘉一世殒命，林贡斯陷落，高卢败亡。', alt:'高卢的皇帝死在一场大会战里，高卢从此成为历史。', c:['高卢','莱塔尼亚','维多利亚','乌萨斯'], scope:'global' },
+  { y:1041, t:'米诺斯城邦科林尼亚解放，米诺斯实现事实上的独立。', alt:'米诺斯人把萨尔贡的军队赶出去了。', c:['米诺斯','萨尔贡'], scope:'global' },
+  { y:1042, t:'拉特兰之外发掘出一尊古代拉特兰圣徒像与石铳，圣徒像后被劫走。', alt:'有人在拉特兰外头挖出一尊圣徒像，却因不明原因丢失。', c:['拉特兰'], scope:'global' },
+  { y:1046, t:'维多利亚学者威尔逊·杰森提出完整的现代矿石病诊断方法。', alt:'维多利亚的学者把矿石病的诊断方法写全了。', c:['维多利亚'], scope:'regional' },
+  { y:1048, t:'赫尔昏佐伦通过辛嘉斯政府和外派大军引发玻利瓦尔内战。', alt:'玻利瓦尔打起了内战，背后有莱塔尼亚的人。', c:['玻利瓦尔','莱塔尼亚'], scope:'global' },
+  { y:1050, t:'玻利瓦尔爆发自治运动，武装组织「真正的玻利瓦尔人解放运动」合流成型。', alt:'玻利瓦尔那边，本地人开始自己拉队伍。', c:['玻利瓦尔'], scope:'regional' },
   /* 1051–1056：PRTS 泰拉年表早于原 1058 起点、可查证的条目 */
   { y:1051, t:'拉特兰的帕特里奇昂接到任务，把患矿石病的吉雅·洛佩兹逐出拉特兰城。', alt:'拉特兰把一名患病的女人赶出了城。', c:['拉特兰'] },
   { y:1054, t:'炎国太师以「天下一白」进献真龙，劝他推行教育改革。', alt:'炎国的宫里在谈改革。', c:['炎'] },
   { y:1055, t:'百灶学宫制度改革，办学宗旨从为官署输送人才改为普及教育，开始扩招。', alt:'炎国的一所学宫开始向更多人开门。', c:['炎'] },
   { y:1056, t:'哥伦比亚颁布《联邦战争准备法》，国防部把大部分军权交给总统。', alt:'哥伦比亚的军队换了一个听命的人。', c:['哥伦比亚'] },
   { y:1058, t:'哥伦比亚国防部提出「提前遏制」战略，把手伸向萨尔贡与玻利瓦尔。', alt:'哥伦比亚在西南边境加派了人。', c:['哥伦比亚'] },
-  { y:1058, t:'哥伦比亚南部的巴伦矿场废弃，井下的人一夜之间没了去处。', alt:'一座矿关了，矿区的人散了。', c:['哥伦比亚'] },
+  { y:1058, t:'哥伦比亚南部的巴伦矿场废弃，井下的人一夜之间没了去处。', alt:'哥伦比亚的一座矿关了，矿区的人散了。', c:['哥伦比亚'] },
   { y:1058, t:'叙拉古学者阿德里安娜提出假说：天灾、源石工业与矿石病，是一个环。', alt:'有学者说，矿石病和源石工业是一回事的两面。', c:['叙拉古'] },
-  { y:1059, t:'《在永夜里燃烧的晨星》发布会上，玛丽安娜·布莱克宣告息影。', alt:'一位很有名的演员说不演了。' },
+  { y:1059, t:'《在永夜里燃烧的晨星》发布会上，玛丽安娜·布莱克宣告息影。', alt:'哥伦比亚一位很有名的演员说不演了。', c:['哥伦比亚'] },
   { y:1060, t:'哥伦比亚的科考队进入萨米，与南方的部族谈成了合作。', alt:'萨米那边来了外国的科考队。', c:['哥伦比亚','萨米'] },
   { y:1061, t:'谢拉格的贵族内部出现了求变的声音，声音不大，但没有停。', alt:'谢拉格的山里，有人开始提改规矩。', c:['谢拉格'] },
-  { y:1061, t:'塔露拉的父亲爱德华·雅特利亚斯带着诸王长眠之所的钥匙出逃，辗转到了龙门。', alt:'乌萨斯有个贵族带着东西跑了。', c:['炎','乌萨斯'] },
+  { y:1061, t:'塔露拉的父亲爱德华·雅特利亚斯带着诸王长眠之所的钥匙出逃，辗转到了龙门。', alt:'维多利亚有个贵族带着东西跑了。', c:['炎','维多利亚'] },
   { y:1062, t:'乌萨斯和卡西米尔打了近百年的仗，总算停了。边境上多了一批没回去的人。', c:['乌萨斯','卡西米尔'],
     alt:'乌萨斯和卡西米尔打了近百年的仗，总算停了。' },
   { y:1062, t:'宫里出了事。太子提着刀上了殿，老真龙当夜驾崩，坐上皇位的是他弟弟。太师顶了罪名，被处死。', c:['炎'],
@@ -4048,26 +4575,27 @@ const TIMELINE_RAW                  = [
   { y:1070, t:'切尔诺伯格城外挖出了一口石棺，用整列火车拉进了城。请来的科学家名单很长，后来短了。', alt:'乌萨斯挖出了一口石棺，用整列火车拉进了城。', c:['乌萨斯'] },
   { y:1071, t:'雷姆必拓的矿业联合说，从今往后自己是一个政治实体了。', c:['雷姆必拓'],
     alt:'雷姆必拓的矿区宣布自己说了算，源石的价钱跟着晃了一下。' },
-  { y:1072, t:'维多利亚大叛乱。国王阿利斯泰尔二世被吊死在王宫花园里，阿斯兰王室出逃，议会当家。', c:['维多利亚'],
+  { y:1072, m:6, t:'维多利亚革命。国王阿利斯泰尔被处决，阿斯兰王室出逃，议会当家。', c:['维多利亚'],
     alt:'维多利亚的国王被吊死了。王室跑了，议会当家。' },
   { y:1072, t:'血峰战役。乌萨斯往东打，输得莫名其妙，地也丢了，皇帝一年后郁郁而死。', c:['乌萨斯','东'],
     alt:'乌萨斯往东打了一场大仗，输得很惨。' },
   { y:1073, t:'先皇死了，新皇七岁。乌萨斯对外扩张的脚步，就这么停了。', alt:'乌萨斯换了个小皇帝，那年他七岁。', c:['乌萨斯'] },
-  { y:1073, t:'冬天，第六集团军处死省议员，同第三、第四、第八集团军起兵围攻圣骏堡；第五集团军迎面打过去，第二、第七集团军从卡西米尔回援。这一打就是三年，报纸上叫「大叛乱」。', c:['乌萨斯'],
+  { y:1074, m:12, t:'冬季，第六集团军发兵占领格里高利省，处死省议会；随后以第六集团军为首的数个集团军围攻圣骏堡。年末，第五集团军发起反击，「大叛乱」爆发。', c:['乌萨斯'], scope:'global',
     alt:'乌萨斯的军队自己打起来了，打了三年。' },
-  { y:1076, t:'大叛乱平定。第六、第八集团军被裁撤，九支集团军只剩七支。', alt:'乌萨斯的集团军从九支裁到七支。', c:['乌萨斯'] },
+  { y:1075, m:3, t:'春季，乌萨斯第二、第七集团军从卡西米尔前线回援圣骏堡，战火蔓延乌萨斯全境。', alt:'乌萨斯北边的仗打大了，两支集团军从卡西米尔往回赶。', c:['乌萨斯'], scope:'global' },
+  { y:1076, m:12, t:'冬季，大叛乱平定。第六、第八集团军被裁撤，九支集团军只剩七支。', alt:'乌萨斯的集团军从九支裁到七支。', c:['乌萨斯'], scope:'global' },
   { y:1077, m:9, t:'九月，选帝侯联军攻向首都。两个女人击败了巫王，现在高塔上坐着的是双子女皇。', c:['莱塔尼亚'],
     alt:'莱塔尼亚的巫王死了。现在掌权的是双子女皇。' },
   { y:1077, m:3, t:'石棺事件。研究所的人一夜之间没了大半，活下来的几个改了名字。', alt:'乌萨斯的研究所出了事，人没了一大半，没人说得清。', c:['乌萨斯'] },
   { y:1080, t:'东国南边的政权换了章程，说是要按官厅办事，不再走院部那一套。', alt:'东国换了章程，说是要按官厅办事。', c:['东'] },
-  { y:1082, t:'银灰家的夫妇死在列车事故里。十四岁的恩希欧迪斯接下家族，家产被三族分了个干净。', alt:'谢拉格的大族出了车祸，两口子都死了。', c:['谢拉格'] },
+  { y:1082, t:'银灰家的夫妇死在列车事故里。十四岁的恩希欧迪斯接下家族，家产被分了个干净。', alt:'谢拉格银灰家的夫妇出了列车事故，两口子都死了。', c:['谢拉格'] },
   { y:1083, t:'特里蒙理工的两个博士毕业就开了间实验室，叫莱茵生命。招牌是新的，钱也是新的。', c:['哥伦比亚'],
     alt:'哥伦比亚有两个人开了间实验室，叫莱茵生命。听说来头不小。' },
   { y:1084, t:'荒地底下挖出一艘船，比移动城市还大。有人说那是前文明的遗产，也有人说那是棺材。', c:['雷姆必拓'],
     alt:'雷姆必拓的荒地底下挖出一艘船，比城还大。' },
   { y:1086, t:'卡兹戴尔打起来了：特雷西斯接管了城，巴别塔带着人和平出城，随后两边各立门户。', c:['卡兹戴尔'],
     alt:'卡兹戴尔又内战了。' },
-  { y:1089, t:'那艘挖出来的船修好了，五月开始正式使用。有人说，船上的人都归一个叫巴别塔的组织管。', alt:'雷姆必拓挖出来的那艘大船，据说修好能开了。', c:['雷姆必拓','卡兹戴尔'] },
+  { y:1089, t:'那艘挖出来的舰船修好了，五月开始正式使用。有人说，船上的人都归一个叫巴别塔的组织管。', alt:'雷姆必拓挖出来的那艘舰船，据说修好能开了。', c:['雷姆必拓','卡兹戴尔'] },
   { y:1090, t:'恩希欧迪斯从维多利亚回来，办起了喀兰贸易。山口开了，谢拉格开始跟外头做生意。', alt:'谢拉格的山口开了，开始跟外面做生意。', c:['谢拉格'] },
   { y:1090, t:'夏天，那艘船上醒了一个人。没人知道他睡了多久，也没人敢问。', alt:'雷姆必拓那艘大船上，据说醒了一个人。', c:['雷姆必拓','卡兹戴尔'] },
   { y:1091, t:'巴别塔和军事委员会从摩擦变成了战争。冬天开始，战线拉长了。', alt:'卡兹戴尔的两派从摩擦变成了战争。', c:['卡兹戴尔'] },
@@ -4078,17 +4606,17 @@ const TIMELINE_RAW                  = [
     alt:'龙门开了家物流公司，老板是个说唱歌手。' },
   { y:1093, t:'乌萨斯的感染者凑钱租了屋子，互相买药、互相看着别死。没有人给它起名字，后来的人管它叫整合运动的前身。', alt:'乌萨斯那边，感染者开始自己抱团。', c:['乌萨斯'] },
   { y:1094, m:12, t:'塔露拉身边的阿丽娜死了。同一年，塔露拉开始听见一个不是自己的声音。', alt:'乌萨斯的整合运动里，有人开始不对劲。', c:['乌萨斯'] },
-  { y:1094, t:'卡兹戴尔的军事委员会进了伦蒂尼姆，说是来调停。半年后，城防归了他们。', c:['维多利亚'],
+  { y:1094, m:9, t:'卡兹戴尔的军事委员会进了伦蒂尼姆，说是来调停。半年后，城防归了他们。', c:['维多利亚'],
     alt:'卡兹戴尔的军队进了维多利亚的首都，说是来调停。' },
   { y:1094, t:'这一届特锦赛，冠军是个感染者。从明年起，感染者可以参赛，也可以封骑士了。', alt:'卡西米尔的冠军是个感染者。往后感染者也能参赛了。', c:['卡西米尔'] },
-  { y:1094, t:'夏天，卡兹戴尔城被围，特蕾西娅遇刺。之后，一个叫罗德岛的公司挂出了招牌。', c:['卡兹戴尔'],
+  { y:1094, m:6, t:'夏天，卡兹戴尔城被围，特蕾西娅遇刺。之后，一个叫罗德岛的公司挂出了招牌。', c:['卡兹戴尔'],
     alt:'卡兹戴尔的特蕾西娅死了。之后有一家叫罗德岛的公司冒了出来。' },
   { y:1095, t:'萨米的雪祀说，终末之日已经来了。哥伦比亚和维多利亚一个字也没回。', c:['萨米','哥伦比亚','维多利亚'],
     alt:'萨米有个雪祀在喊世界要完了，没人理他。' },
   { y:1095, t:'莱茵生命出了事：防卫科的塞雷娅走了，带着一个孩子去了罗德岛。', alt:'哥伦比亚的莱茵生命出了事：防卫科的塞雷娅走了。', c:['哥伦比亚'] },  { y:1096, m:12, t:'十二月，切尔诺伯格出事了。整合运动进了城，广播只说「局势可控」，然后连广播也停了。', c:['乌萨斯'],
     alt:'切尔诺伯格出了事。各国的报纸连登了半个月，然后就再不提了。' },
   { y:1097, t:'旧切城那边在修新城，说是给活下来的人住。军队也跟着驻进去了。', alt:'乌萨斯在旧切城那边修新城，驻了军。', c:['乌萨斯'] },
-  { y:1097, t:'秋天，小丘郡出了事：驻军往塔拉人的街区开了炮。官方的说法是「演习事故」。', c:['维多利亚'],
+  { y:1097, m:9, t:'秋天，小丘郡出了事：驻军往塔拉人的街区开了炮。官方的说法是「演习事故」。', c:['维多利亚'],
     alt:'维多利亚的小丘郡出了事，官方的说法是演习事故。' },
   { y:1097, t:'这一届特锦赛，耀骑士回来了，拿了冠军。骑士协会专门发声明说她不是感染者。', alt:'卡西米尔的耀骑士回来了，拿了冠军。', c:['卡西米尔'] },
   { y:1097, t:'冬天的雪山大典上出了乱子。之后山口彻底开了，圣女和喀兰贸易说了算。', alt:'谢拉格的雪山大典上出了乱子，之后山口彻底开了。', c:['谢拉格'] },
@@ -4107,29 +4635,26 @@ const TIMELINE_RAW                  = [
     alt:'维多利亚的临时公共卫生官死了。' },
   { y:1098, m:12, t:'十二月十五日，议会通缉「铣痕」。城里的药越来越紧，感染者人数还在涨。', c:['维多利亚'],
     alt:'维多利亚的新议会开始抓人。' },
-  { y:1098, m:12, t:'十二月二十一日，亚历山德莉娜议长会见了典范军的退役兵，拒绝了他们保留番号的请求；同一天，她在街上打了要求把配给多分给重建街区的停工工人。', c:['维多利亚'],
-    alt:'维多利亚的议长和工人、老兵都闹翻了。' },
+  { y:1098, m:12, t:'十二月二十二日，亚历山德莉娜议长在晚饭后发表演说，承诺典范军及其番号永久保留，并宣布将废除君主制；演说被公爵势力打断，王冠随后失窃。', c:['维多利亚'],
+    alt:'维多利亚的议长宣布要废掉君主制。' },
   { y:1098, m:12, t:'十二月二十四日，被指偷走王冠的黛安被议会抓到；二十六日，议会判她死刑。格拉斯哥帮回到了诺伯特区。', c:['维多利亚'],
     alt:'维多利亚的王冠案判了死刑。' },
   { y:1098, m:12, t:'十二月，西涅塞德大堂的演说：维多利亚将废除君主制。', c:['维多利亚'],
     alt:'维多利亚说不设国王了。' },
   { y:1098, m:8, t:'八月，温德米尔公爵在前线被萨卡兹王庭斩首。她女儿接手了公爵领，也接手了那支没了主帅的军队。', alt:'维多利亚那边，温德米尔公爵战死了。', c:['维多利亚'] },
   { y:1098, m:10, t:'萨卡兹大撤军。队伍用骸骨运走伤员、老人和孩子，往西去了。', alt:'伦蒂尼姆的萨卡兹撤了。', c:['维多利亚'] },
-  { y:1098, m:11, t:'守灵夜之后，纳斯尔纱的消息传出来：爱布拉娜带着死去的人离开了，再没有回来；拉芙希妮被守灵人和市民推举为新的领袖。', alt:'塔拉那边换了当家人。', c:['维多利亚'] },
-  { y:1098, t:'公爵们的军队把伦蒂尼姆围住。城里粮食先涨后断，街上开始按口音打人。', alt:'维多利亚打起来了，首都被人围着。', c:['维多利亚'] },
+  { y:1098, m:11, t:'守灵夜之后，纳斯尔纱的消息传出来：爱布拉娜带着死去的人离开了，再没有回来；拉芙希妮被守灵人和市民推举为新的领袖。', alt:'塔拉那边红龙当家了。', c:['维多利亚'] },
   { y:1098, m:8, t:'九带人进了伦蒂尼姆，收的不只是感染者。口号换了：受压迫的不只是感染者。同一年，他们劫走了罗德岛手里的塔露拉。', alt:'整合运动的残部在维多利亚活动，口号换了。', c:['维多利亚','乌萨斯'] },
-  { y:1098, t:'罗德岛的人进了伦蒂尼姆。仗打了几个月，城里的萨卡兹旗子最后降了下来。', c:['维多利亚'],
-    alt:'伦蒂尼姆打了三个月，最后是维多利亚的公爵们赢的。' },
   { y:1098, m:9, t:'九月，威灵顿公爵借着这场战争宣布塔拉独立。别的公爵最后也认了。', alt:'塔拉宣布独立了。维多利亚的公爵们最后也认了。', c:['维多利亚'] },
-  { y:1098, t:'年末，盐风城出了事：海里的东西上了岸。审判庭把罗德岛的人带走了。', alt:'伊比利亚的盐风城出了事，海的上岸了。', c:['伊比利亚'] },
-  { y:1098, m:12, t:'守灵夜之后，守灵人抬着燃烧的棺椁穿过纳斯尔纱的街道，把火举到每一扇窗前。有人说看见两条红龙同时出现在阶前。', alt:'塔拉那边在办还火仪式。', c:['维多利亚'] },
+  { y:1098, t:'年末，盐风城出了事：海里的东西上了岸。审判庭把罗德岛的人带走了。', alt:'伊比利亚的盐风城出了事，海里的东西上岸了。', c:['伊比利亚'] },
+  { y:1098, t:'公爵们的军队把伦蒂尼姆围住。城里粮食先涨后断，街上开始按口音打人。', alt:'维多利亚打起来了，首都被人围着。', c:['维多利亚'] },
   { y:1099, t:'伦蒂尼姆开始清理废墟。新议会把办公地设在西涅塞德大堂，感染者药物仍然短缺。', c:['维多利亚'],
     alt:'维多利亚的新议会开始办公，城里还在清理废墟。' },
   { y:1099, m:3, t:'三月，拉特兰开了万国峰会。教宗在启示石塔下面讲了很久。', c:['拉特兰'],
     alt:'拉特兰开了万国峰会。教皇在石塔下讲了很久。' },
   { y:1099, m:11, t:'十一月二十一日晚上，特里蒙的天空被划开了一道口子。有人看见什么东西飞了上去。', c:['哥伦比亚'],
     alt:'哥伦比亚有人说，他们把天捅了个洞。报纸上写的是实验事故。' },
-  { y:1099, m:10, t:'十月，沃尔西尼出了大事：新城的建设部长被暗杀，接任的人当天就自杀了。', alt:'叙拉古的沃尔西尼出了大事：部长被暗杀。', c:['叙拉古'] },
+  { y:1099, m:10, t:'十月，沃尔西尼出了大事：新城的建设部长被暗杀，接任的人当天就自杀了。', alt:'叙拉古的沃尔西尼出了大事。', c:['叙拉古'] },
   { y:1099, t:'一本叫《大地巡旅》的书年底出版了。厚得像块砖，写书的人走了二十三年。' },
   { y:1099, t:'新议会开始讨论感染者登记；药和名册都还没有真正落地。退伍兵抚恤发了第一批，公爵们的军队仍驻在城外。', c:['维多利亚'],
     alt:'维多利亚的新议会开始做事，城外的军队还没走。' },
@@ -4137,22 +4662,21 @@ const TIMELINE_RAW                  = [
     alt:'维多利亚的开斯特公爵派人去了谢拉格。' },
   { y:1101, c:['乌萨斯'], t:'乌萨斯在北边新建的城开始接收移民。人们叫它泽尔格勒，说那地方是照着图纸一次盖起来的。',
     alt:'乌萨斯北边新起了一座城，开始收人。' },
-  { y:1101, t:'有一年，多索雷斯乱了。哥伦比亚的舰队开到边境，近百万人往北走。', c:['玻利瓦尔','哥伦比亚'],
+  { y:1101, t:'多索雷斯乱了。哥伦比亚的舰队开到边境，近百万人往北走。', c:['玻利瓦尔','哥伦比亚'],
     alt:'玻利瓦尔乱了，听说有上百万人正在往北走。' },
-  { y:1101, t:'那阵子，罗德岛那艘大船出了事。有人说船没了，也有人说只是换了个地方停。', },
-  { y:1101, t:'有一年夏天，拉特兰出了怪事：全城的人做了同一个梦。醒来之后，城外的萨科塔全堕天了。', alt:'拉特兰出了怪事：全城的人做了同一个梦。', c:['拉特兰','伊比利亚'] },
+  { y:1101, t:'夏天，拉特兰出了怪事：全城的人做了同一个梦。醒来之后，城外的萨科塔全堕天了。', alt:'拉特兰出了怪事：全城的人做了同一个梦。', c:['拉特兰'] },
   { y:1101, m:7, t:'七月，远北矿区戒严。矿脉枯了，消息封得很死，连车都进不去。', alt:'乌萨斯的远北矿区戒严了，进不去车。', c:['乌萨斯'] },
   { y:1101, m:10, t:'十月，远北的矿工往圣骏堡走，带头的叫雷尔金。路上有几个村子被烧了，没人说是谁点的火。', alt:'乌萨斯的矿工成群往圣骏堡走，带头的叫什么没人说得清。', c:['乌萨斯','卡西米尔'] },
   { y:1101, m:12, t:'十二月八日，谢拉格下了有史以来第一场天灾。火车站没了。', alt:'谢拉格下了有史以来第一场天灾。', c:['谢拉格'] },
-  { y:1101, m:12, t:'第五集团军驻地的东部矿场枯竭，一滴源石也榨不出来。', alt:'乌萨斯的矿挖空了。', c:['乌萨斯'] },
+  { y:1101, m:12, t:'第五集团军驻地的东部矿场枯竭，一滴源石也榨不出来，这条消息很快就传开了。', alt:'乌萨斯的源石矿挖空了，消息传播很迅速。', c:['乌萨斯'] },
   { y:1101, m:12, t:'十二月二十四日，圣骏堡举行冬季舞会。萨列夫格勒区的学生举牌抗议，与军警起了冲突；皇帝费奥多尔在混乱中失踪，被当作暴动者一同送进卡托加区。', alt:'圣骏堡的冬季舞会上出了乱子，皇帝不见了。', c:['乌萨斯'] },
-  { y:1102, m:1, t:'卡托加事件：学生推倒伊戈尔大帝的雕像砸开城墙，冲出封锁区。', alt:'乌萨斯的监狱区出了大乱子。', c:['乌萨斯'] },
-  { y:1102, m:1, t:'卡托加事件的听证会在圣骏堡召开；学生联合大会借机袭击监狱，救出被关押的同伴。', alt:'圣骏堡那边开起了听证会。', c:['乌萨斯'] },
+  { y:1102, m:1, t:'卡托加事件：学生推倒伊戈尔大帝的雕像砸开城墙，冲出封锁区。', alt:'乌萨斯闹了学生革命。', c:['乌萨斯'] },
+  { y:1102, m:1, t:'卡托加事件的听证会在圣骏堡召开；学生联合大会借机袭击监狱，救出被关押的同伴。', alt:'圣骏堡那边因为学生暴动开起了听证会。', c:['乌萨斯'] },
   { y:1102, m:1, t:'一月，泽尔格勒出了事：城被自己的军队轰了一遍。一月二十三日，公民大会通过《冬季资源调配紧急法》，皇帝宣布解散帝国议会。', c:['乌萨斯'],
     alt:'乌萨斯那边打起来了，听说连议会都被解散了。' },
-  { y:1102, m:1, t:'图林带着北原矿工进了泽尔格勒，在安置房里与整合运动碰上了头。', alt:'泽尔格勒那边，两支队伍碰上了。', c:['乌萨斯'] },
-  { y:1102, t:'那阵子，雷姆必拓的通讯全断了。零号公路沿线的城市互相联系不上。', alt:'雷姆必拓的通讯全断了。', c:['雷姆必拓'] },
-  { y:1102, t:'有一年秋天，百灶办了百珍宴。太师案翻了，岁陵开了，京城下了一场雪。', c:['炎'],
+  { y:1102, m:1, t:'图林带着北原矿工进了泽尔格勒，在安置房里与整合运动碰上了头。', alt:'泽尔格勒那边，有两支队伍正在联合。', c:['乌萨斯'] },
+  { y:1102, t:'雷姆必拓的通讯全断了。零号公路沿线的城市互相联系不上。', alt:'雷姆必拓的通讯全断了。', c:['雷姆必拓'] },
+  { y:1102, m:9, t:'百灶办了百珍宴。太师案翻，岁陵敞开，京城下了一场雪。', c:['炎'],
     alt:'炎国的京城出了大事，具体是什么，传过来的说法都不一样。' },
   { y:1102, m:2, t:'二月，圣骏堡的城门从里面打开了。皇女纳斯塔霞进了琥珀宫，皇帝出逃。帝国的名字还挂着，但已经没有人听它的话了。', c:['乌萨斯'],
     alt:'乌萨斯的首都陷落了。皇帝跑了，皇女进了宫。' },
@@ -4203,11 +4727,11 @@ const ACHIEVEMENTS                = [
   { id: 'rich',   name: '有钱人',     desc: '财富 ≥ 15',            cond: s => s.stats.wealth >= 15 },
   { id: 'tycoon', name: '富甲一方',   desc: '财富 ≥ 28',            cond: s => s.stats.wealth >= 28 },
   { id: 'survive', name: '与病共存',  desc: '感染度 ≥ 80 且仍活着', cond: s => s.infection >= 55 && s.alive },
-  { id: 'old',    name: '活得够久',   desc: '活到 70 岁',           cond: s => s.age >= 56 },
+  { id: 'old',    name: '活得够久',   desc: '活到 56 岁',           cond: s => s.age >= 56 },
   { id: 'master', name: '一技傍身',   desc: '职业走到第三级',       cond: s => s.careerTier >= 2 },
   { id: 'literate', name: '识字',    desc: '学识 ≥ 60',            cond: s => s.stats.know >= 60 },
   { id: 'hardy',  name: '扛得住',    desc: '体魄 ≥ 60',            cond: s => s.stats.vit >= 60 },
-  { id: 'anywhere', name: '见过世面', desc: '18 岁后离开过出生地', cond: s => s.age >= 18 && (s.country !== s.birthCountry || (!!s.place && !!s.district && s.place !== s.district)) },
+  { id: 'anywhere', name: '见过世面', desc: '成年时已不在出生地', cond: s => s.age >= 18 && (s.country !== s.birthCountry || (!!s.place && !!s.district && s.place !== s.district)) },
   { id: 'parent', name: '有后',       desc: '有过孩子',             cond: s => s.has('parent') },
   { id: 'pioneer', name: '开垦者',   desc: '签过拓荒合同',         cond: s => s.has('pioneer') },
   { id: 'rebel',   name: '上过山',   desc: '跟过反抗军或整合运动', cond: s => s.has('rebel') || s.has('reunion') },
@@ -4224,7 +4748,7 @@ const ACHIEVEMENTS                = [
    第九兵团是皇帝最后的建制。 */
 const ARMIES         = [
   { id: '中央集团军', desc: '皇帝的直属部队，装备最好，也最讲政治。', trait: '精锐' },
-  { id: '第一集团军', desc: '主战派的地盘，热衷新式武器，驻泽尔格勒一带。', trait: '主战' },
+  { id: '第一集团军', desc: '主战派的地盘，热衷新式武器，驻北境矿区与苔原一线。', trait: '主战' },
   { id: '第二集团军', desc: '老贵族的部队，讲究血统与资历。', trait: '守旧' },
   { id: '第三集团军', desc: '负责边境与清剿，最常和感染者打交道。', trait: '清剿' },
   { id: '第四集团军', desc: '女大公叶莉莎的人，掌握远北的矿区。', trait: '封矿' },
@@ -4234,6 +4758,266 @@ const ARMIES         = [
   { id: '第八集团军', desc: '大叛乱的另一支主力，平定后被裁撤。', trait: '叛乱', until: 1076 },
   { id: '第九兵团', desc: '皇帝最后的建制，人不多，旗子还在。', trait: '残部' }
 ];
+
+
+/* 国家标志来自 PRTS 泰拉大典；内联以保持单文件离线可玩。 */
+const MAP_ICON_URSUS = 'data:image/png;base64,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';
+const MAP_ICON_VICTORIA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAK8AAACvCAYAAACLko51AAAACXBIWXMAAA7DAAAOwwHHb6hkAAAgAElEQVR4nO1dBZiUVReeDRrpUEERBCUEFRFQOgREAREBAUFKQJBWGkmRbqS7ke7uLunu7oaldud/3zvnzH47zCa7gL9znmd2Zr+4ce65p+6559psHvCABzzgAQ94wAMe8IAHPOABD3jAAx7wgAc84AEPeMADHvCABzzgAQ94wAMe8IAHPOABD3jAAx7wgAc84AEPeMADHvCABzzgAQ944F8FXl5e/PLBx/slN8UDHgg/eHt7m48HPPCvAOG4tqRJk9r+/vvvqgMHDiweO3ZsueX1UtvmAQ+ECD4+PoZC8+TJE9Nut1/buXPnivjx45trHur1gBO8HPCym/EMqKqwePHiYnPmzPmMv1/htr6S7fpPwKuGeWmOV9y4cW0nTpyYuHnz5tYxY8bkNe9XrKmmra9am/7vAaLZfNepUyfam2++STb3SoyAEIJ3tGjRbAMGDMgPteExPqdr166d3tx4haw3aYrX119/7YOPqjUvt1H/BfD19TVYHj9+fGoQSSrrtZcJou/6JEyY0LZt27ZxdoHevXu35H200edVIBBtAwxJb0iGTwoXLhyL/79Cc+vfByTAsAwu9TR+lyhRItmVK1d+yZo1azS5HsUtDAogVm9fUiSI1of/eHuzA6YtU6ZMaa/E27179294Dfe88Rhf8ZaPr/blRYJKgD///DPHwYMHK1BSSPvC8q5T8nnABcIzmEQkiPdPGEZl+BvIfylY1UH/+OOPo1WoUCHxG2+8YWvUqFE+0O0TfK6As70NsFWqVClp8uTJX6qI1nrRRq/Hjx8P7Ny5c37+D/yFijvxW7980fGqAUStV82aNWOF9Xkl1EGDBn0HAtkAvc04U18Qck0dP//881uYON+i3XHxef/q1asD/P39L167dm3GqVOnWgYEBNxF2w4dOXKkFSbZKvy+sGnTpibly5ePBa739vz580vnypVLncBR32jRyWlMjhkzpizaszpPnjzReVFdfMGBSrVMmTL5NmjQIMaroP68dFAkxIoVy3b48OGPO3XqlI7/UwqHhCDe53f+/PmTYBAOHz9+vAWMN16KUrtIl31Zx+zZs3+lWgC9seCWLVvm8PeTJ0+e2oOBpwD52RVEbt5t2LBhtihvtIBO7JIlS8ZF1TvR7j+Jd/YnJFyrcQfJ4rV27drc/fv3T2oueCg4cNbDKk8IpHZo2bJlerke7IAKQr1TpkxpO3r06Ai8d/PMmTPpKLJtUeyW0kErUKBAuhUrVtSpUqVKQqgEmfz8/GagHY/u3bu3++LFi73x+87Dhw/3gaCHgQufwP8Pdu/ePRZc+gMYmu+vXr26NiZfPGuZUdhmfvkkTpzYtmPHjhacOOD+ZuJQ9Q7pPU6sBAkS2LZv314D71bS9npo1xZIiJkzZyb3/QJ4Xfb777+n5EUaQu6QJEg1qsO4ceNKCEcbAu5gbkclIxP92toW80++fPleg6H2SbZs2WJmz549Dtpza/369Wu6dOniNWLEiETgWB9DOvhq+619iWpCUAbRp0+fdGjX9UePHv3z+eefx9D+uAO57gM93XbhwoU6Dx48mJk3b171THgoV0Gd+2+99ZZtz549g4Dgba1atUrGi8FxBh0Q6JBJIIaP452AoUOHFpbyolIMkxl5eTuWp3z0N6+rtMAgv4/Bvo827YWemFBe8hKPg7zqeDeqWZiK/Xfffdd29uxZSin7rl27OojXwG3dvMe2Mi7j77//rkx9vXHjxjl4jw6WqGzvvxKUSL/99tukELdHaIi1a9cuOa/RxeQ6xkrwKVKksN28eXO4cN/V4HRxpbxIJwrWSVUFuiLLDqKekEhw3RhA1apVKyQ67hVMrtS8FjNmTF9XjsvXkiRJYsMnShZbxEPgEyNGDNuyZcu+loWTpzB0C0gbniFE4ao+r732mm3WrFllqArBpvjjnXfekdsef/AzoHoZl1PXrVtXVoycZW3btg2JA5trM2fOLKOG0f79++uSIGyhGCIRaJtZPcOAFsPgf2IuWMSnDGq0OHHisP1OP2+vXr2Mn9eqAik3TJYsmW3jxo0FmzVr9qlreZEBWh4kUnw0ZR3nE/Tv7V988UUiaVOQ+oBjc7l48eK2ffv2lcbzlB7bypUrl9Dd8//XQOQ5xixsfRbk0U/qDVVgwuPHZBT2he3btzcE7MqBlQ388MMPb+G54/L8CejMaaz3I9p2DVxRIkibNq3v5cuXl7GuHj16vCPP+SqXL1q0aKLJkyd/gmcGCO0+2bt37699+/b9GGI7ppbLrlI0w3rPi2fuQtf/i5xO9XitM6KTT9+LGzeuD4xJG9rTSCcT2tOXk8YmXhNrf9kuutIWLlxYijo7n58/f/7XUmaY1QWOOZnNv9aoA5dS5HuJnhem9/TBzp07Z6GuBWudOFwAHdjMfisHFoR7gahssPAn6ABBjRiYPr1xWoTZeLMaYhZd1Oip6IspBJMqNwWCEEEXcii0xyxRQbeNdevWrSkiMW7IIsUDTEL6e+0bNmzoSuOHZRI3ZcqUsd2/f58eCvu9e/fOQ09+hzejR49u9Gebo3JvK7cmwYdlhUuN4I8++siG4tPCQDsjeHwyderUr13xqFKPUgOSpSTVHXBo+/Xr18fkyJFD8RgmSrTq8fytDOlfAYrcfv36vbZ06dKPs2TJkoDiljNXllNDpCZFZLx48WzLly9vRowLR50PHdjoAxonIB9TIQalqvha7Ris+yCawp999pk0KfgBl+VdYpjzhm3kx4sxCuRQ4IheVGUyZ84ca8SIEao32kF4y1HHNIj9RuSa+fPn/4R0i7qv49vP4uK9i+fu0covXLhwDKgR0dGfLjdu3JgKIt/OB/z8/E7Xq1fvU+iV9AB4JUiQwEvqNo0SI8kQNfob6rKyEm/OnDlpD4zQhqC+g6VLlw6iAohkjEZ8g8vSc3MN7eHjp7t16/ae9dmQ6hO8mbZxkpYqVSrN9u3b30N9SsghFfFqgHJbIh9i8WMM1B9z584tWaRIEeUmyomDRYgi65tvvomDgd9MLiA+/tnQgRPIM6Y8Fdm1atVKTU7NZ4XYl3/33XexrOW5gnJuchwQX7SMGTMaKgdHjbVt27aGe/bsmTx69Ohc0BnjwohchrK34nOGheP7kbTpDggyU758+ZLh96K//vor644dO3oqwcBarzFnzpwSmFQLucNiwoQJpSwT0l+I6hC+/oF4H1ujRg0+U/HIkSOT5s2bV4EGKeGTTz7xhcXvDQlk0BgSMaj0gvgvTIML5Zt6wEmH0mdrE+NQGQVVBdgNRchxpV32K1euNIofP74pLqTxFuJ3GpyVK1dOev78+Ra3b9/+pUqVKvF1zEMq45UCdcMUK1bMdunSpfSY/XPBqeaPHz/+83Tp0oV1fZ8ch8bPl8DlQxBxAD7E67SWLVs6sOrQS01xjB/A4M8TYjAy8tSpU3WCW7iwLDa8tnXr1rZo31aI71kgkJRTpkz52VAW6iN3BCfKjd9PQbD+DroNMAOMydkEhPnV4MGDM2XLls0GtSETy+zYsWMhIcwb4NipoMJEr127tvE6TJo0KRcG9gsQx2B7YGH+rAs/j6EduTFRLgvtPxo4cOAXI0eOzA7iX4n76/BeTejPPtL/Z5EmTAH6dxy0e7Xgw8wylOMMElLJzokLwiWRX0IdAdLv5ZAocRRVoYyTUQ0gVV7btGlTQ7y+E+82f+utt15KwFSkAJGj3BF6UwLMRuqD/iCoMb/++utHIGI10NxyYiVKch5MgMEyCCqyp4KTq0vMW/26x44d+0mQ/1R0vOMYGEM0Vu6r0uH111+37d69u4++IwSzGb9X8se1a9fmo+5FAwYMyAnrux0ItSzacEAm0UVw2XT0bMjigw/UI9MhEFwVKesxJsMnUj8JzufDDz/0pRo1ZMgQcrpHppHHjy9bsWJFhQsXLjRavXo1PSdzUc8GoTlOyEOiEpmKJ06cWFv68Yy7jnUkSpTItnPnzoY6kaWcYxDhKRRntkCOW8AutgUZBNELaVNQubLrpFd/tYybkY5oeyW8t4/vAp8VWb/NQdT/Ho7rDrTz0L+8QAhtBaF379y5MxxGWWYRYw6F00W8K/GLSnCUTAofMxJXr179O1euXErAhhN17979PXI74WIOmX7nzmCIXNMUq57H7zx58sQDskv88ccfX/Ts2bMcjL7hoqMaKVutWrXkderUeb158+ZGT4QBlADXd8h9OyZkY04AjmaMGDG8qDeCw2YCIexTzg1Y0LVrVxMPAC5n6gUBe6GuIapanDhxYiYXaPDxwgR5u2bNmr7g0Axofypi/NzRo0e7Y1KU6tOnT9GxY8d+AZ08uhW/AkZj2LJlS3q8c5b4QhtMAYcPHx4hUojSyvhxoZYU5CRkO3Xygrn0SpMmjT4XZBxFRTBEy2AoqEcV0NdNMqZHYKNkT5UqlTz+76ZbJwgRGusXouV7MjUZ2KsYxL4tWrTISOe/Tax7l2Vhb1jgts2bNytXDVAdDmrChNy5c8eV57zee+89X1yeL+JYOY7fsGHDzMpbcKF/yonJMYYPH/45xPpevgjOWlCDV7h8feDAgWoq6kV1eIgJOQZEUAV6feUzZ85Q1z0j9/gnQNpwADp0OzxXafHixTXOnTunbfSXZ++Am+aXunwZgwACrMsbUBOWgUunI5e0hUAUKqkwoW0wGodI+SqB7OCmleS5GJxkaEs+zj+5/1jauR86awoZM+dEF7wZYgYjiLly5cpv8exKJXgwiMWtW7d+W3H8r1QVQgIRIb7ktAcPHqSoOkyrVpB3DjP+Txhjb1MHs1nca2pUgUvGwnOLZLCfql4L7kd3Dkfd7GKAvvWrPEACd1Cvn9/Sr7766pm1fBKCWskU+aiT/j0brOyP7Q4d8OKuXbs6wwqvhvb14KSzEKZRVAODxRycFpwyQHRjuxKoXHM+x3f8lX0H6tAnQOBtQNzV9u7dO5AimFy+YsWKhl1GYwMFXD021kWUyZMnMz7kgbTLXzj3WUgWQ1wk3OnTp3+Ga6dB5HbFkTz/o7gYjZYj69imLlz3HjFiRGFMJk68R+KRsN+4cWMEVLj4gkvf/9uFDDHkDJGNGTPmfRgma820f/xYOdA56JltmzRp8iaRbBNODM5rlP/ff/89F565JQTvrxwYCB0Ja99QfadOnbLzGbXm8YwpeM2aNbWkDcE6z4WwfVk3dM9GyumVMAPpLRBInHpPDbpnHsI1NTjluWeeYTt1YgghPR03blxx0yDHNpOQ8Gpu1qtXjwFBqwU/amDaYUhOz5QpEyeADRKC+DmpONRnQMhzxCPkpa45jhekpTc4f17xST+WCcpXnmBCd8ifP7+PtPH/jN26AQ1K4e8GDRokBeFNE+SRmyoRH1m3bl0TGAMJLdzXN3Xq1DYgrKcQk78MtBlpqBDDadUXK1aMqsNGJSyLaD4CfVRFW7CIVkIoWLBgIgzwMRmspyIi3RGmXa4Hd8/1uWDvGXHy5Mlj4WrzYWApMYXGzbwZv3DkyJG6Vtwod58yZUr1AgUK2Pbv358NVRzTySHP8PeNVq1a6ZK3GRvGMrRv3/4TcFYu/twRd+VTadstGGnV6eGxObxCr8T+vBcC7KiuWmXNmjX62bNnuxDntKZVTxOCO75169YGZcqUSUxuTejVqxcD0HcK0v0tg0Xda1SGDBlsS5cubWG9bndwIX4PKFq0KIsJbcXP6JZ79uzpL+UEG2Qe2aDsF5O6/qefmpAH39AWWfgNu8Hp57bLZJLf12HgpZw1axZXLM8I11RpYvoFw+t30al9aDiOGjUqK6TiGLtjhdAu0uuxenAWLVpUkAafTUI2np8i/oUgupsXjSEYEHWAmLsqkixilFx5N8V+uXLlEpDoYNxw+4/qm2oYGUKFVd4HXCEbft5TeuBHEH93586deYUYglUfVM8bPHgwjUvrLogoBYs6cb9q1arZLTgKDn82xd/Vq1eNO9Ey0Z5KmRPxlRXXD1s4rqo4XJreWLhw4YQkWhhdHwB/LOe6eHYM91bjF98b+/Tpk0FUuv9f/TasIAgwsaMzZsz4yi7cQVxdxqwXxHFgtw0aNKhSs2bNYuD3MNXbrINPToHrI/Bzm1z218ES2lj6/fff08Cje0tja4O0SUVnnTp1cprRdkwM1Wej7KMEhe+LZcuWfV3aEqRxYhh56bI2J3O/fv3oM34g+AiiwqCsEWj/VquksgeqC36QUgXpYYBe3Av/XxX3mpbhL6oMn53epk2b12XM/r1BN5ENmvOAMxoi7kNG+lu5gyDR6Z/CF1eb2uJzXQfDOii4TvZ92/WecmcYYz9LJhu3++01GAJG4Ed4/CGtcn8HBETlh+0To+7Md999F9eCm2dA9R5MxJgwpla44EuBbo47LnhwEjHqWwRbgeGbZkVP26ETQI1dEHbXDh06xNT44P87V1hkgFqsjRo1SgmcLZQBsSJdB5m/H+DWQ7t7CM4wUjX4yPjx49+iHs3AcledUjlvkyZNPpdBDs6LEKlg6etVEK9xkbkSLw0zbneCzunNAJjt27f/Ih0LyZgMDmiIqfplJXxtyv0tW7Y0yJEjh66oeditKwhSvGQVxxAODJB4QN4g8YmSaJ9Qn5PvR/6B8DSYz5PgrstgLTx9+nTvxYsXN4ZhFCRWQLkx2vAOjJnmjGFYv359U3efDRs2/Lpx48bfXD9yr6m7e3o/mM+veK9+gQIFEkmbrFFZ3h988AHDHD/YvHlzz23btvVmuKNw62D7GwKOyAh4/7FeEyB+zs+fP78kPTw2h9vs37dqpg3m0iIQGqHWe4eQaFkHB0ZH7CJFisTT1S5yGNZ35MiRJkCkn3VxIDLA4t/cD4PFbf4CruxRFw/uQwudz0jweJAPV8vYB3f3OD9DKpcfV2mgsQaUFrt27SptWKVDikSmRNCydkDqfCQrflFGtFouVzYxBpEf+6tEx/iALl26JPSK4OZGs9ogZanvVqwlW4UKFV5/8OBBo59//tm5NKlLynR9gQOUO3To0Mw9e/ZM27t379+R8UFZU/bt2zcTYrcrxGJwUVrGmAzmQ0x7vfnmmzEzZsyYOH369Pwk4gf/0yvCreZcVk7w/vvvJ5J7idGfxGnTpo1Dopcygiv/GUNNrtv69u2b7fjx41N27tw5FX0JF07Q779B/FN37949DZ8ZuDbz4MGDM/bv3897M8EshjVt2vRdwUeU7lnTstOlSxerR48ecWWyRN5uauVGX331VWzGqtocZy2Eq3FVq1aNUb58eWMhgRtp4Lcpt3HjxszXMJ+ikgabI+7Dx2pVG25D/Y4xwpH9YYytENIz4I5r8qM+ag7y2bNnl165cmU/DJ89Fy5cOHDu3Lkjd+/eXQdukuDHH39M/Pjx49Vnzpw5znuXLl3ag8+hO3fuLG3ZsqUhEDr43dUR0gCS4zMgKCL9JR6TJEnixX7zt/rPiXvFMYOMgBPfqN7KozSQKlWqJFOnTs2ibYm0OnWgGjRokGbVqlU/2EIJTraC+ihLly79LvSzchQPJBRuw3777bejZc2aNRYGnpFcj2GgWKP2nVtJZLfEK2Heik5uZFuzZs3epngVFcS4lewSd4zvM2+99VZicN0kIOQT8sxDEcvqsttGnZplkUuHdcB0B0l4QZlQrly5YoJRlJ8+fXr/adOmtevXr18ZjM97jBGWpHtebvQEE+NAsR6ZnFiJF3p1StgfP6ZMmVIbEDkVKPHWqlUrK5DeP7jILHegy5oMAcSgtj1//vy4hQsXdjp16tTIkydPLgeX2g3jwAzqjBkzfipVqlTC5cuXJ5dVMKfeZ1EzIv1D7iKRU2F6lu1hwDr6s1mXjqk6Hz169JfixYsnh96eAlLq9ZgxYzIvmHehQoWS43pKEE2ysWPHcvnWD3q2ej22/Prrr6mkrz5hbbOoVeHqpzIFcFfvH374ITnGgFF6F2UiXYLkGDNkyJAP2JbPP/+ci0bvV6lSJRd+x5FtXE6jWoKZfJ6XMytzg76bCW0YADXLBE9FmpKt1r8ExewEx9TYvDC9L8TulT179liwsrmlfYnV+2VdVcLPc/i+ClE8JFOmTFqPjwxspPTH0i5NFhImUO5PcW+X5Wnhsg+hO9eECmHDYGcCARQaNGhQjtdeey0aOG+0AQMG5Bg4cGDBevXqZeb7K1eurM53njCxmcOq39GmTZt3tZrwtMd1ASOM7/HLcFGogYyeO86+QAJOQB/iod2+FN/Qq9/AvbFo4ykuYOD/DJCO5JKue9K8XRctdMJofcG52JS2atasycWpjZDMmlHo+YnXGk0/e/bsfKjgFjqYSyoOceDZOQweg571OR+u1aOMOuL0f6xBISDaq0rDDx8+ND8mT55c0lqPu5WwiIIg3otxsyVLlkz/7bffZoPo/Di4D+5nBTf9sFOnTrlAc1s0SAVt5dLTT7hnq1+/fgX8visEeREEkATXkuP3WTzHa/fatm1bcdy4ccRBLVx7JLEchgN37do1DyTOR2XKlMkaUlu++eabbGXLlk0XP358Y9SFd1IL5zQGJ+MTbt68WQ71b8VnLThyYnnMN0uWLGxnMx0XtJULGRUGDx4cG8ZVFeiobUaOHPkFDFBDcJTQyuGtkyqUQTONX7JkSUeUfRi6eLQwvBP2jtqEeGfOnJmHnYDY72Zq9fYOya9hXhwzZsy7GKSv0MFo7733XnToWNzickGI1uEZ9/e/iq8vYdAUhtU7lfTL635+fmevXr26GVy47y+//JKBiCYXft5+ib/Sl5sLFyxYQNHJEEvGVNzB535IH9Ir93lJ/MXD+/fv14ZKxBgIEi7va3zyBRBvYnBbbso8Y4lbvgtO/D23veN3bZTzkGUx3pe+a+56DqUNd7gLhW1etmxZVdluEy0iiwf6ToECBeKiXi4KLYBd0pf9IbRq1epTXLutYyUq0nXUv8ciMJ+AY08sWLCg2SmiRJs+ffpoDRs2pOfIOJmgGsVIkyZNkL2L+g1J7gsDlmXuwzhHbqpa1XE7duxo1vlBULs+/vjjeFYEuHnHXM+ZM6c3dKluIMy1+F5O3dAllFV1vwWHDx9OvW7dOg5qe8v6ut6/Nnfu3C8lIER3IQeruli8BEEmsU5GToQ5c+bUEANLI9gY68d8CzdD+FBKXGF70NZalStXZuA6CfeelPNE2muIF4NhiFdiNZ7IM/dgLJWvXbs2jyaohftXcP1KWOpmewU3ZvIsXbq0su7wDQ8BW0S5mci5c+dmJFkGlHn0+PHjf3Xv3j0e2sixmCzjpOGguhPAXFQKxthuwPNfYlK+SeP8zJkz7adMmVKAdZUrVy7VgQMH3rfEZ5s2qP3QpEmTXFLHNh4BZqWf5waIA0O81atX/5C0y1r69OnzvbQkWONNG5kjR46YmJ31yC3cLENa4Ro+u4CPg/agjvdLGCyuz1/CbM5i7Xh4QJ0XdDPNmjWrIjkluajg/zTUoi+YrhT6V5IaNWokDu4DwzUJxKtheVADqMPftSwWBLgh3rOWbe46GW83b978G+qd0CMTskzgN9g6f/rppyQVKlRICKOWu3xPBQSmAri3ePHiH1wJIyxAdZO4oDFGFYRRZf369fsQ7duAD/e/TcZnuzIZIVbzz927dxfv3LmzP765O1m3dEHA+J1EX8/huyf65QvCZBB7U6hdQfLH6WohJceOHTtG2R2IWZosWbLI03kJ6m0AEplS6ZgMxDrMklBZvHLtoUOHcnbpPim3Ow0sHMX0RRA19o8//kjIAYSh8/uJEyc6pkiRwtSXMWNGIjxI9hztNBNNQ79OmD9//reZTUfw4UWOCyJl1sN7FOO6BQl66GfcOPjbb78VatasWUl8fx3cB0RXokGDBsVGjx7d2C5i1RIQExrxmmcEDzdQb4NGjRp9iTpLhFDnV7hfCqI3P1QvZoPPgXdNBhyJuXgAnbGy5mMISRppBB99xGPHjs0KjtgbY1MVKkhsGGUZGcOAiRR3w4YNjJfY5i+bNy2DZL7xbD9IjgT0SmBMmLJqj0gX3n4ESbsc6iL16N3//PNPJteGqaEGac7tSDdlHMZKRqFIdZWZkr744gsvNG6TioxFixY1lIaEFG+qmR9T4JUjriGMIUCAxJMeQOd7tG7d+hPOUgxcPBCkNzhF/O3bt39UsWJFX6nHiEA62PHsp9CTGUg9/vz586Mg0vps2rQpFreoQ/XgBkpm01HOdXLixIk5eG/9+vXdhAM8z3JrWIg3omUyaPxPDjB0bBLwaUvQ/gMQYLXQNmmS0xNXWbNmtQ0bNizB7du3l/Ll06dPtwKxDYPx1hFM4jOoDq1xeRLqvaVtcG0UuSx05PlQIxl6+sCyfK/S5dTevXtzyJ44pzfCqutiEszW8u7du9eWBrQtEhMkOvd1sREgBpM6SI2SOnXqZORNVS2CedeHXO3kyZOt7JaehQFYyR2V66dOnVoODlQaKks1dPR3GD7vSR3G6gZX8gInac4qgNjl4IxJYZBxMyLdQFXatGnD7eD3xNPBy+S4Ocmlob9ycyXjHNi3AOXKIX0kXNB1UMNDvCbkMCx18UOjji9h0v5BEQ/iY940DcrhrbvQwU12bXc5KriiBpxlBnH+CcbzM1c8N27c+CdfRNlX0JYL+Hl7+PDhGTFJsuL3vODGSuOm3YDubFkHhvEmE7HYZC+cgnJdqG4/Sd3mHdggZaStzx/goC6Yzz77zBeWYnQGmWAmmWQaevbC9evXF3HFRp53zblgvqH7RBs4cGC6c+fOTcIrl8MQYKMxu/xqh06mnj9/fn4Q71AgZRGvgVvq2RVGDNJoWb16dRN5/zyeNboCOC13VOwAR+k7bdq0ItJ2M/PmzZtXgglNMIA9BIlWoySsn2faHgHOG9a6/KWNduib3ckQgBvq3P664bJSpUqFBC/eLuNoEnePHDmSqt8GPrxly5b2UA8KmxcljhhwHJIrDQxyH0yOtLjWBWXvwFjQ2PaztNeoSk8cRoNzbx+e50SnMKEAACAASURBVKLHTvzcBFWPG2K9rEvvlohBTg6TL0LafgYTy4xpoUKFYrzxxhtOozxCoLoujJL3YYkaQwkKOB3Xl0U/Nb2FuO0lKTO9rRsFlXjr1q0be/PmzeVBgD9idlXVjgczkNYBJVJphXdduHDhN8WLF09IJzlEizWfgLcg4wO7Y6s6X7t1586dMYD6zEPLXBFdunRJzry6vKlZZ8BhcoGTE4kPxA8bUbEepN1RoDYEKV/Vth49erwv+cVUBQoA5y3gSrwWIjAJA6EffwX8X0CbjuH7L7vDDWYKOHToUF9yaI4lg2RodBUuXDhu586d6XkYoZPEXbvMn4AAJlthTodOUOmCuM/UyC5YsGCyGzdubJF2G8SAucwQF50v1MS8WbJkiW99NyLEa16EocDZOhBEE4sc7sGDB4OlwU80txXEbjPxOfq4q5CnLZKYgfA8gixnh0McKcdxUFvQ2d8wCRLLQHhb/L0GIbt27Wojzz8VMepgI8ePr8aEaQkR+dqIESPy8ZpyLwziL+gbt4H7WTclPidEOfHKxw6j6AMeomguCvcD8RZ0R7xKwBpDAWnDcdBtQ5rb4eD48ePf1/cdKRgccRwNGzZMivtLgrFZVLN7vH///spHjhzJcPDgwZSgFaf4V8LlATLXrl2bawpxBA+bFzEW3/E+JAdVoT8lhjjicRSaRwwziLNu06RJk2pz5kKc0Hl9U91e2gCIshaqnFMHVpZPDqk5vMC5U+HRk6G4zKxAbK2ZPn16aczMaNaB0fKps2LmrhGEmHHF4NRYu3Yt/biXDFYfP55y5swZpidVC50Soy8mE/vyMAqI9zysf12k0OQekUW8BmCIfgyiMWkAhHjt7ojX6g8X28QbBt9rePyA7A3kq+cYMSg7gr2V2JhqtWXLlhnwzCqp1l0fzEYB/gDXbKLJSqRuxoOYsf/+++8TMuGiKcSBJPUora5QoYJRPffs2TMX9kxnekNsji1aESNeNbZIHJhNdFYfzpkzZ0IuheJ3f0u2lQDlwDAmuoBDqwfA20rANtG7QESTpANPwjRa4p6BVTv/hx9+SEu/JJGjRknp0qUTMU+WOu5BuKXoPeD6PIy0D/v16/ctDBRmmqwa4ADz4LFjx+bDQqebxy8EF164gEQkeLGusJ3lCpsS2PNX4VAvJ0+enBd4ny0XTZ+C47zEFwkS+qfB2Y8//khpel6NLhBNYyGYaJr3LV++fDFmzJjRwO6SJcgdKEMAE9gCG8kE1zCsUsuCHvsWcLDMNFzyX0iZ3NxZivZUo0aNaFwHQN0rL82OOPFakbB06VJuS7dv3bq1I//v27cvB2U7B4orR9YOwIibyqgqQZqPxuWqzxfim4T0SAg+LATDma07WI9069bN6N9x4sQxlgCMEAbKXJK6Z3FNXsZLXUY+TI7x999/q3FiiAjl7Ub7mQXcukX+eUC57jFM4mqcZMyECau7Guo6GVl1yPdjqESlgPtd5qJQgjvi5a4MAiYSmU7Gnj175sXE5Tlxdplot3gOMZ/xkiTTwBVX/i5TJw1hYivnPAv1JQ9sGr6zHxLasG9yXBJlp06dqArsF7eebvw0oo7+Yu7H++STT+KB427GpXtQD01kW3AerPAQrxl9cLCPpMH3YI0aixYdpIP5kohcjVMwjbt///7ujh07FpCDTbzEQW5+M1v53bt3R8jzYeZGsseKP9dVrVo1nrYRxEyjy6TO37t3rzlhHYZafCaEszk2DRpOMHbs2EKCOBV9TIhHnfGGC2GEBwJUzyZuQLS9wOnfph9V+m0yrDdv3vwd9JmpVO+J/9rfZWNpmOuTb1qY1VDEZWmEuWglXtUXs2fP7gMunX316tUkrvMWe0NjNJ5gTIvxWW44XblyJRPAaIbJkDae6lL4klq1ajGpNIn0t7x585p6MSGig+kxzepN7TMftozjUkwos7KCtpkDaGBo78idO7ePlfYiDGp81alThzqSyZwIg20HOKvZroNZRmv3stUA46Bo5kE0vhUNuZ9++imaJSaULizuntDQyDDrgqpfw0D8+bfffkuQMmVK30GDBpGTm0kAlWQ6yu6EnxMhHVILBfkGQ7y3RWfURM4R4ooBgfkgzqJNJrSR50qIxLGpqO7QocPbrriKSHXyzYUWposNsmxrJV71MNATtG/fPpOu3//ZPGmaeGTZli1b6CO/bYkrCbUtwpVvlStXLtO7777ri0nwGlQEW4YMGRLinsmEafWHWwh4Ve3atQ0Nwe6gLWKYD1TDgUygYgs9o1HooBY9dz5A2XamqocOPB2iOAZ9eBDbOaHPaD5ao4irWIBom0QjDmKqHGakU5WgGwaWflJd4QmD68yJ7ABH2n6Ky+0of+qhQ4dUhzaYxL1NmNFvyn4obyVe6FKuxMuypttF5bCHTFAB6pgX8eeI5PHz24L6mdHxiVzqSndenz59iiVPnvw19D0+iLYI1ZZdu3b1lfqfnDx5si+4zD86uJLY2ZrsI9h2yPfdAEcmHKtP3F6lShV1lUWzBiUxfSw4YRbo+D/xuIKHDx8e1E4FQa5j5TGs2/yteeIG0zbq0qVLdjC0PAUKFGDCv4uaoSdAEu/Is5NAuMa32qBBg0xoixrwXLV1HgIZKatsqqui80xE/EjPLAAS+qHBPiTgtm3bvnHhwoXhDOuTsEBHipXp0//ku/g5u3///jW0POXoGOTEaPwixV0YEBYSIvl9HZPpQxkwn+XLl/8EZFVkBNfw4cMLyQDplh0O3j8qekMZML3Hft2Arnj68OHD7cqXL8/1fR9II80xcRm/V+LnGRiuSWvUqEG/+ClIhDV455xp4PXrS5guFGpVImZZBKpO2R1RY0+kjLAs4NyTxQC7/G++lfPSpVmsWLF4s2bNqsm8wFCjkulwUpWDtOLijcZQR1Rd4vdWJqiGvvsh6qAxPgF11mdFUB1N+1RNQD8vYQL/AgPbqHHFixd/C89s0QIZalmwYMG4QiORtpPCFFSkSBHGNhiLUYlz8+bN/Si6ef/99983RhGIe66/4/Qb+6pVq/pRdN64cWMuBvVQrly5nIfXgejNpGjYsOHreHRXONxnQTBo1ae4fE2rmUEqQOgPdgdRTEQ7smKC5RIkOQcM793Cxy+48u2Bk+LepUuXukAfZGbyj7755pu4Eghj9n2h3xVkoJx+XrrKfvnlF/pHTTC64gzqzHeKWroe8cxrAwcO/BAqVqn9+/d3JmGGplpQz2bb9V/+Ad6ftG/fPg/KLwQdshldU0OHDqU9QDXrT3IyiOS43BxAhoP+NJGywss0tI9XwCk/lnzKNmaXx7UnMMhrMEYBeDssz1+EOtAfkzWduOJIuKkgdTWjuuGGkOa/arK/yI5tMJFIO3fuLKODxCViEg5Ugklly5ZNoc9DPYh57dq1nBiw/hDrnWlxg6hMtsUNGzb0pQriOPHIHH9E8cYs4I2lIxHiAiqSMFjFwAFigaONtjvSNK1CO49C5TkEqzc9ELZHBixMhqJFf28BYPdMbgHZEsSt7b69e/euBG66V4O2gwtGV7UG3Glf165dK6ZKlcqcY2ET/Y4p/xkBd/r06d+l7rASlek7uNiBFStWMCaXuuuts2fP7oJ0MBLhxIkTC0qVKsXQ1IEDBgwwCfzq16/PYKlD4QiWUtAMO+2ZhZ3tx2RODgI14ZOQcMWh99JGmgKG1Rhj/h6PpyVB0vsACZ4H47FXdGv1ZhwdMmSIyZca6ZttdSaQ8MBFpwlyaW06I4hGjRrVIF++fOnRUMNRufbO46E4m3bs2FGbD5E7ELmSutOb5/Hyh5yLq+vc4QIdZBDQAsx+Lj3O4v8oszaDrEFc1L/+ql69+uuLFy82LqKwZH1UYsMEHApd0rSXS07QpU3/Pvvss4QghpnyrE66ICts6ue1rrCpvMUEnwXd0HhNgAcfUc+8gUPm0XXN+BhS/80zBw8e7MuySpYsGQfd22k1hvGbq2mcuPd5lhyfY+wy/t8ewpKvW7SYh58+paqTisYgJjXLmQ1C5a3bIM70dM8xUTW5Mr1M0PnjgMHl3LRpUz8842dxm/mLu642xofN0h3MkQtq/smhJactqUidwUfowCVwvSVr165tXKZMGc4kzc3Alax7urDB5WSJhzDEC3FcR5ASXs7rtJ0wm4eBIEymdfweRf+hTYJ2Fi5cmASiORaIu6g90KMXklhW7rIK4lcJzJe5DFgmJyRUpkEGAZBAFiILdXmYlesS9T///DNQV7WoRunEAFdkqqtl/kEzO7ptqs5DGKRf8l0YjKnskqJUjz7gZBWf/Lpy5cqZCidMmKDnO4eICyso4s6dOzcKxGkrUaIEJ/AsvQ9puxF41+xD3pB2n4Jx9YDdsQV4uif1adJr42rDO9ObNm3qI4skkRfLawVr/oS5c+cyyOWmhBc+FSQ6iVgI6iaMuNGY4bnbtGnjhf+nSd4xR4ZicDSu2EFJZ7zEHCWasCDRHV5ljEzFa9asMZs3dWs24zSo58G4eg0ifH8odemE2A/OmVomrsEog5V4Ug6MlHoyEK5l6Ok9l5ImTZoEhMINmOfccDdnBsYlS5Y05Fo+060qnyDngt7KxZd9lv65a6gmzd5ZuHBhE/sBtckHbVhg6aNOqNOTJ0/Ox2dgSPK0zpNaTKjY1UaIhJk6dWphGKvvA5dbpR7TQYxjVagnvj169KiINqzE9Uf6LhelLN6oJ4KnjZiob1qZY5SBus6Y8n38+PHFOUhCkBwYf3GJUO/zt4hSGkQjca++XdKOKke4ePHiOuhlHfDz1nNYvnZBoGoD1+rWrZtB2uute9lsIgXICWQg3IlKJ3OZNm2aCUb95JNP4lerVi1b//79q8yZM6c39HeekXbXTXv9NWLt7t27a6E+xcqUKVNsjbuQczesRKiT5PbJkyfnL1iwoBf0xaoVKlTIyhUnTjZIMHoFzgfHHTU0Fe/21jFq1qwZF5Sscb5+s2bNaguieodqHwy6nPfu3TsuDQg3s8A7d6HW/KXeE//A3RbbcI/B/uv1WXED+it92C3niOD6akjkVJRiXo4ToKKUdg1UrVo1ZrZs2eLScGndunUmKOqL7ZI2X0RVgLhHeI2ErKKNsZ4XLAOnuXSdrp7nBBX1R7Nmzeo49tIym1Vq9OrVi+ebKTeyVhyg1ATimw/O9wfE3XoMEl1pjywPBXFnOYKjnFncr6xfv74FROprsihD4o8DScCot6sy0f0tHNPu+DdI/2loXgHRb4De/odKJfuzxKt4fQS9vpD2E0zFqGC0L+T+nMyZM5uJC1WBh/1dj4CRFqRey0KGtomdOE5PiW5PkpXHpxI9Zj3+i9npe0C9MepYxYoV40MiPl/8bmigdAAjw3fVqlW5ZsyY8S71ShhmMaDDfoeGLbIOMkEGlRh0axBYndeRAEq8B7JkyZLEQry66c98w4hMgDpV3Lm2K6TgE7uemWEPDE106s8g+PHQqdNZl8Q1uIpuxH79+r0nJ9P7KxFrOSKtnobHYFWuCZ1xDwzTWNrPcePGGV3WcsLSEYj5stu2bRtgl32Ez6GeGZAJ5w5XvOYk2MCmmkev3r9/f8hff/1l4ihq1qzpBZUp+9KlSzNygSNKiddKwOC8cYDoRhCtlVOkSOEjFmWMSpUqvT927NhaGMgJt2/fPmB3ZOa2i1stMkICQ8SpIOlQ586dS8AYGrJ79+56xYsXt+5c9aEFTL8nHxQ9w+rzVRZqJdKgoyM7CEgclCrgjBsGDBhQCAaHBsfTyjZiUFI+eck88qYHplu3boUwiBvJnUQPpNh1G2qoOqsA23bHHuhB0ADyTqIamcEBJ0tll13eFgLzd5UYUQE6Cfkb+LkNOth09uzZ/n/++ec3xYoVeyNBggQmQjJ79uw8XLvlxo0bv5HJHrWEq6CLFh988EHM06dP94f+tAQW+efiPTDHLnFJGJ+Y4ETfQvyttSAyKpHnXPfH5/b27duHwhh4j3vbFDm6O6Rdu3YmFNIqPtG89fjsD8nCF0mh985BvNf78ssvY2rQEf/ky5fvrRUrVrRPCABekkBlaF2oUKF39BAXqhOYUDGHDBlCG+Ac54/rwYMu4C/q1T56C/SaLr3WqlXrcxasUVjffvutD66vkfY+Vc9JKEE2kQHKPB4eOHBg9I8//vgJdzvTPhK6sMHYjQaaYJz1ZjC+qnpgZFTbakFAZwnEszca2p1IwQxbOWzYsB9y5Mjx7htvvJE4ZcqUxmXC878gtmqC29wWhEYZApUArl279qdly7uz3YokiNloaI9meFT5dgbXqsKCvqjFuRYv3w/27ds3EP16k54HjSEAV2WO2Z9QBnXkq7LCRm/DBXCgq8BNLUz2WF9/bdysDNBnXuIUp06d4lYcv2Dcdw5qePjw7J07d5jj7IS0WUMK12fIkMFQgO58AfFyOd7qbYhy0DE9evTo7i5dumRT3EMdiA2JlBz67Ufz589vAWlMQ/HmxIkTS4W20zlKQXRIc3jd33//zSQetzQgHB8em7Rmw4YNI6HX1MJAJ1u4cCGTuh2NrMBvN6BMcU/Pnj2TyIA+s9SohtuJEyd0JeupWsBob2O8S5+0hhoa61j1NxhwS1u1avW5pgLlHwYAtW3bttCVK1fMxkbh5uetK2xcHvZ3bvlbX5jBO/K+F7gwd6fkxORfYhdDUnRG5WQXGPy0Z88e55YfFc1z587toDHLun+wevXqPObWxPmCuHedOXPmgJXAogDU+J0+adKk+L///nsWSJtWW7Zs+RsTmTG655RB4HtngwYNzI5zHx+fl3vwoONUUS+TsA1IS3/8+PF5bCT0wABZkDAAznMTHWEM7y/owDHtdGRiUP3H+/fv7yN6lFvkKPHCgCGRagomtf53g5jilSpVKj0GfkVAYCKU49Dlq6ROnToG+wxu4kuR2LVr1zQHDx4cC2IyaaMe08S3LA/rIoXENjwSnDyAKjWmaNGiaaQ95jgqSKqYU6ZMqYz7J1QzAc5WgVNnkFUzJULdLXyne/fuOVkGQzBtopKAWVQQlJyGMZQWxmISSKJl+m5k4tweaC8sxIfxwqvsgbuMGeweoEkGly9f3gUqVTyqT76O+IAXR6jBgS5esFHMCtm/f38GxOxURKn7TAwG5vpiKGBkH8qnMQhPQQCl2K7gEgGq1wGEGAtEtEra6DQooTaYVFYQbdHwL/fCdcTETCh9NYsdMJLiYWBa4H0TyC5c0rogEFK6JyW+6zNnzmxWtmzZBNyCbxMpxvRP4FwdoRNW+/TTT83erkWLFpld19bdCNevX98Iu0IXTwwXB5GbXG8gej6y4t133zXvN27cmLurrz5nLPEzOBfcMdicEWRmFU8mqDL6+zdu3Jhdp06d7HrU6yt3opC345AQszYv+bcSQP/7EqpCXyCcQSsPLciPJNwFRaQQyMT27duzSSQyt/qUiln+mT59ehtply6y8N8V4IrR0qVL50V9nUaFEjyvQccvhf6YcD9xwj+1iGT/UIjXLvU8tbgId2OClMLgamPN7gsG6vAfHvaCZ5bJ5HcuYy5btqyF9McZeM5sOgsWLGAkmT906X6QDr5Qa2Jycly8eLGbUFWkn+bpH5iBiKi4hYm1ZsyYMS07duyYHRBNaOSZPL4vBMRnGWqtXoFHUTkJB7Pfmzrb5s2b6Wc8L5zYdbXpecAQAcrkev5AqCjNx48fn13D79whS3fHQicNshNa/azz5s37Sp4j4n3BHZmI+UOoEjN1hJTTurYlDMTrfJbKttYJLj5z+PDhH/GoKrxLqcHUpSbPghCI1a98H9zMulnP9AuEwqw4ZblxMlOmTNHKly/PGImaIPR60H1nSNsjDe+6QMN/gPcdUFOaQud9Rw5oVPy/HKKNKEjIo6/kVzAijfGvFStWTAeRayKLIlmE6aBe3bp168h9+/b1nj17diFB4jMcWBcPuFwKjrRWC9Al46tXr87l6Uc2yQsBY4qutTv+gTsNgo2LCAfxOl4IahReHzFiRAFdhi9UqJAPrs/TPtoDA+KWZsmSJbr05RmqUE7MoCQYoJmgRrRBPb3x7nNteXq26aaY0zAcf86dO3cCy5kWwmh9fENLQh5loINeokQJbxgOiqxwlyHnPhiOzOihfv36Fbh3794+KwYiCkq1jChr06ZNStaZNGnSWJUrV06mO2fdzXp16oNb/Gopx7lszMBzTVX04YcfJudKlrQ3xCiv8BKvtUyI2/25cuUymWboN9+5c2cJaZt5TL0MEMm/Sh+CbA+XGGnqzsS1b8aMGU0Sa7zPwG9OgmAT54UHdMwwqWfWqFEjhRCtJip5NVisEipEVDxu9eDviM4klsWwP3wbihg3bpwJbLcc9hxuYBS+vL/ScoZbmCI8lGNVq1aNIZ5XLC48nQ8r2rZtyy0rpr/Q4dle/1BcfREiXhW9ELnfSPO8SpcuHROXllsi0tQovVi/fn0TeKSLLgq6JK0EBLXo9QsXLrSrW7du+R9//DE91IcqQnwRQbeC4meIHirp44BXwH1gAZ3V4AIxwCl/Alcwi9Cc2WHlwIpQLwFe4/YYDMRKQWREIpt068ucwYMHf5UjR454csySc9aHpqOraOZ7c+bMaS1E9ERGx5R/8ODBmuJ2i0Zj6NixY+PkfnBGT7iJV+uEIThK8tP60oG/aNGi6lZK0TqhA7eU9gcZAMndRk5s2B8YTrLt27enrVChgtl6BUM2+okTJz6DBDkt6Iuo4aZb1ydAp/ayhZ1fvFhQy5wDiMa2WrVqVU/1oYpOE0QkK6GK+LJZ72fIkMGLq0u9evXKzqBlKxFGADSi6s706dOLSPXhzrCiHCpPnjzxdTNggGMruxLMwerVq7+hz2Ow0jx48EBXudzGI4SHeLUM9OUEcPOO1gPOyo2bR1Vd0OdgFG3LnDlzsEnouG2cy+Hojw3Mpg53lUCHfgc4+uqLL76I17BhQx7N8AcYh+7sjZDxppN78eLFNcWueDUNMp1WTZo0YVr/i6dOnWq4d+9em2QTdKtP6kzMmTMndxy8S/3x9OnTP8GiHgik7YB+uo+HpdglcCeCoCJ8x5QpU+JLveHGoIo7GDaMT37kSjAg6j6Sg834jfv06cPTc4JLFhgub4OWMXz48LLaHHBKMoq+lrgLfe4R6v5KcO5kdXpe78SJE6lmtIMe2qFdu3ZpLl++PFHaz5XE7Vu2bOlIzs7NkWvWrOGOktvPsdqpbbo0adKkj1XnfeUIWDdg0lcIsTlQGj8BYi07uIUvN1gq0Bhjqne6ezDLzTo7/aTZsmWLWaRIkTfz58//1meffZbo+++/Z1ldzegEBrqEGyxJSMzCxPOcVUHX2uHDh/ta2qQD9BhtLQHVRKrwtUlWGXc7KcJMvOo2WL16dRcxLE3ZCxcu5KHYD5WwFD9gAv0lc3gQItEJCzUhjp+fnyFYTDxGlT2SFULdfnWU8Rh8lnvyduzYwdjeh8/h9dFdI+uLFSsWYeYR5aC6ar58+eJDFM3XxkP877106dKYrVu3dgFyO2CQe2CmD8Izw3C/J74LZ8mSRZV6p4Xfpk0bbkMJdYt3aKADu3///h7Ps21a21WqVKlk6JPm/zKuKe78BcyQ3cPmubRp00Y/fvz439KGINt7wkK82u4jR47MgJiPoWgmg8DlabJk/UTfQZt2gkA0RtldBw0nBvfl9v5HLtv7HcG0V69OR7sT6POUnCDgfmYgn52EYQKVTpCqf1JVsb3oCLHQQBtTu3btWN26dUuC2Ruje/fuldevXz/99u3bZ60IsvZLBv0OuKxxmMaKFcts9eZ2aehuA62djygoEVy/fn0ok0jbXFLIhweUa3fq1In5Bx7I+WgsfgH6rvusnAmty5Ytmwx9XC/tCPMGTF3hgu68FtLISpCGRzRu3JjJOIxvV2Mh6tWrV0jaGNzxCRrq+Tae32BJ2aq5d0/07t3b9IFLyczgKH1NYw88Fy9C6oPmtYBKk5tlvlJeB+VkJI7z58+XwAzutnTp0uKwXOsBuSdlQKh/cufwzAsXLkzD/36C+MNQHYzvVYiXKYFS2+U0mwgizAkWDtYvMg7joLVOEb5gwQLuqyPxDGvevPkzZ86pi6pSpUpp0IQ9wilDjW0QY5CcbneNGjVSS1lOglQJxx3LR48e5YHi9t27d3eWWOlg+2bNS1a0aNEETPgn46IbHQ+DeI2RwgB5VQXfeOMNG+yPv+TZCHkfZMmaLs9xsrDj9UqpD8rNmjZt6g39sgwIdAnUhUMQF7sOHDgwedCgQdUh1t5i4DEs28wBkoVm3rx5deR94zTndhgQ+J9CeGFGlgb32F1EoYq7TZs2dZd6NPAjQshTkczT2rdt2/Y9OFmQWFlZ/jYRXJo1HISW1qJquDtE8Kwc82SoCL93V69ePZ3UZxZurKqASgDgKiaMrApoSyKpO9Q+KdfDhOPGTT/L/sGnMNJKi27tI8FUmsaLiQoDnsN4U8P59O+//57G2o5XBnRJlXSIGeubKlWqJKlTp47P/UeK1169enGL+2jSFoyfnhgAQ0iaHRuGDjc/3uJgygF+YVYbAiwbNXVXhnJeTKQRGTI4/PaRkeeK29AZHOO6Lq8To3Dhwl6Set7064cffngXA7jFP3DHbhDi1ROI+EytWrXSSDW+DMb58MMPTZmcIJZ6zAShXqoTJyyghA/b5E3Ue0ikn/quTy1ZsqQsDOm4pUuX5pkTGt/BLDvXI8Hz4DdkyJDs0v7nSwwdFSCxmIZbWK4ZRENh9wYRGXG1d+/eP2RwvSW4hS6mLLh12LJi5NQTg0GK0uZKWOR5ly9fzh0b5hwF6Jp0/8yzEPQenhLJeuiUhz5qrN/nQKAuztu0HPVrg3BptA7bt2/fdzJxTf9ABEnQjskippV4Ta4y2VE75csvv0wi5Ufju1DBylFsww4whpQm49Y6ZSEizJ1QBsPwQ6h2xZjUWvCjwop/mHt32Z07d4bDZukNqbEqAgTrjngfQN0qxYw/nEGGmAAAGVNJREFUPFHzhW1nDy+o4SIz3STigI5mdiYcOnRoGNUDm8MCNlZt//798+CWCULHwM+AqCpWp06dfP/88w8TLgfn61VjY++AAQNepyuLiUp4kszIkSNj4/oq2QmrOSBGQ2XhEu5A5gPQdka0jy4xA+YfqE1vc+BlsG5BrJeVWNwYklGc4Yhkd5dBvIlAvCTo8/g8HTVqVFYpLgbdi9DTy9sl1gBtXzZ//vx3JObVabE/x+Qzem3fvn15YIzmBH5i2aIfFcBxZHzzEoyX5s14dWIdXEEbljdvXh8ms2MPatasmVlue4GofaGP8rA4s5t1x44d3aDU68FcXhxEEpt0/hkd2LKy9Ad9yN26dat29uzZOh07dmRijXsWo8+pQkAHb0tDxBYJSVis0VnQ67kyuEfjakXMPgAB12G2d56vi8m1RJp+zsJ5T7NpZ86cWQID7zWqNxs3bqxrl8i6AJPLz/Rjx9ChQ7PrQTbP024ZFx8yETCAYYLLJ4LPJ6Kbk9g40SIjRFL32h3GBP4GTOTjIkWKxJVxeDE7g8MLKhaYyv3+/fsmVmHhwoW/de/ePSGs2+zgxjOlcw/Xrl37m2WHMV+MzgNWcC8/kPjQigQLqDFw8uuvv44HYsg7YcKET7Zu3fqbDIg1YOUWz8zImDFjdG7VYR0SzfY87Mvoo1x2RfljJAm0Zohxhh3gw0WL/nKRX+68DYS/bt261UHKcRqgSr1XrlyZEJFDsF1Bl/VZ1oYNG5pLHTwM8JI1OXYkcmGH3vDgwTgwj5/xkxkjd588ebLzjz/+mNCCy1cOTKOGDRtGY+y8IIQpA01miuvXr28DR/laxKvTslaLtG3btpnw7OXg1v91Hb1Hjx7FW7RoER36bBLoahssyD8PHbtm69atE3My2CJ5R6q2t3Llyu9IRvYg/ukAB+sM0DjfkFxlTFpi2Vhpt5aF67uqVav2jrXOiILVmzB27Fhuy6JqMpC2A37uAIe8BGm2Ht+HIot6pS9+6kU6ceLEIoxX3jJlyug24ecbiCgEXaJMs379+t+ApEErV67s0LJly6JZsmTR0+Gdeeb5xbSe/F27dm3uKr4e3FloSg0gXnPEEfSpjHY5bV3uU/StxIzvuGbNmpqTJ0/+Ekj7rF27dnm6dOlSoEqVKrGDNFROP3dsXg0bQpWYUFZGDPjRAEtCa2mz7qoIbZEiwKp0ahkg6hNVq1b9QPEUGQOi/uP27dtztwiTlTBBXnHgxbtkyZJvMRC/aNGice7duxfeoxVCBHVfHjx4cFiNGjWy/Pbbb0U7d+6cUvzwry4RE+/cCk5/opwJ4fYZ4bq+PGwFhorm7nWXlESJ4WmvXr1MynpMDD1bIlj82R0HjphdiKdOnerMgbI5dtfqCpmuaIWZUJSowB2zY6DPWBYm3LU3LIE5uu3o9IoVK7JLHZE2sqrS5c6d2+vOnTsmlPPChQsmhy+D7Js3b560T58+X3Lp2TQ88i05lkfdmqfCdwUj0TNJXj3q1Sh+EVcmczj1TneNJdHmz5+fOwV4mhAJgWbwP27wZ428MsQLjm72dLnk8tVNjZpTzGyqlITHG0qVKuXwzoPbUu9mEDXzJTD9kvW85JBARTEjqEaOHEkV6aJ1N69Le0MjXn/ZEn553rx5+SR0NNLzGCju69atGxd1rYNU7MH/GSwF2+Qz7puzS5JEewR8vCHs5VN1ikZcR/xbeNq0acmknyarUngk34sEsx3E6nQnKJFA9MY5f/78TyCytWLtcjvJ4NGjR79jdyQrCTLQShx+fn7zIe5igWMwJjXAanhYcSbv8qMuuJXbtm3zpbeif//+qcCJm924cWMVCHsbJk8NEjAhLIgUf280blEfM2YM9cfzLhkXw0K8aoSenTVrVn4Rp1GSx0D79Pnnn0e/dOlSVeaS03uYvDHQjsFo7+WwZIoPhnhdce9uLPR4143dunVLL+1yrE874OVQsCKHEV3QbaNlyJAhOolB947ZHCty3l6B598ycsq7evXqGebOndt6z549/cDFKmXMmDEmndvo4HR1RbkgwrlgMWrUqPchBk8E4i9YhqF7sekF+QbfFJ1X9CVdLBk/fnxRRWRY+0wuSZfWiBEjcltOt3xqD8Vg037xncWLF38mubqiPHOMxGI4Yxr4BxOn4qNHj3qBM84XnISHgB1W+YMH569evToKPw+HxL2pwsGAm4xP+UyZMjEmJEWxYsVek5hwr5dCwIp0xjR07NjxTR5VeuvWrREwnJpDR00HXVM9C16u/ktyL/oBBaE+XOg4efKkuzBDp4qwZcuWLsw1i58tJk2aVGb37t3qw3Sb0VGAsbHmnDRJihEgKobm+xpoOfI1TP0WvZ3bbZiqMwukwh5xf4UU22CCZBjIAzH+oWyN8n2Bq1DOiLjkyZPHXLZsWWHgMD307bowhgszH5pO7FApV56ZMmVKld9//51M5/3r16+vtN5zefRRhw4d3uNZJDwdFP9/yeNaDx8+3OW7775zRFS9rMUM5UbQJ2MCId9x8KgSYFBHNmvWLA0Jle3jzoqJEycWwP36Xbt2pUXnGy9ePLOPRI60euZ0GosrafnXX39tnh07dmxCzNzo3377bQLc2q5GXXB4DwhM50Qj7oq1XHDx0UwuYpO4jfCApFmyQZ9j2+eLrs1iz1lylZ1meKhcn/vrr78azz254YvW+XRyNmjQIFbnzp0T4JOQJ67z9EoQ03orXkIgXI1UW4kxMEfkUtouWLCAq3lXZaIGcSXye9euXa0wSXIMGzYsOzMA3b9//4o8srpy5cqGBb9UArbJkVdoUFF/OYuNBInZ/SnEve3KlSvfiv7TC8RrnrfJSht00daWzjqpUOUwiL68dNA3QYIEXiB6HnDCVTcuPS/GaxRdurXbimynO2rw4MHFYPhRV72sah64/W/a9vD2WYjdh4HYUIViQ4fWU0KDnMPGCwcPHuxRo0aN2Jr26GUEbWudaIcPCMbkKtZDXKA+lRZ8h8R5dcn+7vTp002MMWyYJEePHm1rd6gOZA7uVkoJzBnBU4Ru6TU5HYrHx44kY7NFgIFECqhOC6LyhvrAAwfNJkuJP9iNnx8CMbsl0mkCOHTKDz74IHnv3r2zwIBiKqKHrpzTmLKSQG/p0qX1dLOfS522JEmSROPhePv27Wsr76m++1Q4wbG2bdua2AJMrmj79+9fIFVcnz17dmQcdsuGmER3PFcC5W7nCZjQ7ciRt2Cgq8pS6cvR71yAeBS7xKSW6tKly9tQwTQGODi99amoPedXr15dlu/nyJGDx4SZ04Cg/24CjnOjrK8x5kcU/1LcVXDdD/Lnz5+UmX5wvyTKWu/vSE7I8X0IG6ioMoMXjhDlXtzkB303h11W2zQOAI1k8r27FnyQIzHxiDVvb1Dz1ZFVXdN+XoaRA3Wx7uuwlKO/+eabjgodix+G8AYOHJhLuIMheuESV2BY5ZXBiibJPEbzBrhuNyWq5xHhRLomu6OKBNXg7USJEsVMmzZtbB4yrpl7XD0wLxOU2bC9bdq0yQrp2BwclAlY3B1uo7ngFkF6pVeDHHbOp8JpH0GVy6dlz5kzx5yLIcd88eeOatWqxWPWpL/++is9/v8CdayRss3qOGyPuTDcdRHrhetTpsLatWvzULl1ofgOA2TWaSzAM85+/gHRX5VIJee1AMfmwr6dOnVKph3Vut977z3vc+fOjZF3+XV5/vz5X0m8gPE9U1Ru2LCBe7duVa1a1ezyiKzgafWqgCNFjxs3LtP4+8C6dput8lUC1d3BObnL5bKL3aFxC4vBPRNISgPTp1KlSnHbEaPm7BMmTCjBa+w/cN6M1yBlDcVjUgymZ4H3/vjjj8yHDh3qsHfv3jnMqg/dd7umoVq5cuUXUsaL1al0JrORaGAWENEwF077TNCNPXBZNQjhqncBM7g2DL6MUENarV+/fsCaNWt6r127tjYMjjSy4dKpOuhshVGXEEj4dceOHd2bNm36kSTcM+4o3b4DwufiyNhs2cxpVRHWs2TSOL3t1GehmzNF0wyoJ0nAdZkZfSr08hK6y9pL4gRflJNeM+i4VOZlwZsGsXvz6K1r167NEyZhxkeDntq1a5dDyvMV4orGaLt//vmHixDUW/dv2bLlp+3btzdl7IQZYIf+/Pjs2bPFdSuTamecBIzG43G/kFRpZ8yYUffIkSPf0xthe1m6L4HikQeJtG7dmvGt6yxxt2FZxVGEXYCRl4eihr5h6pMk2OCWna1AMS2pSYNc1wEDIfkeP368hHovwoooGWiNjTARa7S0eUISkJ+Pp0GKgXmJ3ob69evT23Ceej7vQb/Pmzp16mg60aWM8CE3HCDuOE1XFfPYsWNfQoX6RHZvOPEhYSdmwwu45C9CeP7qsrx8+fI85j0jcA+c4Ne8DEbC1butbpbLNe/FjJs3bzI81lQZnGlB45uH81jWCF48KMJIZODATOvE45uMrzakhRzRb53/8g/+p/XaCwjXsDrv0AKchcsYL4Y1/aeC/l+xYsVYJUuW1KNG3ZWjGX+8hFh12dvZTxB/DLSbyUqYPvShekagS09lXraiRYt649/pumwN8Lt48eLM/v3784DvGHJyvKVKR86vyOTIkC4+n376adxZs2YxMJ5hm/6nT5+uquGpuhOGS/bAc2bcPxCYYcrZnz7MBE/4+eef39y1a9fPMNpqLVq0qOLhw4d5cOChADmbTd2WGuUJQzCz7vBw7ZdkV/KSrKIvd9uFGm2cPfPmzaM/9zo56IEDBwYCYU3xe7OLLuzUY9Hp4yQA6MH7ONMxyDOgZ+0QZKyoXLmyIeCw+AJlp0ewz1m3sLvrgyW3mrd8m3sMuYQ64gOLOh3UmAYwMjaBKM2pQrSaxajZXKFChde1PBgqr6N/m+UZPeX8IcM6T5w40Qh6ZtrEiRN7W3Payi4VH8k/Fm71Qvv+zTffxAD+eqIungVyBNUfEeN5H0R2bO1vsWLFEmGM6uPZ05ZxCbAQb2/hnN4wlKNDLfsOqsEi3D6Jz018bqDMY+gjVY4F4lF6BC7+I3MG2yzqQnCg0X4vzaDV+IWyZcv6ovFzzpw5M7xx48ZmIEF8NijpTDZyw0LAjuWXR492QuHPAjXh8xIlSsQh8VOE5c6dO/qYMWMYrL4NAzAU4s70MzJ8pBxg4a7KVX1sFo9ZoUKFbGXKlDFpraCHxYD+nBWchhFwXMK+rtLCLqvNJAp8jsFyd+yBEtWCv2EYZsTgHhfu9NgSjE5gOOj0jRs31m7UqNFHRYoUiUku6K7Jsizt7ZojzhWUAiDSE8I4LQ59VIlS6fFeixYtzMni48aNo/6/W467CrB4fQJUbQDxDtA9iSqlOOGKFy+eHBMkHXT7dyGFEoNB0YDjYZK3YJRVFW798vTX8IASL0Ry4tGjR38KfdBLl1J5HbohRdceDb4JCBz9O+XKlcvEZ2TAjdtJOQh0Ra6kjW3ZsmV+qee5qVe4b5DNpITMmTN7Y0CSwfjIjnbW3bNnz9Dr168z+P2WqjZ6GqYMrrqDbsLwyCuc27EW7tCRzchB3OazB7qhTJyDlOFUm1gGpM1GcPehCxcu/HnAgAE5a9asmTRDhgyux5vqBlG3FKw6NX24AwcOfBN16HnAzkzmMHybDxkyhLHUV0SteSqT6wF+NgDB8/BrM0m3bt36sxq+VrVM6+G92bNnvw79lsd1/VajRo10lg24zztULxbUZaRuLGVnf/31Fw24uxrmaFn9Wg+r0+z4tYYo8l0Nqu7YsWNqiKsSstQcIfGiXFbCNrnLlRav108//ZRm2LBhZTZt2sTtPGu4GmQ9wkqJVrhlkBBIMUb91qxZU5Y52mwuIlJVKe4WnjRp0rd454Eb96C/BgspMVvE90VcW7Vz584umMRlvvvuuzScYGx7YLd8goSeqpG2fPly6uM87JC+VH/LhDMMg1zfot9q/EhjGk+VKlXi6uAZqEYL8+TJE0vHw4pPUWmM/xo6dDS854yO8wo8K+PfB8oZrMvGmJVdBHHWCKzdQ4cONVzXHUXq7KZ1C+4VB0jysVwPT3uC6I9Qbd7AQFW7c+cOja2zdjcQ4Fhh0QF3FygfIGK1kSX1q9u6bbKTev/+/Q2FWtwG38uijr8lYYhrnWdhE0yHwVQVasYbevypJeGK1kni/RTPMf75nEXaOVfRXJkIVLNJmMze0NljAy+Nzp8/3xZGbZiTnmjVrm3514LO1u7du6ezS14s1RHJVcBRTUgXtwWFhB/dDBmR+sEZTJ407qbt0KHD+5hEXI4+pwOoHM8SnRaqS08jyMCZ/mQ4py0UEalpQCUKqyuNGnEfhgUMgcnpQxorwOs8GbMryswg4YXecsaZl1jyPJKAgec1V6xY0WLx4sU1YIcwcs9fYniduYjxvR9c3SzawMiMX6pUqUR6xsSrsKT9wkEUdW/mOcNg9RckPbEQ71EQU5jXZ8OrK4gFaxqRK1cuGhTMQXZOCFVFvhnEMBKREq55/uzZs5OyZcsW7MEmrqDPQHfn8VRTQ0v3746Ipfqn0nZn8Pu2bdvaly9fPpGoVWpYeamKpHXTCL5y5YrJg8bDv1XXxe9JMBat75r3/5OES1Dda9SoUcyWc1WIhrEMVB9M8Iafn99BGCl1oTOmEKMg0twlonPzpMrcmDzbxdAKE2cNlnokWR5gTdGiRY1IDY8BqeK0SZMmie2OEyPDS8Cu4G/xoW/p27dvLhpqikc1GmV3i07kuBJE/iQgMOvQAximM5YuXVodasPzB3z8m0Ed0+S6INA+MvCG1QDRw2AcvTd//vxWJ06cmLRr166eILAMYoQ8N86EW3hzuRZGXh1MmltiSbvdbxVIl46jUYM77NDB6Ayd7a1Xr54xpyMSF6HvjB8/nluf9ltSYD0D6t2wu19KdxKwsGP+vnXs2LFaehSX6x49nTwff/xxtFmzZhVYv379L8QRxsiaTmAx7se2Pv+fAu20HGS3XwffLhb6zZs3hzVt2jQRo+sZIRZZLhUVl19++aUXDJvW9jBuDrCsgvF5uqwO37t3bxM+q/iNe7dVz6xfv75jAT6CASRqxHJhYsqUKczoeE7UAFR1bwM+q/HZiA9jZG/aZc+eG2+H237we9++fb9zh4ujOvfcgDpt7NixTR/q1q3LhHtHRJU5kzNnzrcFn69WxscXAUq85cqVS4YBuKhUoUiWn2dg4c5ct27dQIp2XbKMKOdVjpsyZUrbli1bWrAC2VLvdsBFZ9S2XIPxNW348OHV27Vrl6V48eIJ8ubNG4OprDARuMAyng+NHj26qIjj59p7Ju/6cBmduSbYxgsXLkzlsQj58+f3gREYvWDBgtztkGXs2LHV0Y8peIbn/AZJ9+quW6IaMbdvS/W3unpB1M8tE9CHqkbr1q1Tr169mhF3/4B4jUr0n+S8iixYrb5A+BJLcI5Jly/ZY4hjimrm8z1TunRpk6AtoosQyglBgBUddPs4NDXBcDs8x93LWTNmzBhkT5kOLAOCYBCNgarzm0SHRcpuX6nLl+4uTI4mMKQmS71B4ijod4We6jN48OCsd+/eHYS231WDLZi++XOvHr6foF+VtC/u4jzUK6H68MSJE9NOmDDhcwkjfXWThLwAMAMgiUJuqENccH4fqsPUYcOGFSB3xv+tQOhmV0N4iVfFMP/0798/tz3wUEB3HDdAIqZI3dsWLVqURwjSS70TEijipe3Ili1b4oMHDxZPnDixHgId2clBvLJmzeqDOsroggB1VW2DJVjHi5tFN2/enA/92Glx77mdnIKDKz179swl7Q4Rr6xLY3v/86AIZ8aaAQMGZANn6Q9dctKlS5c6d+/ePVeOHDl8ZdbbICK9MduDhOqFFXRLN4+cwmB1Fb3NrQ9VjTLA9H79+iWV9825cq6TRtvBdXyoD766ovT8mHHbfq8MGTL4pEiRwrm0bG2HJOowMRiMfWjSpEly4HGqmaEuy3JO9iuraUePHv1TygkTYXpb8gT/50EHnD5I6njiizS3HCubEVuAsIJyQ6gMzAq+TiKb/F0G0/x//vz50Y0bN1ZrOkzLmNKHKBvRsE4Mb0dmIsOuf/nll9iYjCMDguZOU9CwxPXQm1/dVEuvOkhwjjNyyxYYu+pEJjnL88x25V6MZAJH5T6pI9YYAouba0b16tX1rIkwHUOr4XoRblwYIQIE7FWvXr3Y4MB/ax9d5ulx6MkZX9lD/jwQCGrB8xuGB/XCa8J9NBnIPwMHDjS5VsNz1sOrCqrmtGjRIgX7puqS9Plqly5d8vL+f9Ld9W8E8Reb85LXrFnzPQbxsagQ92FFm9ROz+vmelVAsw3RG7Jjxw7G5T7QQPD169dXlAD3KMmD5oEoAvU+MInd9u3bfzXy8/jxvuK0fykJP6IK1CjmFv4LFy6YEy03btzYRAN1/h8m6X8OVEfNly9fND8/v9bdunUzYZdhTWn6bwJVC/r27cuEHi0+/fTTSHfpeeAlAWMcJFjl/xq4oVNW1Dzw/wBegfCym/IiwLjz/iud/U+A7MJ92c2IchAXmodwPeABD3jAAx7wgAc84AEPeMADHvCABzzgAQ94wAMe8IAHPOABD3jAAx7wgAc84AEPeMADHvCABzzgAQ94wAMe8IAHPOABD3jAAx7wgAc84AEPeMADHvCABzzgAQ94wAMe8IAHPOABD/xn4X8cOdf8Dn7YKAAAAABJRU5ErkJggg==';
+const MAP_ICON_KJERAG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAK8AAACvCAYAAACLko51AAAACXBIWXMAAA7DAAAOwwHHb6hkAAAgAElEQVR4nO1dBXhUVxPdJFihSFukWIGWUqwULVa8SHGKW3HX4Fao4E5xC+5aKB68uLu7BXcn2f+cuzPLI01gE6CE/jvf97LZt0+unDt3Zu7MXJvNTW5yk5vc5CY3uclNbnKTm9zkJje5yU1ucpOb3OQmN7nJTW5yk5vc5CY3uclNbnKTm9zkJje5yU1ucpOb3mPy8PCweXp6huhwk5vc5CY3WUk5abhw4Ty8vLzIJr14OqjrSJ988oktV65ctqxZs3pky5bNE0d4HBFxRJKD/4eT33idDc99aRH4TrzfE9d5uDm1m1wigkoA66nfo0SJYkucOLHtu+++i9SxY8f4bdu2zbBmzZpS586da3fs2LEhly9fnm23230DAgLW43M7jr049uM4IAf/34NjK461uG7Z6dOnJx8/frzv+fPnG0+cODF/u3btUjVp0iRmmjRpwsWLF88WMWJEHRz848mB5Aaxm14ggtPTgQonMj766CPDHWvXrh2jd+/eebds2eL96NGjcQDeJgDvND7PPXv27BCA63vmzJkpq1atGtS9e/ef+/fv36Rfv37VcZTr27dviR49ehTv2bNncXz/EUdFHLX69OnTAtf9vn///hEnTpyYBfBuwPNO4LnncRzF/yswGAYuW7asFgCdrlKlShFSpUplwCzk4Si2l6cbzP+nxOnYyzF3G/ZG7gqOFx6ASwlQed+9e3eBv7//XhyHHj58uGXfvn1jBw4c2LBr1665wB2/SJ48eTTeRwB9+OGHQb4jOOXMek+kSJG8UqRIETNPnjwphwwZUnTkyJHtr1y5MhfvJKc+9PTp0203btyYsHPnzgqVK1eOy4GlQAZnJkd2g/i/TpyCRX4kYE1vhw8f3pYhQwavLl26ZDp8+PAvAMsWHJevX7++5ciRI8O6detWGaJCgqhRozqfA7DYYseObe776aefPq1evXra+fPnf7906dJyixcvrr1kyZKmCxcubLN58+ZOeFaX27dvd16xYkWHRYsWtcLvjfBZ3dfXt+SIESNylitXLkWNGjWi4lm26NGjO8tJih8/vlfRokXTTJkypenZs2en3r9//zCedwnHQtzfALNCYooyFvJ0c+P/IIkCZkQDgi9RokS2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';
+
+
+/* 三国示意地图：坐标是从大地巡旅世界图估出的“关系位置”，不是精确国界。
+   地图只用于 UI 观测，不参与规则判定；place 字符串仍是唯一状态。 */
+                          
+             
+                  
+            
+            
+                  
+                             
+                   
+                 
+                   
+                   
+                           
+                
+                    
+                    
+                     
+                 
+                  
+ 
+
+                          
+            
+            
+                                   
+ 
+
+const MAP_NODES            = [
+  /* 谢拉格 */
+  { id: '图里卡姆', country: '谢拉格', x: 382.9, y: 271.0, major: true, labelDx: 9, labelDy: 16 },
+  { id: '图里卡姆工业区', country: '谢拉格', x: 408.9, y: 226.0, label: '工业区', labelDx: 8, labelDy: -4 },
+  { id: '图里卡姆关口', country: '谢拉格', x: 381.9, y: 276.0, label: '关口', labelDx: 9, labelDy: 12 },
+  { id: '三号站台', country: '谢拉格', x: 379.1, y: 280.2, hidden: true },
+  { id: '希瓦艾什领地', country: '谢拉格', x: 374.9, y: 283.0, label: '希瓦艾什', labelDx: -8, labelDy: 8, labelAnchorEnd: true },
+  { id: '谷地', country: '谢拉格', x: 369.9, y: 284.0, hidden: true },
+  { id: '矿区', country: '谢拉格', x: 364.9, y: 283.0, labelDx: -8, labelDy: 0, labelAnchorEnd: true },
+  { id: '银心湖', country: '谢拉格', x: 407.4, y: 232.0, label: '银心湖', labelDx: -8, labelDy: -4, labelAnchorEnd: true },
+  { id: '佩尔罗契领地', country: '谢拉格', x: 403.3, y: 236.7, label: '佩尔罗契' },
+  { id: '佩尔罗契山麓', country: '谢拉格', x: 397.5, y: 238.9, hidden: true },
+  { id: '佩尔罗契平原', country: '谢拉格', x: 391.3, y: 238.2, hidden: true },
+  { id: '溪地', country: '谢拉格', x: 386.2, y: 234.6, hidden: true },
+  { id: '佩尔罗契湖区', country: '谢拉格', x: 383.3, y: 229.1, hidden: true },
+  { id: '圣山', country: '谢拉格', x: 383.3, y: 222.9 },
+  { id: '蔓珠院', country: '谢拉格', x: 386.2, y: 217.4, label: '蔓珠院' },
+  { id: '弗根山', country: '谢拉格', x: 391.3, y: 213.8, hidden: true },
+  { id: '布朗陶领地', country: '谢拉格', x: 397.5, y: 213.1, label: '布朗陶' },
+  { id: '布里格关口', country: '谢拉格', x: 360.7, y: 280.2, label: '布里格', labelDx: -8, labelDy: 14, labelAnchorEnd: true },
+  { id: '布朗陶林地', country: '谢拉格', x: 357.9, y: 276.0, hidden: true },
+  { id: '布朗陶货栈', country: '谢拉格', x: 356.9, y: 271.0, label: '货栈', labelDx: -8, labelDy: 0, labelAnchorEnd: true },
+  { id: '科林斯镇', country: '谢拉格', x: 357.9, y: 266.0, hidden: true },
+  { id: '布朗陶湖畔', country: '谢拉格', x: 360.7, y: 261.8, hidden: true },
+  { id: '山区', country: '谢拉格', x: 403.3, y: 215.3, hidden: true },
+  { id: '雪线猎村', country: '谢拉格', x: 364.9, y: 259.0, hidden: true },
+  { id: '猎场', country: '谢拉格', x: 369.9, y: 258.0, hidden: true },
+  { id: '无名村庄', country: '谢拉格', x: 374.9, y: 259.0, hidden: true },
+  { id: '无名小镇', country: '谢拉格', x: 379.1, y: 261.8, hidden: true },
+
+  /* 维多利亚 */
+  { id: '伦蒂尼姆', country: '维多利亚', x: 551.8, y: 496.0, major: true },
+  { id: '小丘郡', country: '维多利亚', x: 499.8, y: 496.0 },
+  { id: '卡拉顿', country: '维多利亚', x: 577.7, y: 541.0 },
+  { id: '开斯特', country: '维多利亚', x: 629.7, y: 451.0 },
+  { id: '卡文迪许', country: '维多利亚', x: 447.8, y: 496.0 },
+  { id: '坎伯兰', country: '维多利亚', x: 603.7, y: 496.0 },
+  { id: '高多汀', country: '维多利亚', x: 655.7, y: 496.0 },
+  { id: '斯塔福德', country: '维多利亚', x: 681.7, y: 541.0 },
+  { id: '温德米尔', country: '维多利亚', x: 603.7, y: 406.0 },
+  { id: '威灵顿', country: '维多利亚', x: 473.8, y: 451.0 },
+  { id: '纳斯尔纱', country: '维多利亚', x: 577.7, y: 451.0 },
+  { id: '港口城', country: '维多利亚', x: 681.7, y: 451.0 },
+
+
+
+  /* 乌萨斯 */
+  { id: '圣骏堡', country: '乌萨斯', x: 785.6, y: 181.0, major: true },
+  { id: '切尔诺伯格', country: '乌萨斯', x: 1097.3, y: 271.0, ruinAfter: 1097 },
+  { id: '新城', country: '乌萨斯', x: 1071.4, y: 316.0, fromYear: 1097 },
+  { id: '泽尔格勒', country: '乌萨斯', x: 811.6, y: 136.0, fromYear: 1101, ruinAfter: 1102 },
+  { id: '布列斯克', country: '乌萨斯', x: 681.7, y: 181.0 },
+  { id: '远北矿区', country: '乌萨斯', x: 733.6, y: 91.0 },
+  { id: '乌卡边境', country: '乌萨斯', x: 629.7, y: 181.0 },
+  { id: '苔原', country: '乌萨斯', x: 655.7, y: 136.0 },
+
+
+
+
+];
+
+const MAP_EDGES            = [
+  /* 谢拉格 */
+  { a: '图里卡姆', b: '图里卡姆工业区' }, { a: '图里卡姆', b: '图里卡姆关口' },
+  { a: '图里卡姆', b: '三号站台' }, { a: '图里卡姆', b: '希瓦艾什领地' },
+  { a: '图里卡姆', b: '银心湖', kind: 'rail' }, { a: '图里卡姆', b: '布里格关口', kind: 'rail' },
+  { a: '希瓦艾什领地', b: '谷地' }, { a: '希瓦艾什领地', b: '矿区' },
+  { a: '希瓦艾什领地', b: '银心湖' }, { a: '银心湖', b: '布里格关口', kind: 'rail' }, { a: '图里卡姆', b: '佩尔罗契领地' },
+  { a: '佩尔罗契领地', b: '佩尔罗契山麓' }, { a: '佩尔罗契领地', b: '佩尔罗契平原' },
+  { a: '佩尔罗契平原', b: '溪地' }, { a: '佩尔罗契平原', b: '佩尔罗契湖区' },
+  { a: '佩尔罗契山麓', b: '圣山' }, { a: '圣山', b: '蔓珠院' },
+  { a: '佩尔罗契山麓', b: '弗根山' }, { a: '图里卡姆', b: '布朗陶领地' },
+  { a: '布朗陶领地', b: '布朗陶林地' }, { a: '布朗陶领地', b: '布朗陶货栈' },
+  { a: '布朗陶领地', b: '科林斯镇' }, { a: '布朗陶领地', b: '布朗陶湖畔' },
+  { a: '布朗陶林地', b: '山区' }, { a: '山区', b: '雪线猎村' },
+  { a: '雪线猎村', b: '猎场' }, { a: '猎场', b: '无名村庄' },
+  { a: '无名村庄', b: '无名小镇' }, { a: '无名小镇', b: '布朗陶湖畔' },
+  /* 维多利亚 */
+  { a: '伦蒂尼姆', b: '小丘郡' }, { a: '伦蒂尼姆', b: '卡拉顿' },
+  { a: '伦蒂尼姆', b: '开斯特' }, { a: '伦蒂尼姆', b: '温德米尔' },
+  { a: '伦蒂尼姆', b: '高多汀' }, { a: '小丘郡', b: '纳斯尔纱' },
+  { a: '伦蒂尼姆', b: '卡文迪许' }, { a: '卡文迪许', b: '坎伯兰' },
+  { a: '伦蒂尼姆', b: '斯塔福德' }, { a: '开斯特', b: '高多汀' },
+  { a: '温德米尔', b: '威灵顿' }, { a: '卡拉顿', b: '港口城' },
+  { a: '苔原', b: '远北矿区' },
+  /* 乌萨斯 */
+  { a: '圣骏堡', b: '布列斯克' }, { a: '圣骏堡', b: '切尔诺伯格' },
+  { a: '切尔诺伯格', b: '新城' }, { a: '圣骏堡', b: '泽尔格勒' },
+  { a: '圣骏堡', b: '远北矿区' }, { a: '圣骏堡', b: '苔原' },
+  { a: '布列斯克', b: '乌卡边境' },
+  /* 跨国路线：不画成直线边界，只画商路 */
+  { a: '图里卡姆', b: '伦蒂尼姆', kind: 'route' },
+  { a: '图里卡姆', b: '乌卡边境', kind: 'route' }
+];
+
+const MAP_TERRITORIES = [
+  { country: '乌萨斯', path: 'M540 250 L560 170 L620 110 L700 70 L800 55 L880 80 L900 150 L890 230 L850 300 L780 335 L700 335 L615 310 Z' },
+  { country: '维多利亚', path: 'M468 442 L510 400 L575 388 L638 415 L676 456 L682 516 L638 556 L556 580 L496 555 L464 505 Z' },
+  { country: '谢拉格', path: 'M335 300 L340 250 L370 210 L420 190 L470 205 L495 250 L490 300 L460 345 L410 365 L360 350 Z' }
+];
+
+/* 按世界图描出的三国简化外轮廓；只作示意，不追求精确国界。 */
+const MAP_OUTLINES = [
+  { country: '乌萨斯', path: 'M420 120 L430 80 L500 60 L600 45 L720 40 L820 45 L885 70 L900 140 L885 205 L845 245 L780 275 L700 285 L620 275 L560 190 L530 140 L500 110 L460 100 Z' },
+  { country: '维多利亚', path: 'M450 455 L480 415 L535 392 L600 388 L650 405 L682 440 L695 490 L685 540 L655 580 L610 605 L555 615 L505 595 L470 560 L452 515 Z' },
+  { country: '谢拉格', path: 'M330 300 L340 245 L370 205 L420 185 L470 200 L495 245 L492 300 L470 345 L430 365 L380 355 L345 330 Z' }
+];
+
+const MAP_DECOR                                                          = [
+  { id: '北境哨站', country: '乌萨斯', x: 707.7, y: 136.0 },
+  { id: '西境铁路', country: '乌萨斯', x: 733.6, y: 181.0 },
+  { id: '冻土农场', country: '乌萨斯', x: 811.6, y: 316.0 },
+  { id: '旧矿区', country: '乌萨斯', x: 811.6, y: 226.0 },
+  { id: '东境关卡', country: '乌萨斯', x: 1071.4, y: 136.0 },
+  { id: '西境庄园', country: '维多利亚', x: 525.8, y: 361.0 },
+  { id: '南岸港', country: '维多利亚', x: 733.6, y: 451.0 },
+  { id: '旧矿镇', country: '维多利亚', x: 577.7, y: 361.0 },
+  { id: '荒村', country: '维多利亚', x: 655.7, y: 406.0 },
+  { id: '山道哨站', country: '谢拉格', x: 407.4, y: 220.0 },
+  { id: '旧猎屋', country: '谢拉格', x: 381.9, y: 266.0 }
+];
+
+                                                                                            
+const MAP_DUCHIES             = [
+  { name: '温德米尔', cx: 603.7, cy: 406.0, path: '', r: 34 },
+  { name: '威灵顿', cx: 473.8, cy: 451.0, path: '', r: 30 },
+  { name: '开斯特', cx: 629.7, cy: 451.0, path: '', r: 32 },
+  { name: '高多汀', cx: 603.7, cy: 496.0, path: '', r: 24 },
+  { name: '卡文迪许', cx: 499.8, cy: 496.0, path: '', r: 28 },
+  { name: '坎伯兰', cx: 551.8, cy: 496.0, path: '', r: 20 },
+  { name: '斯塔福德', cx: 655.7, cy: 496.0, path: '', r: 23 }
+];
+
+function findDuchyForPlace(place        , district         )                       {
+  const text = String(place || '') + '|' + String(district || '');
+  return MAP_DUCHIES.find(d => text.includes(d.name + '·') || text.startsWith(d.name + '|') || text.includes('|' + d.name));
+}
+
+/* 国家范围直接由下面的字符网格控制，改这里就能挪六边形区块。
+ * U = 乌萨斯，V = 维多利亚，K = 谢拉格，. = 空地。
+ * 13 行 × 18 列；行 r 的格心 y = 46 + r * 45；列 c 的格心 x = 240 + c * 51.96（奇数行再右移半格）。
+ * 改完运行 node build.mjs 即可看到地图变化；也可以让六个框编辑器导出。
+ */
+const MAP_HEX_MASK = [
+  '..............UUU.',
+  '......UU.U..UUUUUU',
+  '......UUUUUUUUUUUU',
+  '.......UUUUUUUUU..',
+  '...K......UU.UUU..',
+  '..K.........UU..U.',
+  '..........UU....UU',
+  '.....VV...UU......',
+  '.......VV.........',
+  '....V.VVVV........',
+  '....VVVVV.........',
+  '......V.V.........',
+  '..................',
+];
+
+const HEX_R = 30;
+const HEX_W = Math.sqrt(3) * HEX_R;
+const HEX_H = 1.5 * HEX_R;
+const HEX_X0 = 240;
+const HEX_Y0 = 46;
+
+                                                                                        
+
+const MASK_COUNTRY                         = { U: '乌萨斯', V: '维多利亚', K: '谢拉格' };
+
+const MAP_HEX_CELLS           = (() => {
+  const out           = [];
+  MAP_HEX_MASK.forEach((line, r) => {
+    if (line.length !== 18) throw new Error('MAP_HEX_MASK 第 ' + r + ' 行长度应为 18，实际 ' + line.length);
+    for (let c = 0; c < line.length; c++) {
+      const country = MASK_COUNTRY[line[c]];
+      if (!country) continue;
+      out.push({ country, r, q: c, x: HEX_X0 + (r % 2 ? HEX_W / 2 : 0) + c * HEX_W, y: HEX_Y0 + r * HEX_H });
+    }
+  });
+  return out;
+})();
+
+const MAP_LABELS = [
+  { name: '萨米', x: 380, y: 62 },
+  { name: '卡西米尔', x: 540, y: 104 },
+  { name: '哥伦比亚', x: 226, y: 250 },
+  { name: '莱塔尼亚', x: 690, y: 330 },
+  { name: '乌萨斯', x: 860, y: 78 },
+  { name: '大炎', x: 1150, y: 300 },
+  { name: '谢拉格', x: 388, y: 131 },
+  { name: '维多利亚', x: 566, y: 605 },
+  { name: '拉特兰', x: 750, y: 398 },
+  { name: '玻利瓦尔', x: 198, y: 470 }
+];
+
+const MAP_COUNTRY_CENTERS                                           = {
+  谢拉格: { x: 395.9, y: 226.0 },
+  维多利亚: { x: 577.7, y: 451.0 },
+  乌萨斯: { x: 889.5, y: 181.0 }
+};
+
+/* 有些通用地点不在图面上单独画点，但当前标记仍应落在合理位置。 */
+const MAP_ALIASES                                                                        = {
+  '乌萨斯:乡下': { id: '乡下', country: '乌萨斯', x: 759.6, y: 316.0 },
+  '乌萨斯:无名村庄': { id: '无名村庄', country: '乌萨斯', x: 759.6, y: 316.0 },
+  '乌萨斯:无名小镇': { id: '无名小镇', country: '乌萨斯', x: 759.6, y: 316.0 },
+  '乌萨斯:某座移动城市': { id: '某座移动城市', country: '乌萨斯', x: 759.6, y: 316.0 },
+  '维多利亚:乡下': { id: '乡下', country: '维多利亚', x: 499.8, y: 496.0 },
+  '维多利亚:无名村庄': { id: '无名村庄', country: '维多利亚', x: 499.8, y: 496.0 },
+  '维多利亚:无名小镇': { id: '无名小镇', country: '维多利亚', x: 577.7, y: 541.0 },
+  '维多利亚:某座移动城市': { id: '某座移动城市', country: '维多利亚', x: 577.7, y: 541.0 }
+};
+
+function findMapNode(place        , district         , country         )                      {
+  if (!place) return undefined;
+  if (country && MAP_ALIASES[country + ':' + place]) return MAP_ALIASES[country + ':' + place];
+  return MAP_NODES.find(n => n.id === place && (!country || n.country === country))
+    || MAP_NODES.find(n => n.id === district && (!country || n.country === country))
+    || undefined;
+}
+
+function mapNodeLabel(n         )         {
+  return n.label || n.id;
+}
 
 
                                             
@@ -4380,7 +5164,7 @@ const EV0 = [
   },
 
 {
-    id:'family_loss', w:5, once:true,
+    id:'family_loss', w:5, once:true, season:[3],
     cond:s => s.age>=5 && s.age<=14,
     text:s => '家里有人没能熬过这个冬天。葬礼很短，短到你还没想明白"没了"是什么意思，就已经结束了。',
     choices:[
@@ -4390,13 +5174,14 @@ const EV0 = [
   },
 
 {
-    id:'teen_work', w:7, once:true, pri:1,
+    id:'teen_work', careerEntry:true, w:7, once:true, pri:1,
     cond:s => s.age>=13 && s.age<=19 && !s.career,
     text:s => {
       const table = LOCAL_CAREERS[s.country];
+      const where = s.settlement === 'mobile' ? '城里' : s.settlement === 'wild' ? '这一带' : '镇上';
       const t = s.estate==='贵族'
         ? '你到了该给自己找条路的年纪。家里给了几个选项，每一个都写着「为你好」。'
-        : '你到了该给自己找条路的年纪。镇上能干的活不多，能选的路更少。';
+        : '你到了该给自己找条路的年纪。' + where + '能干的活不多，能选的路更少。';
       const locked = table ? table.filter(c => s.stats[c.gate.stat] < c.gate.min).length : 0;
       return t + (locked ? `（有 ${locked} 条路，你够不上。）` : '');
     },
@@ -4419,6 +5204,7 @@ const EV0 = [
       const here = new Set([s.place, s.district]);
       const pool = (table || fallback).filter(c => !CAREERS[c.id] || !CAREERS[c.id].rare)
         .filter(c => !c.estate || c.estate === s.estate)
+        .filter(c => !(c.id === '公司职员' && s.country === '谢拉格' && s.year < 1090))
         .filter(c => !(c.id === '军人' && s.infected && s.country === '乌萨斯'))
         .filter(c => !(c.id === '骑士' && s.infected && s.country === '卡西米尔' && s.year < 1094))
         /* 文官/学者/军人/议员不是 13 岁的童工路线 */
@@ -4427,7 +5213,7 @@ const EV0 = [
         const need = c.gate.min;
         const needStat = c.gate.stat;
         out.push({
-          t: `去当${c.local}（${c.stages[0]}）`,
+          t: `去${c.local}当${c.stages[0]}`, 
           req: (st     ) => st.stats[needStat] >= need,
           reqText: `${({vit:'体魄',fars:'远见',arts:'技艺',know:'学识',will:'意志',fame:'声望',wealth:'财富'}       )[needStat] || needStat}不足（需 ${need}）`,
           r: st => {
@@ -4442,6 +5228,8 @@ const EV0 = [
               });
               if (alive.length) {
                 st.place = alive[Math.floor(st.rng() * alive.length)];
+                st.settlement = settlementForPlace(st.country, st.place);
+                st.lastMoveYear = st.year;
                 moved = '你跟着招工的人去了' + st.place + '。';
               }
             }
@@ -4454,9 +5242,11 @@ const EV0 = [
       out.push({
         t: '离开这里，去别处找活',
         r: st => {
-          const list = placesAt(st.country, st.year).filter(p => p !== st.place);
+          const list = migrationPlacesAt(st.country, st.year).filter(p => p !== st.place);
           const to = list.length ? list[Math.floor(st.rng() * list.length)] : st.place;
           st.place = to;
+          st.settlement = settlementForPlace(st.country, to);
+          st.lastMoveYear = st.year;
           st.add({ fars: 2, will: 1, vit: -1 });
           return '你收拾了东西，去了' + to + '。那边没人认识你，也没人问你会什么。';
         }
@@ -4590,7 +5380,7 @@ const EV0 = [
     choices:[
       { t:'去问个明白', r:s => { s.add({will:2}); return '他承认了。他说他也没办法。你发现你居然能理解他，这让你更难受。'; } },
       { t:'算了，翻篇', r:s => { s.add({will:3,know:2}); return '你没去找他。有些人不用再见，自然就没了。'; } },
-      { t:'让他付出代价', r:s => { s.add({fame:-3,will:1}); if (s.chance(0.3)) { s.add({vit:-5}); return '你动了手。事情闹大了，你不得不换个地方住。'; } s.exile(); return '他再也没在这一带出现过。'; } }
+      { t:'让他付出代价', r:s => { s.add({fame:-3,will:1}); if (s.chance(0.3)) { s.exile(); s.add({vit:-5}); return '你动了手。事情闹大了，你不得不换个地方住。'; } return '他再也没在这一带出现过。'; } }
     ]
   },
 
@@ -4701,7 +5491,7 @@ const EV0 = [
   },
 
 {
-    id:'adult_drift', w:6, once:true, pri:1,
+    id:'adult_drift', careerEntry:true, w:6, once:true, pri:1,
     cond:s => s.age>=18 && s.age<=34 && !s.career,
     text:s => s.estate==='贵族' ? '你已经成年了，却还没接过家里的任何一件事。管事开始用另一种眼神看你。' : '你已经成年了，但没有一行是正经的。房东开始用另一种眼神看你，同龄人有的已经能往家里寄钱了。',
     choices: s => {
@@ -4887,7 +5677,7 @@ const EV0 = [
     text:s => '矿井的医官给你拍了片子。他说，你这肺，不能再下了。',
     choices:[
       { t:'继续下井，钱要紧', r:s => { s.add({wealth:3,vit:-5}); if (s.chance(0.3)) { s.expose(6); return '你又下了三年。第四年的春天，你在井口咳出了血。'; } return '你继续下。咳得越来越厉害，但工钱一分没少。'; } },
-      { t:'转地面工', r:s => { s.setCareer(s.country==='乌萨斯' ? '工人' : '工匠',0); s.add({vit:-1,know:2,wealth:-1}); return '你转到地面，修绞车、看轨道。钱少了，咳嗽也少了。'; } },
+      { t:'转地面工', r:s => { s.setCareer(['乌萨斯','维多利亚'].includes(s.country) ? '工人' : '工匠',0); s.add({vit:-1,know:2,wealth:-1}); return '你转到地面，修绞车、看轨道。钱少了，咳嗽也少了。'; } },
       { t:'离矿，去别处找活', r:s => { s.exile(); s.add({will:3,wealth:-2}); return '你离开了矿上。走出矿区那天，风把煤灰吹得漫天都是。'; } }
     ]
   }
@@ -4895,7 +5685,7 @@ const EV0 = [
 
   /* ───────── 兜底：总得找口饭吃 ───────── */
   {
-    id:'no_career_fallback', w:8, once:true, pri:1,
+    id:'no_career_fallback', careerEntry:true, w:8, once:true, pri:1,
     cond:s => s.age>=22 && (!s.career || s.career==='流民') && !s.has('retired'),
     text:s => '你已经不算年轻了，还没有一行是正经的。母亲托人问了几处，说先干着，别挑了。',
     choices: s => {
@@ -4948,33 +5738,9 @@ const EV0 = [
   }
   ,
 
-  /* ───────── 转型：佣兵转教官 ───────── */
-  {
-    id:'switch_instructor', w:5, once:true,
-    cond:s => s.career==='佣兵' && s.careerTier>=2 && s.age>=34,
-    text:s => '有人来找你带新人。他说，你这样的老手，随便指点几句就能少死很多人。',
-    choices:[
-      { t:'去带人', r:s => { s.setCareer('教官',0); s.add({fame:2,will:3,know:2}); return '你开始带新人。第一次有人叫你「教官」的时候，你愣了一下。'; } },
-      { t:'继续接活，钱更多', r:s => { s.add({wealth:3,vit:-2}); return '你继续接活。带人那点钱，不够一趟的。'; } },
-      { t:'只带一个，带完就走', r:s => { s.setCareer('教官',0); s.add({will:2,know:1}); return '你带了一个。那个人出师那天，你把自己的护具给了他。'; } }
-    ]
-  },
-
-  /* ───────── 转型：信使转顾问 ───────── */
-  {
-    id:'switch_advisor', w:5, once:true,
-    cond:s => s.career==='信使' && s.careerTier>=2 && s.age>=32,
-    text:s => '矿队请你当顾问，不用跟着跑，只看天。他们说，你以前指的方向，救过他们的人。',
-    choices:[
-      { t:'去当顾问', r:s => { s.setCareer('顾问',0); s.add({know:3,wealth:2,will:2}); return '你坐在帐篷里看天。每次说「明天不能走」，都有人不服，但没人反对。'; } },
-      { t:'还是跟着跑', r:s => { s.add({vit:1,will:2,wealth:1}); return '你说坐着看不出什么。第二天照旧跟队出发。'; } },
-      { t:'开个班，教人看天', r:s => { s.setCareer('教官',0); s.add({know:3,fame:2}); return '你收了六个学生。教到第三个月，你已经不太确定该教什么了——有些东西是看出来的。'; } }
-    ]
-  },
-
   /* ───────── 转型：工人转工头 ───────── */
   {
-    id:'switch_foreman', w:5, once:true,
+    id:'switch_foreman', careerEntry:true, w:5, once:true,
     cond:s => s.career==='工人' && s.age>=30,
     text:s => '车间要选一个带班的人。上头看中了你，工友们也在看你。',
     choices:[
@@ -5262,10 +6028,11 @@ const EV0 = [
     text:s => '调令下来了：调你去别处。文书上写的是「工作需要」，落款盖着章。家里的事、手上的活，都得放下。',
     choices:[
       { t:'服从调令', r:s => {
-          const list = placesAt(s.country, s.year).filter(p => p !== s.place);
+          const list = migrationPlacesAt(s.country, s.year).filter(p => p !== s.place);
           const to = list[Math.floor(s.rng() * list.length)] || s.place;
-          s.district = '';
+          if (s.country !== '谢拉格') s.district = '';
           s.place = to;
+          s.lastMoveYear = s.year;
           s.settlement = settlementForPlace(s.country, to);
           s.flag('transferred');
           if (s.career === '军人' && to === '圣骏堡') s.flag('guard');
@@ -5377,7 +6144,7 @@ const EV0 = [
   },
   /* ───────── 毕业衔接：学生/学者走向社会 ───────── */
   {
-    id:'scholar_graduation', w:8, once:true, pri:3,
+    id:'scholar_graduation', careerEntry:true, w:8, once:true, pri:3,
     cond:s => careerIn(['学生','学者'])(s) && s.age>=18 && s.age<=28,
     text:s => s.career === '学生'
       ? '结业的日子到了。学院没有办典礼，只把一张纸和一枚旧徽章放在桌上。窗外的街上，招工的、招兵的、招学徒的都支着摊子。'
@@ -5479,9 +6246,9 @@ const EV0 = [
   {
     id:'retire_morning', w:7, once:true, pri:3,
     cond:s => s.has('retired') && s.age>=45,
-    text:s => '不用上工的第一个早晨，你醒得比从前更早。屋里很静，静得能听见外面扫街的声音。你开始想：剩下的日子怎么过。',
+    text:s => '不用上工的日子，你醒得比从前更早。屋里很静，静得能听见外面扫街的声音。你开始想：剩下的日子怎么过。',
     choices:[
-      { t:'搬去乡下，种点东西', r:s => { s.place='乡下'; s.flag('retire_country'); s.add({vit:2,will:2,wealth:-2}); return '你在乡下租了一小块地。第一年种得不好，第二年就知道了。'; } },
+      { t:'搬去乡下，种点东西', r:s => { s.place='乡下'; s.settlement=settlementForPlace(s.country,'乡下'); s.flag('retire_country'); s.add({vit:2,will:2,wealth:-2}); return '你在乡下租了一小块地。第一年种得不好，第二年就知道了。'; } },
       { t:'留在城里，找点零活', r:s => { s.flag('retire_city'); s.add({know:2,fars:2,wealth:1}); return '你留在城里，替人跑腿、修东西，偶尔帮人看一页账。钱不多，但每天有人跟你说话。'; } },
       { t:'去找老朋友', r:s => { s.flag('retire_friend'); s.add({will:3,fame:1}); return '你去找了几个老朋友。有的人还在，有的人只留下一个地址。'; } }
     ]
@@ -5523,7 +6290,7 @@ const EV0 = [
   },
   {
     id:'far_ursus_coup', w:7, once:true, pri:2,
-    cond:s => s.country!=='乌萨斯' && s.year===1102 && s.age>=16,
+    cond:s => s.country!=='乌萨斯' && s.year===1102 && s.age>=16 && !careerIn(['军人','内卫'])(s),
     text:s => '乌萨斯那边换了天。旧皇帝没了，新政府忙着清算旧账；边境上多了哨卡，也多了回不去的人。你这里能听见一些传闻，每个版本都不一样。',
     choices:[
       { t:'去边境看看，能不能做点生意', r:s => { s.add({fars:2,wealth:2,know:1}); if (s.risk(0.2)) { s.add({wealth:-3,vit:-3}); return '你去了边境。哨卡比想的严，货被扣了一半。'; } return '你跑了一趟。钱赚得不多，但知道了以后该避开哪条路。'; } },
@@ -5548,7 +6315,8 @@ const EV1 = [
     choices:[
       { t:'去粮站外偷一袋薯', r:s => { s.add({fars:2}); if (s.chance(0.35)) { s.add({vit:-3}); return '你被逮住，挨了一顿打，薯也没偷到。'; } s.add({wealth:2}); return '你偷到了。回家路上手一直在抖。'; } },
       { t:'带着弟弟去讨', r:s => { s.add({will:2,fame:-1}); return '你们在富人区的门口站了半天，没人开门。后来有人从门缝里塞出两个铜板。'; } },
-      { t:'去矿上找零活', r:s => { s.add({vit:2,wealth:1}); s.expose(8); s.flag('child_labor'); return '你被派去矿上搬石头。工头看了看你的胳膊，说还差点岁数，但还是收下了——搬石头不算下井。'; } }
+      { t:'去矿上捡废石', r:s => { s.add({wealth:1}); s.flag('child_labor'); return '你在矿场边上捡废石、搬小筐。工头看了看你的胳膊，说还差点岁数，只让你在地面上干。'; }, when:s => s.age<10 },
+      { t:'去矿上找零活', r:s => { s.add({vit:2,wealth:1}); s.expose(8); s.flag('child_labor'); return '你被派去矿上搬石头。工头看了看你的胳膊，说还差点岁数，但还是收下了——搬石头不算下井。'; }, when:s => s.age>=10 }
     ]
   },
 
@@ -5577,11 +6345,14 @@ const EV1 = [
               && !s.has('deserter')                          /* 逃兵是通缉犯，不会再被“请”去当兵 */
               && !(s.country==='乌萨斯' && s.infected),        /* 乌萨斯：感染者不得应征 */
     text:s => '征兵的人在村口支了张桌子。他说这是义务，也说这是机会。后面那句话他说得比较轻。',
-    choices:[
-      { t:'去。至少管饭。', r:s => { s.setCareer('军人',0); s.add({vit:4,will:2}); s.flag('served'); return '你被编进了第七连。发的口粮确实管饱。'; } },
-      { t:'逃。夜里就走。', r:s => { s.add({fars:3,will:2}); s.flag('deserter'); s.setCareer('流民',0); s.add({fame:-6}); return '你在野外走了两天两夜。第三天，通缉令上有了你的名字。'; } },
-      { t:'花钱买人替', r:s => { if (s.stats.wealth>=2) { s.add({wealth:-3,will:-1}); return '你花了三年的积蓄买了个替身。那人的名字你再没听人提过。'; } s.setCareer('军人',0); s.add({vit:-2}); return '你没钱。你去了，然后在第一次行军里学会了闭嘴。'; } }
-    ]
+    choices:s => {
+      const out = [
+        { t:'去。至少管饭。', r:st => { st.setCareer('军人',0); st.add({vit:4,will:2}); st.flag('served'); return '你被编进了第七连。发的口粮确实管饱。'; } },
+        { t:'逃。夜里就走。', r:st => { st.add({fars:3,will:2}); st.flag('deserter'); st.setCareer('流民',0); st.add({fame:-6}); return '你在野外走了两天两夜。第三天，通缉令上有了你的名字。'; } }
+      ];
+      if (s.stats.wealth >= 2) out.push({ t:'花钱买人替', r:st => { st.add({wealth:-3,will:-1}); return '你花了三年的积蓄买了个替身。那人的名字你再没听人提过。'; } });
+      return out;
+    }
   },
 
 {
@@ -5681,7 +6452,7 @@ const EV1 = [
     cond:s => ['乌萨斯','卡西米尔'].includes(s.country) && s.year>=1102 && careerIn(['农人','流民','牧民'])(s) && s.age>=14,
     text:s => '集团军的人来了农庄，说这里窝藏过队伍。他们把粮仓烧了，把水井填了，把能带走的都带走了。',
     choices:[
-      { t:'跟着队伍走', r:s => { s.setCareer('整合运动',0); s.flag('reunion'); s.place = (s.year >= 1096 ? '切尔诺伯格' : '乡下'); s.add({fame:4,will:3,wealth:-2}); return '你把家里最后一口锅背上，跟着队伍往边境走。'; } },
+      { t:'跟着队伍走', r:s => { s.setCareer('整合运动',0); s.flag('reunion'); s.place = (s.year >= 1102 ? '乌卡边境' : '乡下'); s.settlement = 'wild'; s.add({fame:4,will:3,wealth:-2}); return '你把家里最后一口锅背上，跟着队伍往边境走。'; } },
       { t:'留下来，重新种', r:s => { s.add({will:5,vit:-2,wealth:-2}); return '你留下来。第二年春天，你用手刨出第一垄地。'; } },
       { t:'去别的村子讨生活', r:s => { s.exile(); s.add({will:2,wealth:-1}); return '你走了。路过的人家都收留过你，也都没留你太久。'; } }
     ]
@@ -6926,122 +7697,8 @@ const EV13 = [
 
                                             
 
+
 const EV14 = [
-
-{
-    id:'kjerag_avalanche', w:7, once:true, pri:1,
-    cond:s => s.country==='谢拉格' && s.age>=10,
-    text:s => '山那边响了一声，很闷，像有人在很远的地方合上了一扇门。老人抬头看了一眼，说：雪下来了。',
-    choices:[
-      { t:'往山门跑', r:s => { s.add({fars:3}); if (s.chance(0.25)) { s.add({vit:-6}); return '你被埋在齐腰的雪里，是别人把你刨出来的。手套丢了，手指冻黑了两根。'; } return '你跑到了山门。回头看，整条沟都白了。'; } },
-      { t:'去敲村里的钟', r:s => { s.add({fame:5,will:4}); if (s.chance(0.35)) { s.add({vit:-8}); return '钟响了七下。村里的人都出来了，你没出来。'; } return '钟响的时候，最后一户人家刚出门。那年冬天，村里一个人都没少。'; } },
-      { t:'进地窖', r:s => { s.add({will:1,wealth:-2}); return '你在地窖里待了两天。出来时，有两家的屋顶没了。'; } },
-      { t:'先把驮兽赶进圈', r:s => { s.add({wealth:1,fame:-1,will:1}); return '你把驮兽赶进了圈，回头看时，山那边的雪已经下来了。驮兽在，人也在。'; } }
-    ]
-  },
-
-{
-    id:'kjerag_faith', w:6, once:true, pri:1,
-    cond:s => s.country==='谢拉格' && s.age>=14,
-    text:s => '大长老在广场讲经，讲的是「山会记得」。底下年轻人一半在打瞌睡，一半在偷偷看外面。',
-    choices:[
-      { t:'听完', r:s => { s.add({will:3,fame:1}); return '你从头听到尾。散场时，大长老看了你一眼，点了点头。'; } },
-      { t:'走开', r:s => { s.add({fars:1,will:-1}); return '你走了。身后的话还在继续，声音很稳，像什么都没发生。'; } },
-      { t:'问一句：山记得什么', r:s => { s.add({know:3}); if (s.chance(0.3)) { s.add({fame:-2}); return '广场安静了三秒。有人低声说你不敬，也有人没说话，只是看着你。'; } return '大长老想了很久，说：记得我们没做到的。'; } }
-    ]
-  },
-
-{
-    id:'karlan_trade', w:7, once:true,
-    cond:s => s.country==='谢拉格' && s.year>=1090 && s.age>=16,
-    text:s => '喀兰贸易在山口设了个招工点。管事说，跑一趟山下能抵放半年驮兽，问你要不要试试。',
-    choices:[
-      { t:'去跑商', r:s => { s.setCareer('商人',0); s.add({wealth:2,know:2,fars:2}); return '你跟着商队下了山。第一次看见海的时候，你在车板上坐了很久。'; } },
-      { t:'留下放牧，稳当', r:s => { s.setCareer('牧民',0); s.add({will:3,vit:1}); return '你没去。管事也不勉强，只说以后想去了再找他。'; } },
-      { t:'问一句：这买卖是谁的', r:s => { s.add({know:3,fame:2}); return '管事笑了笑，说：希瓦艾什家的。你没再问。'; } }
-    ]
-  }
-  ,
-
-  /* ───────── 圣女仪式 ───────── */
-  {
-    id:'kjerag_shrine', w:8, once:true, settlement:['town','wild'],
-    cond:s => s.country==='谢拉格' && s.age>=16,
-    text:s => '村里要在适龄的姑娘里选一位圣女。被选中的人要独自上山，在山顶待到雪停——上一次上去的人，没有下来。',
-    choices:[
-      { t:'替自家的人去说情', r:s => { s.add({will:3,know:1,fame:-1}); if (s.chance(0.3)) { s.add({fame:-3}); return '长老说，神意不是讲情面的事。你被请了出去。'; } return '长老听完，沉默了很久，最后说：那就再抽一次签。'; } },
-      { t:'去帮忙准备仪式', r:s => { s.add({know:2,will:2,fame:1}); return '你把能准备的都准备了：干粮、火绒、一条厚毯子。送她上山的时候，她回头笑了一下。'; } },
-      { t:'什么也不做', r:s => { s.add({will:1}); return '仪式照旧。那天全族的人都站在雪地里，没有人说话。'; } }
-    ]
-  },
-
-  /* ───────── 新货与旧规矩 ───────── */
-  {
-    id:'kjerag_newgoods', w:6, once:true, settlement:['town'],
-    cond:s => s.country==='谢拉格' && s.age>=16,
-    text:s => '山下来的商队带来了铁器和便宜布。老匠人说这东西用两年就坏，可价格只有他的手艺三分之一。',
-    choices:[
-      { t:'买新货', r:s => { s.add({wealth:1,know:1,fame:-1}); return '你买了。东西确实便宜，也确实不结实。'; } },
-      { t:'继续买老匠人的', r:s => { s.add({fame:1,will:2,wealth:-1}); return '你多付了钱。老匠人收了，什么也没说，第二天给你多打了一副扣。'; } },
-      { t:'做中间人，两头都卖', r:s => { s.setCareer('商人',0); s.add({wealth:3,know:2,fame:-1}); return '你从山下进货，转手卖给村里。老匠人后来不再跟你说话。'; } }
-    ]
-  },
-
-  /* ───────── 闭关的边界 ───────── */
-  {
-    id:'kjerag_stranger', w:6, once:true, settlement:['town','wild'],
-    cond:s => s.country==='谢拉格' && s.age>=15,
-    text:s => '一个外乡人背着箱子进了村子，说想在这里住一阵。长老们还没表态，村里已经有人开始盯着他。',
-    choices:[
-      { t:'让他住下', r:s => { s.add({fame:2,know:2,will:1}); if (s.chance(0.25)) { s.flag('wanted'); s.add({fame:-3}); return '长老后来拿这事问了你三次。第三次，他们说：以后这种事，先报。'; } return '他住了下来，教了村里几个孩子认字。'; } },
-      { t:'去报告长老', r:s => { s.add({fame:1,will:-1}); return '长老派人来问了话。三天后，那个外乡人走了。'; } },
-      { t:'先问他要做什么', r:s => { s.add({know:3,will:2}); return '他说他是来画山的。你看了他画的图，第一次知道自己住的地方长什么样。'; } }
-    ]
-  }
-  ,
-
-  /* ───────── 三族议会 ───────── */
-  {
-    id:'kjerag_assembly', w:6, once:true, settlement:['town'],
-    cond:s => s.country==='谢拉格' && s.age>=18,
-    text:s => '三族的议会在蔓珠院开。希瓦艾什和布朗陶的人各坐一边，中间那条长桌空着，谁也没先坐下。',
-    choices:[
-      { t:'站在希瓦艾什那边', r:s => { s.add({fame:2,wealth:1,will:-1}); return '你站了一整天。散会时，有人拍了拍你的肩，说：懂事的年轻人不多。'; } },
-      { t:'站在布朗陶那边', r:s => { s.add({fame:1,will:2,know:1}); return '你站在了少数那边。回去的路上，没有人跟你说话。'; } },
-      { t:'不站，去给两边倒茶', r:s => { s.add({fame:1,know:2,will:2}); return '你端了一下午的茶。两边说的话，你全听见了。'; } }
-    ]
-  },
-
-  /* ───────── 蔓珠院的差役 ───────── */
-  {
-    id:'kjerag_mazhu', w:6, once:true, settlement:['town','wild'],
-    cond:s => s.country==='谢拉格' && s.age>=15,
-    text:s => '蔓珠院派人来收「香火粮」。来的人说这是圣山的规矩，不收，山会不高兴。',
-    choices:[
-      { t:'交了', r:s => { s.add({wealth:-2,will:1}); return '你交了。收粮的人在册子上画了个圈，说你家今年算是虔诚。'; } },
-      { t:'问今年为什么多收三成', r:s => { s.add({know:2,will:2}); if (s.chance(0.3)) { s.add({fame:-2}); return '问话的人把册子合上，说：那就按去年的数，多的算你欠着。'; } return '他愣了一下，说：上面要修殿。'; } },
-      { t:'把粮藏进山里', r:s => { s.add({fars:2,wealth:1}); if (s.chance(0.25)) { s.flag('wanted'); return '雪化之后，藏粮的地方被人发现了。蔓珠院的人第二次来，带了三个人。'; } return '你把粮藏进了山洞。那个冬天，蔓珠院没再来。'; } }
-    ]
-  },
-
-  /* ───────── 雪山大典 ───────── */
-  {
-    id:'kjerag_festival', w:5, once:true, settlement:['town','wild'],
-    cond:s => s.country==='谢拉格' && s.age>=12,
-    text:s => '一年一度的雪山大典。三族的人都上山，蔓珠院的人在最前面。老人说，这一天上山的人，山都记着。',
-    choices:[
-      { t:'跟着上山', r:s => { s.add({will:2,fame:1,vit:-1}); return '你跟着走了两天。山顶的风把人的话都吹散了。'; } },
-      { t:'留在村里看家', r:s => { s.add({wealth:1,know:1}); return '你留下了。整座村子空了一天，安静得不太习惯。'; } },
-      { t:'去帮人背东西', r:s => { s.add({vit:2,fame:2,wealth:-1}); return '你替年纪大的人背了半程。到了山上，他们把最好的位置让给你。'; } }
-    ]
-  }
-];
-
-
-                                            
-
-
-const EV15 = [
 
 {
     id:'family_war', w:5, once:true,
@@ -7108,7 +7765,7 @@ const EV15 = [
                                             
 
 
-const EV16 = [
+const EV15 = [
 
 {
     id:'yan_tianshi', w:7, once:true, pri:1,
@@ -7213,7 +7870,7 @@ const EV16 = [
                                             
 
 
-const EV17 = [
+const EV16 = [
 
 {
     id:'inquisition', w:4, once:true,
@@ -7294,7 +7951,7 @@ const EV17 = [
 
 /* 阵营/地点选择的回声：C 类 flag 的后续读取。
    每个事件只读取一个或一组 flag，让早先的选择在后来有明确后果。 */
-const EV18 = [
+const EV17 = [
   {
     id:'echo_registered', w:5, once:true, pri:1,
     cond:s => (s.country==='乌萨斯'||s.country==='维多利亚') && s.age>=16 && inYears(1094,1103)(s) && s.has('registered'),
@@ -7420,7 +8077,385 @@ const EV18 = [
 ];
 
 
-                                            
+                                                  
+
+
+/* 谢拉格·after */
+const KJ_EVENTS_AFTER             = [
+
+{
+  id:'kjerag_reform_1090', careerEntry:true, w:7, once:true,
+  cond:s => s.country==='谢拉格' && inYears(1090,1091)(s) && s.age>=14, settlement:['wild','town'],
+  text:s => '山口开了以后，喀兰贸易的货车开进了这一带。老人站在路边看，年轻人围着车轮摸了一下午。',
+  choices:[
+    { t:'去喀兰贸易找活', r:s => { s.setCareer('公司职员',0); s.add({know:2,wealth:2,fame:1}); return '你进了喀兰贸易的货栈。账本比雪还厚。'; } },
+    { t:'留下放牧，不凑这个热闹', r:s => { s.setCareer('牧民',0); s.add({will:3,vit:1}); return '你没去。车队走的时候，你正在山上找走散的驮兽。'; } },
+    { t:'去山口看看外面的人', r:s => { s.add({fars:3,know:2}); return '你在山口站了一天。外面的人说话很快，衣服很薄。'; } }
+  ]
+},
+
+{
+  id:'kjerag_mine_1094', careerEntry:true, w:6, once:true,
+  cond:s => s.country==='谢拉格' && s.family==='希瓦艾什' && inYears(1091,1096)(s) && s.age>=16 && careerIn(['流民','工人'])(s) && atPlace(['矿区','谷地','图里卡姆','无名小镇'])(s),
+  text:s => '矿区又招人了。管事说矿脉还能挖十年，矿上的人说，十年以后的事十年以后再说。',
+  choices:[
+    { t:'下矿', r:s => { s.setCareer('工人',0); s.add({vit:2,wealth:2}); if (s.chance(0.2)) { s.add({vit:-5}); s.expose(6); return '第一天下井，你就知道这不是长久的活。'; } return '你下了井。井下的灯比雪亮。'; } },
+    { t:'在矿口卖热汤', r:s => { s.setCareer('商人',0); s.add({wealth:3,know:1,fame:1}); return '矿区雇工上来时，你的汤锅已经见底。'; } },
+    { t:'去矿上问工钱', r:s => { s.add({know:2,will:2,fame:-1}); return '管事把工钱念了一遍。你记住了，也记住了他念漏的那一项。'; } }
+  ]
+},
+
+{
+  id:'kjerag_saint_1096', w:6, once:true,
+  cond:s => s.country==='谢拉格' && inYears(1095,1096)(s) && s.age>=14 && atPlace(['圣山','蔓珠院','乡下','无名村庄'])(s),
+  text:s => '蔓珠院开始准备圣女的戴冠仪式。修士们说，这是千年来最重要的一次；老人们说，上一次听见这种话，还是在上一次。',
+  choices:[
+    { t:'去帮忙准备仪式', r:s => { s.add({will:2,fame:2,know:1}); return '你搬了三天经卷。手上全是纸灰。'; } },
+    { t:'去问修士，圣女是谁选的', r:s => { s.add({know:3,will:2}); if (s.chance(0.25)) { s.add({fame:-2}); return '修士看了你很久，说：你不该问这个。'; } return '修士说：山选的。你又问：山怎么选？他没有回答。'; } },
+    { t:'不去，山上太挤', r:s => { s.add({fars:2,will:1}); return '你没去。山上的钟声响了一夜。'; } }
+  ]
+},
+
+{
+  id:'kjerag_after_1097', w:7, once:true,
+  cond:s => s.country==='谢拉格' && inYears(1098,1103)(s) && s.age>=16,
+  text:s => s.has('kj_end_saint') || s.has('kj_end_peace')
+    ? '大典之后，圣山上的雪没有化，山下的规矩却变了一点。圣女开始下山，喀兰贸易的车队也开得更远了。'
+    : '大典之后，谢拉格安静了一阵。老人们说，山还是那座山；年轻人说，山口已经关不上了。',
+  choices:[
+    { t:'下山，去图里卡姆看看', r:s => { s.place='图里卡姆'; s.add({fars:2,know:2,wealth:1}); return '你到了图里卡姆。这里的楼比村里高，人也比村里多。'; } },
+    { t:'留在山上，继续守圣山', r:s => { s.add({will:3,fame:1}); return '你留在了山上。风还是那样，钟声比从前多了一次。'; } },
+    { t:'回村里，把日子过下去', r:s => { s.place='乡下'; s.add({will:2,vit:1}); return '你回了村。雪化得很慢，日子也过得很慢。'; } }
+  ]
+}
+
+,
+
+];
+
+
+                                                  
+
+
+/* 谢拉格·assembly */
+const KJ_EVENTS_ASSEMBLY             = [
+
+{
+    id:'kjerag_assembly', w:6, once:true, settlement:['town','wild'],
+    cond:s => s.country==='谢拉格' && s.age>=18,
+    text:s => '三族的议会在蔓珠院开。希瓦艾什和布朗陶的人各坐一边，中间那条长桌空着，谁也没先坐下。',
+    choices:[
+      { t:'站在希瓦艾什那边', r:s => { s.add({fame:2,wealth:1,will:-1}); return '你站了一整天。散会时，有人拍了拍你的肩，说：懂事的年轻人不多。'; } },
+      { t:'站在布朗陶那边', r:s => { s.add({fame:1,will:2,know:1}); return '你站在了少数那边。回去的路上，没有人跟你说话。'; } },
+      { t:'不站，去给两边倒茶', r:s => { s.add({fame:1,know:2,will:2}); return '你端了一下午的茶。两边说的话，你全听见了。'; } }
+    ]
+  },
+
+
+{
+    id:'kjerag_mazhu', w:6, once:true, settlement:['town','wild'],
+    cond:s => s.country==='谢拉格' && s.age>=15,
+    text:s => '蔓珠院派人来收「香火粮」。来的人说这是圣山的规矩，不收，山会不高兴。',
+    choices:[
+      { t:'交了', r:s => { s.add({wealth:-2,will:1}); return '你交了。收粮的人在册子上画了个圈，说你家今年算是虔诚。'; } },
+      { t:'问今年为什么多收三成', r:s => { s.add({know:2,will:2}); if (s.chance(0.3)) { s.add({fame:-2}); return '问话的人把册子合上，说：那就按去年的数，多的算你欠着。'; } return '他愣了一下，说：上面要修殿。'; } },
+      { t:'把粮藏进山里', r:s => { s.add({fars:2,wealth:1}); if (s.chance(0.25)) { s.flag('wanted'); return '雪化之后，藏粮的地方被人发现了。蔓珠院的人第二次来，带了三个人。'; } return '你把粮藏进了山洞。那个冬天，蔓珠院没再来。'; } }
+    ]
+  },
+
+
+{
+    id:'kjerag_festival', w:5, once:true, month:12, settlement:['town','wild'],
+    cond:s => s.country==='谢拉格' && s.age>=12,
+    text:s => '一年一度的雪山大典。三族的人都上山，蔓珠院的人在最前面。老人说，这一天上山的人，山都记着。',
+    choices:[
+      { t:'跟着上山', r:s => { s.add({will:2,fame:1,vit:-1}); return '你跟着走了两天。山顶的风把人的话都吹散了。'; } },
+      { t:'留在村里看家', r:s => { s.add({wealth:1,know:1}); return '你留下了。整座村子空了一天，安静得不太习惯。'; } },
+      { t:'去帮人背东西', r:s => { s.add({vit:2,fame:2,wealth:-1}); return '你替年纪大的人背了半程。到了山上，他们把最好的位置让给你。'; } }
+    ]
+  }
+,
+
+{
+  id:'kjerag_assembly_entry', w:20, once:true, pri:5, must:1097, month:12,
+  cond:s => s.country==='谢拉格' && s.age>=16,
+  text:s => {
+    const f = s.family || '';
+    const who = f === '山民' ? '山里的猎户也来了几个，站在最外圈。' : f ? `${f}家的车队插着自家的旗子。` : '你不姓三家的姓，站在人群里，谁也不多看你一眼。';
+    return `十二月的雪山大典到了。三族、蔓珠院、喀兰贸易，还有从山口进来的外人，全都聚在圣山脚下。${who}有人说这是千年未有的大典，也有人说这是千年未有的麻烦。`;
+  },
+  choices:[
+    { t:'去圣山，看看会发生什么', r:s => { s.place='圣山'; s.startCampaign('kjerag_assembly'); s.add({will:2}); return '你往山上走。雪比往年深，路上的人比往年多。'; } },
+    { t:'留在村里看家', r:s => { s.flag('skipped_assembly'); s.add({will:1,fars:1}); return '你留下了。大典的钟声从山上滚下来，全村都听见了。'; } },
+    { t:'跟着喀兰贸易的车队上去', r:s => { s.place='圣山'; s.startCampaign('kjerag_assembly'); s.add({know:2,fame:1}); return '你坐上货车的后斗。车队走得很慢，一路上没人说话。'; } }
+  ]
+}
+
+];
+
+
+                                                  
+
+
+/* 谢拉格·identity */
+const KJ_EVENTS_IDENTITY             = [
+
+{
+  id:'kjerag_family_childhood', w:8, once:true,
+  cond:s => s.country==='谢拉格' && s.age>=8 && s.age<=13,
+  text:s => {
+    const family = s.family || '';
+    if (family === '山民') return '山里的孩子要先学会看雪。阿爸说，雪线以上没有三族的规矩，只有风和脚印。';
+    if (family === '希瓦艾什') return '家里的长辈在算今年的车皮和矿石。有人提起图里卡姆，说那里连晚上都不熄灯。';
+    if (family === '佩尔罗契') return '圣山下来的修士住在家里。长辈让你背祷词，也让你记住圣猎的日子。';
+    if (family === '布朗陶') return '家里的账房整天有人进出。长辈说，货栈少一道手续，货就能多走一车。';
+    return '你住在三族领地的边上。家里不姓三家的姓，但每年都要给其中一家交粮。';
+  },
+  choices: s => {
+    const family = s.family || '';
+    const out = [];
+    if (family === '希瓦艾什') out.push({ t:'跟着家里学算车皮和矿石', r:s => { s.add({know:3,wealth:1}); return '你学会了看车皮单。数字背后是矿、铁路，还有谁家在等这批货。'; } });
+    else if (family === '佩尔罗契') out.push({ t:'跟着修士背祷词', r:s => { s.add({will:3,know:1}); return '你背下了祷词。山里的风把声音吹散，但你没有停。'; } });
+    else if (family === '布朗陶') out.push({ t:'跟着账房学看货栈', r:s => { s.add({know:2,fars:2}); return '你记住了哪一车货该走哪一道门。'; } });
+    else if (family === '山民') out.push({ t:'跟着阿爸上山认路', r:s => { s.add({fars:3,vit:2}); return '你记住了三条雪线。阿爸说，第四条要等你自己走。'; } });
+    else out.push({ t:'帮家里干活', r:s => { s.add({vit:2,will:1}); return '你干完了家里的活，天黑前又去帮邻居搬了一趟柴。'; } });
+    out.push({ t:'去听外地人讲山外的事', r:s => { s.add({know:2,fars:1}); return '你听了一下午。山外有城市、有火车，也有别处的战争。'; } });
+    return out;
+  }
+},
+
+{
+  id:'kjerag_family_path', careerEntry:true, w:12, once:true, pri:1,
+  cond:s => s.country==='谢拉格' && s.age>=14 && s.age<=22 && s.year>=1090,
+  text:s => {
+    const family = s.family || '';
+    if (family === '希瓦艾什') return '希瓦艾什家给你安排了两条路：去图里卡姆的喀兰贸易，或者去谷地的矿上。家里说，谢拉格不能只靠雪和祷告。';
+    if (family === '佩尔罗契') return '佩尔罗契家让你选：去圣山做护卫，或者进蔓珠院做修士。长辈说，刀和经书都是守山的方式。';
+    if (family === '布朗陶') return '布朗陶家让你去货栈。菈塔托丝夫人的人说，货走哪条路、账记在哪一页，都是要学一辈子的事。';
+    if (family === '山民') return '阿爸把猎弓递给你，说：要么上山，要么下山。山下的三族在争，山里的人只争一口吃的。';
+    return '你不姓三家的姓。家里托了关系，让你去图里卡姆找份活；也可以去山里投猎队。';
+  },
+  choices: s => {
+    const family = s.family || '';
+    const out = [];
+    if (family === '希瓦艾什') {
+      out.push({ t:'去图里卡姆的喀兰贸易', r:s => { s.place='图里卡姆'; s.district='图里卡姆'; s.setCareer('公司职员',0); s.add({know:2,wealth:2}); return '你进了喀兰贸易的货栈。账本比雪还厚。'; } });
+      out.push({ t:'去谷地的矿上', r:s => { s.place='谷地'; s.district='希瓦艾什领地'; s.setCareer('工人',0); s.add({vit:2,wealth:1}); return '你下了矿。井下的灯比雪亮。'; } });
+    } else if (family === '佩尔罗契') {
+      out.push({ t:'去圣山做护卫', r:s => { s.place='圣山'; s.district='佩尔罗契领地'; s.setCareer('卫士',0); s.add({vit:2,will:2}); return '你站到了圣山的阶前。风从山上来，吹得刀鞘发响。'; } });
+      out.push({ t:'进蔓珠院做修士', r:s => { s.place='蔓珠院'; s.district='佩尔罗契领地'; s.setCareer('修士',0); s.add({will:3,know:1}); return '你换上修士的衣服。经书上的字比雪还冷。'; } });
+    } else if (family === '布朗陶') {
+      out.push({ t:'去布朗陶货栈管账', r:s => { s.place='布朗陶货栈'; s.district='布朗陶领地'; s.setCareer('商人',0); s.add({know:2,wealth:2}); return '你坐进了货栈的账房。每一车货都有名字。'; } });
+      out.push({ t:'去图里卡姆跑商路', r:s => { s.place='图里卡姆'; s.district='图里卡姆'; s.setCareer('信使',0); s.add({fars:2,wealth:1}); return '你开始在图里卡姆和三族领地之间送东西。'; } });
+    } else if (family === '山民') {
+      out.push({ t:'上山做猎人', r:s => { s.place='雪线猎村'; s.district='山区'; s.setCareer('猎人',0); s.add({fars:3,vit:2}); return '你上了雪线。阿爸把你的箭数了一遍，没说话。'; } });
+      out.push({ t:'下山去图里卡姆做工', r:s => { s.place='图里卡姆'; s.district='图里卡姆'; s.setCareer('工人',0); s.add({vit:2,wealth:1}); return '你下了山。图里卡姆的灯比雪线亮，也比雪线吵。'; } });
+    } else {
+      out.push({ t:'去图里卡姆找份活', r:s => { s.place='图里卡姆'; s.district='图里卡姆'; s.setCareer('工人',0); s.add({vit:2,wealth:1}); return '你进了城。工头问你会什么，你说什么都能干。'; } });
+      out.push({ t:'去山里投猎队', r:s => { s.place='雪线猎村'; s.district='山区'; s.setCareer('猎人',0); s.add({fars:2,vit:1}); return '你跟着猎队进了山。山里的规矩比城里少，也比城里硬。'; } });
+    }
+    out.push({ t:'不按家里的安排，自己去闯', r:s => { s.family=''; s.estate='平民'; s.place='图里卡姆'; s.district='图里卡姆'; s.add({will:3,fars:2}); return '你没有接家里的安排。图里卡姆很大，大到可以装作没有姓。'; } });
+    return out;
+  }
+},
+
+{
+  id:'kjerag_mountain_life', careerEntry:true, w:7, once:true,
+  cond:s => s.country==='谢拉格' && s.age>=15 && (s.family==='山民' || s.district==='山区' || atPlace(['雪线猎村','猎场','无名村庄'])(s)),
+  text:s => '雪线以上的日子不看三族的历法。冬天来得早，猎物越来越少；山下的人偶尔上来，用盐和铁换毛皮，也打听山雪鬼。',
+  choices:[
+    { t:'做雪猎，守住这条线', r:s => { s.setCareer('猎人',0); s.add({fars:3,vit:2}); return '你成了猎人。雪线以上，三族的名字没有脚印有用。'; } },
+    { t:'给山下人做向导', r:s => { s.setCareer('信使',0); s.add({fars:2,know:2,wealth:1}); return '你带人过雪线。有人去找矿，有人去找圣山，也有人只是来送死。'; } },
+    { t:'搬去图里卡姆', r:s => { s.place='图里卡姆'; s.district='图里卡姆'; s.setCareer('工人',0); s.add({vit:2,wealth:1}); return '你下了山。图里卡姆的灯一直亮到后半夜。'; } }
+  ]
+},
+
+{
+  id:'kjerag_capital_life', careerEntry:true, w:7, once:true,
+  cond:s => s.country==='谢拉格' && inYears(1090,1103)(s) && s.age>=16 && (s.district==='图里卡姆' || atPlace(['图里卡姆','图里卡姆工业区','图里卡姆关口','三号站台'])(s)),
+  text:s => '图里卡姆是谢拉格唯一像城市的地方。火车、货栈、喀兰贸易的楼，还有三家各自的铺子，全挤在南侧关口里边。',
+  choices:[
+    { t:'进喀兰贸易做文员', r:s => { s.setCareer('公司职员',0); s.add({know:2,wealth:2}); return '你进了喀兰贸易。窗外的火车一列接一列。'; } },
+    { t:'在关口做搬运和押货', r:s => { s.setCareer('工人',0); s.add({vit:3,wealth:1}); return '你在关口扛货。三家的货都要从你肩上过。'; } },
+    { t:'去三族铺子之间做掮客', r:s => { s.setCareer('商人',0); s.add({know:2,fars:2,wealth:1}); return '你开始替三家牵线。钱来得快，名字也传得快。'; } }
+  ]
+},
+
+{
+  id:'kjerag_family_politics', w:9, once:true, pri:2,
+  cond:s => s.country==='谢拉格' && inYears(1096,1097)(s) && s.age>=16 && ['希瓦艾什','佩尔罗契','布朗陶'].includes(s.family || '') && (s.estate==='贵族' || s.careerTier>=1 || careerIn(['商人','公司职员','信使','文官'])(s)),
+  text:s => {
+    const f=s.family || '';
+    if(f==='希瓦艾什') return '希瓦艾什家的会议上，恩希欧迪斯提出把谷地和矿区交给蔓珠院，也把三族议会的一部分权力交出去。有人沉默，有人把杯子放下了。';
+    if(f==='佩尔罗契') return '佩尔罗契家的营地里，阿克托斯在擦他的斧头。他说，圣山不是谈判桌，也绝不让铁路修到山脚。';
+    return '布朗陶家的账房里，菈塔托丝在算今年关口的货。她问：如果三族真的翻脸，图里卡姆的生意还能做几天？';
+  },
+  choices:[
+    { t:'站在自家人这边', r:s => { s.flag('kj_family_side'); s.add({fame:2,will:2}); return '你站到了自家人身后。有人拍了拍你的肩，说：记住你姓什么。'; } },
+    { t:'主张退一步，别让三族打起来', r:s => { s.flag('kj_family_peace'); s.add({know:3,will:2,fame:-1}); return '你说了一句退一步。屋子里安静了很久，没有人接话。'; } },
+    { t:'去找圣女的人，听他们怎么说', r:s => { s.flag('kj_family_saint'); s.add({fars:3,know:2}); return '你去了蔓珠院的人那边。他们说的话很轻，但每一句都像在称重量。'; } }
+  ]
+}
+
+];
+
+
+                                                  
+
+
+/* 谢拉格·life */
+const KJ_EVENTS_LIFE             = [
+
+{
+    id:'kjerag_avalanche', w:7, once:true, pri:1,
+    cond:s => s.country==='谢拉格' && s.age>=10,
+    text:s => '山那边响了一声，很闷，像有人在很远的地方合上了一扇门。老人抬头看了一眼，念叨着耶拉冈德的惩罚来了。',
+    choices:[
+      { t:'往山门跑', r:s => { s.add({fars:3}); if (s.chance(0.25)) { s.add({vit:-6}); return '你被埋在齐腰的雪里，是别人把你刨出来的。手套丢了，手指冻黑了两根。'; } return '你跑到了山门。回头看，整条沟都白了。'; } },
+      { t:'去敲村里的钟', r:s => { s.add({fame:5,will:4}); if (s.chance(0.35)) { s.add({vit:-8}); return '钟响了七下。村里的人都出来了，但你没出来。'; } return '钟响的时候，最后一户人家刚出门。那年冬天，村里一个人都没少。'; } },
+      { t:'进地窖', r:s => { s.add({will:1,wealth:-2}); return '你在地窖里待了两天。出来时，有两家的屋顶没了。'; } },
+      { t:'先把驮兽赶进圈', r:s => { s.add({wealth:1,fame:-1,will:1}); return '你把驮兽赶进了圈，回头看时，山那边的雪已经下来了。好在驮兽在，人也在。'; } }
+    ]
+  },
+
+{
+    id:'kjerag_faith', w:6, once:true, pri:1,
+    cond:s => s.country==='谢拉格' && s.age>=14,
+    text:s => '大长老在广场讲经，讲的是「山会记得」。底下年轻人一半在打瞌睡，一半在偷偷看外面。',
+    choices:[
+      { t:'听完', r:s => { s.add({will:3,fame:1}); return '你从头听到尾。散场时，大长老看了你一眼，点了点头。'; } },
+      { t:'走开', r:s => { s.add({fars:1,will:-1}); return '你走了。身后的话还在继续，声音很稳，像什么都没发生。'; } },
+      { t:'问一句：山记得什么', r:s => { s.add({know:3}); if (s.chance(0.3)) { s.add({fame:-2}); return '广场安静了三秒。有人低声说你不敬，也有人没说话，只是看着你。'; } return '大长老想了很久，说：记得我们没做到的。'; } }
+    ]
+  },
+
+{
+    id:'kjerag_newgoods', careerEntry:true, w:6, once:true, settlement:['town'],
+    cond:s => s.country==='谢拉格' && s.age>=16,
+    text:s => '山下来的商队带来了铁器和便宜布。老匠人说这东西用两年就坏，可价格只有他的手艺三分之一。',
+    choices:[
+      { t:'买新货', r:s => { s.add({wealth:1,know:1,fame:-1}); return '你买了。东西确实便宜，也确实不结实。'; } },
+      { t:'继续买老匠人的', r:s => { s.add({fame:1,will:2,wealth:-1}); return '你多付了钱。老匠人收了，什么也没说，第二天给你多打了一副扣。'; } },
+      { t:'做中间人，两头都卖', r:s => { s.setCareer('商人',0); s.add({wealth:3,know:2,fame:-1}); return '你从山下进货，转手卖给村里。老匠人后来不再跟你说话。'; } }
+    ]
+  },
+
+
+{
+    id:'kjerag_stranger', w:6, once:true, settlement:['town','wild'],
+    cond:s => s.country==='谢拉格' && s.age>=15 && !atPlace(['图里卡姆','图里卡姆工业区','圣山','蔓珠院'])(s),
+    text:s => '一个外乡人背着箱子进了村子，说想在这里住一阵。长老们还没表态，村里已经有人开始盯着他。',
+    choices:[
+      { t:'让他住下', r:s => { s.add({fame:2,know:2,will:1}); if (s.chance(0.25)) { s.flag('wanted'); s.add({fame:-3}); return '长老后来拿这事问了你三次。第三次，他们说：以后这种事，先报。'; } return '他住了下来，教了村里几个孩子认字。'; } },
+      { t:'去报告长老', r:s => { s.add({fame:1,will:-1}); return '长老派人来问了话。三天后，那个外乡人走了。'; } },
+      { t:'先问他要做什么', r:s => { s.add({know:3,will:2}); return '他说他是来画山的。你看了他画的图，第一次知道自己住的地方长什么样。'; } }
+    ]
+  }
+  ,
+
+
+{
+    id:'karlan_trade', careerEntry:true, w:7, once:true,
+    cond:s => s.country==='谢拉格' && s.year>=1090 && s.age>=16,
+    text:s => '喀兰贸易在山口设了个招工点。管事说，跑一趟山下能抵放半年驮兽，问你要不要试试。',
+    choices:[
+      { t:'去跑商', r:s => { s.setCareer('商人',0); s.add({wealth:2,know:2,fars:2}); return '你跟着商队下了山。第一次看见海的时候，你在车板上坐了很久。'; } },
+      { t:'留下放牧，稳当', r:s => { s.setCareer('牧民',0); s.add({will:3,vit:1}); return '你没去。管事也不勉强，只说以后想去了再找他。'; } },
+      { t:'问一句：这买卖是谁的', r:s => { s.add({know:3,fame:2}); return '管事笑了笑，说：希瓦艾什家的。你没再问。'; } }
+    ]
+  }
+  ,
+
+
+{
+    id:'kjerag_shrine', w:8, once:true, settlement:['town','wild'],
+    cond:s => s.country==='谢拉格' && s.age>=16 && !atPlace(['图里卡姆','图里卡姆工业区','圣山','蔓珠院'])(s),
+    text:s => '村里要在适龄的姑娘里选一位圣女。被选中的人要独自上山，在山顶待到雪停——上一次上去的人，没有下来。',
+    choices:[
+      { t:'替自家的人去说情', r:s => { s.add({will:3,know:1,fame:-1}); if (s.chance(0.3)) { s.add({fame:-3}); return '长老说，神意不是讲情面的事。你被请了出去。'; } return '长老听完，沉默了很久，最后说：那就再抽一次签。'; } },
+      { t:'去帮忙准备仪式', r:s => { s.add({know:2,will:2,fame:1}); return '你把能准备的都准备了：干粮、火绒、一条厚毯子。送她上山的时候，她回头笑了一下。'; } },
+      { t:'什么也不做', r:s => { s.add({will:1}); return '仪式照旧。那天全族的人都站在雪地里，没有人说话。'; } }
+    ]
+  },
+
+{
+  id:'kjerag_silverash_worker', w:8, once:true, settlement:['town','wild'],
+  cond:s => s.country==='谢拉格' && s.family==='希瓦艾什' && s.career==='工人' && s.age>=16 && inYears(1091,1103)(s) && atPlace(['图里卡姆','希瓦艾什领地','谷地','矿区','银心湖','三号站台'])(s),
+  text:s => '你被派到希瓦艾什的矿区。井口、铁路、账房，都是同一家的产业。管事说，矿上的活最重，工钱也最实在；铁路上的活体面些，钱少一点。',
+  choices:[
+    { t:'下矿，多挣一点', r:s => { s.place='矿区'; s.district='希瓦艾什领地'; s.add({vit:2,wealth:2}); if (s.chance(0.2)) { s.add({vit:-4}); s.expose(5); return '井下的灯比雪亮。你咳了几天，工钱没少。'; } return '你下了井。井下的灯比雪亮。'; } },
+    { t:'去铁路或工厂', r:s => { s.place='图里卡姆'; s.district='图里卡姆'; s.add({know:2,wealth:1}); return '你去了图里卡姆的厂区。汽笛一响，整条街的人都加快脚步。'; } },
+    { t:'找工头要求加钱', r:s => { s.add({will:2,fame:1}); if (s.chance(0.3)) { s.add({fame:-2,wealth:-1}); return '工头记下了你的名字。下一班，最重的活分给了你。'; } return '工头沉默了一会儿，给你加了半成。'; } }
+  ]
+},
+{
+  id:'kjerag_paleroche_worker', w:8, once:true,
+  cond:s => s.country==='谢拉格' && s.family==='佩尔罗契' && s.career==='工人' && s.age>=16 && inYears(1091,1103)(s) && atPlace(['佩尔罗契山麓','佩尔罗契平原','溪地','佩尔罗契湖区','圣山','蔓珠院','弗根山','佩尔罗契领地'])(s),
+  text:s => '佩尔罗契的工人在修圣山栈道、给猎场修围栏、往蔓珠院送柴。这里没有希瓦艾什那种矿；山就是活计，也是规矩。',
+  choices:[
+    { t:'去修圣山栈道', r:s => { s.place='佩尔罗契山麓'; s.district='佩尔罗契领地'; s.add({vit:2,will:1,wealth:1}); return '你们在雪里凿石阶。老人说，这一条路一千年前就在了。'; } },
+    { t:'去猎场做帮工', r:s => { s.add({fars:2,vit:1,wealth:1}); return '你给猎队背东西、剥皮、守夜。猎场上的规矩比村里多。'; } },
+    { t:'去蔓珠院做杂役', r:s => { s.place='蔓珠院'; s.district='佩尔罗契领地'; s.add({will:2,know:1}); return '你在蔓珠院搬经卷、扫雪。修士们不多话，但记得你的名字。'; } }
+  ]
+},
+{
+  id:'kjerag_ratatos_worker', careerEntry:true, w:8, once:true,
+  cond:s => s.country==='谢拉格' && s.family==='布朗陶' && s.career==='工人' && s.age>=16 && inYears(1091,1103)(s) && atPlace(['布朗陶林地','布朗陶货栈','科林斯镇','布朗陶湖畔','图里卡姆','布朗陶领地'])(s),
+  text:s => '布朗陶的工人在货栈卸货、在货栈记账、跟车队走货。菈塔托丝家的人说，货走哪条路、账记在哪一页，都是要学一辈子的事。',
+  choices:[
+    { t:'在货栈扛货', r:s => { s.place='布朗陶货栈'; s.district='布朗陶领地'; s.add({vit:3,wealth:1}); return '你在货栈扛货。三家的货都从你肩上过。'; } },
+    { t:'去货栈记账', r:s => { s.place='布朗陶货栈'; s.setCareer('商人',0); s.add({know:2,wealth:2}); return '你坐进了货栈的账房。每一车货都有名字。'; } },
+    { t:'跟车队走货', r:s => { s.setCareer('信使',0); s.add({fars:2,wealth:1}); return '你开始跟车队。路很长，账很清楚。'; } }
+  ]
+}
+
+];
+
+
+                                                  
+
+
+/* 谢拉格：山口开放后的主动迁居。圣山/蔓珠院不作为目的地。 */
+const KJ_EVENTS_MOVE             = [
+  makeMigrationEvent({
+    id: 'kjerag_move',
+    country: '谢拉格',
+    minYear: 1090,
+    cooldownYears: 3,
+    abroads: [
+      {
+        country: '乌萨斯', place: '乌卡边境', settlement: 'wild', label: '乌萨斯',
+        transit: '你翻过山口，跟着商队走了很多天，才到乌卡边境。',
+        text: '风把来路盖住了。这里离圣山已经很远。'
+      },
+      {
+        country: '维多利亚', place: '伦蒂尼姆', settlement: 'town', label: '维多利亚',
+        transit: '你搭喀兰贸易的车队下山，又换了两趟车，才到伦蒂尼姆。',
+        text: '城里的汽笛声比钟声还密。'
+      }
+    ]
+  })
+];
+
+
+/* 谢拉格事件汇总：身份 / 生活 / 大典 / 1090 后 */
+                                                  
+
+
+
+
+
+
+const EV23 = [
+  ...KJ_EVENTS_IDENTITY,
+  ...KJ_EVENTS_LIFE,
+  ...KJ_EVENTS_ASSEMBLY,
+  ...KJ_EVENTS_AFTER,
+  ...KJ_EVENTS_MOVE
+];
+
+
+                                                  
 
 
 
@@ -7439,7 +8474,7 @@ const URSUS_EVENTS_ARMY             = [
     },
 {
       id:'ursus_rebellion', w:7, once:true,
-      cond:s => s.country==='乌萨斯' && inYears(1073, 1076)(s) && s.age>=10,
+      cond:s => s.country==='乌萨斯' && inYears(1074, 1076)(s) && s.age>=10,
       text:s => s.career === '军人'
         ? '第六集团军反了，围攻圣骏堡。命令下来，让你所在的部队去守南门。传令兵说完就走了，没等任何人回答。'
         : '第六集团军反了，围攻圣骏堡。城外的路被封了，粮价一天三跳，街上的人都在打听哪边能赢。你只知道，今年的税照收。',
@@ -7634,7 +8669,7 @@ const URSUS_EVENTS_ARMY             = [
     },
 {
       id:'chain_ursus_commander', w:7, once:true, pri:1,
-      cond:s => s.country==='乌萨斯' && s.career==='军人' && s.careerTier>=2 && s.age>=28 && s.year<=1102,
+      cond:s => s.country==='乌萨斯' && s.career==='军人' && s.careerTier>=3 && s.age>=28 && s.year<=1102,
       text:s => '军务处把你叫去，桌上摊着一张番号表。有人要退，有人要被换掉。他们问你：哪一个你带得动。',
       choices:[
         { t:'要一个满编的', r:s => { s.add({fame:5,wealth:3,will:3}); s.flag('army_command'); return '你拿到了一个满编集团军。番号写在纸上，纸很轻。第二天，任命状上写的是「集团军司令」。这个位置，帝国一共只有七个。'; } },
@@ -7653,11 +8688,22 @@ const URSUS_EVENTS_ARMY             = [
       ]
     },
 {
+      id:'army_rebellion_1074', w:12, once:true, pri:3, month:12, must:1074,
+      cond:s => s.country==='乌萨斯' && s.career==='军人' && s.age>=18,
+      text:s => '1074 年冬，第六集团军占领格里高利省，处死省议会，随后向都城开拔。命令传到你们营：收拾行装，跟第六集团军走。',
+      choices:[
+        { t:'按命令随军开拔', r:s => { s.add({fame:2,will:2,vit:-1}); s.startCampaign('rebellion'); return '你们连夜出发。路上的雪很硬，没有人说话。'; } },
+        { t:'把消息送给第五集团军', r:s => { s.add({fars:3,will:3,fame:-2}); s.flag('rebellion_report'); if (s.chance(0.3)) { s.add({vit:-5}); return '你绕小路把信送了出去。回营时，营门口已经换了岗。'; } return '信送到了。你不知道它最后落在谁手里。'; } },
+        { t:'称病留在营地', r:s => { s.add({fars:2,will:1,fame:-1}); return '你留在了营地。前线的消息一天比一天乱。'; } }
+      ]
+    },
+    
+    {
       id:'army_rebellion_1077', w:12, once:true, pri:3, month:4, must:1077,
       cond:s => s.country==='乌萨斯' && s.career==='军人' && s.age>=18,
-      text:s => '大叛乱打了三年，平叛的名单换过几茬。城里封了路，军务处那边也不让人靠近。',
+      text:s => '大叛乱平定后的第一年，清算名单换过几茬。城里封了路，军务处那边也不让人靠近。',
       choices:[
-        { t:'按命令进城', r:s => { s.add({will:2,fame:1,vit:-1}); s.startCampaign('rebellion'); return '你进了城。街上的人看见你们，都把门关上了。'; } },
+        { t:'按命令进城', r:s => { s.add({will:2,fame:1,vit:-1}); return '你进了城。街上的人看见你们，都把门关上了。'; } },
         { t:'称病留下', r:s => { s.add({fars:3,will:2,fame:-2}); return '你称病留在了营里。城里的消息，你是从运粮的人嘴里听说的。'; } },
         { t:'去找家里人，先把他们送走', r:s => { s.add({will:3,fars:2,wealth:-2}); return '你把家里人送出了城。回来的时候，营门口换了岗。'; } },
       ]
@@ -7685,7 +8731,7 @@ const URSUS_EVENTS_ARMY             = [
 ];
 
 
-                                            
+                                                  
 
 
 
@@ -7914,7 +8960,7 @@ const URSUS_EVENTS_BLADE             = [
   ];
 
 
-                                            
+                                                  
 
 
 
@@ -8062,7 +9108,7 @@ const URSUS_EVENTS_CITY             = [
 ];
 
 
-                                            
+                                                  
 
 
 
@@ -8071,7 +9117,7 @@ const URSUS_EVENTS_CITY             = [
 const URSUS_EVENTS_ETHNIC             = [
 {
       id:'ursus_black_snake', w:4, once:true,
-      cond:s => s.country==='乌萨斯' && s.year>=1090 && s.age>=14 && (s.infected || s.career==='军人' || s.estate==='贵族'),
+      cond:s => s.country==='乌萨斯' && s.year>=1090 && s.age>=14 && (s.career==='整合运动' || s.has('saw_black_snake')),
       text:s => '你在说话，可那句话不是你想说的。它很稳，很有耐心，像蛇在草里挪动。',
       choices:[
         { t:'别让它继续替你说话', r:s => { s.add({will:5,vit:-2}); return '声音停了，但你整夜没敢合眼。'; } },
@@ -8103,7 +9149,7 @@ const URSUS_EVENTS_ETHNIC             = [
 ];
 
 
-                                            
+                                                  
 
 
 
@@ -8238,7 +9284,7 @@ const URSUS_EVENTS_FALL             = [
     },
 {
       id:'ursus_1101_trouble', w:9, once:true, pri:2,
-      cond:s => s.country==='乌萨斯' && s.year===1101 && s.month>=10 && s.age>=15,
+      cond:s => s.country==='乌萨斯' && s.year===1101 && s.month>=10 && s.age>=15 && (s.birthCountry==='乌萨斯' || s.year - (s.lastMoveYear || 0) >= 3),
       text:s => '这一年事情一桩接一桩：远北戒严，矿工往边境走，卡托加那边封了区。每一个消息后面都跟着一句：缺人。',
       choices:[
         { t:'去卡托加', when:s => !careerIn(['文官','议员','商人'])(s) && s.estate!=='贵族', r:s => { s.place='圣骏堡'; s.add({will:2,fame:2}); s.startCampaign('katorga'); return '你去了卡托加。街上的人在搬东西，也有人在墙上写字。'; }},
@@ -8247,7 +9293,7 @@ const URSUS_EVENTS_FALL             = [
     },
 {
       id:'ursus_worker_strike', w:11, once:true, pri:2,
-      cond:s => s.country==='乌萨斯' && s.age>=16 && careerIn(['工人','矿工','工匠','农人'])(s) && !atPlace(['切尔诺伯格','泽尔格勒'])(s) && ((s.year===1101 && s.month>=11) || (s.year===1102 && s.month===1)),
+      cond:s => s.country==='乌萨斯' && s.age>=16 && careerIn(['工人','矿工','农人'])(s) && !atPlace(['切尔诺伯格','泽尔格勒'])(s) && ((s.year===1101 && s.month>=11) || (s.year===1102 && s.month===1)),
       text:s => '厂子停了三天。说是能源要重新分配，可配给站门口的队伍一天比一天长。有人来叫你去卡托加：那边在闹，缺人手。',
       choices:[
         { t:'去卡托加', r:s => { s.place='圣骏堡'; s.add({will:2,fame:1}); s.startCampaign('katorga'); return '你跟着去了。卡托加那边的墙外，已经堆了不少东西。'; } , when:s => s.year===1101 },
@@ -8305,7 +9351,7 @@ const URSUS_EVENTS_FALL             = [
       text:s => '四月，圣骏堡的告示换了三种写法。有人在大堂门口发传单，说这次要开一场真的公民大会。',
       choices:[
         { t:'去大会门口听', r:s => { s.add({will:2,know:2}); s.startCampaign('new_ursus_order'); return '你去了。门口站了很多人，没有人拦。'; } },
-        { t:'回厂里干活', r:s => { s.add({wealth:2,will:1}); return '你回去干活。告示贴了几天，也就没人再看了。'; } },
+        { t:'回厂里干活', when:s => !careerIn(['农人'])(s), r:s => { s.add({wealth:2,will:1}); return '你回去干活。告示贴了几天，也就没人再看了。'; } },
         { t:'先打听名单上有没有熟人', r:s => { s.add({know:2,fars:2}); return '你打听到几个名字。有一个你认得。'; } },
       ]
     },
@@ -8321,7 +9367,7 @@ const URSUS_EVENTS_FALL             = [
     },
 {
       id:'ursus_rebellion_news', w:6, once:true, pri:1,
-      cond:s => s.country==='乌萨斯' && inYears(1073, 1076)(s) && s.age>=8,
+      cond:s => s.country==='乌萨斯' && inYears(1074, 1076)(s) && s.age>=8,
       text:s => '报纸上写「平叛」，酒馆里说「内战」。运兵的车从街上过，一趟一趟，车上的人都不说话。',
       choices:[
         { t:'听人把话说完', r:s => { s.add({know:2,will:1}); return '你听完才走。说话的人末了补了一句：这仗打完，军队要少一半。'; } },
@@ -8358,7 +9404,7 @@ const URSUS_EVENTS_FALL             = [
     },
 {
       id:'ursus_hearing_1102', w:7, once:true, pri:2, month:1,
-      cond:s => s.country==='乌萨斯' && s.year===1102 && s.age>=16,
+      cond:s => s.country==='乌萨斯' && s.year===1102 && s.age>=16 && s.place==='圣骏堡',
       text:s => '一月，卡托加事件的听证会开了。报纸上说这是「依法问责」，街上的人说，名单上的人早就换了三回。',
       choices:[
         { t:'去旁听', r:s => { s.add({know:3,will:1}); return '你挤进旁听席。里面的人在问一个女学生，问得很慢。'; } },
@@ -8405,7 +9451,7 @@ const URSUS_EVENTS_FALL             = [
 ];
 
 
-                                            
+                                                  
 
 
 
@@ -8414,7 +9460,7 @@ const URSUS_EVENTS_FALL             = [
 const URSUS_EVENTS_HILDA             = [
     {
       id:'hilda_join', w:9, once:true, pri:2,
-      cond:s => s.country==='乌萨斯' && s.infected && inYears(1101, 1103)(s) && s.age>=16 &&
+      cond:s => s.country==='乌萨斯' && s.infected && inYears(1101, 1103)(s) && s.age>=16 && (s.birthCountry==='乌萨斯' || s.year - (s.lastMoveYear || 0) >= 3) &&
                 atPlace(['远北矿区', '乌卡边境', '苔原', '新城', '泽尔格勒', '乡下', '无名村庄', '无名小镇', '某座移动城市'])(s) &&
                 s.career!=='希尔达追随者',
       text:s => '营地里有人在讲道。讲的是一个卡特斯女孩，说她不让人叫先知、智者、圣徒，只要记住她的名字——希尔达。她讲的是：同胞不该烂在这片雪里，还有别的活法。',
@@ -8526,7 +9572,7 @@ const URSUS_EVENTS_HILDA             = [
 ];
 
 
-                                            
+                                                  
 
 
 
@@ -8579,7 +9625,7 @@ const URSUS_EVENTS_INFECTED             = [
 ];
 
 
-                                            
+                                                  
 
 
 
@@ -8593,7 +9639,8 @@ const URSUS_EVENTS_MINE             = [
       choices:[
         { t:'签。多下一趟井而已', r:s => { s.add({wealth:2,vit:-3}); s.expose(8); return '你签了。多出来的钱刚好够买一双不漏水的靴子。'; } },
         { t:'按老规矩干，不加', r:s => { s.add({will:2,wealth:-1,fame:-1}); return '你按老规矩。月底工钱少了一截，没人解释。'; } },
-        { t:'带头把人都叫住', r:s => { s.flag('quota_strike'); s.add({fame:4,will:3,wealth:-2}); if (s.chance(0.3)) { s.add({vit:-6}); s.flag('wanted'); return '纠察来得比矿灯快。你被带走问了两天话，出来时少了半颗牙。'; } return '全队跟着你停了工。定额后来改回去了，你的名字也被记住了；班还得接着上。'; } },
+        { t:'带头把人都叫住', r:s => { s.flag('quota_strike'); s.add({fame:4,will:3,wealth:-2}); if (s.chance(0.3)) { s.add({vit:-6}); s.flag('wanted'); return '纠察来得比矿灯快。你被带走问了两天话，出来时少了半颗牙。'; } return '全队跟着你停了工。定额后来改回去了，你的名字也被记住了；班还得接着上。'; }, when:s => s.age>=16 && s.year - s.careerSince >= 2 },
+        { t:'跟着停，但没出头', r:s => { s.add({will:2,wealth:-1}); return '你跟着停了半天。有人在前头喊，你没应声；定额还是涨了。'; }, when:s => !(s.age>=16 && s.year - s.careerSince >= 2) },
   { t:'给工头递点东西', r:s => { if (s.stats.wealth>=1) { s.add({wealth:-1,will:1}); return '你塞了两瓶酒。定额照涨，但你的名字被挪到了下一批。'; } s.add({will:1}); return '你连一瓶酒都凑不出。工头看你的眼神很客气，也很清楚。'; } }
       ]
     },
@@ -8633,7 +9680,7 @@ const URSUS_EVENTS_MINE             = [
       id:'ursus_far_north_night', w:7, once:true,
       /* 下井是矿上的活：学生、贵族、坐办公室的都不该触发 */
       cond:s => s.country==='乌萨斯' && atPlace(['苔原', '远北矿区'])(s) && s.age>=14 &&
-                s.estate!=='贵族' && careerIn(['矿工','工人','流民','拾荒',''])(s),
+                s.estate!=='贵族' && careerIn(['矿工','工人','流民','拾荒'])(s),
       text:s => '极夜里看不见太阳，只有矿灯和换班的时间。有人说这地方一年只有两种天：黑的，和不太黑的。',
       choices:[
         { t:'下井，多挣一班', r:s => { s.add({wealth:2,vit:-3}); s.expose(8); return '你多下了一班。上来的时候，有人问你今天是几号，你答不上来。'; } },
@@ -8683,7 +9730,7 @@ const URSUS_EVENTS_MINE             = [
     },
 {
       id:'miner_last', w:9, once:true, pri:1,
-      cond:s => s.country==='乌萨斯' && s.has('strike_strict') && s.career==='起义矿工' && inYears(1101, 1103)(s) && s.age>=16,
+      cond:s => s.country==='乌萨斯' && s.has('strike_strict') && s.career==='起义矿工' && !s.has('miner_camp_done') && inYears(1101, 1103)(s) && s.age>=16,
       text:s => '队伍在涅瓦湖边停了下来。前面是集团军的阵地，炮口已经抬起来了。带队的把手里的东西举过头顶，说：愿意走的走，愿意留的，跟我往前。',
       choices:[
         { t:'跟着他往前', r:s => { s.add({vit:-6,fame:5,will:5}); s.flag('strike_martyr'); if (s.chance(0.45)) { s.die('死在涅瓦湖边的矿工队伍里'); return '你往前走，然后就没有然后了。'; } return '你们冲过去了。活着的人不到一半，可消息传出去了。'; } },
@@ -8821,7 +9868,7 @@ const URSUS_EVENTS_MINE             = [
 ];
 
 
-                                            
+                                                  
 
 
 
@@ -8851,7 +9898,7 @@ const URSUS_EVENTS_MISC             = [
 ];
 
 
-                                            
+                                                  
 
 
 
@@ -8905,7 +9952,7 @@ const URSUS_EVENTS_REUNION             = [
     },
 
     {
-      id: 'reunion_chernobog', w: 10, once: true, pri: 1, month: 12,
+      id: 'reunion_chernobog', w: 10, once: true, pri: 1, month: 12, must: 1096,
       cond: s => s.has('reunion') && s.career === '整合运动' && s.place === '切尔诺伯格' && s.year === 1096 && s.age >= 15,
       text: s => '十二月，命令下来了：进城，破坏动力层。有人问城里的人怎么办，传令的人说：那不是我们要管的事。你后来才知道，下这道命令的时候，说话的人已经不是原来那个人了。',
       choices: [
@@ -8945,11 +9992,19 @@ const URSUS_EVENTS_REUNION             = [
           + (s.has('reunion_rescue') ? '塔露拉被接回来之后，话比从前少。' : '')
           + '九说：回乌萨斯吧，乌卡边境还有一块没人要的地。'
         : '边境的冬天过去了，队伍还在原地打转。九说：回乌卡边境吧，那里还有一块没人要的地。',
-      choices: [
-        { t: '跟着回乌萨斯', r: s => { s.country = '乌萨斯'; s.district = ''; s.place = '乌卡边境'; s.settlement = 'wild'; s.flag('uk_farm'); s.flag('new_reunion'); s.add({ will: 3, know: 2 }); return '你们往东走了一个冬天。到乌卡边境的时候，塔露拉和雷德已经在那里了。'; } },
-        { t: '留在维多利亚', r: s => { s.flag('new_reunion'); s.add({ will: 2, fars: 2 }); return '你留下了。九没劝，只把袖标给你留了一块。'; } },
-        { t: '散伙', r: s => { s.leaveCareer(); s.setCareer('流民', 0); s.place = s.country === '维多利亚' ? '伦蒂尼姆' : '乡下'; s.flag('left_reunion'); s.add({ fars: 3, will: 2 }); return '你把袖标摘了。九点了点头，什么也没说。'; } }
-      ]
+      choices: s => {
+        const vic = s.country === '维多利亚';
+        const out = [];
+        if (vic) {
+          out.push({ t: '跟着回乌萨斯', r: st => { st.country = '乌萨斯'; st.district = ''; st.place = '乌卡边境'; st.settlement = 'wild'; st.flag('uk_farm'); st.flag('new_reunion'); st.add({ will: 3, know: 2 }); return '你们往东走了一个冬天。到乌卡边境的时候，塔露拉和雷德已经在那里了。'; } });
+          out.push({ t: '留在维多利亚', r: st => { st.flag('new_reunion'); st.add({ will: 2, fars: 2 }); return '你留下了。九没劝，只把袖标给你留了一块。'; } });
+        } else {
+          out.push({ t: '留在乌卡边境', r: st => { st.place = '乌卡边境'; st.settlement = 'wild'; st.flag('uk_farm'); st.flag('new_reunion'); st.add({ will: 2, fars: 2 }); return '你留在了乌卡边境。九的队伍往东去了，你站在路口看到最后一面旗。'; } });
+          out.push({ t: '回农庄去', r: st => { st.place = '乡下'; st.settlement = 'wild'; st.flag('left_reunion'); st.leaveCareer(); st.setCareer('流民', 0); st.add({ fars: 3, will: 2 }); return '你回了农庄。路过的人问你是不是当过兵，你说没有。'; } });
+        }
+        out.push({ t: '散伙', r: st => { st.leaveCareer(); st.setCareer('流民', 0); st.place = st.country === '维多利亚' ? '伦蒂尼姆' : '乡下'; st.flag('left_reunion'); st.add({ fars: 3, will: 2 }); return '你把袖标摘了。九点了点头，什么也没说。'; } });
+        return out;
+      }
     },
 
     {
@@ -9137,7 +10192,7 @@ const URSUS_EVENTS_REUNION             = [
 ];
 
 
-                                            
+                                                  
 
 
 
@@ -9148,9 +10203,11 @@ const URSUS_EVENTS_SEASON             = [
 makeMigrationEvent({
       id: 'ursus_move',
       country: '乌萨斯',
+      cooldownYears: 3,
       abroad: {
         country: '维多利亚', place: '伦蒂尼姆', settlement: 'town', label: '维多利亚',
-        text: '你辗转走了很久，到了维多利亚。回头的时候，雪已经化成了雨。'
+        transit: '你先南下到边境，再搭商队的车，绕了很久才到伦蒂尼姆。',
+        text: '回头的时候，雪已经化成了雨。'
       }
     }),
 {
@@ -9206,7 +10263,7 @@ makeMigrationEvent({
 ];
 
 
-                                            
+                                                  
 
 
 
@@ -9306,7 +10363,7 @@ const URSUS_EVENTS_SOCIETY             = [
       choices:[
         { t:'做驻军的生意', r:s => { s.add({wealth:2,know:2}); return '你卖给他们酒、烟和消息。他们给的价钱不算公道，但从不拖欠。'; } },
         { t:'替对岸的人带路', r:s => { s.add({fars:3,wealth:2,fame:-3}); if (s.chance(0.3)) { s.add({vit:-5}); return '你被抓过一次，挨了顿打，货也没了。但这行还是有人干。'; } return '你带过几趟。路是雪上的，第二天就没了。'; } },
-        { t:'去当兵', roles:['civilian','student','noble','infected','retired'], when:s => !careerIn(['军人','内卫'])(s), r:s => { s.setCareer('军人',0); s.add({vit:3}); return '你当兵了，驻守的正是自己长大的那个镇。'; } }
+        { t:'去当兵', roles:['civilian','student','noble','infected','retired'], when:s => !careerIn(['军人','内卫'])(s), r:s => { s.setCareer('军人',0); s.add({vit:3}); return '你当兵了，驻守的是这座边境小镇。'; } }
       ]
     },
 {
@@ -9333,7 +10390,7 @@ const URSUS_EVENTS_SOCIETY             = [
 ];
 
 
-                                            
+                                                  
 
 
 
@@ -9434,7 +10491,7 @@ const URSUS_EVENTS_STUDENT             = [
 ];
 
 
-                                            
+                                                  
 
 
 
@@ -9532,7 +10589,7 @@ const URSUS_EVENTS_TULIN             = [
 
 
 
-const EV33 = [
+const EV38 = [
   ...URSUS_EVENTS_REUNION,
   ...URSUS_EVENTS_TULIN,
   ...URSUS_EVENTS_HILDA,
@@ -9551,13 +10608,13 @@ const EV33 = [
 
 
 /* 维多利亚事件：战后与 1099–1100。分片由原来的 events/维多利亚.ts 拆出。 */
-                                            
+                                                  
 
 
 const VIC_EVENTS_AFTER             = [
 {
     id:'vic_after_entry', w:14, once:true, pri:3, month:12, must:1098,
-    cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year===1098 && s.age>=16 && careerIn(['军人','工人','矿工','工匠','农人','学者','商人','文官','议员','流民','拾荒',''])(s),
+    cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year===1098 && s.age>=16 && careerIn(['军人','工人','矿工','农人','学者','商人','文官','议员','流民','拾荒',''])(s),
     text:s => '十二月，战争已经结束两个月了。城里的每一面墙都在说自己这几个月经历了什么。议会、商人、退役兵、工人、感染者，各自有一本账要算。',
     choices:[
       { t:'上街去，看看这座城现在是什么样', r:s => { s.add({will:2,fame:1}); s.startCampaign('londinium_after'); return '你出了门。街上的声音变了，炮声换成了锤子和叫卖。'; } },
@@ -9597,7 +10654,7 @@ const VIC_EVENTS_AFTER             = [
   },
 {
     id:'vic_after_strike', w:7, once:true, pri:2, month:12,
-    cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year===1098 && careerIn(['工人','矿工','工匠','农人'])(s),
+    cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year===1098 && careerIn(['工人','矿工','农人'])(s),
     text:s => '厂里停工，工人要求把配给多分给重建街区。议会没给答复，亚历山德莉娜议长当街打了带头的人。消息传得很快，也传得很乱。',
     choices:[
       { t:'上街，站在工人这边', r:s => { s.add({fame:3,will:3,vit:-1}); if (s.risk(0.15)) { s.add({vit:-3}); return '你站到人群前。军警来得比想的快，你被按倒了一次。'; } return '你站在人群里。有人喊你的名字，你没应。'; } },
@@ -9753,7 +10810,7 @@ const VIC_EVENTS_AFTER             = [
 
 
 /* 维多利亚事件：王庭军与萨卡兹。分片由原来的 events/维多利亚.ts 拆出。 */
-                                            
+                                                  
 
 
 const VIC_EVENTS_COURT             = [
@@ -9813,7 +10870,7 @@ const VIC_EVENTS_COURT             = [
 
 
 /* 维多利亚事件：公爵领与贵族。分片由原来的 events/维多利亚.ts 拆出。 */
-                                            
+                                                  
 
 
 const VIC_EVENTS_DUKES             = [
@@ -9869,10 +10926,10 @@ const VIC_EVENTS_DUKES             = [
   },
 {
     id:'vic_duke_choice', w:9, once:true, pri:2,
-    cond:s => s.country==='维多利亚' && s.career==='军人' && s.age>=18 && !s.army,
+    cond:s => s.country==='维多利亚' && s.career==='军人' && s.age>=18 && s.year<=1099 && !s.army,
     text:s => '各公爵都在招人。文书摊在桌上，你可以在上面写一个名字——写谁，以后就跟着谁吃饭。',
     choices:[
-      { t:'写温德米尔', r:s => { s.army='温德米尔公爵领'; s.add({vit:2,fame:1}); return '你写了温德米尔。招兵的人说：那就上车，前线缺人。'; } },
+      { t:'写温德米尔', r:s => { s.army='温德米尔公爵领'; s.add({vit:2,fame:1}); return '你写了温德米尔。招兵的人说：那就上车，营里缺人。'; } },
       { t:'写威灵顿', r:s => { s.army='威灵顿公爵领'; s.add({vit:2,will:2}); return '你写了威灵顿。招兵的人看了你一眼，说：铁公爵不问出身，只问能不能站住。'; } },
       { t:'写高多汀', r:s => { s.army='高多汀公爵领'; s.add({know:2,wealth:1}); return '你写了高多汀。那边缺的不是兵，是守厂子的人。'; } },
       { t:'写开斯特', r:s => { s.army='开斯特公爵领'; s.add({know:2,fars:1}); return '你写了开斯特。港口城来的军官说：先学认旗，再学认人。'; } },
@@ -9918,14 +10975,14 @@ const VIC_EVENTS_DUKES             = [
 
 
 /* 维多利亚事件：日常、职业与社会。分片由原来的 events/维多利亚.ts 拆出。 */
-                                            
+                                                  
 
 
 
 const VIC_EVENTS_MISC             = [
 {
     id:'victoria_strike', w:8, once:true, pri:1,
-    cond:s => s.country==='维多利亚' && careerIn(['工匠','矿工'])(s) && s.age>=16,
+    cond:s => s.country==='维多利亚' && s.career==='工人' && s.age>=16,
     text:s => '厂门口站满了人，谁都不说话。有人递给你一块木牌，上面写着停工两个字，字是新的。',
     choices:[
       { t:'举起来', r:s => { s.add({fame:4,will:3,wealth:-2}); if (s.chance(0.25)) { s.add({vit:-5}); return '第三天来了城防军。你的门牙掉了一颗，木牌被折成两段踩进泥里。'; } return '你们站了九天。厂主最后加了半成工钱，也记住了几副脸。'; } },
@@ -9966,7 +11023,7 @@ const VIC_EVENTS_MISC             = [
   },
 {
     id:'victoria_tenant', w:7, once:true, settlement:['town','wild'],
-    cond:s => s.country==='维多利亚' && s.age>=15 && !careerIn(['军人','内卫'])(s) && atPlace(['小丘郡','乡下','无名村庄','无名小镇','斯塔福德','卡拉顿'])(s),
+    cond:s => s.country==='维多利亚' && s.age>=15 && !careerIn(['军人','内卫'])(s) && careerIn(['农人','流民','商人','工人',''])(s) && atPlace(['小丘郡','乡下','无名村庄','无名小镇','斯塔福德','卡拉顿'])(s),
     text:s => '大公的管事来量地。尺子比去年短了一截，管事说尺子没换，是地「缩了」。',
     choices:[
       { t:'认了', r:s => { s.add({wealth:-2,will:1}); return '你在单子上按了手印。管事走的时候，把尺子夹在腋下。'; } },
@@ -10011,12 +11068,13 @@ const VIC_EVENTS_MISC             = [
     choices:[
       { t:'报名', roles:['civilian','student','noble','infected','retired'], r:s => { s.setCareer('军人',0); s.add({vit:3,will:2}); return '你被编进了本地的一个连。发的靴子是旧的，但还能穿。'; } },
       { t:'交钱免役', r:s => { s.add({wealth:-3,will:1}); return '你交了钱。征兵官在册子上画了个记号，说这样就行了。'; } },
-      { t:'躲到乡下去', r:s => { s.place='乡下'; s.add({fars:3,vit:-1}); return '你连夜去了乡下。三个月后回来，征兵官已经换了一个。'; } , when:s => s.place!=='乡下' }
+      { t:'躲到乡下去', r:s => { s.place='乡下'; s.lastMoveYear=s.year; s.add({fars:3,vit:-1}); return '你连夜去了乡下。后来征兵官换了几茬，你没有再回去。'; } , when:s => s.place!=='乡下' }
     ]
   },
 makeMigrationEvent({
     id: 'victoria_move',
     country: '维多利亚',
+    cooldownYears: 3,
     excludeAfter: { '纳斯尔纱': 1099, '威灵顿': 1099 },
     abroad: {
       country: '乌萨斯', place: '乌卡边境', settlement: 'wild', label: '乌萨斯',
@@ -10048,16 +11106,16 @@ makeMigrationEvent({
     cond:s => s.country==='维多利亚' && s.age>=16 && s.age<=23 && s.year<=1099 && s.place!=='伦蒂尼姆' && !careerIn(['军人','学生','整合运动','自救军','深池','图林追随者','起义矿工','内卫','游击队员','干员','文官','议员','骑士','卫士','藩士','王庭侍从','公证人'])(s),
     text:s => '有几条路摆在面前：首都那边招工，工钱高，住的地方挤；港口城的商行缺人，跟车辛苦；卡拉顿的厂子在扩；也有人说，不如去乡下，种地或是打零工。',
     choices:[
-      { t:'去伦蒂尼姆', r:s => { s.place='伦蒂尼姆'; s.add({wealth:1,know:2,fars:1}); s.flag('to_capital'); return '你搬进了首都的出租屋。房东说这间朝北，便宜；你住进去才知道为什么便宜。'; } , when:s => s.place!=='伦蒂尼姆' },
-      { t:'去港口城', r:s => { s.place='港口城'; s.add({wealth:2,fame:1}); return '港口城一天到晚都在卸货。你找到一份记数的活，工钱按天结。'; } , when:s => s.place!=='港口城' },
-      { t:'去卡拉顿的厂里', r:s => { s.place='卡拉顿'; s.add({vit:1,wealth:1}); return '你去了卡拉顿。厂里招人不问来历，只问能不能站满一个班。'; } , when:s => s.place!=='卡拉顿' },
-      { t:'去乡下', r:s => { s.place='乡下'; s.add({vit:1,will:1,fars:1}); return '你回了乡下。地不多，活不少，天黑得比城里早。'; } , when:s => s.place!=='乡下' },
+      { t:'去伦蒂尼姆', r:s => { s.place='伦蒂尼姆'; s.lastMoveYear=s.year; s.add({wealth:1,know:2,fars:1}); s.flag('to_capital'); return '你搬进了首都的出租屋。房东说这间朝北，便宜；你住进去才知道为什么便宜。'; } , when:s => s.place!=='伦蒂尼姆' },
+      { t:'去港口城', r:s => { s.place='港口城'; s.lastMoveYear=s.year; s.add({wealth:2,fame:1}); return '港口城一天到晚都在卸货。你找到一份记数的活，工钱按天结。'; } , when:s => s.place!=='港口城' },
+      { t:'去卡拉顿的厂里', r:s => { s.place='卡拉顿'; s.lastMoveYear=s.year; s.add({vit:1,wealth:1}); return '你去了卡拉顿。厂里招人不问来历，只问能不能站满一个班。'; } , when:s => s.place!=='卡拉顿' },
+      { t:'去乡下', r:s => { s.place='乡下'; s.lastMoveYear=s.year; s.add({vit:1,will:1,fars:1}); return '你回了乡下。地不多，活不少，天黑得比城里早。'; } , when:s => s.place!=='乡下' },
       { t:'留在原地', r:s => { s.add({will:1,know:1}); return '你留下了。有人走了，有人没走，日子照旧。'; } }
     ]
   },
 {
     id:'vic_glasgow_join', w:7, once:true, pri:1,
-    cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && inYears(1097, 1098)(s) && s.age>=15 && !careerIn(['军人','内卫','干员'])(s),
+    cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year===1094 && s.age>=15 && !careerIn(['军人','内卫','干员'])(s),
     text:s => '巷口堵着几个萨卡兹。一个短发的女人挡在中间，说：这条街是我们格拉斯哥帮的地界。她身后还有几个人，手里拿的不是正经兵器。',
     choices:[
       { t:'抄起旁边的家伙上去帮一手', r:s => { s.add({vit:2,will:3,fame:2}); s.flag('glasgow_ally'); if (s.risk(0.2)) { s.add({vit:-4}); return '你冲上去。打完了，那个女人朝你点了下头，说：这顿算我们的。'; } return '你上去帮了一手。打完了，那个女人朝你点了下头，说：这顿算我们的。'; } },
@@ -10088,7 +11146,7 @@ makeMigrationEvent({
   },
 {
     id:'vic_war_news', w:9, once:true, pri:1,
-    cond:s => s.country==='维多利亚' && s.year===1098 && s.month<=10 && s.age>=16 && s.place!=='伦蒂尼姆' && s.place!=='小丘郡' && !careerIn(['军人','内卫'])(s),
+    cond:s => s.country==='维多利亚' && s.year===1098 && s.month>=7 && s.month<=10 && s.age>=16 && s.place!=='伦蒂尼姆' && s.place!=='小丘郡' && !careerIn(['军人','内卫'])(s),
     text:s => '战事传到了这边。报上说得很克制，码头上的人说得不克制：伦蒂尼姆被围了，小丘郡出了事，卡拉顿的厂子停了。有人开始往那边去，也有人往回走。',
     choices:[
       { t:'去伦蒂尼姆', r:s => { s.place='伦蒂尼姆'; s.add({fars:2,will:1}); return '你去了伦蒂尼姆。进城的时候，岗哨换了人，查证件的那位没抬头。'; } , when:s => s.place!=='伦蒂尼姆' },
@@ -10122,7 +11180,7 @@ makeMigrationEvent({
 {
       id:'vic_revolution_1072', w:6, once:true, pri:1, month:1,
       cond:s => s.country==='维多利亚' && s.year===1073 && s.month===1 && s.age>=8,
-      text:s => '去年冬天，城里的旗换了。你记得大人们压低声音说话，也记得有人在夜里烧纸。后来你才知道，国王死在了王宫花园里。',
+      text:s => '去年夏天，城里的旗换了。你记得大人们压低声音说话，也记得有人夜里烧纸。后来你才知道，国王被处决了。',
       choices:[
         { t:'把这件事记下来', r:s => { s.add({know:2,will:1}); return '你记下了。后来这件事在课本里只有半页。'; } },
         { t:'去街上看旗子', r:s => { s.add({fars:2,know:1}); return '街上的旗子换了。有人哭，也有人往旗子上扔东西。'; } },
@@ -10141,14 +11199,32 @@ makeMigrationEvent({
 ];
 
 
+                                                  
+
+
+/* 维多利亚政治线：议员入口。原先议员只有本地职业表和两个议员事件，却没有入职入口。 */
+const VIC_EVENTS_POLITICS             = [
+{
+  id:'vic_mp_entry', careerEntry:true, w:10, once:true, pri:2,
+  cond:s => s.country==='维多利亚' && inYears(1097,1103)(s) && s.age>=26 && s.stats.fame>=18 && careerIn(['文官','学者','商人','军人','工人'])(s),
+  text:s => { const where = s.career==='军人' ? '军中' : s.career==='学者' ? '学院' : s.career==='商人' ? '商行' : '工厂'; return '新议会补选，有人提起你的名字。推荐人说，你在' + where + '里有人认得，票不一定多，但至少不是空白。'; },
+  choices:[
+    { t:'接受提名，进议会', r:s => { s.setCareer('议员',0); s.add({fame:4,know:2,wealth:-1}); return '你进了议会。第一次坐在那张长桌前，你发现自己代表的不是自己。'; } },
+    { t:'先替别人做幕僚', r:s => { s.setCareer('文官',0); s.add({know:2,fame:1}); return '你没接提名，去给一位议员做幕僚。议会里的路，你从侧门先走一遍。'; } },
+    { t:'拒绝，继续做原来的事', r:s => { s.add({will:2,fame:-1}); return '你拒绝了。推荐人没再劝，只说：下一次未必还有位置。'; } }
+  ]
+}
+];
+
+
 /* 维多利亚事件：整合运动在维多利亚。分片由原来的 events/维多利亚.ts 拆出。 */
-                                            
+                                                  
 
 
 const VIC_EVENTS_REUNION             = [
 {
-    id:'reunion_londinium', w:8, once:true, pri:1, month:8,
-    cond:s => s.country==='维多利亚' && s.year===1098 && s.month===8 && s.age>=16 && (s.has('reunion') || careerIn(['整合运动','游击队员'])(s) || (s.infected && s.country==='维多利亚')),
+    id:'reunion_londinium', w:8, once:true, pri:1, month:8, must:1098,
+    cond:s => s.country==='维多利亚' && s.year===1098 && s.month===8 && s.age>=16 && !careerIn(['干员','军人','内卫'])(s) && (s.has('reunion') || careerIn(['整合运动','游击队员'])(s) || s.infected),
     text:s => '九带着人进了伦蒂尼姆。他们说这次收的不只是感染者：城里的穷人、被赶出厂的工人，都算。口号也换了——受压迫的不只是感染者。',
     choices:[
       { t:'跟着进城', r:s => { s.place='伦蒂尼姆'; s.leaveCareer(); s.setCareer('整合运动',0); s.flag('reunion'); s.add({will:3,fame:2}); s.startCampaign('reunion_londinium_camp'); return '你进了城。袖标是橙色的，戴的人比你想的多。'; }},
@@ -10158,7 +11234,7 @@ const VIC_EVENTS_REUNION             = [
   },
 {
     id:'reunion_vic_selfsave', w:6, once:false,
-    cond:s => s.country==='维多利亚' && (s.has('reunion') || s.career==='整合运动') && inYears(1098, 1100)(s) && s.age>=16 && atPlace(['伦蒂尼姆','卡拉顿','小丘郡'])(s),
+    cond:s => s.country==='维多利亚' && (s.has('reunion') || s.career==='整合运动') && !s.has('left_reunion') && inYears(1098, 1100)(s) && s.age>=16 && atPlace(['伦蒂尼姆','卡拉顿','小丘郡'])(s),
     text:s => '药只有一批。先到的是自救军，后到的是你们。管药的人说：都是感染者，你们自己商量。两边的人都看着你。',
     choices:[
       { t:'按人头分', r:s => { s.add({will:2,fame:1}); return '你按人头把药分了。自救军那边有人点头，也有人一直盯着你的手。'; } },
@@ -10168,7 +11244,7 @@ const VIC_EVENTS_REUNION             = [
   },
 {
     id:'reunion_vic_court', w:6, once:false,
-    cond:s => s.country==='维多利亚' && (s.has('reunion') || s.career==='整合运动') && inYears(1098, 1100)(s) && s.age>=16 && atPlace(['伦蒂尼姆'])(s),
+    cond:s => s.country==='维多利亚' && (s.has('reunion') || s.career==='整合运动') && !s.has('left_reunion') && s.year===1098 && s.month<=10 && s.age>=16 && atPlace(['伦蒂尼姆'])(s),
     text:s => '王庭军的人在街口设了卡，查袖标。轮到你们的时候，带队的看了一眼橙色，说：这不是萨卡兹的东西。',
     choices:[
       { t:'把袖标摘了，过去', r:s => { s.add({will:-1,fars:2}); return '你把袖标摘了，塞进兜里。过去之后，没人再提。'; } },
@@ -10200,7 +11276,7 @@ const VIC_EVENTS_REUNION             = [
 
 
 /* 维多利亚事件：自救军。分片由原来的 events/维多利亚.ts 拆出。 */
-                                            
+                                                  
 
 
 const VIC_EVENTS_SELFS             = [
@@ -10258,9 +11334,9 @@ const VIC_EVENTS_SELFS             = [
 {
     id:'vic_selfsave_after_veterans', w:8, once:true, pri:2, month:12,
     cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year===1098 && careerIn(['军人','自救军'])(s),
-    text:s => '亚历山德莉娜议长在酒馆里见了典范军的退役兵，拒绝了他们保留番号的请求。有人拍了桌子，也有人只是坐着。同一天，她在街上打了要求把配给多分给重建街区的停工工人。',
+    text:s => '亚历山德莉娜议长在酒馆里见了典范军的退役兵，答应永久保留他们的番号。有人拍了桌子，也有人只是坐着。同一天，她与替停工工厂请愿的工厂主马修争执，一拳打在他鼻梁上。',
     choices:[
-      { t:'去酒馆听', r:s => { s.add({know:2,fars:2,will:1}); return '你站在门口。里面的人说：番号没了，死的人算什么。'; } },
+      { t:'去酒馆听', r:s => { s.add({know:2,fars:2,will:1}); return '你站在门口。里面的人说：番号保住了，死的人也算有个交代。'; } },
       { t:'递一份名册过去', r:s => { s.add({fame:2,know:1,will:2}); return '你把记得的名字写下来递过去。接的人看了很久，说了声谢谢。'; } },
       { t:'不去', r:s => { s.add({will:1,fars:1}); return '你没去。酒馆的方向亮到很晚。'; } },
     ]
@@ -10289,7 +11365,7 @@ const VIC_EVENTS_SELFS             = [
 
 
 /* 维多利亚事件：塔拉与深池。分片由原来的 events/维多利亚.ts 拆出。 */
-                                            
+                                                  
 
 
 const VIC_EVENTS_TARA             = [
@@ -10550,7 +11626,7 @@ const VIC_EVENTS_TARA             = [
 
 
 /* 维多利亚事件：伦蒂尼姆战争与战役入口。分片由原来的 events/维多利亚.ts 拆出。 */
-                                            
+                                                  
 
 
 const VIC_EVENTS_WAR             = [
@@ -10698,7 +11774,7 @@ const VIC_EVENTS_WAR             = [
       return [
         { t:'上街去，看看会发生什么', r:s => { s.place='伦蒂尼姆'; s.add({will:2,fame:1}); start(s); return '你出了门。街上的人比平时多，也比平时安静。'; } },
         { t:'先把家里人送出城', r:s => { s.place='伦蒂尼姆'; s.add({will:2,fars:2}); start(s); return '你把家里人送走了。回来时，城门口已经戒严。'; } },
-        { t:'留在家里，把门关好', r:s => { s.place='伦蒂尼姆'; s.add({will:1,fars:2}); start(s); return '你把门关好。外面一直响，响了很多天。'; } }
+        { t:'留在家里，把门关好', r:s => { s.add({will:1,fars:2}); s.flag('skipped_londinium'); return '你把门关好。外面一直响，响了很多天。'; } }
       ];
     }
   },
@@ -10716,7 +11792,7 @@ const VIC_EVENTS_WAR             = [
 
 
 /* 维多利亚事件汇总：按主题分片 */
-                                            
+                                                  
 
 
 
@@ -10726,7 +11802,8 @@ const VIC_EVENTS_WAR             = [
 
 
 
-const EV42 = [
+
+const EV48 = [
   ...VIC_EVENTS_MISC,
   ...VIC_EVENTS_DUKES,
   ...VIC_EVENTS_WAR,
@@ -10735,10 +11812,11 @@ const EV42 = [
   ...VIC_EVENTS_COURT,
   ...VIC_EVENTS_REUNION,
   ...VIC_EVENTS_AFTER,
+  ...VIC_EVENTS_POLITICS,
 ];
 
 
-const EVENTS = [...EV0, ...EV1, ...EV2, ...EV3, ...EV4, ...EV5, ...EV6, ...EV7, ...EV8, ...EV9, ...EV10, ...EV11, ...EV12, ...EV13, ...EV14, ...EV15, ...EV16, ...EV17, ...EV18, ...EV33, ...EV42];
+const EVENTS = [...EV0, ...EV1, ...EV2, ...EV3, ...EV4, ...EV5, ...EV6, ...EV7, ...EV8, ...EV9, ...EV10, ...EV11, ...EV12, ...EV13, ...EV14, ...EV15, ...EV16, ...EV17, ...EV23, ...EV38, ...EV48];
 
 /* 种子随机数：同 seed + 同选择 = 同人生 */
 
@@ -10795,11 +11873,10 @@ function rollSettlement(rng              , country        )                     
 
 /* 此刻这个人待的地方属于哪一类 */
 function settlementOf(s       )                             {
-  if (s.country === '乌萨斯') {
-    if (MOBILE_PLACES.includes(s.place) || s.place === '某座移动城市' || s.settlement === 'mobile') return 'mobile';
-    if (['苔原', '远北矿区', '乌卡边境', '乡下', '无名村庄'].includes(s.place)) return 'wild';
-    if (!s.place) return 'wild';
-    return 'town';
+  const pack = getPack(s.country);
+  if (pack?.geography?.settlementOf) {
+    const v = pack.geography.settlementOf(s.place, s);
+    if (v) return v;
   }
   /* 地名本身就说明了聚落类型：别让「乡下」抽到移动城市的日常 */
   const place = s.place;
@@ -10852,8 +11929,20 @@ function birthText(s       )         {
     w <= 4 ? '寻常人家' :
     w <= 6 ? '还算殷实' :
     w <= 8 ? '体面' : '很有家底';
+  const familyLine = s.family
+    ? (s.family === '山民'
+      ? '你家在雪线以上的山民聚落。'
+      : s.estate === '贵族'
+        ? (s.district === '图里卡姆'
+          ? `家里属于${s.family}家这一边。`
+          : `家里是${s.family}家的旁支。`)
+        : (s.district === '图里卡姆'
+          ? `家里依附于${s.family}家。`
+          : `家里依附于${s.family}家。`))
+    : '';
   return `${s.year} 年，你出生在${s.birthCountry}${s.district ? '的' + s.district : ''}。${s.race.d}家里${wealthWord}。` +
-    (s.estate === '贵族' ? '你的姓氏很旧，庄园在城外。' : '');
+    familyLine +
+    (s.estate === '贵族' && !s.family ? '你的姓氏很旧，庄园在城外。' : '');
 }
 
 /* 特殊职业：一旦进入，普通转职事件不能覆盖 */
@@ -10907,38 +11996,29 @@ function createLife(opts              = {})        {
 
   const gender            = opts.gender || (rng() < 0.5 ? '男' : '女');
 
-  /* 乌萨斯太大，同国不同地差别很大 */
-  let district = '';
-  if (countryName === '乌萨斯') {
-    const D = ['无名村庄', '无名村庄', '无名小镇', '无名小镇', '某座移动城市', '乡下', '乡下', '苔原', '乌卡边境', '远北矿区', '圣骏堡', '切尔诺伯格'];
-    /* 1096 年切城被毁，之后只在旧城旁建了新城 */
-    district = pick(D);
-    if (district === '切尔诺伯格' && (opts.birthYear || 0) >= 1097) district = '新城';
-  } else {
-    district = DEFAULT_PLACES[countryName] || '乡下';
-    /* 维多利亚：公爵领、乡野、无名地点 */
-    if (countryName === '维多利亚' && !opts.district && !opts.place) {
-      district = VICTORIA_PLACES[Math.floor(rng() * VICTORIA_PLACES.length)];
-    }
-  }
+  /* 国家身份/出身由 CountryPack 提供；没有 pack 的国家仍走旧默认。 */
+  const pack = getPack(countryName);
+  const birth = pack?.identity?.rollBirth
+    ? pack.identity.rollBirth(rng, pick, { birthYear: opts.birthYear, place: opts.place })
+    : null;
+  let district = birth?.district || DEFAULT_PLACES[countryName] || '乡下';
+  let kjeragFamily = birth?.family || '';
+  let kjeragEstate                 = birth?.estate || '平民';
+  let kjeragWealth = birth?.wealthLevel || 0;
+  let kjeragPlace = birth?.place || '';
 
   /* 外部指定的地点优先 */
   if (opts.place) district = opts.place;
 
-  /* 维多利亚的公爵领：贸易与宫廷富，军镇与工业次之，乡野最穷 */
-  const duchyBias                         = {
-    '开斯特': 1, '卡文迪许': 1, '坎伯兰': 1,
-    '高多汀': 0, '温德米尔': 0, '威灵顿': 0, '斯塔福德': 0,
-    '乡下': -1, '无名村庄': -1, '无名小镇': 0, '某座移动城市': 0
-  };
-
   /* 家庭底子：0-5（决定起始财富与部分事件） */
   let wealthLevel = rng() < 0.15 ? 0 : (rng() < 0.55 ? rnd(1, 2) : rnd(3, 5));
-  if (countryName === '维多利亚') wealthLevel = Math.max(0, Math.min(5, wealthLevel + (duchyBias[district] || 0)));
-  const estate                  = wealthLevel >= 5 ? '贵族' : (wealthLevel <= 1 ? '贫民' : '平民');
+  if (pack?.geography?.wealthBias) wealthLevel = Math.max(0, Math.min(5, wealthLevel + pack.geography.wealthBias(district)));
+  let estate                  = wealthLevel >= 5 ? '贵族' : (wealthLevel <= 1 ? '贫民' : '平民');
+  if (birth?.wealthLevel !== undefined) wealthLevel = kjeragWealth;
+  if (birth?.estate) estate = kjeragEstate;
 
   /* 乌萨斯的贵族几乎只有乌萨斯族血统，混血是极少数 */
-  const forcedRace = (countryName === '乌萨斯' && estate === '贵族' && rng() > 0.08) ? '乌萨斯' : '';
+  const forcedRace = pack?.identity?.forcedRace ? pack.identity.forcedRace(rng, estate) : '';
 
   const race = opts.race
     ? (RACES.find(r => r.n === opts.race) || pickRace(rng, country))
@@ -10946,11 +12026,7 @@ function createLife(opts              = {})        {
 
   /* 初始属性：五维是能力，声望与财富是社会量，从 0 起 */
   /* 无名聚落：随机抽一个城市标签（乡下/村庄由档案固定为 farm） */
-  const randomTags           = [];
-  if (['乌萨斯', '维多利亚'].includes(countryName) &&
-      (district === '某座移动城市' || district === '无名小镇')) {
-    randomTags.push(RANDOM_TAG_POOL[Math.floor(rng() * RANDOM_TAG_POOL.length)]);
-  }
+  const randomTags = pack?.identity?.birthTags ? pack.identity.birthTags(rng, district) : [];
 
   const stats = {}         ;
   const baseKeys            = ['vit', 'fars', 'arts', 'know', 'will'];
@@ -10978,9 +12054,10 @@ function createLife(opts              = {})        {
     country: countryName,
     birthCountry: countryName,
     district,
-    place: district,
+    place: opts.place || birth?.place || district,
     countryGroup: country.group,
     race,
+    family: kjeragFamily,
     age: 0,
     birthYear: opts.birthYear || rnd(1044, 1090),
     year: 0,
@@ -10994,6 +12071,8 @@ function createLife(opts              = {})        {
     retiredFrom: '',
     careerTier: 0,
     careerSince: 0,
+    lastCareerChangeYear: 0,
+    lastMoveYear: 0,
     careerCountry: '',
     army: '',
     flags: new Set        ([...randomTags.map(t => 'tag_' + t)]),
@@ -11095,10 +12174,12 @@ function createLife(opts              = {})        {
         s.careerLeft = undefined;
       }
       let t = tier === undefined ? 0 : tier;
-      /* 乌萨斯贵族：进军中序列直接从军官候补起 */
-      if (key === '军人' && s.country === '乌萨斯' && s.estate === '贵族' && t === 0) t = 1;
+      /* 国家身份加成：如乌萨斯贵族进军中序列从军官候补起 */
+      const startTier = getPack(s.country)?.identity?.careerStartTier?.(key, s.estate) || 0;
+      if (t === 0 && startTier > 0) t = startTier;
       s.career = key;
       s.careerTier = t;
+      s.lastCareerChangeYear = s.year;
       /* 成为内卫：旧感染被压住（tick 不再推进、也不会病死），但不抹掉感染标记——保持「感染不可逆」的存档一致性 */
     },
     setCareerIfEmpty: (key        , tier         ) => { if (!s.career) s.setCareer(key, tier); },
@@ -11125,9 +12206,16 @@ function createLife(opts              = {})        {
       s.flags.add('exiled');
       /* exile 是「被赶走/躲一阵」的本地流离，不负责跨国。
          跨国只能走 ursus_move / victoria_move 这类明确写边境的选择。 */
-      s.place = '乡下';
-      s.district = '';
-      s.settlement = rollSettlement(rng, s.country);
+      const exilePlace = getPack(s.country)?.geography?.exilePlace;
+      if (exilePlace) {
+        /* 有 pack 的国家自己决定流离落脚点；district 是出生地，不抹掉。 */
+        s.place = exilePlace;
+        s.settlement = 'wild';
+      } else {
+        s.place = '乡下';
+        s.district = '';
+        s.settlement = rollSettlement(rng, s.country);
+      }
     },
     die: (cause         ) => {
       if (!s.alive) return;
@@ -11233,9 +12321,8 @@ function createLife(opts              = {})        {
   };
 
   s.year = s.birthYear;
-  s.settlement = s.country === '乌萨斯'
-    ? (MOBILE_PLACES.includes(s.place) ? 'mobile' : (s.place === '苔原' || !s.place ? 'wild' : 'town'))
-    : rollSettlement(rng, s.country);
+  const initialSettlement = pack?.geography?.initialSettlement?.(s.place);
+  s.settlement = initialSettlement || rollSettlement(rng, s.country);
   if (s.estate === '贵族') {
     s.stats.fame = clamp(s.stats.fame + 8, 0, 99);
     s.stats.wealth += 2;
@@ -11247,8 +12334,20 @@ function createLife(opts              = {})        {
     s.logYear('编年史从 ' + TIMELINE[0].y + ' 年才有可靠记录。在那之前，世界只留下零散传闻；在那之前，你的生活还不会和编年史交叉。', 'world');
   }
 
-  /* 出生前那几年的世道：给孩子一个「你来的时候世界是什么样」的开头 */
-  const pre = TIMELINE.filter(t => t.y < s.birthYear && t.y >= s.birthYear - 3)
+  /* 出生前那几年的世道：给孩子一个「你来的时候世界是什么样」的开头。
+     只保留本国/邻国/global 条目；不要让谢拉格孩子出生前满耳都是乌萨斯内战。 */
+  const birthPack = getPack(countryName);
+  const birthNeighbors = birthPack?.timeline?.neighbors || [];
+  const preReach = (x                         )          => {
+    if (x.personal) return false;
+    if (!x.c) return true;
+    if (x.c.includes(countryName)) return true;
+    if (x.scope === 'global') return true;
+    if (x.scope === 'local') return false;
+    if (x.scope === 'regional') return x.c.some(c => birthNeighbors.includes(c));
+    return x.c.some(c => birthNeighbors.includes(c));
+  };
+  const pre = TIMELINE.filter(t => t.y < s.birthYear && t.y >= s.birthYear - 3 && preReach(t))
     .sort((a, b) => a.y - b.y)
     .slice(-3);
   for (const t of pre) {
@@ -11278,14 +12377,9 @@ function dailyLine(s       )         {
   /* 乌萨斯：当前地区有自己的说法 */
   const climateSet = SEASON_DAILY[(COUNTRIES[s.country] || {}).climate || 'temperate'] || SEASON_DAILY.temperate;
   if (!child) for (const d of (climateSet[s.season] || [])) pool.push(d);
-  if (!child && s.country === '乌萨斯' && s.place === '泽尔格勒' && s.year >= 1103) {
-    pool.push('石墙塌了一半，剩下的部分还在发烫。', '城里没有人，只有没关掉的机器在响。');
-  } else if (!child && s.country === '乌萨斯' && s.place === '切尔诺伯格' && s.year >= 1097) {
-    pool.push('废墟里没什么活物，除了人。', '风把灰吹进屋里，早上要扫一遍。');
-  } else if (!child && s.country === '维多利亚' && s.place && VICTORIA_DAILY[regionOf(s.place)]) {
-    for (const d of VICTORIA_DAILY[regionOf(s.place)]) pool.push(d);
-  } else if (!child && s.country === '乌萨斯' && s.place && DISTRICTS_DAILY[s.place]) {
-    for (const d of DISTRICTS_DAILY[s.place]) pool.push(d);
+  if (!child) {
+    const extras = getPack(s.country)?.geography?.dailyLines?.(s) || [];
+    for (const d of extras) pool.push(d);
   }
   /* 城市标签的日常句：同类城市有同类的一天。幼儿不读城市标签，避免 1 岁看到港口/账房/征兵。 */
   if (!child) {
@@ -11300,7 +12394,12 @@ function dailyLine(s       )         {
     const lines = (SETTLEMENT_DAILY[settle] || []);
     /* 荒野不排面包队：把城市味太重的句子挡掉 */
     const urban = /面包|排队|街区|巷子|码头|路灯|电车|告示|账房/;
-    for (const d of lines) if (!(settle === 'wild' && urban.test(d))) pool.push(d);
+    for (const d of lines) {
+      if (settle === 'wild' && urban.test(d)) continue;
+      /* 谢拉格没有沙漠：荒野句里别出现沙和帐篷 */
+      if (settle === 'wild' && (s.country === '谢拉格' || s.country === '乌萨斯') && /沙|帐篷/.test(d)) continue;
+      pool.push(d);
+    }
     /* 国家日常句同理 */
     if (settle === 'wild') {
       for (let i = pool.length - 1; i >= 0; i--) {
@@ -11320,6 +12419,7 @@ function dailyLine(s       )         {
   if (s._recent.length > 16) s._recent.shift();
   return line;
 }
+
 
 
 
@@ -11453,6 +12553,10 @@ function choiceList(ev                 , s       )                              
 const LAST_EVENT_YEAR = 1103;
 
 /* 1103 是过渡年：只放行条件里明确写死 1103 的事件（新乌萨斯已前移到 1102），其余帝国时期的日常事不再发生 */
+function careerEntryOpen(s       , e          )          {
+  return !e.careerEntry || (!s.has('retired') && s.year - (s.lastCareerChangeYear || 0) >= 3);
+}
+
 function lateOnly(e          )          {
   const c = e.cond.toString();
   /* 1103 只留明确写 year===1103 的事件（目前基本只剩收尾），且不含 1102 */
@@ -11515,6 +12619,7 @@ function pickEvent(s       )                  {
       if (e.once && s.fired.has(e.id)) continue;
       if (s.flags.has('campaign_' + s.year + '_' + s.month) && startsCampaign(e)) continue;
       if (!lifecycleOk(e, s)) continue;
+      if (!careerEntryOpen(s, e)) continue;
       if (e.month !== undefined && s.month !== e.month) continue;
       try { if (e.cond(s)) return e; } catch (err) { /* 条件写错就当不满足 */ }
     }
@@ -11528,8 +12633,11 @@ function pickEvent(s       )                  {
   }
 
   /* 在移动城市里，天灾撞上来的概率低得多 */
-  const mobile = (s.country === '乌萨斯' && MOBILE_PLACES.includes(s.place))
-    || (s.country !== '乌萨斯' && !!(COUNTRIES[s.country] || {}).mobileCity);
+  const pack = getPack(s.country);
+  const mobile = pack?.geography?.isMobile
+    ? pack.geography.isMobile(s.place)
+    : ((s.country === '乌萨斯' && MOBILE_PLACES.includes(s.place))
+      || (s.country !== '乌萨斯' && !!(COUNTRIES[s.country] || {}).mobileCity));
 
   /* 这两个值在本轮里不会变，只算一次 */
   const place = settlementOf(s);
@@ -11544,6 +12652,8 @@ function pickEvent(s       )                  {
     if (e.must) return false;
     if (s.flags.has('campaign_' + s.year + '_' + s.month) && startsCampaign(e)) return false;
     if (!lifecycleOk(e, s)) return false;
+    /* 退休后不再进入新职业；同一年也不连续择业 */
+    if (!careerEntryOpen(s, e)) return false;
     /* 感染者 + 严苛政策：机会类事件不刷 */
     if (s.infected) {
       const pol = (COUNTRIES[s.country] || {}).infectedPolicy || 'mixed';
@@ -11658,6 +12768,7 @@ function choose(s       , idx        , list           )                         
         s.flags.add('zt_mutated');
         s.startCampaign('zerograd_mutation');
       }
+      try { def?.onEnd?.(s); } catch (err) { /* 收尾失败不影响主流程 */ }
     }
   }
   let result = '';
@@ -11757,7 +12868,7 @@ function achievementNames(s       )           {
 
 
 /* 这些行当绑死在地方上：换座城，资历就得重新攒 */
-const SITE_BOUND = ['矿工', '工人', '文官', '农人', '渔民', '研究员', '医者', '教师'];
+const SITE_BOUND = ['矿工', '工人', '文官', '农人', '渔民', '研究员', '医者', '教师', '牧民', '猎人', '修士'];
 const FREE_MOVE = ['商人', '工匠', '信使', '镖师', '流民', '拾荒', '佣兵', '匪徒'];
 
 const FLAVOR_CN                         = { vit: '体魄', will: '意志', wealth: '财富', fame: '声望', know: '学识', fars: '远见', arts: '源石技艺' };
@@ -11780,7 +12891,11 @@ function checkDeath(s       )          {
   if (s.age > 60) p += (s.age - 60) * 0.002;
   if (s.stats.vit < 15) p += 0.02;
   if (s.rng() < p) {
-    const causes = ['一场没来由的急病', '一次意外', '荒野里的劫匪', '天灾边缘的余波', '旧伤复发'];
+    const causes = s.age < 12
+      ? ['一场没来由的急病', '一次意外']
+      : s.age < 30
+        ? ['一场没来由的急病', '一次意外', '天灾边缘的余波']
+        : ['一场没来由的急病', '一次意外', '荒野里的劫匪', '天灾边缘的余波', '旧伤复发'];
     s.die(causes[Math.floor(s.rng() * causes.length)]);
     return !s.alive;
   }
@@ -11817,6 +12932,7 @@ function logWorld(s       )       {
     /* 没写月份的年度事件不要在该年年初就提前补进日志，等到十二月 */
     if (tl.y === s.year && !tl.m && s.month < 12) continue;
     if (tl.y < s.birthYear) continue;
+    if (tl.personal) continue;
     if (done(i, tl.y)) continue;
     const own = !!(tl.c && tl.c.includes(s.country));
     const month = tl.m || (tl.y < s.year ? 12 : (s.month || 1));
@@ -11838,16 +12954,37 @@ function logWorld(s       )       {
   const picked        = [];
   const own = due.filter(x => x.own);
   picked.push(...own);
-  /* 非本国：按月份最多两条，优先重要事件，其余随机一条。 */
+  /* 非本国：按国家开放度控制年度上限；邻国事件优先于远方大事。
+     scope=local 只在own国播；regional 只给邻国；global 给所有人。
+     缺 scope 时：有 c 且不在邻国表内，只有重要事件才当作 global。 */
+  const pack = getPack(s.country);
+  const infoOpen = pack?.timeline?.openness ?? 0.2;
+  const neighbors = pack?.timeline?.neighbors ?? [];
+  const FOREIGN_PER_CALL = 3;
+  const FOREIGN_PER_YEAR = Math.max(3, Math.min(7, Math.round(3 + infoOpen * 5)));
+  const near = (x     ) => !!(x.tl.c && x.tl.c.some(c => neighbors.includes(c)));
+  const foreignVisible = (x     )          => {
+    const scope = x.tl.scope;
+    if (scope === 'local') return false;
+    if (scope === 'regional') return near(x);
+    if (scope === 'global') return true;
+    if (x.tl.c && !near(x) && !important(x)) return false;
+    return true;
+  };
+  if (s.worldTlYear !== s.year) { s.worldTlYear = s.year; s.worldTlForeign = 0; }
+  let foreignLeft = Math.max(0, FOREIGN_PER_YEAR - (s.worldTlForeign || 0));
   const groups = new Map               ();
-  for (const x of due.filter(x => !x.own)) {
+  for (const x of due.filter(x => !x.own && foreignVisible(x))) {
     const k = String(x.tl.y);
     (groups.get(k) || groups.set(k, []).get(k)).push(x);
   }
   for (const arr of groups.values()) {
-    if (!arr.length) continue;
-    arr.sort((a, b) => (important(b) ? 1 : 0) - (important(a) ? 1 : 0) || hash(a) - hash(b));
-    picked.push(...arr.slice(0, Math.min(3, arr.length)));
+    if (!arr.length || foreignLeft <= 0) continue;
+    arr.sort((a, b) => (near(b) ? 1 : 0) - (near(a) ? 1 : 0) || (important(b) ? 1 : 0) - (important(a) ? 1 : 0) || hash(a) - hash(b));
+    const take = Math.min(FOREIGN_PER_CALL, arr.length, foreignLeft);
+    picked.push(...arr.slice(0, take));
+    foreignLeft -= take;
+    s.worldTlForeign = (s.worldTlForeign || 0) + take;
   }
 
   /* 所有到期条目都标记为已读；没被选中的别国消息以后也不再补。 */
@@ -11914,11 +13051,8 @@ function tick(s       )             {
     s.logYear(before + '的编制没有了。你把徽记收进箱底，开始用别的名字找活。', 'milestone');
   }
 
-  /* 泽尔格勒是后来的卫星城：1102 年之前普通人进不去 */
-  if (s.alive && !s.campaign && s.country === '乌萨斯' && s.place === '泽尔格勒' && s.year < 1102 &&
-      !s.has('zerograd') && !s.has('tulin') && !['图林追随者','整合运动'].includes(s.career)) {
-    s.place = '乡下';
-  }
+  /* 国家历史/地理：由 CountryPack 接管（乌萨斯泽尔格勒等） */
+  getPack(s.country)?.history?.normalizePlace?.(s, 'early');
 
   /* 换了城市：绑地方的差事要从头做起（调令除外） */
   if (s.alive && s.career && SITE_BOUND.includes(s.career) && s.prevPlace && s.place !== s.prevPlace) {
@@ -11933,37 +13067,21 @@ function tick(s       )             {
   }
   if (s.alive) s.prevPlace = s.place;
 
-  /* 切尔诺伯格 1096.12 被毁：之后还留在旧城的人必须迁到新城，不能顶着「切尔诺伯格」继续生活 */
-  if (s.alive && !s.campaign && s.country === '乌萨斯' && s.place === '切尔诺伯格' &&
-      (s.year > 1097 || (s.year === 1097 && s.month >= 2))) {
-    s.place = '新城';
-    s.settlement = 'town';
-    if (!s.has('moved_chernobog')) {
-      s.flag('moved_chernobog');
-      s.logYear('切尔诺伯格已经不能住人。你搬到了旧城旁的新城。', 'milestone');
-    }
-  }
-
-  /* 泽尔格勒 1102 年之后不存在了 */
-  if (s.country === '乌萨斯' && s.place === '泽尔格勒' && s.year >= 1103) s.place = '乡下';
+  getPack(s.country)?.history?.normalizePlace?.(s, 'late');
 
   /* 整合运动的人不可能住进首都 */
   if (s.has('reunion') && s.place === '圣骏堡') s.place = '乡下';
 
-  /* 换了国家，维多利亚的「公爵领·聚落」这种地名就不成立了 */
-  if (s.country !== '维多利亚' && s.place && s.place.includes('·')) s.place = '乡下';
-
-  /* 换了国家，乌萨斯的地区名就不成立了（每 tick 归一化） */
-  if (s.country !== '乌萨斯' && s.place &&
-      ['圣骏堡','切尔诺伯格','泽尔格勒','布列斯克','远北矿区','苔原','乌卡边境'].includes(s.place)) {
-    s.place = '乡下';
-  }
+  /* 换了国家：地名归属从 pack 取，别让乌萨斯人住在维多利亚的公爵领里 */
+  const owner = placeOwner(s.place, s.country);
+  if (owner && owner !== s.country) s.place = '乡下';
   /* 地点空了：落回乡下，别留一个空字符串 */
   if (s.alive && !s.place) s.place = '乡下';
 
-  /* 战役期间按天推进 */
+  /* 战役期间按天推进。世界线先不在阶段前插入：
+     阶段正文本身就在讲这段时间，先插会与正文重复，甚至把“结束”排在“开始”前；
+     战役结束后下一次正常 tick 会一次性补录。 */
   if (s.campaign) {
-    logWorld(s);
     s.campaign.day++;
     /* 战役期间的日常风险：暴露、伤病、力竭 */
     if (s.alive && s.campaign) {
@@ -12024,7 +13142,7 @@ function tick(s       )             {
     s.year = s.birthYear + s.age;
 
     /* 年号变化后立刻检查消失的城市 */
-    if (s.country === '乌萨斯' && s.place === '泽尔格勒' && s.year >= 1103) s.place = '乡下';
+    getPack(s.country)?.history?.normalizePlace?.(s, 'year');
 
     /* 过了编年史的最后一页：这一生到此为止 */
     if (s.year >= 1104 && !s.flags.has('postcanon')) {
@@ -12035,13 +13153,12 @@ function tick(s       )             {
       return { kind: 'death' };
     }
 
-    /* 军人在战时的阵亡风险：1094 之后逐年升高 */
-    if (s.alive && s.career === '军人' && s.country === '乌萨斯' && s.year >= 1094 && s.year <= 1103) {
-      const p = 0.02 + (s.year >= 1101 ? 0.03 : 0) + (s.stats.vit < 30 ? 0.02 : 0);
-      if (s.chance(p)) {
+    /* 军人在战时的阵亡风险：由 pack 的历史规则决定 */
+    {
+      const cause = getPack(s.country)?.history?.yearWar?.(s);
+      if (cause) {
         s.logYear('你所在的部队被派上前线。名单贴出来的时候，有人开始收东西。', 'event');
-        const deathCause = s.country === '乌萨斯' ? '阵亡于乌萨斯的战事' : s.country === '维多利亚' ? '阵亡于维多利亚的战事' : '阵亡于边境的战事';
-        s.die(deathCause);
+        s.die(cause);
         return { kind: 'death' };
       }
     }
@@ -12110,22 +13227,19 @@ function tick(s       )             {
       const lc = localCareer(s.country, s.career);
       const statOk = !lc || (s.stats[lc.stat] || 0) >= [0, lc.gate.min - 5, lc.gate.min + 10, lc.gate.min + 25][s.careerTier + 1];
       if (years >= need && statOk) {
+        const before = s.careerName();
         s.careerTier++;
         s.careerSince = s.year;
-        s.logYear('在' + ((lc && lc.local) || s.career) + '这一行待了' + years + '年，你升了一级：' + s.careerName(), 'milestone');
+        s.logYear('在' + ((lc && lc.local) || s.career) + '这一行待了' + years + '年，你升了一级：' + before + ' → ' + s.careerName(), 'milestone');
       }
     }
 
-    /* 军人不能没有番号：21 岁还没分到，就按需要分配 */
-    if (s.career === '军人' && !s.army && s.age >= 21) {
-      if (s.country === '乌萨斯') {
-        const alive = ARMIES.filter(a => !a.until || s.year <= a.until);
-        const a = alive[Math.floor(s.rng() * alive.length)];
-        s.army = a.id;
-        s.logYear('军务处把你分到了' + a.id + '。' + a.desc, 'milestone');
-      } else if (s.country === '维多利亚') {
-        s.army = '城防军';
-        s.logYear('城防军的册子把你补了进去。你没有选公爵，先守着这座城。', 'milestone');
+    /* 军人不能没有番号：由 pack 的军队分配规则决定 */
+    {
+      const assigned = getPack(s.country)?.history?.assignArmy?.(s);
+      if (assigned) {
+        s.army = assigned.army;
+        s.logYear(assigned.log, 'milestone');
       }
     }
 
@@ -12148,12 +13262,12 @@ function tick(s       )             {
     if (checkDeath(s)) return { kind: 'death', cause: s.deathCause };
   }
 
-  /* 维多利亚的战事在 1098 年中开始：按月而不是在元旦结算 */
-  if (s.alive && s.career === '军人' && s.country === '维多利亚' && s.year === 1098 && s.month >= 7 && s.month <= 10) {
-    const p = 0.04 + (s.stats.vit < 30 ? 0.02 : 0);
-    if (s.chance(p)) {
+  /* 维多利亚战事：按月结算，由 pack 的历史规则决定 */
+  {
+    const cause = getPack(s.country)?.history?.monthlyWar?.(s);
+    if (cause) {
       s.logYear('你所在的部队被派上前线。名单贴出来的时候，有人开始收东西。', 'event');
-      s.die('阵亡于维多利亚的战事');
+      s.die(cause);
       return { kind: 'death' };
     }
   }
@@ -12235,8 +13349,10 @@ const ENDINGS               = [
   /* 禁档：只在活着时读取，死亡时不压过阵亡/意外 */
   { id: 'death_war', test: s => !s.alive && /阵亡|战死|牺牲|死在|倒在|没回来|断后|推进里/.test(s.deathCause), title: '阵亡', text: '你死在战场上。名单上你的名字后面画了一个圈，后来那个圈也被雨水泡花了。' },
   { id: 'death_clearance', test: s => !s.alive && /清算|处理|处决|叛军|俘虏|判死/.test(s.deathCause), title: '被清算的人', text: '你被从名单上划掉了。没有人来解释为什么，也没有人来收走你的名字。' },
+  { id: 'death_acute', test: s => !s.alive && /急病/.test(s.deathCause), title: '一场急病', text: '病来得没有道理。最后几天，你听见的声音越来越远。' },
   { id: 'death_illness', test: s => !s.alive && /病|感染|伤口|肺|矿石/.test(s.deathCause), title: '死于病与伤', text: '伤口或病没有给你更多时间。最后几天，你听见的声音越来越远。' },
-  { id: 'death_disaster', test: s => !s.alive && /天灾|余波|崩塌|埋住|火里|烧尽|塌方|矿井/.test(s.deathCause), title: '死在天灾里', text: '天灾没有名字，也没有名单。你只是被它顺手带走的其中一个。' },
+  { id: 'death_mine', test: s => !s.alive && /塌方|矿井|矿难/.test(s.deathCause), title: '死在矿上', text: '石头落下来的时候，你还在想着下一班怎么换。矿井没有给你留下名字。' },
+  { id: 'death_disaster', test: s => !s.alive && /天灾|余波|崩塌|埋住|火里|烧尽/.test(s.deathCause), title: '死在天灾里', text: '天灾没有名字，也没有名单。你只是被它顺手带走的其中一个。' },
 
   { id: 'forbidden_burned', test: s => s.alive && s.has('forbidden_burned'), title: '烧掉的那一页', text: '你把那一页烧了。后来很多年，你都记得火苗卷过纸边时，那个名字最后消失的样子。' },
   { id: 'forbidden_seeking', test: s => s.alive && s.has('forbidden_seeking'), title: '查到底的人', text: '你查到了没有人想让你查到的地方。最后的记录停在一个没有编号的房间里。' },
@@ -12259,18 +13375,15 @@ const ENDINGS               = [
   { id: 'retired_country', test: s => s.alive && s.has('retired') && s.has('retire_country'), title: '乡下的地', text: '你在乡下租了一小块地。第一年种得不好，第二年就知道了。' },
   { id: 'retired_friend', test: s => s.alive && s.has('retired') && s.has('retire_friend'), title: '还有人在', text: '你去找了几个老朋友。有的人还在，有的人只留下一个地址。' },
 
-  { id: 'elite', test: s => s.has('elite'), title: '精英干员', text: '你的名字被写进了一份不公开的名单。名单上的人，都不在了。' },
+  { id: 'elite', test: s => s.alive && s.has('elite') && (s.career === '干员' || s.has('retired')), title: '精英干员', text: '你的名字被写进了一份不公开的名单。名单上的人，都不在了。' },
   { id: 'retired', test: s => s.alive && s.has('retired'), title: '收了手的人', text: '你活到了不用再赶路的时候。没有仪式，没有名单，只有一天接一天的早晨。' },
 
-  { id: 'elite', test: s => s.has('elite'), title: '精英干员', text: '你的名字被写进了一份不公开的名单。名单上的人，都不在了。' },
   { id: 'champ', test: s => s.career === '骑士' && s.careerTier >= 3, title: '冠军骑士', text: '竞技场的灯灭之后，你听见的掌声比任何时候都久。' },
   { id: 'tycoon', test: s => s.career === '商人' && s.careerTier >= 3, title: '商队之主', text: '你的车队过境时，关卡的人会提前把杆抬起来。' },
   { id: 'master', test: s => s.stats.arts >= 85 && s.career === '术师', title: '大术师', text: '你留下的笔记，后来被人抄了很多遍。抄的人大多活不过三十岁。' },
   { id: 'op', test: s => s.career === '干员', title: '罗德岛干员', text: '你的档案在人事部排到了第三排。上面写着：可用，需随访。' },
 
   /* ── 职业线结局 ── */
-  { id: 'instructor', test: s => s.career === '教官' && s.careerTier >= 2, title: '带出来的人', text: '你没有留下什么，除了那些还活着的人。他们散在各处，偶尔会想起你说的某句话。' },
-  { id: 'advisor', test: s => s.career === '顾问' && s.careerTier >= 2, title: '幕僚', text: '你的名字从不写在报告上。但每一份没出错的报告里，都有你的意见。' },
   { id: 'foreman', test: s => s.career === '工头', title: '带班的人', text: '你带了半辈子的班。有人恨你，也有人在你走的那天，把安全帽放在你的工位上。' },
   { id: 'midlevel', test: s => s.career === '公司职员' && s.careerTier >= 2, title: '中层', text: '你有一间带窗的工位，一份不薄不厚的退休金，和一柜子没再打开过的报告。' },
   { id: 'courier', test: s => s.career === '信使' && s.careerTier >= 2, title: '走过所有路', text: '你走过的路加起来，能绕这片大地好几圈。没有一条是你的。' },
@@ -12314,7 +13427,7 @@ const BY_CAUSE                                                  = {
 };
 
 const POSTCANON_CAUSE = '此后的事，史书上还没有写';
-const DEATH_IDS = new Set(['fallen', 'accident', 'death_war', 'death_illness', 'death_clearance', 'death_disaster', 'death_unknown']);
+const DEATH_IDS = new Set(['fallen', 'accident', 'death_war', 'death_illness', 'death_clearance', 'death_disaster', 'death_mine', 'death_acute', 'death_unknown']);
 
 function makeEnding(s       )         {
   let e                                         = null;
@@ -12351,11 +13464,162 @@ function makeEnding(s       )         {
 }
 
 
+                                      
+
+
+
+const esc = (s        )         => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]          ));
+const COUNTRY_CLASS                         = { 乌萨斯: 'ursus', 维多利亚: 'victoria', 谢拉格: 'kjerag' };
+
+function countryIcon(country        , x        , y        )         {
+  const href = country === '乌萨斯' ? MAP_ICON_URSUS : country === '维多利亚' ? MAP_ICON_VICTORIA : MAP_ICON_KJERAG;
+  return '<image class="map-flag" href="' + href + '" x="' + (x - 23) + '" y="' + (y - 23) + '" width="46" height="46" preserveAspectRatio="xMidYMid meet"/>';
+}
+
+function hexPoints(cx        , cy        , r        )         {
+  const out           = [];
+  for (let i = 0; i < 6; i++) {
+    const a = Math.PI / 180 * (30 + 60 * i);
+    out.push((cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1));
+  }
+  return out.join(' ');
+}
+
+function hexGridPath()         {
+  const R = 18;
+  const W = Math.sqrt(3) * R;
+  const H = 1.5 * R;
+  let d = '';
+  for (let row = 0, y = 22; y <= 640; row++, y += H) {
+    for (let col = 0, x = 220 + (row % 2 ? W / 2 : 0); x <= 940; col++, x += W) {
+      d += 'M' + hexPoints(x, y, R).split(' ').join(' L') + ' Z ';
+    }
+  }
+  return d;
+}
+function hexVerts(cx        , cy        , r        )                             {
+  const out                             = [];
+  for (let i = 0; i < 6; i++) {
+    const a = Math.PI / 180 * (30 + 60 * i);
+    out.push({ x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) });
+  }
+  return out;
+}
+
+const HEX_GRID = hexGridPath();
+
+function renderMap(s       , local = false)         {
+  const here = findMapNode(s.place, s.district, s.country);
+  const all = local ? MAP_NODES.filter(n => n.country === s.country) : MAP_NODES;
+  const nodes = all.filter(n => !n.hidden);
+  const fallback = MAP_COUNTRY_CENTERS[s.country] || { x: 500, y: 350 };
+  const duchy = s.country === '维多利亚' ? findDuchyForPlace(s.place, s.district) : undefined;
+  const generic = !here || ['乡下', '无名村庄', '无名小镇', '某座移动城市'].includes(s.place);
+  const hx = duchy && generic ? duchy.cx : (here ? here.x : fallback.x);
+  const hy = duchy && generic ? duchy.cy : (here ? here.y : fallback.y);
+  /* 缩略图以玩家当前位置为中心，不再把整个国家缩成一张小图。 */
+  const localW = s.country === '谢拉格' ? 290 : 380;
+  const localH = localW * 310 / 380;
+  const view = local ? (hx - localW / 2) + ' ' + (hy - localH / 2) + ' ' + localW + ' ' + localH : '0 0 1200 620';
+  const cx = local ? hx : 600;
+  const cy = local ? hy : 295;
+  const ring = local ? 70 : 82;
+  const parts           = [];
+  parts.push('<svg class="map-svg" viewBox="' + view + '" role="img" aria-label="泰拉关系地图">');
+  parts.push('<defs><pattern id="mapgrid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="rgba(157,255,184,.055)" stroke-width="1"/></pattern>');
+  parts.push('<radialGradient id="mapglow" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="rgba(57,255,116,.10)"/><stop offset="100%" stop-color="rgba(57,255,116,0)"/></radialGradient>');
+  parts.push('<linearGradient id="radarsweep" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(57,255,116,.18)"/><stop offset="100%" stop-color="rgba(57,255,116,0)"/></linearGradient>');
+  for (const o of MAP_OUTLINES) {
+    const cls = COUNTRY_CLASS[o.country] || '';
+    parts.push('<clipPath id="clip-' + cls + '"><path d="' + o.path + '"/></clipPath>');
+  }
+  parts.push('<g id="hex-tex"><path class="hex-grid-path" d="' + HEX_GRID + '"/></g>');
+  const vHexPaths = MAP_HEX_CELLS.filter(c => c.country === '维多利亚').map(c => 'M' + hexPoints(c.x, c.y, 30).split(' ').join(' L') + ' Z').join(' ');
+  parts.push('<clipPath id="duchy-clip"><path d="' + vHexPaths + '"/></clipPath>');
+    parts.push('<filter id="map-pulse"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>');
+  parts.push('<rect x="-2200" y="-2200" width="4400" height="4400" class="map-bg"/><rect x="-2200" y="-2200" width="4400" height="4400" fill="url(#mapgrid)" opacity=".8"/>');
+  /* 雷达底纹：同心圆 + 十字轴 + 旋转扫描线 */
+  parts.push('<g class="map-radar">');
+  for (let i = 1; i <= 5; i++) parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + (ring * i) + '" class="radar-ring"/>');
+  parts.push('<line x1="' + (cx - ring * 5) + '" y1="' + cy + '" x2="' + (cx + ring * 5) + '" y2="' + cy + '" class="radar-axis"/>');
+  parts.push('<line x1="' + cx + '" y1="' + (cy - ring * 5) + '" x2="' + cx + '" y2="' + (cy + ring * 5) + '" class="radar-axis"/>');
+  parts.push('<line x1="' + cx + '" y1="' + (cy - ring * 5) + '" x2="' + cx + '" y2="' + (cy - ring * 4.5) + '" class="radar-mark"/>');
+  parts.push('</g>');
+  const cells = MAP_HEX_CELLS.filter(cell => !local || cell.country === s.country);
+  const sparseK = !local && cells.filter(cell => cell.country === '谢拉格').length < 6;
+  for (const cell of cells) {
+    parts.push('<polygon class="map-hex terr-' + (COUNTRY_CLASS[cell.country] || '') + '" points="' + hexPoints(cell.x, cell.y, 30) + '"/>');
+  }
+  for (const cell of cells) {
+    const verts = hexVerts(cell.x, cell.y, 30);
+    for (let i = 0; i < 6; i++) {
+      const a = verts[i], b = verts[(i + 1) % 6];
+      const mx = (a.x + b.x) / 2, my = (b.y + a.y) / 2;
+      const nx = cell.x + 2 * (mx - cell.x), ny = cell.y + 2 * (my - cell.y);
+      const neighbor = cells.find(c => Math.abs(c.x - nx) < 1.2 && Math.abs(c.y - ny) < 1.2);
+      if (!neighbor) parts.push('<line class="map-hex-border terr-' + (COUNTRY_CLASS[cell.country] || '') + '" x1="' + a.x.toFixed(1) + '" y1="' + a.y.toFixed(1) + '" x2="' + b.x.toFixed(1) + '" y2="' + b.y.toFixed(1) + '"/>');
+    }
+  }
+  /* 维多利亚公爵领：裁剪在维多利亚六边形范围内，避免画到国境外。 */
+  if (!(local && s.country !== '维多利亚')) {
+    parts.push('<g clip-path="url(#duchy-clip)">');
+    for (const d of MAP_DUCHIES) {
+      const dn = nodes.find(n => n.id === d.name);
+      const dx = dn ? dn.x : d.cx;
+      const dy = dn ? dn.y : d.cy;
+      parts.push('<circle class="map-duchy' + (duchy && d.name === duchy.name ? ' current' : '') + '" cx="' + dx + '" cy="' + dy + '" r="' + d.r + '"><title>' + d.name + '公爵领</title></circle>');
+    }
+    parts.push('</g>');
+    for (const d of MAP_DUCHIES) {
+      if (!duchy || d.name !== duchy.name) continue;
+      const dn = nodes.find(n => n.id === d.name);
+      const dx = dn ? dn.x : d.cx;
+      const dy = dn ? dn.y : d.cy;
+      parts.push('<text class="map-duchy-label current" x="' + dx + '" y="' + (dy - d.r - 5) + '">' + d.name + '</text>');
+    }
+  }
+  if (!local) {
+    parts.push('<ellipse cx="390" cy="286" rx="150" ry="130" fill="url(#mapglow)" opacity=".55"/><ellipse cx="566" cy="446" rx="150" ry="115" fill="url(#mapglow)" opacity=".45"/><ellipse cx="744" cy="216" rx="170" ry="145" fill="url(#mapglow)" opacity=".55"/>');
+    for (const l of MAP_LABELS) parts.push('<text class="map-neighbor" x="' + l.x + '" y="' + l.y + '">' + esc(l.name) + '</text>');
+  }
+  for (const e of MAP_EDGES) {
+    const a = nodes.find(n => n.id === e.a); const b = nodes.find(n => n.id === e.b);
+    if (!a || !b) continue;
+    parts.push('<line class="map-edge' + (e.kind === 'route' ? ' map-route' : '') + '" x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '"/>');
+  }
+  for (const n of nodes) {
+    if (n.fromYear && s.year < n.fromYear) continue;
+    const ruined = !!n.ruinAfter && s.year >= n.ruinAfter;
+    const active = !!here && n.id === here.id && n.country === s.country;
+    const nearHere = Math.hypot(n.x - hx, n.y - hy) < 22;
+    const cls = 'map-node ' + (COUNTRY_CLASS[n.country] || '') + (n.major ? ' major' : '') + (active ? ' here' : '') + (ruined ? ' ruin' : '');
+    const r = n.major ? 4.2 : 2.6;
+    const nodeName = ruined ? (n.label || n.id) + '（废墟）' : (n.label || n.id);
+    const lx = n.x + (n.labelDx ?? 7);
+    const ly = n.y + (n.labelDy ?? 3.5);
+    const anchor = n.labelAnchorEnd ? ' text-anchor="end"' : '';
+    const label = (active || nearHere || (sparseK && n.country === '谢拉格' && !n.major)) ? '' : '<text class="map-node-label" x="' + lx + '" y="' + ly + '"' + anchor + '>' + esc(nodeName) + '</text>';
+    parts.push('<g class="' + cls + '"><circle cx="' + n.x + '" cy="' + n.y + '" r="' + r + '"/>' + label + '</g>');
+  }
+  for (const d of MAP_DECOR) {
+    if (local && d.country !== s.country) continue;
+    parts.push('<circle class="map-decor" cx="' + d.x + '" cy="' + d.y + '" r="1.6"><title>' + esc(d.id) + '</title></circle>');
+  }
+  const rawPlace = here ? (here.label || here.id) : (s.place || s.country);
+  const placeLabel = String(rawPlace).split('·').pop() || rawPlace;
+  parts.push('<g class="map-here" transform="translate(' + hx + ',' + hy + ')" filter="url(#map-pulse)"><circle r="11" class="here-ring"/><circle r="3.5" class="here-dot"/><text x="0" y="18" text-anchor="middle" class="here-label">' + esc(placeLabel) + '</text></g>');
+  if (!local) { parts.push(countryIcon('乌萨斯', 925, 58)); parts.push(countryIcon('维多利亚', 700, 588)); parts.push(countryIcon('谢拉格', 330, 141)); }
+  parts.push('</svg>');
+  return parts.join('');
+}
+
+
 
 
 
 
                                                
+
 
 const STAT_LABEL                         = {
   vit: '体魄', fars: '远见', arts: '源石技艺', know: '学识',
@@ -12372,6 +13636,8 @@ function startApp(doc           = document, win         = window)       {
   let paused = false;
   let finished = false;
   let rendered = 0;
+  let mapKey = '';
+  let overlayKey = '';
   let pendingList                              = [];
 let pendingOk            = [];
 let pendingWhy           = [];
@@ -12429,11 +13695,16 @@ let pendingWhy           = [];
     $('#h-name').textContent = life.name;
     $('#h-age').textContent = life.age + ' 岁';
     $('#h-year').textContent = life.campaign ? `战役·第 ${life.campaign.day} 阶段` : String(life.year) + ' · ' + (life.month || 1) + '月';
-    const here = life.place ? life.country + ' · ' + placeLabel(life.place) : life.country;
+    const here = life.place
+      ? life.country + (life.country === '谢拉格' && life.district && life.district !== life.place ? ' · ' + life.district : '') + ' · ' + placeLabel(life.place)
+      : life.country;
     $('#h-country').textContent = (life.birthCountry !== life.country)
       ? life.birthCountry + ' → ' + here
       : here;
-    $('#h-estate').textContent = life.estate;
+    const familyLabel = life.country === '谢拉格'
+      ? (life.family ? (life.family === '山民' ? '山民' : life.family + '家') : '山民')
+      : '';
+    $('#h-estate').textContent = (familyLabel ? familyLabel + ' · ' : '') + life.estate;
     $('#h-race').textContent = life.race.n;
     $('#h-career').textContent = life.careerName() + (life.army ? ' · ' + life.army : '');
     const inf = $('#h-inf');
@@ -12446,6 +13717,25 @@ let pendingWhy           = [];
       lab.textContent = '感染 ' + Math.round(life.infection) + '%';
       inf.style.width = life.infection + '%';
       inf.className = life.infection > 60 ? '' : 'ok';
+    }
+    const key = life.country + '|' + (life.place || '') + '|' + (life.district || '');
+    const mapBox = $('#map-svg');
+    if (mapBox) {
+      if (key !== mapKey) {
+        mapBox.innerHTML = renderMap(life, true);
+        mapKey = key;
+      }
+      $('#map-year').textContent = String(life.year) + '.' + (life.month || 1);
+      $('#map-place').textContent = life.country + ' · ' + (life.place || '—');
+    }
+    const overlay = $('#map-overlay');
+    if (overlay && !overlay.classList.contains('hidden')) {
+      const box = $('#map-overlay-svg');
+      if (box && overlayKey !== key) {
+        box.innerHTML = renderMap(life);
+        overlayKey = key;
+      }
+      $('#map-overlay-place').textContent = life.country + ' · ' + (life.place || '—') + ' · ' + life.year + '.' + (life.month || 1);
     }
   }
 
@@ -12580,6 +13870,8 @@ let pendingWhy           = [];
 
     life = createLife({ name: name || undefined, gender, country, seed });
     rendered = 0;
+    mapKey = '';
+    overlayKey = '';
     finished = false;
     paused = false;
     speed = 1;
@@ -12629,7 +13921,7 @@ let pendingWhy           = [];
 
   function toText()         {
     if (!life) return '';
-    const head = `《泰拉一生》${life.name}｜${life.country}｜${life.race.n}｜${life.careerName()}\n`;
+    const head = `《泰拉一生》${life.name}｜${life.birthCountry}${life.birthCountry !== life.country ? ' → ' + life.country : ''}｜${life.race.n}｜${life.careerName()}\n`;
     const body = life.log.map(x => `[${x.age}岁] ${x.text}`).join('\n');
     const e = makeEnding(life);
     return head + body + `\n\n—— ${e.title}（评分 ${e.score}，${life.age} 岁）`;
@@ -12664,6 +13956,7 @@ let pendingWhy           = [];
       v: 1,
       seed: life.seed,
       country: life.birthCountry,
+      currentCountry: life.country,
       birthYear: life.birthYear,
       name: life.name,
       gender: life.gender,
@@ -12688,6 +13981,17 @@ let pendingWhy           = [];
     }
     win.setTimeout(() => { btn.textContent = '复制这一生'; }, 1600);
   };
+
+  $('#map-panel').onclick = () => { if (life) $('#btn-map').click(); };
+  $('#btn-map').onclick = () => {
+    if (!life) return;
+    $('#map-overlay').classList.remove('hidden');
+    $('#map-overlay-svg').innerHTML = renderMap(life);
+    overlayKey = life.country + '|' + (life.place || '') + '|' + (life.district || '');
+    $('#map-overlay-place').textContent = life.country + ' · ' + (life.place || '—') + ' · ' + life.year + '.' + (life.month || 1);
+  };
+  $('#btn-map-close').onclick = () => $('#map-overlay').classList.add('hidden');
+  $('#map-overlay').onclick = (e            ) => { if (e.target === $('#map-overlay')) $('#map-overlay').classList.add('hidden'); };
 
   doc.addEventListener('keydown', (e               ) => {
     if (e.code === 'Space' && !$('#game').classList.contains('hidden')) {
@@ -12720,6 +14024,7 @@ let pendingWhy           = [];
     renderNew();
     renderStats();
     renderHeader();
+    if (qs.get('map')) $('#btn-map').click();
   }
 }
 
