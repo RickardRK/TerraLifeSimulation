@@ -448,7 +448,7 @@ function kjeragFamilyLabel(family        )         {
 }
 
 
-                                                     
+                                                               
 
                             
                    
@@ -529,6 +529,8 @@ function kjeragFamilyLabel(family        )         {
                                                         
                               
                        
+                                 
+                                                    
                            
  
 
@@ -560,7 +562,14 @@ const KJERAG_PACK              = {
   },
   careerIds: ['牧民','猎人','工人','商人','修士','信使','卫士','公司职员'],
   timeline: { openness: 0.2, neighbors: ['维多利亚','哥伦比亚','卡西米尔','莱塔尼亚'] },
-  campaignIds: ['kjerag_assembly']
+  campaignIds: ['kjerag_assembly'],
+  eventAllowed: (e, s) => {
+    /* 谢拉格没有可移动城市；通用天灾事件一律不刷，本地只保留雪崩。 */
+    if (e.disaster) return false;
+    /* 通用职业日常带乌萨斯工头/黑货口吻，谢拉格用本地职业线替换。 */
+    if (e.id === 'career_shift' || e.id === 'career_deal') return false;
+    return true;
+  }
 };
 
 
@@ -3335,7 +3344,16 @@ const CAMPAIGNS_KJERAG                              = {
         { t: '跟着人群下山', r: s => { s.flag('kj_end_crowd'); s.add({fars:2,will:1}); return '你跟着人群往山下走。回头时，圣女还站在雪里，身形很小。'; }, when: s => !(s.has('kj_hunt_saint') || s.family === '佩尔罗契' || ['卫士','修士'].includes(s.career) || s.has('kj_assembly_staff')) }
       ]
     }
-  ]
+  ],
+  onEnd: (s) => {
+    /* 大典只是上山，不是搬家；结束回原处，别让绑定地点的职业掉档。 */
+    const origin = [...s.flags].find(f => f.startsWith('kj_assembly_origin='));
+    if (origin) {
+      s.place = origin.slice('kj_assembly_origin='.length);
+      s.flags.delete(origin);
+      s.flag('transferred');
+    }
+  }
 }
 };
 
@@ -5430,7 +5448,7 @@ const EV0 = [
   },
 
 {
-    id:'talent_arts', w:4, once:true,
+    id:'talent_arts', careerEntry:true, w:4, once:true,
     cond:s => s.age>=12 && s.age<=32 && s.stats.arts>=62 && s.career!=='术师',
     text:s => '一个过路的人在集市上停了很久，一直在看你搬东西。他说：你身上有东西没被用起来，跟我走三年，回来能顶你现在干三十年。',
     choices:[
@@ -6405,7 +6423,7 @@ const EV1 = [
 
 {
     id:'kjerag_herder', w:8, once:true, pri:1,
-    cond:s => ['谢拉格','萨米'].includes(s.country) && s.career==='牧民' && s.age>=12,
+    cond:s => s.country==='萨米' && s.career==='牧民' && s.age>=12,
     text:s => '雪线又往上退了，牧场比去年多了两片坡。老牧人说这不是好事，可没人听他的。',
     choices:[
       { t:'往高处赶，草更好', r:s => { s.add({wealth:2,vit:-2}); if (s.chance(0.25)) { s.add({vit:-7}); return '一场白毛风。驮兽死了三分之一，你抱着最后一只下了山。'; } return '高处确实草好。这一年驮兽群大了一圈。'; } },
@@ -8085,7 +8103,7 @@ const KJ_EVENTS_AFTER             = [
 
 {
   id:'kjerag_reform_1090', careerEntry:true, w:7, once:true,
-  cond:s => s.country==='谢拉格' && inYears(1090,1091)(s) && s.age>=14, settlement:['wild','town'],
+  cond:s => s.country==='谢拉格' && (!s.career || s.career==='流民') && inYears(1090,1091)(s) && s.age>=14, settlement:['wild','town'],
   text:s => '山口开了以后，喀兰贸易的货车开进了这一带。老人站在路边看，年轻人围着车轮摸了一下午。',
   choices:[
     { t:'去喀兰贸易找活', r:s => { s.setCareer('公司职员',0); s.add({know:2,wealth:2,fame:1}); return '你进了喀兰贸易的货栈。账本比雪还厚。'; } },
@@ -8108,7 +8126,7 @@ const KJ_EVENTS_AFTER             = [
 {
   id:'kjerag_saint_1096', w:6, once:true,
   cond:s => s.country==='谢拉格' && inYears(1095,1096)(s) && s.age>=14 && atPlace(['圣山','蔓珠院','乡下','无名村庄'])(s),
-  text:s => '蔓珠院开始准备圣女的戴冠仪式。修士们说，这是千年来最重要的一次；老人们说，上一次听见这种话，还是在上一次。',
+  text:s => '蔓珠院开始准备圣女接管大权前的典礼。修士们说，这是千年来最重要的一次；老人们说，上一次听见这种话，还是在上一次。',
   choices:[
     { t:'去帮忙准备仪式', r:s => { s.add({will:2,fame:2,know:1}); return '你搬了三天经卷。手上全是纸灰。'; } },
     { t:'去问修士，圣女是谁选的', r:s => { s.add({know:3,will:2}); if (s.chance(0.25)) { s.add({fame:-2}); return '修士看了你很久，说：你不该问这个。'; } return '修士说：山选的。你又问：山怎么选？他没有回答。'; } },
@@ -8123,9 +8141,9 @@ const KJ_EVENTS_AFTER             = [
     ? '大典之后，圣山上的雪没有化，山下的规矩却变了一点。圣女开始下山，喀兰贸易的车队也开得更远了。'
     : '大典之后，谢拉格安静了一阵。老人们说，山还是那座山；年轻人说，山口已经关不上了。',
   choices:[
-    { t:'下山，去图里卡姆看看', r:s => { s.place='图里卡姆'; s.add({fars:2,know:2,wealth:1}); return '你到了图里卡姆。这里的楼比村里高，人也比村里多。'; } },
-    { t:'留在山上，继续守圣山', r:s => { s.add({will:3,fame:1}); return '你留在了山上。风还是那样，钟声比从前多了一次。'; } },
-    { t:'回村里，把日子过下去', r:s => { s.place='乡下'; s.add({will:2,vit:1}); return '你回了村。雪化得很慢，日子也过得很慢。'; } }
+    { t:'下山，去图里卡姆看看', r:s => { s.flag('transferred'); s.place='图里卡姆'; s.add({fars:2,know:2,wealth:1}); return '你到了图里卡姆。这里的楼比村里高，人也比村里多。'; } },
+    { t:'留在山上，继续守圣山', r:s => { s.flag('transferred'); s.place='圣山'; s.district='佩尔罗契领地'; s.add({will:3,fame:1}); return '你留在了山上。风还是那样，钟声比从前多了一次。'; } },
+    { t:'回村里，把日子过下去', r:s => { s.flag('transferred'); s.place='乡下'; s.add({will:2,vit:1}); return '你回了村。雪化得很慢，日子也过得很慢。'; } }
   ]
 }
 
@@ -8185,12 +8203,121 @@ const KJ_EVENTS_ASSEMBLY             = [
     return `十二月的雪山大典到了。三族、蔓珠院、喀兰贸易，还有从山口进来的外人，全都聚在圣山脚下。${who}有人说这是千年未有的大典，也有人说这是千年未有的麻烦。`;
   },
   choices:[
-    { t:'去圣山，看看会发生什么', r:s => { s.place='圣山'; s.startCampaign('kjerag_assembly'); s.add({will:2}); return '你往山上走。雪比往年深，路上的人比往年多。'; } },
+    { t:'去圣山，看看会发生什么', r:s => { s.flag('kj_assembly_origin=' + s.place); s.flag('transferred'); s.place='圣山'; s.startCampaign('kjerag_assembly'); s.add({will:2}); return '你往山上走。雪比往年深，路上的人比往年多。'; } },
     { t:'留在村里看家', r:s => { s.flag('skipped_assembly'); s.add({will:1,fars:1}); return '你留下了。大典的钟声从山上滚下来，全村都听见了。'; } },
-    { t:'跟着喀兰贸易的车队上去', r:s => { s.place='圣山'; s.startCampaign('kjerag_assembly'); s.add({know:2,fame:1}); return '你坐上货车的后斗。车队走得很慢，一路上没人说话。'; } }
+    { t:'跟着喀兰贸易的车队上去', r:s => { s.flag('kj_assembly_origin=' + s.place); s.flag('transferred'); s.place='圣山'; s.startCampaign('kjerag_assembly'); s.add({know:2,fame:1}); return '你坐上货车的后斗。车队走得很慢，一路上没人说话。'; } }
   ]
 }
 
+];
+
+
+                                                  
+
+
+/* 谢拉格本地职业线：每个本地行当至少有一条自己的事，不让通用/外邦事件顶替。 */
+const KJ_EVENTS_CAREERS             = [
+
+{
+  id:'kjerag_monk_ritual', w:8, once:true,
+  cond:s => s.country==='谢拉格' && s.career==='修士' && s.age>=18 && inYears(1090,1103)(s) && atPlace(['蔓珠院','圣山'])(s),
+  text:s => '蔓珠院的晨课比山下的天亮得更早。你跪在经堂里，膝盖下的石板还是冷的；领经的执事说，今天要念的是「山会记得」。',
+  choices:[
+    { t:'把整段念完', r:s => { s.add({will:3,know:2}); return '你念到最后一个字。殿外的雪停了，钟声才响。'; } },
+    { t:'问一句：记住以后要做什么', r:s => { s.add({know:3,fars:1}); if (s.chance(0.25)) { s.add({fame:-1}); return '执事看了你很久，说：记住，不等于说出来。'; } return '执事说：记住以后，替没记住的人活。'; } },
+    { t:'去扫阶前的雪', r:s => { s.add({will:1,fame:1}); return '你把阶前的雪扫开一条路。第一个上来的人没有道谢，只把帽檐压低了一点。'; } }
+  ]
+},
+{
+  id:'kjerag_monk_guest', w:7, once:true,
+  cond:s => s.country==='谢拉格' && s.career==='修士' && s.age>=20 && atPlace(['蔓珠院','圣山'])(s),
+  text:s => '山下来了一个外乡人，说要见能做主的人。知客的修士都不在，只剩你一个坐在门边。',
+  choices:[
+    { t:'让他进来，先听他说', r:s => { s.add({know:2,fars:2}); if (s.chance(0.2)) { s.add({fame:-2}); return '你说得太多，回来被知客训了一顿；那个人后来也没再上山。'; } return '他讲了山外的路和海。你记下了几个地名，也记下了他没说出口的那一段。'; } },
+    { t:'按规矩，让他在门外等', r:s => { s.add({will:2,know:1}); return '他在门外等到天黑，最后把一封信留下就走了。信上没有名字。'; } },
+    { t:'去请知客，不自己拿主意', r:s => { s.add({will:1,know:1}); return '知客回来看了信，什么也没说，只让你以后别把门看得太紧。'; } }
+  ]
+},
+{
+  id:'kjerag_herder_snowline', w:7, once:true,
+  cond:s => s.country==='谢拉格' && s.career==='牧民' && s.age>=18 && inYears(1090,1103)(s) && atPlace(['佩尔罗契平原','佩尔罗契湖区','佩尔罗契山麓','布朗陶林地','乡下','无名村庄'])(s),
+  text:s => '雪线又往上退了一截。老牧人把今年的草场画在木板上，说再退下去，冬天就得往更高的地方赶。',
+  choices:[
+    { t:'今年就按老牧人画的走', r:s => { s.add({fars:3,will:2}); return '你们赶着驮兽往上走。雪比去年薄，风却更硬。'; } },
+    { t:'去山下问牧民能不能换一片草场', r:s => { s.add({know:2,wealth:-1}); return '山下的人把界线指给你看，说这一片已经许给了别家。'; } },
+    { t:'自己往山里多走一天', r:s => { s.add({fars:2,vit:1,will:1}); if (s.chance(0.2)) { s.add({vit:-3}); return '你在山里多走了一天，找到一片背风的坡，也丢了一头驮兽。'; } return '你找到一片背风的坡。草不算好，但够撑过这个冬天。'; } }
+  ]
+},
+{
+  id:'kjerag_hunter_tracks', w:7, once:true,
+  cond:s => s.country==='谢拉格' && s.career==='猎人' && s.age>=18 && inYears(1090,1103)(s) && atPlace(['雪线猎村','猎场','山区','无名小镇'])(s),
+  text:s => '雪停之后，猎场上的脚印比往年多。老猎人说，不是兽多了，是山里的东西往低处下来了。',
+  choices:[
+    { t:'顺着脚印追下去', r:s => { s.add({fars:3,vit:2}); if (s.chance(0.25)) { s.add({vit:-4}); return '你追到一处背阴的坡，脚印突然断了；回程时你一直觉得有什么在后面。'; } return '你追到了一头瘦兽。肉不多，但够分给两户人家。'; } },
+    { t:'先回村报信', r:s => { s.add({will:2,fame:2}); return '村里把猎队叫了回来。那天没有人上山，也没有人出事。'; } },
+    { t:'在雪线边上守一夜', r:s => { s.add({will:2,fars:2}); return '你在雪里守到天亮。什么也没看见，只听见风把树上的雪吹下来。'; } }
+  ]
+},
+{
+  id:'kjerag_guard_watch', w:7, once:true,
+  cond:s => s.country==='谢拉格' && s.career==='卫士' && s.age>=18 && inYears(1090,1103)(s) && atPlace(['圣山','蔓珠院','图里卡姆'])(s),
+  text:s => '你值夜。圣山的阶前没有人，只有风从石缝里过。换班的人还要一个时辰才来。',
+  choices:[
+    { t:'按规矩走完这一圈', r:s => { s.add({will:2,vit:1}); return '你走了三圈，最后一圈时，东边的天已经发白。'; } },
+    { t:'靠在墙边歇一会儿', r:s => { s.add({vit:1,will:-1}); if (s.chance(0.2)) { s.add({fame:-2}); return '你被巡夜的执事看见了。第二天，你的名字上了名单。'; } return '你没睡着，只是把眼睛闭了一会儿。'; } },
+    { t:'去听一听阶下的动静', r:s => { s.add({fars:2,know:1}); return '阶下有两个人在低声说话。你听不清内容，只记住了其中一个的声音。'; } }
+  ]
+},
+{
+  id:'kjerag_messenger_route', w:7, once:true,
+  cond:s => s.country==='谢拉格' && s.career==='信使' && s.age>=18 && inYears(1090,1103)(s),
+  text:s => '山口封了半天。你背上的信不能等，绕路要多走一天，走山口要赌雪会不会再塌。',
+  choices:[
+    { t:'走山口，快一点', r:s => { s.add({fars:2,vit:2}); if (s.chance(0.3)) { s.add({vit:-4,wealth:-1}); return '你在半山腰遇上了落石。信送到了，封皮缺了一角。'; } return '你赶在天黑前过了山口。收信的人只说了句：比上一趟快。'; } },
+    { t:'绕路，稳一点', r:s => { s.add({will:2,know:1}); return '你多走了一天。信送到时，对方已经等了很久，但没有责怪。'; } },
+    { t:'把信交给同路的人，自己留下等路开', r:s => { s.add({fars:1,wealth:-1}); return '你等到路开才走。那封信比你早到，你不知道它路上经过了谁的手。'; } }
+  ]
+},
+{
+  id:'kjerag_merchant_ledger', w:7, once:true,
+  cond:s => s.country==='谢拉格' && s.career==='商人' && s.age>=18 && inYears(1090,1103)(s) && atPlace(['图里卡姆','布朗陶货栈','布朗陶领地','科林斯镇','三号站台','布里格关口'])(s),
+  text:s => '货栈里来了一批没有写收货人的货。账房说先放着，等家里来人；你知道再放两天，仓租就要自己贴。',
+  choices:[
+    { t:'按货单上的旧名字送去', r:s => { s.add({fars:2,know:2,wealth:1}); return '收货的人已经不在了，接货的是他的侄子。对方看了货单很久，才签了字。'; } },
+    { t:'拆开看看到底是什么', r:s => { s.add({know:3,fars:1}); if (s.chance(0.25)) { s.add({fame:-2,wealth:-1}); return '货是盐和铁。你还没来得及封回去，布朗陶家的人就进了门。'; } return '货是盐和铁，还有一叠旧信。你把信放回去，只记住了其中一个地名。'; } },
+    { t:'照规矩，报给货栈管事', r:s => { s.add({will:2,wealth:1}); return '管事把货锁进了里间。第二天，货不在了，账上多了一笔没有名字的支出。'; } }
+  ]
+},
+{
+  id:'kjerag_clerk_ledger', w:7, once:true,
+  cond:s => s.country==='谢拉格' && s.career==='公司职员' && s.age>=18 && inYears(1090,1103)(s) && atPlace(['图里卡姆','图里卡姆工业区','三号站台'])(s),
+  text:s => '喀兰贸易的账本又厚了一寸。管事让你把今年冬天走山口的车皮单独列一页，说家里要看。',
+  choices:[
+    { t:'照数字列清楚', r:s => { s.add({know:3,will:1}); return '你把每一列车皮都列上了。管事翻到最后一页，没说好，也没说不好。'; } },
+    { t:'把几笔不太干净的车皮挪到别的月份', r:s => { s.add({know:2,wealth:1,fame:-1}); if (s.chance(0.25)) { s.add({fame:-2}); return '数字对上了，管事却多看了你一眼。那一页后来被抽走了。'; } return '数字对上了。管事把账本合上，什么也没问。'; } },
+    { t:'去问这些车皮是往哪里去的', r:s => { s.add({fars:2,know:2}); return '管事的回答很简短：山外。你记住了他停顿的位置。'; } }
+  ]
+},
+{
+  id:'kjerag_worker_shift', w:7, once:true,
+  cond:s => s.country==='谢拉格' && s.career==='工人' && s.age>=18 && inYears(1090,1103)(s) && atPlace(['图里卡姆','图里卡姆工业区','矿区','谷地','希瓦艾什领地','银心湖','三号站台','布朗陶货栈','科林斯镇'])(s),
+  text:s => '工头把班次表往墙上一贴：这个月夜班多一班，工钱按老样子。有人看完就把表撕了，也有人站着没动。',
+  choices:[
+    { t:'按表上夜班', r:s => { s.add({vit:1,wealth:2,will:-1}); return '夜班的灯比白天亮。你下班时，图里卡姆的雾还没散。'; } },
+    { t:'去找工头问工钱', r:s => { s.add({will:2,fame:1}); if (s.chance(0.25)) { s.add({fame:-2,wealth:-1}); return '工头把表收了回去。下一班，最重的活分给了你。'; } return '工头沉默了一会儿，说这个月多给半成。'; } },
+    { t:'和几个人一起不签', r:s => { s.add({will:3,fame:2,wealth:-1}); return '你们没有签。第二天，表上换了一批名字，活还是那些活。'; } }
+  ]
+},
+{
+  id:'kjerag_monk_wander', w:7, once:true, settlement:['town','wild'],
+  cond:s => s.country==='谢拉格' && s.career==='修士' && s.age>=18 && inYears(1090,1103)(s) && atPlace(['乡下','无名村庄','无名小镇','佩尔罗契平原','佩尔罗契山麓','布朗陶林地'])(s),
+  text:s => '你离开蔓珠院，沿着山道走了几天。村里的孩子围过来看你的袍子，老人问你今年还回不回去。',
+  choices:[
+    { t:'在村里住几天，替人念经', r:s => { s.add({will:2,fame:2,know:1}); return '你念了三天。没有人捐钱，走的时候门口多了两袋干粮。'; } },
+    { t:'继续往下一个村子走', r:s => { s.add({fars:2,will:2}); return '你走到天黑，借宿在一间空屋里。屋顶漏风，但比雪线好。'; } },
+    { t:'回蔓珠院去', r:s => { s.flag('transferred'); s.place='蔓珠院'; s.district='佩尔罗契领地'; s.add({will:2,know:2}); return '你回到蔓珠院。执事没问你去了哪里，只让你把阶前的雪扫了。'; } }
+  ]
+}
 ];
 
 
@@ -8226,7 +8353,7 @@ const KJ_EVENTS_IDENTITY             = [
 
 {
   id:'kjerag_family_path', careerEntry:true, w:12, once:true, pri:1,
-  cond:s => s.country==='谢拉格' && s.age>=14 && s.age<=22 && s.year>=1090,
+  cond:s => s.country==='谢拉格' && (!s.career || s.career==='流民') && s.age>=14 && s.age<=22 && s.year>=1090,
   text:s => {
     const family = s.family || '';
     if (family === '希瓦艾什') return '希瓦艾什家给你安排了两条路：去图里卡姆的喀兰贸易，或者去谷地的矿上。家里说，谢拉格不能只靠雪和祷告。';
@@ -8261,7 +8388,7 @@ const KJ_EVENTS_IDENTITY             = [
 
 {
   id:'kjerag_mountain_life', careerEntry:true, w:7, once:true,
-  cond:s => s.country==='谢拉格' && s.age>=15 && (s.family==='山民' || s.district==='山区' || atPlace(['雪线猎村','猎场','无名村庄'])(s)),
+  cond:s => s.country==='谢拉格' && (!s.career || s.career==='流民') && s.age>=15 && (s.district==='山区' || atPlace(['雪线猎村','猎场','无名村庄','无名小镇'])(s)),
   text:s => '雪线以上的日子不看三族的历法。冬天来得早，猎物越来越少；山下的人偶尔上来，用盐和铁换毛皮，也打听山雪鬼。',
   choices:[
     { t:'做雪猎，守住这条线', r:s => { s.setCareer('猎人',0); s.add({fars:3,vit:2}); return '你成了猎人。雪线以上，三族的名字没有脚印有用。'; } },
@@ -8272,7 +8399,7 @@ const KJ_EVENTS_IDENTITY             = [
 
 {
   id:'kjerag_capital_life', careerEntry:true, w:7, once:true,
-  cond:s => s.country==='谢拉格' && inYears(1090,1103)(s) && s.age>=16 && (s.district==='图里卡姆' || atPlace(['图里卡姆','图里卡姆工业区','图里卡姆关口','三号站台'])(s)),
+  cond:s => s.country==='谢拉格' && (!s.career || s.career==='流民') && inYears(1090,1103)(s) && s.age>=16 && (s.district==='图里卡姆' || atPlace(['图里卡姆','图里卡姆工业区','图里卡姆关口','三号站台'])(s)),
   text:s => '图里卡姆是谢拉格唯一像城市的地方。火车、货栈、喀兰贸易的楼，还有三家各自的铺子，全挤在南侧关口里边。',
   choices:[
     { t:'进喀兰贸易做文员', r:s => { s.setCareer('公司职员',0); s.add({know:2,wealth:2}); return '你进了喀兰贸易。窗外的火车一列接一列。'; } },
@@ -8331,7 +8458,7 @@ const KJ_EVENTS_LIFE             = [
 
 {
     id:'kjerag_newgoods', careerEntry:true, w:6, once:true, settlement:['town'],
-    cond:s => s.country==='谢拉格' && s.age>=16,
+    cond:s => s.country==='谢拉格' && (!s.career || s.career==='流民') && s.age>=16,
     text:s => '山下来的商队带来了铁器和便宜布。老匠人说这东西用两年就坏，可价格只有他的手艺三分之一。',
     choices:[
       { t:'买新货', r:s => { s.add({wealth:1,know:1,fame:-1}); return '你买了。东西确实便宜，也确实不结实。'; } },
@@ -8356,7 +8483,7 @@ const KJ_EVENTS_LIFE             = [
 
 {
     id:'karlan_trade', careerEntry:true, w:7, once:true,
-    cond:s => s.country==='谢拉格' && s.year>=1090 && s.age>=16,
+    cond:s => s.country==='谢拉格' && (!s.career || s.career==='流民') && s.year>=1090 && s.age>=16 && s.age<=24,
     text:s => '喀兰贸易在山口设了个招工点。管事说，跑一趟山下能抵放半年驮兽，问你要不要试试。',
     choices:[
       { t:'去跑商', r:s => { s.setCareer('商人',0); s.add({wealth:2,know:2,fars:2}); return '你跟着商队下了山。第一次看见海的时候，你在车板上坐了很久。'; } },
@@ -8369,7 +8496,7 @@ const KJ_EVENTS_LIFE             = [
 
 {
     id:'kjerag_shrine', w:8, once:true, settlement:['town','wild'],
-    cond:s => s.country==='谢拉格' && s.age>=16 && !atPlace(['图里卡姆','图里卡姆工业区','圣山','蔓珠院'])(s),
+    cond:s => s.country==='谢拉格' && inYears(1090,1091)(s) && s.age>=16 && !atPlace(['图里卡姆','图里卡姆工业区','圣山','蔓珠院'])(s),
     text:s => '村里要在适龄的姑娘里选一位圣女。被选中的人要独自上山，在山顶待到雪停——上一次上去的人，没有下来。',
     choices:[
       { t:'替自家的人去说情', r:s => { s.add({will:3,know:1,fame:-1}); if (s.chance(0.3)) { s.add({fame:-3}); return '长老说，神意不是讲情面的事。你被请了出去。'; } return '长老听完，沉默了很久，最后说：那就再抽一次签。'; } },
@@ -8383,8 +8510,8 @@ const KJ_EVENTS_LIFE             = [
   cond:s => s.country==='谢拉格' && s.family==='希瓦艾什' && s.career==='工人' && s.age>=16 && inYears(1091,1103)(s) && atPlace(['图里卡姆','希瓦艾什领地','谷地','矿区','银心湖','三号站台'])(s),
   text:s => '你被派到希瓦艾什的矿区。井口、铁路、账房，都是同一家的产业。管事说，矿上的活最重，工钱也最实在；铁路上的活体面些，钱少一点。',
   choices:[
-    { t:'下矿，多挣一点', r:s => { s.place='矿区'; s.district='希瓦艾什领地'; s.add({vit:2,wealth:2}); if (s.chance(0.2)) { s.add({vit:-4}); s.expose(5); return '井下的灯比雪亮。你咳了几天，工钱没少。'; } return '你下了井。井下的灯比雪亮。'; } },
-    { t:'去铁路或工厂', r:s => { s.place='图里卡姆'; s.district='图里卡姆'; s.add({know:2,wealth:1}); return '你去了图里卡姆的厂区。汽笛一响，整条街的人都加快脚步。'; } },
+    { t:'下矿，多挣一点', r:s => { s.flag('transferred'); s.place='矿区'; s.district='希瓦艾什领地'; s.add({vit:2,wealth:2}); if (s.chance(0.2)) { s.add({vit:-4}); s.expose(5); return '井下的灯比雪亮。你咳了几天，工钱没少。'; } return '你下了井。井下的灯比雪亮。'; } },
+    { t:'去铁路或工厂', r:s => { s.flag('transferred'); s.place='图里卡姆'; s.district='图里卡姆'; s.add({know:2,wealth:1}); return '你去了图里卡姆的厂区。汽笛一响，整条街的人都加快脚步。'; } },
     { t:'找工头要求加钱', r:s => { s.add({will:2,fame:1}); if (s.chance(0.3)) { s.add({fame:-2,wealth:-1}); return '工头记下了你的名字。下一班，最重的活分给了你。'; } return '工头沉默了一会儿，给你加了半成。'; } }
   ]
 },
@@ -8393,9 +8520,9 @@ const KJ_EVENTS_LIFE             = [
   cond:s => s.country==='谢拉格' && s.family==='佩尔罗契' && s.career==='工人' && s.age>=16 && inYears(1091,1103)(s) && atPlace(['佩尔罗契山麓','佩尔罗契平原','溪地','佩尔罗契湖区','圣山','蔓珠院','弗根山','佩尔罗契领地'])(s),
   text:s => '佩尔罗契的工人在修圣山栈道、给猎场修围栏、往蔓珠院送柴。这里没有希瓦艾什那种矿；山就是活计，也是规矩。',
   choices:[
-    { t:'去修圣山栈道', r:s => { s.place='佩尔罗契山麓'; s.district='佩尔罗契领地'; s.add({vit:2,will:1,wealth:1}); return '你们在雪里凿石阶。老人说，这一条路一千年前就在了。'; } },
+    { t:'去修圣山栈道', r:s => { s.flag('transferred'); s.place='佩尔罗契山麓'; s.district='佩尔罗契领地'; s.add({vit:2,will:1,wealth:1}); return '你们在雪里凿石阶。老人说，这一条路一千年前就在了。'; } },
     { t:'去猎场做帮工', r:s => { s.add({fars:2,vit:1,wealth:1}); return '你给猎队背东西、剥皮、守夜。猎场上的规矩比村里多。'; } },
-    { t:'去蔓珠院做杂役', r:s => { s.place='蔓珠院'; s.district='佩尔罗契领地'; s.add({will:2,know:1}); return '你在蔓珠院搬经卷、扫雪。修士们不多话，但记得你的名字。'; } }
+    { t:'去蔓珠院做杂役', r:s => { s.flag('transferred'); s.place='蔓珠院'; s.district='佩尔罗契领地'; s.add({will:2,know:1}); return '你在蔓珠院搬经卷、扫雪。修士们不多话，但记得你的名字。'; } }
   ]
 },
 {
@@ -8403,8 +8530,8 @@ const KJ_EVENTS_LIFE             = [
   cond:s => s.country==='谢拉格' && s.family==='布朗陶' && s.career==='工人' && s.age>=16 && inYears(1091,1103)(s) && atPlace(['布朗陶林地','布朗陶货栈','科林斯镇','布朗陶湖畔','图里卡姆','布朗陶领地'])(s),
   text:s => '布朗陶的工人在货栈卸货、在货栈记账、跟车队走货。菈塔托丝家的人说，货走哪条路、账记在哪一页，都是要学一辈子的事。',
   choices:[
-    { t:'在货栈扛货', r:s => { s.place='布朗陶货栈'; s.district='布朗陶领地'; s.add({vit:3,wealth:1}); return '你在货栈扛货。三家的货都从你肩上过。'; } },
-    { t:'去货栈记账', r:s => { s.place='布朗陶货栈'; s.setCareer('商人',0); s.add({know:2,wealth:2}); return '你坐进了货栈的账房。每一车货都有名字。'; } },
+    { t:'在货栈扛货', r:s => { s.flag('transferred'); s.place='布朗陶货栈'; s.district='布朗陶领地'; s.add({vit:3,wealth:1}); return '你在货栈扛货。三家的货都从你肩上过。'; } },
+    { t:'去货栈记账', r:s => { s.flag('transferred'); s.place='布朗陶货栈'; s.setCareer('商人',0); s.add({know:2,wealth:2}); return '你坐进了货栈的账房。每一车货都有名字。'; } },
     { t:'跟车队走货', r:s => { s.setCareer('信使',0); s.add({fars:2,wealth:1}); return '你开始跟车队。路很长，账很清楚。'; } }
   ]
 }
@@ -8446,11 +8573,13 @@ const KJ_EVENTS_MOVE             = [
 
 
 
-const EV23 = [
+
+const EV24 = [
   ...KJ_EVENTS_IDENTITY,
   ...KJ_EVENTS_LIFE,
   ...KJ_EVENTS_ASSEMBLY,
   ...KJ_EVENTS_AFTER,
+  ...KJ_EVENTS_CAREERS,
   ...KJ_EVENTS_MOVE
 ];
 
@@ -10271,8 +10400,8 @@ makeMigrationEvent({
 /* 乌萨斯事件：社会与市井（贵族、舞会、酒馆、面包、边境镇、盘铺子）（11 个事件） */
 const URSUS_EVENTS_SOCIETY             = [
 {
-      id:'rhodes', w:4, once:true,
-      cond:s => s.country!=='乌萨斯' && s.year>=1094 && s.age>=16 && s.career!=='干员'
+      id:'rhodes', careerEntry:true, w:4, once:true,
+      cond:s => s.country!=='乌萨斯' && s.country!=='谢拉格' && s.year>=1094 && s.age>=16 && s.career!=='干员'
                 && (s.infected || s.stats.arts>=68 || s.stats.fame>=45 || s.stats.know>=68),
       text:s => '罗德岛的办事处开到了这里。来人穿着白外套，说话很慢，问得却很细。他说完正事，又补了一句：「如果你愿意，我们可以给你一个位置。」',
       choices:[
@@ -10378,7 +10507,7 @@ const URSUS_EVENTS_SOCIETY             = [
       ]
     },
 {
-      id:'ursus_shop', w:6, once:true,
+      id:'ursus_shop', careerEntry:true, w:6, once:true,
       cond:s => s.country==='乌萨斯' && s.estate==='贵族' && s.age>=16 && s.age<=40 && s.stats.wealth>=1 && s.career!=='商人' && !careerIn(['军人','内卫','整合运动','自救军','深池','学生','图林追随者','起义矿工'])(s),
       text:s => '街口那间铺子空了半年。房东听说你家的名号，态度立刻软了——在乌萨斯，铺子得挂在某个贵族的名字底下才开得下去。你算了算手头的钱：够盘下来，但撑不过三个月。',
       choices:[
@@ -10589,7 +10718,7 @@ const URSUS_EVENTS_TULIN             = [
 
 
 
-const EV38 = [
+const EV39 = [
   ...URSUS_EVENTS_REUNION,
   ...URSUS_EVENTS_TULIN,
   ...URSUS_EVENTS_HILDA,
@@ -11032,7 +11161,7 @@ const VIC_EVENTS_MISC             = [
     ]
   },
 {
-    id:'victoria_steamknight', w:6, once:true, settlement:['town'],
+    id:'victoria_steamknight', careerEntry:true, w:6, once:true, settlement:['town'],
     cond:s => s.country==='维多利亚' && s.age>=18 && s.stats.vit>=52,
     text:s => '征集处把几副旧甲胄搬到了广场上。管事的人说：这不是骑士团，是守城队；愿意试的，穿上走一趟。',
     choices:[
@@ -11803,7 +11932,7 @@ const VIC_EVENTS_WAR             = [
 
 
 
-const EV48 = [
+const EV49 = [
   ...VIC_EVENTS_MISC,
   ...VIC_EVENTS_DUKES,
   ...VIC_EVENTS_WAR,
@@ -11816,7 +11945,7 @@ const EV48 = [
 ];
 
 
-const EVENTS = [...EV0, ...EV1, ...EV2, ...EV3, ...EV4, ...EV5, ...EV6, ...EV7, ...EV8, ...EV9, ...EV10, ...EV11, ...EV12, ...EV13, ...EV14, ...EV15, ...EV16, ...EV17, ...EV23, ...EV38, ...EV48];
+const EVENTS = [...EV0, ...EV1, ...EV2, ...EV3, ...EV4, ...EV5, ...EV6, ...EV7, ...EV8, ...EV9, ...EV10, ...EV11, ...EV12, ...EV13, ...EV14, ...EV15, ...EV16, ...EV17, ...EV24, ...EV39, ...EV49];
 
 /* 种子随机数：同 seed + 同选择 = 同人生 */
 
@@ -12612,6 +12741,8 @@ function pickEvent(s       )                  {
   if (s.year > LAST_EVENT_YEAR) return null;
   if (s.age < 3) return null;
 
+  const pack = getPack(s.country);
+
   /* 史书上写明的事：到了那一年一定发生（按年份索引，只查这一年的） */
   const musts = MUST_BY_YEAR.get(s.year);
   if (musts) {
@@ -12619,6 +12750,7 @@ function pickEvent(s       )                  {
       if (e.once && s.fired.has(e.id)) continue;
       if (s.flags.has('campaign_' + s.year + '_' + s.month) && startsCampaign(e)) continue;
       if (!lifecycleOk(e, s)) continue;
+      if (pack?.eventAllowed && !pack.eventAllowed(e, s)) continue;
       if (!careerEntryOpen(s, e)) continue;
       if (e.month !== undefined && s.month !== e.month) continue;
       try { if (e.cond(s)) return e; } catch (err) { /* 条件写错就当不满足 */ }
@@ -12633,7 +12765,6 @@ function pickEvent(s       )                  {
   }
 
   /* 在移动城市里，天灾撞上来的概率低得多 */
-  const pack = getPack(s.country);
   const mobile = pack?.geography?.isMobile
     ? pack.geography.isMobile(s.place)
     : ((s.country === '乌萨斯' && MOBILE_PLACES.includes(s.place))
@@ -12652,6 +12783,7 @@ function pickEvent(s       )                  {
     if (e.must) return false;
     if (s.flags.has('campaign_' + s.year + '_' + s.month) && startsCampaign(e)) return false;
     if (!lifecycleOk(e, s)) return false;
+    if (pack?.eventAllowed && !pack.eventAllowed(e, s)) return false;
     /* 退休后不再进入新职业；同一年也不连续择业 */
     if (!careerEntryOpen(s, e)) return false;
     /* 感染者 + 严苛政策：机会类事件不刷 */
@@ -12891,11 +13023,17 @@ function checkDeath(s       )          {
   if (s.age > 60) p += (s.age - 60) * 0.002;
   if (s.stats.vit < 15) p += 0.02;
   if (s.rng() < p) {
-    const causes = s.age < 12
+    let causes = s.age < 12
       ? ['一场没来由的急病', '一次意外']
       : s.age < 30
         ? ['一场没来由的急病', '一次意外', '天灾边缘的余波']
         : ['一场没来由的急病', '一次意外', '荒野里的劫匪', '天灾边缘的余波', '旧伤复发'];
+    /* 谢拉格在 1101.12 之前没有天灾：这段年代只可能死于雪崩、失温或普通事故。 */
+    if (s.country === '谢拉格' && (s.year < 1101 || (s.year === 1101 && s.month < 12))) {
+      causes = s.age < 30
+        ? ['一场没来由的急病', '一次雪崩', '失温', '一次意外']
+        : ['一场没来由的急病', '一次雪崩', '失温', '一次意外', '旧伤复发'];
+    }
     s.die(causes[Math.floor(s.rng() * causes.length)]);
     return !s.alive;
   }
