@@ -1,6 +1,6 @@
 ﻿import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
-const html = readFileSync('G:/dsh文本工作区/泰拉一生/泰拉一生.html', 'utf8');
+const html = readFileSync(new URL('../泰拉一生.html', import.meta.url), 'utf8');
 let script = /<script>\n([\s\S]*?)\n<\/script>/.exec(html)[1];
 /* 在 IIFE 结束前把内部符号挂出来，方便逐个事件试验 */
 script = script.replace(/\}\)\(\);\s*$/, "globalThis.__probe = { EVENTS, resolveChoices, createLife };\n})();");
