@@ -1,11 +1,12 @@
 import { COUNTRIES, PLAYABLE_COUNTRIES } from '../data/countries';
 import {
-  createLife, tick, choose, resolveChoices, choiceList, describeChoice, makeEnding, achievementNames
+  createLife, tick, choose, resolveChoices, choiceList, describeChoice, choiceIdFor, makeEnding, achievementNames
 } from '../engine/index';
 import { SEASONS } from '../data/misc';
 import { VICTORIA_DUCHIES } from '../data/victoria';
 import type { State, StatKey } from '../types';
 import { renderMap } from './map';
+import { initLocale, t } from '../i18n/index';
 
 const STAT_LABEL: Record<string, string> = {
   vit: '体魄', fars: '远见', arts: '源石技艺', know: '学识',
@@ -13,6 +14,7 @@ const STAT_LABEL: Record<string, string> = {
 };
 
 export function startApp(doc: Document = document, win: Window = window): void {
+  initLocale(win.location.search);
   const $ = (sel: string): HTMLElement => doc.querySelector(sel) as HTMLElement;
   const $$ = (sel: string): HTMLElement[] => Array.from(doc.querySelectorAll(sel)) as HTMLElement[];
 
@@ -115,7 +117,7 @@ let pendingWhy: string[] = [];
     bar.classList.remove('hidden');
     bar.innerHTML = '';
     const label = doc.createElement('b');
-    label.textContent = '年度重心';
+    label.textContent = t('focus.title', '年度重心');
     bar.appendChild(label);
     if (life.focus) {
       const active = FOCUS_OPTIONS.find(o => o.key === life!.focus);
@@ -128,7 +130,7 @@ let pendingWhy: string[] = [];
       const b = doc.createElement('button');
       b.type = 'button';
       b.className = 'focus-btn';
-      b.textContent = o.label;
+      b.textContent = t(o.key === 'work' ? 'focus.work' : o.key === 'health' ? 'focus.health' : o.key === 'craft' ? 'focus.craft' : 'focus.quiet', o.label);
       b.title = o.desc;
       b.onclick = () => { if (life) { life.focus = o.key; renderFocus(); } };
       bar.appendChild(b);
@@ -281,7 +283,7 @@ let pendingWhy: string[] = [];
 
   function updateAutoButton(): void {
     const b = $('#choice-auto');
-    b.textContent = autoRun ? '手动选择' : '全程自动';
+    b.textContent = autoRun ? t('ui.manual', '手动选择') : t('ui.autoFull', '全程自动');
     b.classList.toggle('on', autoRun);
   }
 
@@ -458,7 +460,9 @@ let pendingWhy: string[] = [];
       const want = data.choices[i];
       if (!want) break;
       if (want.id && want.id !== r.ev.id) throw new Error('回放事件不一致：期望 ' + want.id + '，实际 ' + r.ev.id);
-      const idx = list.findIndex(c => c.t === want.choice);
+      let idx = -1;
+      if (want.choiceId) idx = list.findIndex((c, i) => (c.id || choiceIdFor(r.ev.id, i)) === want.choiceId);
+      if (idx < 0) idx = list.findIndex(c => c.t === want.choice);
       if (idx < 0) throw new Error('回放选项不存在：' + r.ev.id + ' 中的「' + want.choice + '」');
       choose(s, idx, list);
       i++;
@@ -603,7 +607,7 @@ let pendingWhy: string[] = [];
       name: life.name,
       gender: life.gender,
       focus: life.focus,
-      choices: life.trace.filter(t => t.choice).map(t => ({ id: t.eventId, choice: t.choice }))
+      choices: life.trace.filter(t => t.choice).map(t => ({ id: t.eventId, choice: t.choice, choiceId: t.choiceId }))
     };
     try {
       await navigator.clipboard.writeText(JSON.stringify(data, null, 2));

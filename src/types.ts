@@ -100,6 +100,8 @@ export interface LogEntry {
 }
 
 export interface Choice {
+  /** 稳定选项 id；缺省时由 eventId + 序号生成 */
+  id?: string;
   /** 按钮文字 */
   t: string;
   /** 执行效果，返回结果文本 */
@@ -221,6 +223,8 @@ export interface TraceEntry {
   army: string;
   campaign?: string;
   choices?: string[];
+  choiceIds?: string[];
+  choiceId?: string;
   choice?: string;
 }
 

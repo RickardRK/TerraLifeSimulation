@@ -315,6 +315,10 @@ export function pickEvent(s: State): EventDef | null {
   return cands[cands.length - 1];
 }
 
+export function choiceIdFor(eventId: string, index: number): string {
+  return eventId + '#' + index;
+}
+
 export function choose(s: State, idx: number, list?: Choice[]): { text: string; dead: boolean } | null {
   const ev = s.pending;
   if (!ev) return null;
@@ -329,6 +333,8 @@ export function choose(s: State, idx: number, list?: Choice[]): { text: string; 
   const tr = s.trace[s.trace.length - 1];
   if (tr && tr.eventId === ev.id && !tr.choice) {
     tr.choices = opts.map(c => c.t);
+    tr.choiceIds = opts.map((c, i) => c.id || choiceIdFor(ev.id, i));
+    tr.choiceId = ch.id || choiceIdFor(ev.id, idx);
     tr.choice = ch.t;
   }
   s.logYear('▸ ' + ch.t, 'choice');

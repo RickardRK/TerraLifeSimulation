@@ -10782,6 +10782,12 @@ Round 3 自动审计 0 条问题。
 - 15 岁后新增年度重心（攒钱/保重身体/钻研本行/低调求生），影响每年小结算；回放 JSON 记录 focus；
 - 新增 `tools/gen-event-meta.mjs` 与 `src/data/eventMeta.ts`：国家分桶、战役入口、1103 过渡判断改为构建期元数据，运行时不扫 `cond.toString()`；
 - 生成 `logRev` 日志版本、移动端属性抽屉、结局 DOM 安全化等 UI 修复一并保留。
+## 第三百七十六轮：i18n 底座与稳定 choice id
+
+- 新增 `src/i18n/index.ts`：locale 解析（`?lang=` / localStorage / navigator）、`t()`、zh-CN/en-US 字典与 fallback；
+- 稳定选项 id：`choiceId = eventId#index`；回放 JSON 写入 `choiceId`，回放器优先按 id、旧数据按文字 fallback；
+- 开始页/自动按钮/年度重心先接入 `t()`；事件正文仍以 zh-CN 为源，等待逐模块迁移；
+- 保留 `eventMeta` 构建期元数据，运行时不扫 cond 源码。
 ## 数据规模
 
 18 国 · 35 种族 · 39 职业 · 131 事件 · 56 条世界线 · 9 类结局 + 5 档评级。

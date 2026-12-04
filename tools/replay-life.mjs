@@ -1,7 +1,7 @@
 /* 回放一局：读取 UI「复制回放 JSON」或 tests/fixtures 里的 {seed,country,name,gender,choices}。
    用法：node tools/replay-life.mjs tests/fixtures/xxx.json [输出日志.json] */
 import { readFileSync, writeFileSync } from 'node:fs';
-import { createLife, tick, resolveChoices, choose } from '../dist/engine/index.js';
+import { createLife, tick, resolveChoices, choose, choiceIdFor } from '../dist/engine/index.js';
 
 export function replayLife(data) {
   const s = createLife({
@@ -23,7 +23,9 @@ export function replayLife(data) {
       throw new Error('回放事件不一致：第 ' + (i + 1) + ' 个选择期望 ' + want.id + '，实际 ' + r.ev.id);
     }
     for (let d = 0; d < (want.draws || 0); d++) s.rng();
-    const idx = list.findIndex(c => c.t === want.choice);
+    let idx = -1;
+    if (want.choiceId) idx = list.findIndex((c, i) => (c.id || choiceIdFor(r.ev.id, i)) === want.choiceId);
+    if (idx < 0) idx = list.findIndex(c => c.t === want.choice);
     if (idx < 0) {
       throw new Error('回放选项不存在：' + r.ev.id + ' 中的「' + want.choice + '」');
     }
