@@ -25,7 +25,7 @@ else {
   s.career = '矿工'; s.careerTier = 0; s.infected = true;
   if (!jobless.cond(s)) problems.push('矿工感染者无法触发感染失业事件');
   const list = resolveChoices(jobless, s);
-  const idx = list.findIndex(x => x.t.includes('争'));
+  const idx = list.findIndex(x => x.t.includes('争') || x.t.includes('说清楚'));
   if (idx < 0) problems.push('感染失业事件缺少争辩选项');
   else {
     s.rng = () => 0.99;

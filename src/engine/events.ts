@@ -283,7 +283,9 @@ export function pickEvent(s: State): EventDef | null {
     if (e.once && s.fired.has(e.id)) return false;
     /* 可重复事件有冷却，避免同一件事年年找上门 */
     const last = s.firedAge[e.id];
-    if (!e.once && last !== undefined && s.age - last < 9) return false;
+    /* 内卫的日常轮值事件本来就少，拉长冷却，宁可多出几个空月，也别连续看到同一张面具。 */
+    const repeatCooldown = s.career === '内卫' && /^blade_/.test(e.id) ? 15 : 9;
+    if (!e.once && last !== undefined && s.age - last < repeatCooldown) return false;
     try { return !!e.cond(s); } catch (err) { return false; }
   });
   if (!cands.length) return null;

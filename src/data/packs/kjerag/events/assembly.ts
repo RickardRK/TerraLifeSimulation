@@ -7,7 +7,7 @@ export const KJ_EVENTS_ASSEMBLY: EventDef[] = [
 {
     id:'kjerag_assembly', w:6, once:true, settlement:['town','wild'],
     cond:s => s.country==='谢拉格' && s.age>=18,
-    text:s => '三族的议会在蔓珠院开。希瓦艾什和布朗陶的人各坐一边，中间那条长桌空着，谁也没先坐下。',
+    text:s => '会还没开，三族的人已经在廊下站成了两排。希瓦艾什的人摊着谷地的铁路图，布朗陶的人翻今年的账本，佩尔罗契的人最后到，把斧头靠在柱子上。谁也没有先进讲经堂。',
     choices:[
       { t:'站在希瓦艾什那边', r:s => { s.add({fame:2,wealth:1,will:-1}); return '你站了一整天。散会时，有人拍了拍你的肩，说：懂事的年轻人不多。'; } },
       { t:'站在布朗陶那边', r:s => { s.add({fame:1,will:2,know:1}); return '你站在了少数那边。回去的路上，没有人跟你说话。'; } },
@@ -19,9 +19,9 @@ export const KJ_EVENTS_ASSEMBLY: EventDef[] = [
 {
     id:'kjerag_mazhu', w:6, once:true, settlement:['town','wild'],
     cond:s => s.country==='谢拉格' && s.age>=15,
-    text:s => '蔓珠院派人来收「圣粮」。来的人说这是圣山的规矩，不收，山会不高兴。',
+    text:s => '蔓珠院派人来收今年的供奉。来的人说这是圣山的规矩，不收，山会不高兴。',
     choices:[
-      { t:'交了', r:s => { s.add({wealth:-2,will:1}); return '你交了。收粮的人在册子上画了个圈，说你家今年算是虔诚。'; } },
+      { t:'交了', r:s => { s.add({wealth:-2,will:1}); return '你交了。收供奉的人在册子上画了个圈，说你家今年算是虔诚。'; } },
       { t:'问今年为什么多收三成', r:s => { s.add({know:2,will:2}); if (s.chance(0.3)) { s.add({fame:-2}); return '问话的人把册子合上，说：那就按去年的数，多的算你欠着。'; } return '他愣了一下，说：上面要修殿。'; } },
       { t:'把粮藏进山里', r:s => { s.add({fars:2,wealth:1}); if (s.chance(0.25)) { s.flag('wanted'); return '雪化之后，藏粮的地方被人发现了。蔓珠院的人第二次来，带了三个人。'; } return '你把粮藏进了山洞。那个冬天，蔓珠院没再来。'; } }
     ]

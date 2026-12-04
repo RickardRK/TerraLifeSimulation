@@ -1,0 +1,593 @@
+{
+  "generatedAt": "2026-12-04T13:48:26.903Z",
+  "lives": 30,
+  "families": {
+    "山民": 11,
+    "希瓦艾什": 6,
+    "布朗陶": 7,
+    "佩尔罗契": 6
+  },
+  "careers": {
+    "修士": 1,
+    "流民": 11,
+    "议员": 3,
+    "图林追随者": 1,
+    "信使": 2,
+    "商人": 3,
+    "无业": 4,
+    "军人": 1,
+    "猎人": 2,
+    "牧民": 1,
+    "工人": 1
+  },
+  "campaigns": [
+    "kjerag_assembly",
+    "kjerag_catastrophe",
+    "kjerag_silverlake",
+    "londinium_joint"
+  ],
+  "kEventsReached": 43,
+  "kEventsTotal": 71,
+  "newEventsReached": [
+    "kjerag_mazhu_novice_1094",
+    "kjerag_mazhu_saint_1098",
+    "kjerag_mountain_tax_1092",
+    "kjerag_paleroche_hunt_1093",
+    "kjerag_ratatos_ledger_1095",
+    "kjerag_three_families_1096"
+  ],
+  "missingNewEvents": [
+    "kjerag_silverash_rail_1092",
+    "kjerag_silverash_mine_1094",
+    "kjerag_paleroche_saint_1095",
+    "kjerag_ratatos_caravan_1099",
+    "kjerag_mountain_winter_1096",
+    "kjerag_mazhu_debate_1096",
+    "kjerag_mazhu_open_1101",
+    "kjerag_mountain_after_1101"
+  ],
+  "missingEvents": [
+    "kjerag_herder",
+    "kjerag_family_path",
+    "kjerag_mountain_life",
+    "kjerag_capital_life",
+    "kjerag_silverash_worker",
+    "kjerag_paleroche_worker",
+    "kjerag_ratatos_worker",
+    "kjerag_reform_1090",
+    "kjerag_mine_1094",
+    "kjerag_saint_1096",
+    "kjerag_hunter_tracks",
+    "kjerag_clerk_ledger",
+    "kjerag_worker_shift",
+    "kjerag_monk_wander",
+    "kjerag_child_snow_1095",
+    "kjerag_worker_bonus_1099",
+    "kjerag_mountain_rumor_1100",
+    "kjerag_rebuild_faith_1102",
+    "kjerag_rebuild_mourning_1102",
+    "kjerag_foreign_aid_1103",
+    "kjerag_silverash_rail_1092",
+    "kjerag_silverash_mine_1094",
+    "kjerag_paleroche_saint_1095",
+    "kjerag_ratatos_caravan_1099",
+    "kjerag_mountain_winter_1096",
+    "kjerag_mazhu_debate_1096",
+    "kjerag_mazhu_open_1101",
+    "kjerag_mountain_after_1101"
+  ],
+  "missingCampaigns": [],
+  "early": 7,
+  "runs": [
+    {
+      "seed": "kj-audit-0",
+      "mode": "explore",
+      "family": "山民",
+      "birthYear": 1058,
+      "final": {
+        "year": 1083,
+        "month": 1,
+        "age": 25,
+        "alive": false,
+        "career": "修士",
+        "place": "蔓珠院",
+        "army": "",
+        "ending": "普通的终点"
+      },
+      "picks": 31
+    },
+    {
+      "seed": "kj-audit-1",
+      "mode": "safe",
+      "family": "希瓦艾什",
+      "birthYear": 1060,
+      "final": {
+        "year": 1104,
+        "month": 1,
+        "age": 44,
+        "alive": false,
+        "career": "流民",
+        "place": "伦蒂尼姆",
+        "army": "",
+        "ending": "史书之外"
+      },
+      "picks": 71
+    },
+    {
+      "seed": "kj-audit-2",
+      "mode": "safe",
+      "family": "布朗陶",
+      "birthYear": 1062,
+      "final": {
+        "year": 1104,
+        "month": 1,
+        "age": 42,
+        "alive": false,
+        "career": "议员",
+        "place": "伦蒂尼姆",
+        "army": "",
+        "ending": "史书之外"
+      },
+      "picks": 58
+    },
+    {
+      "seed": "kj-audit-3",
+      "mode": "explore",
+      "family": "希瓦艾什",
+      "birthYear": 1064,
+      "final": {
+        "year": 1104,
+        "month": 1,
+        "age": 40,
+        "alive": false,
+        "career": "流民",
+        "place": "乌卡边境",
+        "army": "",
+        "ending": "史书之外"
+      },
+      "picks": 63
+    },
+    {
+      "seed": "kj-audit-4",
+      "mode": "safe",
+      "family": "布朗陶",
+      "birthYear": 1066,
+      "final": {
+        "year": 1104,
+        "month": 1,
+        "age": 38,
+        "alive": false,
+        "career": "流民",
+        "place": "乡下",
+        "army": "",
+        "ending": "史书之外"
+      },
+      "picks": 55
+    },
+    {
+      "seed": "kj-audit-5",
+      "mode": "safe",
+      "family": "希瓦艾什",
+      "birthYear": 1068,
+      "final": {
+        "year": 1104,
+        "month": 1,
+        "age": 36,
+        "alive": false,
+        "career": "图林追随者",
+        "place": "乡下",
+        "army": "",
+        "ending": "史书之外"
+      },
+      "picks": 65
+    },
+    {
+      "seed": "kj-audit-6",
+      "mode": "explore",
+      "family": "山民",
+      "birthYear": 1070,
+      "final": {
+        "year": 1104,
+        "month": 1,
+        "age": 34,
+        "alive": false,
+        "career": "流民",
+        "place": "远北矿区",
+        "army": "",
+        "ending": "史书之外"
+      },
+      "picks": 65
+    },
+    {
+      "seed": "kj-audit-7",
+      "mode": "safe",
+      "family": "布朗陶",
+      "birthYear": 1072,
+      "final": {
+        "year": 1104,
+        "month": 1,
+        "age": 32,
+        "alive": false,
+        "career": "信使",
+        "place": "伦蒂尼姆",
+        "army": "",
+        "ending": "走过所有路"
+      },
+      "picks": 47
+    },
+    {
+      "seed": "kj-audit-8",
+      "mode": "safe",
+      "family": "布朗陶",
+      "birthYear": 1074,
+      "final": {
+        "year": 1104,
+        "month": 1,
+        "age": 30,
+        "alive": false,
+        "career": "流民",
+        "place": "乡下",
+        "army": "",
+        "ending": "史书之外"
+      },
+      "picks": 42
+    },
+    {
+      "seed": "kj-audit-9",
+      "mode": "explore",
+      "family": "佩尔罗契",
+      "birthYear": 1076,
+      "final": {
+        "year": 1104,
+        "month": 1,
+        "age": 28,
+        "alive": false,
+        "career": "商人",
+        "place": "圣山",
+        "army": "",
+        "ending": "史书之外"
+      },
+      "picks": 52
+    },
+    {
+      "seed": "kj-audit-10",
+      "mode": "safe",
+      "family": "山民",
+      "birthYear": 1078,
+      "final": {
+        "year": 1091,
+        "month": 1,
+        "age": 13,
+        "alive": true,
+        "career": "",
+        "place": "雪线猎村",
+        "army": "",
+        "ending": "太早"
+      },
+      "picks": 3
+    },
+    {
+      "seed": "kj-audit-11",
+      "mode": "safe",
+      "family": "佩尔罗契",
+      "birthYear": 1080,
+      "final": {
+        "year": 1104,
+        "month": 1,
+        "age": 24,
+        "alive": false,
+        "career": "流民",
+        "place": "乡下",
+        "army": "",
+        "ending": "史书之外"
+      },
+      "picks": 42
+    },
+    {
+      "seed": "kj-audit-12",
+      "mode": "explore",
+      "family": "山民",
+      "birthYear": 1058,
+      "final": {
+        "year": 1071,
+        "month": 8,
+        "age": 13,
+        "alive": true,
+        "career": "",
+        "place": "无名小镇",
+        "army": "",
+        "ending": "太早"
+      },
+      "picks": 5
+    },
+    {
+      "seed": "kj-audit-13",
+      "mode": "safe",
+      "family": "布朗陶",
+      "birthYear": 1060,
+      "final": {
+        "year": 1104,
+        "month": 1,
+        "age": 44,
+        "alive": false,
+        "career": "",
+        "place": "伦蒂尼姆",
+        "army": "",
+        "ending": "史书之外"
+      },
+      "picks": 87
+    },
+    {
+      "seed": "kj-audit-14",
+      "mode": "safe",
+      "family": "希瓦艾什",
+      "birthYear": 1062,
+      "final": {
+        "year": 1104,
+        "month": 1,
+        "age": 42,
+        "alive": false,
+        "career": "信使",
+        "place": "佩尔罗契湖区",
+        "army": "",
+        "ending": "走过所有路"
+      },
+      "picks": 78
+    },
+    {
+      "seed": "kj-audit-15",
+      "mode": "explore",
+      "family": "佩尔罗契",
+      "birthYear": 1064,
+      "final": {
+        "year": 1104,
+        "month": 1,
+        "age": 40,
+        "alive": false,
+        "career": "流民",
+        "place": "乌卡边境",
+        "army": "",
+        "ending": "史书之外"
+      },
+      "picks": 69
+    },
+    {
+      "seed": "kj-audit-16",
+      "mode": "safe",
+      "family": "希瓦艾什",
+      "birthYear": 1066,
+      "final": {
+        "year": 1104,
+        "month": 1,
+        "age": 38,
+        "alive": false,
+        "career": "流民",
+        "place": "伦蒂尼姆",
+        "army": "",
+        "ending": "史书之外"
+      },
+      "picks": 70
+    },
+    {
+      "seed": "kj-audit-17",
+      "mode": "safe",
+      "family": "佩尔罗契",
+      "birthYear": 1068,
+      "final": {
+        "year": 1098,
+        "month": 1,
+        "age": 30,
+        "alive": false,
+        "career": "军人",
+        "place": "乌卡边境",
+        "army": "",
+        "ending": "阵亡"
+      },
+      "picks": 45
+    },
+    {
+      "seed": "kj-audit-18",
+      "mode": "explore",
+      "family": "佩尔罗契",
+      "birthYear": 1070,
+      "final": {
+        "year": 1104,
+        "month": 1,
+        "age": 34,
+        "alive": false,
+        "career": "议员",
+        "place": "乡下",
+        "army": "",
+        "ending": "史书之外"
+      },
+      "picks": 62
+    },
+    {
+      "seed": "kj-audit-19",
+      "mode": "safe",
+      "family": "山民",
+      "birthYear": 1072,
+      "final": {
+        "year": 1104,
+        "month": 1,
+        "age": 32,
+        "alive": false,
+        "career": "流民",
+        "place": "伦蒂尼姆",
+        "army": "",
+        "ending": "史书之外"
+      },
+      "picks": 61
+    },
+    {
+      "seed": "kj-audit-20",
+      "mode": "safe",
+      "family": "佩尔罗契",
+      "birthYear": 1074,
+      "final": {
+        "year": 1104,
+        "month": 1,
+        "age": 30,
+        "alive": false,
+        "career": "流民",
+        "place": "乡下",
+        "army": "",
+        "ending": "史书之外"
+      },
+      "picks": 72
+    },
+    {
+      "seed": "kj-audit-21",
+      "mode": "explore",
+      "family": "山民",
+      "birthYear": 1076,
+      "final": {
+        "year": 1080,
+        "month": 1,
+        "age": 4,
+        "alive": false,
+        "career": "",
+        "place": "无名小镇",
+        "army": "",
+        "ending": "普通的终点"
+      },
+      "picks": 0
+    },
+    {
+      "seed": "kj-audit-22",
+      "mode": "safe",
+      "family": "希瓦艾什",
+      "birthYear": 1078,
+      "final": {
+        "year": 1104,
+        "month": 1,
+        "age": 26,
+        "alive": false,
+        "career": "商人",
+        "place": "伦蒂尼姆",
+        "army": "",
+        "ending": "史书之外"
+      },
+      "picks": 40
+    },
+    {
+      "seed": "kj-audit-23",
+      "mode": "safe",
+      "family": "山民",
+      "birthYear": 1080,
+      "final": {
+        "year": 1104,
+        "month": 1,
+        "age": 24,
+        "alive": false,
+        "career": "猎人",
+        "place": "布朗陶领地",
+        "army": "",
+        "ending": "史书之外"
+      },
+      "picks": 49
+    },
+    {
+      "seed": "kj-audit-24",
+      "mode": "explore",
+      "family": "山民",
+      "birthYear": 1058,
+      "final": {
+        "year": 1104,
+        "month": 1,
+        "age": 46,
+        "alive": false,
+        "career": "流民",
+        "place": "远北矿区",
+        "army": "",
+        "ending": "史书之外"
+      },
+      "picks": 68
+    },
+    {
+      "seed": "kj-audit-25",
+      "mode": "safe",
+      "family": "布朗陶",
+      "birthYear": 1060,
+      "final": {
+        "year": 1097,
+        "month": 1,
+        "age": 37,
+        "alive": false,
+        "career": "猎人",
+        "place": "布朗陶领地",
+        "army": "",
+        "ending": "一场意外"
+      },
+      "picks": 44
+    },
+    {
+      "seed": "kj-audit-26",
+      "mode": "safe",
+      "family": "山民",
+      "birthYear": 1062,
+      "final": {
+        "year": 1104,
+        "month": 1,
+        "age": 42,
+        "alive": false,
+        "career": "牧民",
+        "place": "布朗陶湖畔",
+        "army": "",
+        "ending": "史书之外"
+      },
+      "picks": 75
+    },
+    {
+      "seed": "kj-audit-27",
+      "mode": "explore",
+      "family": "山民",
+      "birthYear": 1064,
+      "final": {
+        "year": 1104,
+        "month": 1,
+        "age": 40,
+        "alive": false,
+        "career": "商人",
+        "place": "图里卡姆",
+        "army": "",
+        "ending": "史书之外"
+      },
+      "picks": 72
+    },
+    {
+      "seed": "kj-audit-28",
+      "mode": "safe",
+      "family": "布朗陶",
+      "birthYear": 1066,
+      "final": {
+        "year": 1084,
+        "month": 1,
+        "age": 18,
+        "alive": false,
+        "career": "工人",
+        "place": "科林斯镇",
+        "army": "",
+        "ending": "一场急病"
+      },
+      "picks": 14
+    },
+    {
+      "seed": "kj-audit-29",
+      "mode": "safe",
+      "family": "山民",
+      "birthYear": 1068,
+      "final": {
+        "year": 1104,
+        "month": 1,
+        "age": 36,
+        "alive": false,
+        "career": "议员",
+        "place": "伦蒂尼姆",
+        "army": "",
+        "ending": "史书之外"
+      },
+      "picks": 62
+    }
+  ]
+}

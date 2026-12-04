@@ -117,7 +117,7 @@ export const KJ_EVENTS_LIFE_MORE: EventDef[] = [
   {
     id:'kjerag_rebuild_market_1102', w:6, once:true, settlement:['town'],
     cond:s => s.country==='谢拉格' && inYears(1102,1104)(s) && s.age>=16 && atPlace(['图里卡姆','三号站台','科林斯镇','银心湖'])(s),
-    text:s => '站台重新开了。三族的车队、喀兰贸易的货车、从维多利亚和卡西米尔来的商人，都挤在同一条铁轨边。有人说是好事，有人说太快了。',
+    text:s => '站台重新开了，摊子先摆到铁轨外的空地上。卖热茶的、补靴子的、替人写货签的都来了；三族的车队和喀兰贸易的货车挤在一处，谁也不肯先让。有人说是好事，有人说太快了。',
     choices:[
       { t:'去站台找活', r:s => { s.add({vit:2,wealth:2}); return '你在站台搬了三天货。工钱比灾前高，也有很多人抢。'; } },
       { t:'摆个小摊', r:s => { s.add({wealth:2,know:1,fame:1}); return '你卖热茶和干粮。来往的人比从前多，话也比从前少。'; } },

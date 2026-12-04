@@ -613,3 +613,49 @@ html,body{overflow-x:hidden}
   #choice-auto{padding:7px 9px;font-size:10px}
   #choice-risk{font-size:9px}
 }
+
+/* 字号适配：三档，桌面和手机共用 */
+html{--font-scale:1}
+html[data-font="large"]{--font-scale:1.12}
+html[data-font="xlarge"]{--font-scale:1.26}
+.font-ctl{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:0 0 14px;font-size:10px;color:var(--muted);letter-spacing:.08em}
+.font-ctl-end{justify-content:flex-start;margin:20px 0 0}
+.font-btn{
+  background:#0d1418;border:1px solid var(--c-border);color:var(--muted);
+  padding:5px 9px;font-size:11px;line-height:1.2;cursor:pointer;font-family:var(--font-mono);
+  border-radius:2px;
+}
+.font-btn:hover{color:var(--crt-green);border-color:var(--crt-green-dim)}
+html[data-font] .entry p{font-size:calc(13.5px * var(--font-scale));letter-spacing:.01em}
+html[data-font] .yr{font-size:calc(10.5px * var(--font-scale))}
+html[data-font] #choice .ev{font-size:calc(13.5px * var(--font-scale))}
+html[data-font] #choice button{font-size:calc(13px * var(--font-scale))}
+html[data-font] #choice .cm{font-size:calc(10.5px * var(--font-scale))}
+html[data-font] .choice-foot{font-size:calc(10px * var(--font-scale))}
+html[data-font] .lifesum-text{font-size:calc(13.5px * var(--font-scale))}
+html[data-font] .lifesum-head{font-size:calc(9.5px * var(--font-scale))}
+html[data-font] .etext{font-size:calc(13.5px * var(--font-scale))}
+html[data-font] .tl div{font-size:calc(12px * var(--font-scale))}
+html[data-font] .acts button{font-size:calc(11.5px * var(--font-scale))}
+html[data-font] .egrid span{font-size:calc(10px * var(--font-scale))}
+html[data-font] .egrid b{font-size:calc(15px * var(--font-scale))}
+html[data-font] .lede{font-size:calc(14px * var(--font-scale))}
+html[data-font] .rules{font-size:calc(12.5px * var(--font-scale))}
+html[data-font] .field label{font-size:calc(10.5px * var(--font-scale))}
+html[data-font] .field input,html[data-font] .field select{font-size:calc(13px * var(--font-scale))}
+html[data-font] .go{font-size:calc(14px * var(--font-scale))}
+html[data-font] .warn{font-size:calc(11px * var(--font-scale))}
+html[data-font] .who{font-size:calc(23px * var(--font-scale))}
+html[data-font] .meta,html[data-font] .inf{font-size:calc(11px * var(--font-scale))}
+html[data-font] .stat .row{font-size:calc(10.5px * var(--font-scale))}
+html[data-font] .stat .row b{font-size:calc(12px * var(--font-scale))}
+html[data-font] .sp{font-size:calc(10.5px * var(--font-scale))}
+html[data-font] .seedbox{font-size:calc(10px * var(--font-scale))}
+html[data-font] .espan{font-size:calc(11px * var(--font-scale))}
+html[data-font] .achv .tag{font-size:calc(11px * var(--font-scale))}
+html[data-font] .choice-foot,html[data-font] #choice-risk{font-size:calc(10px * var(--font-scale))}
+@media (max-width:700px){
+  .font-ctl{margin-bottom:10px}
+  .font-ctl-end{margin-top:14px}
+  .font-btn{padding:5px 8px;font-size:10px}
+}

@@ -76,7 +76,7 @@ export const KJ_EVENTS_IDENTITY: EventDef[] = [
 
 {
   id:'kjerag_capital_life', careerEntry:true, w:7, once:true,
-  cond:s => s.country==='谢拉格' && (!s.career || s.career==='流民') && inYears(1090,1103)(s) && s.age>=16 && (s.district==='图里卡姆' || atPlace(['图里卡姆','图里卡姆工业区','图里卡姆关口','三号站台'])(s)),
+  cond:s => s.country==='谢拉格' && (!s.career || s.career==='流民') && inYears(1090,1103)(s) && s.age>=16 && (s.district==='图里卡姆' || atPlace(['图里卡姆','图里卡姆工业区','图里卡姆关口'])(s)),
   text:s => '图里卡姆是谢拉格唯一像城市的地方。火车、货栈、喀兰贸易的楼，还有三家各自的铺子，全挤在南侧关口里边。',
   choices:[
     { t:'进喀兰贸易做文员', r:s => { s.setCareer('公司职员',0); s.add({know:2,wealth:2}); return '你进了喀兰贸易。窗外的火车一列接一列。'; } },

@@ -10,7 +10,7 @@ export const KJ_EVENTS_LIFE: EventDef[] = [
     text:s => '山那边响了一声，很闷，像有人在很远的地方合上了一扇门。老人抬头看了一眼，念叨着耶拉冈德的惩罚来了。',
     choices:[
       { t:'往山门跑', r:s => { s.add({fars:3}); if (s.chance(0.25)) { s.add({vit:-6}); return '你被埋在齐腰的雪里，是别人把你刨出来的。手套丢了，手指冻黑了两根。'; } return '你跑到了山门。回头看，整条沟都白了。'; } },
-      { t:'去敲村里的钟', r:s => { s.add({fame:5,will:4}); if (s.chance(0.35)) { s.add({vit:-8}); return '钟响了七下。村里的人都出来了，但你没出来。'; } return '钟响的时候，最后一户人家刚出门。那年冬天，村里一个人都没少。'; } },
+      { t:'去敲村里的钟', r:s => { s.add({fame:5,will:4}); if (s.chance(0.35)) { s.add({vit:-8}); return '钟响了七下。村里的人都出来了，你最后一个被从雪里刨出来，两根手指冻得没了知觉。'; } return '钟响的时候，最后一户人家刚出门。那年冬天，村里一个人都没少。'; } },
       { t:'进地窖', r:s => { s.add({will:1,wealth:-2}); return '你在地窖里待了两天。出来时，有两家的屋顶没了。'; } },
       { t:'先把驮兽赶进圈', r:s => { s.add({wealth:1,fame:-1,will:1}); return '你把驮兽赶进了圈，回头看时，山那边的雪已经下来了。好在驮兽在，人也在。'; } }
     ]
@@ -18,7 +18,7 @@ export const KJ_EVENTS_LIFE: EventDef[] = [
 
 {
     id:'kjerag_faith', w:6, once:true, pri:1,
-    cond:s => s.country==='谢拉格' && s.age>=14,
+    cond:s => s.country==='谢拉格' && inYears(1090,1101)(s) && s.age>=14,
     text:s => '大长老在广场讲经，讲的是「山会记得」。底下年轻人一半在打瞌睡，一半在偷偷看外面。',
     choices:[
       { t:'听完', r:s => { s.add({will:3,fame:1}); return '你从头听到尾。散场时，大长老看了你一眼，点了点头。'; } },
@@ -67,8 +67,8 @@ export const KJ_EVENTS_LIFE: EventDef[] = [
 
 {
     id:'kjerag_shrine', w:8, once:true, settlement:['town','wild'],
-    cond:s => s.country==='谢拉格' && inYears(1090,1091)(s) && s.age>=16 && !atPlace(['图里卡姆','图里卡姆工业区','圣山','蔓珠院'])(s),
-    text:s => '村里要在适龄的姑娘里选一位圣女。被选中的人要独自上山，在山顶待到雪停——上一次上去的人，没有下来。',
+    cond:s => s.country==='谢拉格' && s.year===1092 && s.age>=16 && !atPlace(['图里卡姆','图里卡姆工业区','圣山','蔓珠院'])(s),
+    text:s => '圣山放出话来，要选下一任圣女。各家把适龄的女孩送去走圣山的山道试炼；能自己走到山顶的人，才有资格进蔓珠院。',
     choices:[
       { t:'替自家的人去说情', r:s => { s.add({will:3,know:1,fame:-1}); if (s.chance(0.3)) { s.add({fame:-3}); return '长老说，神意不是讲情面的事。你被请了出去。'; } return '长老沉默了很久，最后说：签是抽给上面看的。你回去吧，名字已经报上去了。'; } },
       { t:'去帮忙准备仪式', r:s => { s.add({know:2,will:2,fame:1}); return '你把能准备的都准备了：干粮、火绒、一条厚毯子。送她上山的时候，她回头笑了一下。'; } },
@@ -78,10 +78,10 @@ export const KJ_EVENTS_LIFE: EventDef[] = [
 
 {
   id:'kjerag_silverash_worker', w:8, once:true, settlement:['town','wild'],
-  cond:s => s.country==='谢拉格' && s.family==='希瓦艾什' && s.career==='工人' && s.age>=16 && inYears(1091,1103)(s) && atPlace(['图里卡姆','希瓦艾什领地','谷地','矿区','银心湖','三号站台'])(s),
+  cond:s => s.country==='谢拉格' && s.family==='希瓦艾什' && s.career==='工人' && s.age>=16 && inYears(1091,1103)(s) && atPlace(['图里卡姆','希瓦艾什领地','谷地','矿区','银心湖'])(s),
   text:s => '你被派到希瓦艾什的矿区。井口、铁路、账房，都是同一家的产业。管事说，矿上的活最重，工钱也最实在；铁路上的活体面些，钱少一点。',
   choices:[
-    { t:'下矿，多挣一点', r:s => { s.flag('transferred'); s.place='矿区'; s.district='希瓦艾什领地'; s.add({vit:2,wealth:2}); if (s.chance(0.2)) { s.add({vit:-4}); s.expose(5); return '井下的灯比雪亮。你咳了几天，工钱没少。'; } return '你下了井。井下的灯比雪亮。'; } },
+    { t:'下矿，多挣一点', r:s => { s.flag('transferred'); s.place='矿区'; s.district='希瓦艾什领地'; s.add({vit:2,wealth:2}); if (s.chance(0.2)) { s.add({vit:-4}); s.expose(5); return '灯挂在支架上，晃得人影比人长。你咳了几天，工钱没少。'; } return '你下了井。灯挂在支架上，晃得人影比人长。'; } },
     { t:'去铁路或工厂', r:s => { s.flag('transferred'); s.place='图里卡姆'; s.district='图里卡姆'; s.add({know:2,wealth:1}); return '你去了图里卡姆的厂区。汽笛一响，整条街的人都加快脚步。'; } },
     { t:'找工头要求加钱', r:s => { s.add({will:2,fame:1}); if (s.chance(0.3)) { s.add({fame:-2,wealth:-1}); return '工头记下了你的名字。下一班，最重的活分给了你。'; } return '工头沉默了一会儿，给你加了半成。'; } }
   ]
@@ -99,7 +99,7 @@ export const KJ_EVENTS_LIFE: EventDef[] = [
 {
   id:'kjerag_ratatos_worker', careerEntry:true, w:8, once:true,
   cond:s => s.country==='谢拉格' && s.family==='布朗陶' && s.career==='工人' && s.age>=16 && inYears(1091,1103)(s) && atPlace(['布朗陶林地','布朗陶货栈','科林斯镇','布朗陶湖畔','图里卡姆','布朗陶领地'])(s),
-  text:s => '布朗陶的工人在货栈卸货、在货栈记账、跟车队走货。菈塔托丝家的人说，货走哪条路、账记在哪一页，都是要学一辈子的事。',
+  text:s => '布朗陶的工人在货栈卸货、记账、跟车队走货。菈塔托丝家的人说，货从哪来不要紧，账要经得起回头查。',
   choices:[
     { t:'在货栈扛货', r:s => { s.flag('transferred'); s.place='布朗陶货栈'; s.district='布朗陶领地'; s.add({vit:3,wealth:1}); return '你在货栈扛货。三家的货都从你肩上过。'; } },
     { t:'去货栈记账', r:s => { s.flag('transferred'); s.place='布朗陶货栈'; s.setCareer('商人',0); s.add({know:2,wealth:2}); return '你坐进了货栈的账房。每一车货都有名字。'; } },

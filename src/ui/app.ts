@@ -28,6 +28,28 @@ export function startApp(doc: Document = document, win: Window = window): void {
 let pendingOk: boolean[] = [];
 let pendingWhy: string[] = [];
 
+  /* 字号：三档，存本地；桌面和手机共用。 */
+  const FONT_LEVELS = ['normal', 'large', 'xlarge'] as const;
+  let fontLevel: typeof FONT_LEVELS[number] = 'large';
+  try {
+    const saved = win.localStorage && win.localStorage.getItem('terra-font');
+    if (saved && (FONT_LEVELS as readonly string[]).includes(saved)) fontLevel = saved as typeof FONT_LEVELS[number];
+  } catch (err) { /* 隐私模式下 localStorage 可能不可用 */ }
+  const applyFont = (level: typeof FONT_LEVELS[number]) => {
+    fontLevel = level;
+    const root = doc.documentElement;
+    if (root && root.dataset) root.dataset.font = level;
+    try { if (win.localStorage) win.localStorage.setItem('terra-font', level); } catch (err) { /* ignore */ }
+  };
+  applyFont(fontLevel);
+  $$('[data-font-action]').forEach(btn => {
+    btn.onclick = () => {
+      const i = FONT_LEVELS.indexOf(fontLevel);
+      const next = Math.max(0, Math.min(FONT_LEVELS.length - 1, i + Number(btn.dataset.fontAction || 0)));
+      applyFont(FONT_LEVELS[next]);
+    };
+  });
+
   /* 出身地下拉 */
   const countrySel = $('#f-country') as HTMLSelectElement;
   for (const c of PLAYABLE_COUNTRIES) {

@@ -7,7 +7,7 @@ export const KJ_EVENTS_CAREERS: EventDef[] = [
 {
   id:'kjerag_monk_ritual', w:8, once:true,
   cond:s => s.country==='谢拉格' && s.career==='修士' && s.age>=18 && inYears(1090,1103)(s) && atPlace(['蔓珠院','圣山'])(s),
-  text:s => '蔓珠院的晨课比山下的天亮得更早。你跪在经堂里，膝盖下的石板还是冷的；领经的执事说，今天要念的是「山会记得」。',
+  text:s => '蔓珠院的晨祷比山下的天亮得更早。你跪在讲经堂里，膝盖下的石板还是冷的；领经的修士说，今天要念的是「山会记得」。',
   choices:[
     { t:'把整段念完', r:s => { s.add({will:3,know:2}); return '你念到最后一个字。殿外的雪停了，钟声才响。'; } },
     { t:'问一句：记住以后要做什么', r:s => { s.add({know:3,fars:1}); if (s.chance(0.25)) { s.add({fame:-1}); return '执事看了你很久，说：记住，不等于说出来。'; } return '执事说：记住以后，替没记住的人活。'; } },
@@ -66,7 +66,7 @@ export const KJ_EVENTS_CAREERS: EventDef[] = [
 },
 {
   id:'kjerag_merchant_ledger', w:7, once:true,
-  cond:s => s.country==='谢拉格' && s.career==='商人' && s.age>=18 && inYears(1090,1103)(s) && atPlace(['图里卡姆','布朗陶货栈','布朗陶领地','科林斯镇','三号站台','布里格关口'])(s),
+  cond:s => s.country==='谢拉格' && s.career==='商人' && s.age>=18 && inYears(1090,1103)(s) && atPlace(['图里卡姆','布朗陶货栈','布朗陶领地','科林斯镇','布里格关口'])(s),
   text:s => '货栈里来了一批没有写收货人的货。账房说先放着，等家里来人；你知道再放两天，仓租就要自己贴。',
   choices:[
     { t:'按货单上的旧名字送去', r:s => { s.add({fars:2,know:2,wealth:1}); return '收货的人已经不在了，接货的是他的侄子。对方看了货单很久，才签了字。'; } },
@@ -76,7 +76,7 @@ export const KJ_EVENTS_CAREERS: EventDef[] = [
 },
 {
   id:'kjerag_clerk_ledger', w:7, once:true,
-  cond:s => s.country==='谢拉格' && s.career==='公司职员' && s.age>=18 && inYears(1090,1103)(s) && atPlace(['图里卡姆','图里卡姆工业区','三号站台'])(s),
+  cond:s => s.country==='谢拉格' && s.career==='公司职员' && s.age>=18 && inYears(1090,1103)(s) && atPlace(['图里卡姆','图里卡姆工业区'])(s),
   text:s => '喀兰贸易的账本又厚了一寸。管事让你把今年冬天走山口的车皮单独列一页，说家里要看。',
   choices:[
     { t:'照数字列清楚', r:s => { s.add({know:3,will:1}); return '你把每一列车皮都列上了。管事翻到最后一页，没说好，也没说不好。'; } },
@@ -86,7 +86,7 @@ export const KJ_EVENTS_CAREERS: EventDef[] = [
 },
 {
   id:'kjerag_worker_shift', w:7, once:true,
-  cond:s => s.country==='谢拉格' && s.career==='工人' && s.age>=18 && inYears(1090,1103)(s) && atPlace(['图里卡姆','图里卡姆工业区','矿区','谷地','希瓦艾什领地','银心湖','三号站台','布朗陶货栈','科林斯镇'])(s),
+  cond:s => s.country==='谢拉格' && s.career==='工人' && s.age>=18 && inYears(1090,1103)(s) && atPlace(['图里卡姆','图里卡姆工业区','矿区','谷地','希瓦艾什领地','银心湖','布朗陶货栈','科林斯镇'])(s),
   text:s => '工头把班次表往墙上一贴：这个月夜班多一班，工钱按老样子。有人看完就把表撕了，也有人站着没动。',
   choices:[
     { t:'按表上夜班', r:s => { s.add({vit:1,wealth:2,will:-1}); return '夜班的灯比白天亮。你下班时，图里卡姆的雾还没散。'; } },

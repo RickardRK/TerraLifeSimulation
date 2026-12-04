@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-font="large">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -38,6 +38,8 @@
     没有事件的年份，会缩成<b>一行日常</b>。<br />
     选项下方的灰字是<b>数值影响</b>：<b>?</b> 表示只在某种结果下发生，<b>⚠</b> 是出岔子的概率，<b>☠</b> 表示可能死。
   </div>
+
+  <div class="font-ctl"><span>字号</span><button type="button" class="font-btn" data-font-action="-1" title="减小字号">A−</button><button type="button" class="font-btn" data-font-action="1" title="增大字号">A+</button></div>
 
   <div class="form">
     <div class="field">
@@ -116,6 +118,8 @@
     <button class="sp" data-speed="8">x8</button>
     <button class="sp" id="btn-abandon">放弃这一生</button>
     <button class="sp" id="btn-map-mobile" title="打开地图">地图</button>
+    <button class="sp" data-font-action="-1" title="减小字号">A−</button>
+    <button class="sp" data-font-action="1" title="增大字号">A+</button>
     <div class="seedbox" id="seedbox"></div>
   </footer>
 </section>
@@ -149,6 +153,7 @@
   </div>
   <div class="achv" id="e-achv"></div>
   <div class="tl" id="e-tl"></div>
+  <div class="font-ctl font-ctl-end"><span>字号</span><button type="button" class="font-btn" data-font-action="-1" title="减小字号">A−</button><button type="button" class="font-btn" data-font-action="1" title="增大字号">A+</button></div>
   <div class="acts">
     <button class="primary" id="btn-again">再来一局</button>
     <button id="btn-copy">复制这一生</button>

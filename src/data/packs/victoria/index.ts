@@ -29,6 +29,15 @@ export const VICTORIA_PACK: CountryPack = {
       ? [RANDOM_TAG_POOL[Math.floor(rng() * RANDOM_TAG_POOL.length)]]
       : []
   },
+  /* 纳斯尔纱是塔拉首府：全国政治/公爵/伦蒂尼姆事件不在这里刷，保留塔拉、深池和通用日常事件。 */
+  eventAllowed: (e, s) => {
+    if (s.place !== '纳斯尔纱') return true;
+    const src = e.id + ' ' + e.cond.toString() + ' ' + (typeof e.text === 'function' ? e.text.toString() : String(e.text || ''));
+    const local = /纳斯尔纱|塔拉|深池|还火|守灵|夏末节/.test(src);
+    if (local) return true;
+    const national = /伦蒂尼姆|公爵|议会|王庭|高多汀|开斯特|温德米尔|威灵顿|斯塔福德|卡文迪许|坎伯兰|首善|中央/.test(src);
+    return !national;
+  },
   history: {
     monthlyWar: (s) => {
       if (s.alive && s.career === '军人' && s.year === 1098 && s.month >= 7 && s.month <= 10) {

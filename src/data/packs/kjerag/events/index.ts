@@ -8,6 +8,7 @@ import { KJ_EVENTS_MOVE } from './move';
 import { KJ_EVENTS_CAREERS } from './careers';
 import { KJ_EVENTS_MAJOR } from './major';
 import { KJ_EVENTS_LIFE_MORE } from './life_more';
+import { KJ_EVENTS_FAMILY_MORE } from './family_more';
 
 export const EVENTS: EventDef[] = [
   ...KJ_EVENTS_IDENTITY,
@@ -17,5 +18,6 @@ export const EVENTS: EventDef[] = [
   ...KJ_EVENTS_CAREERS,
   ...KJ_EVENTS_MAJOR,
   ...KJ_EVENTS_LIFE_MORE,
+  ...KJ_EVENTS_FAMILY_MORE,
   ...KJ_EVENTS_MOVE
 ];

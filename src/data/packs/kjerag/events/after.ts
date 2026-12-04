@@ -9,7 +9,7 @@ export const KJ_EVENTS_AFTER: EventDef[] = [
   cond:s => s.country==='谢拉格' && (!s.career || s.career==='流民') && inYears(1090,1091)(s) && s.age>=14, settlement:['wild','town'],
   text:s => '山口开了以后，喀兰贸易的货车开进了这一带。老人站在路边看，年轻人围着车轮摸了一下午。',
   choices:[
-    { t:'去喀兰贸易找活', r:s => { s.setCareer('公司职员',0); s.add({know:2,wealth:2,fame:1}); return '你进了喀兰贸易的货栈。账本比雪还厚。'; } },
+    { t:'去喀兰贸易找活', r:s => { s.setCareer('公司职员',0); s.add({know:2,wealth:2,fame:1}); return '你进了喀兰贸易的货栈。管事发给你一支笔，说：先把自己的名字写小一点。'; } },
     { t:'留下放牧，不凑这个热闹', r:s => { s.setCareer('牧民',0); s.add({will:3,vit:1}); return '你没去。车队走的时候，你正在山上找走散的驮兽。'; } },
     { t:'去山口看看外面的人', r:s => { s.add({fars:3,know:2}); return '你在山口站了一天。外面的人说话很快，衣服很薄。'; } }
   ]
@@ -20,7 +20,7 @@ export const KJ_EVENTS_AFTER: EventDef[] = [
   cond:s => s.country==='谢拉格' && s.family==='希瓦艾什' && inYears(1091,1096)(s) && s.age>=16 && careerIn(['流民','工人'])(s) && atPlace(['矿区','谷地','图里卡姆','无名小镇'])(s),
   text:s => '矿区又招人了。管事说矿脉还能挖十年，矿上的人说，十年以后的事十年以后再说。',
   choices:[
-    { t:'下矿', r:s => { s.setCareer('工人',0); s.add({vit:2,wealth:2}); if (s.chance(0.2)) { s.add({vit:-5}); s.expose(6); return '第一天下井，你就知道这不是长久的活。'; } return '你下了井。井下的灯比雪亮。'; } },
+    { t:'下矿', r:s => { s.setCareer('工人',0); s.add({vit:2,wealth:2}); if (s.chance(0.2)) { s.add({vit:-5}); s.expose(6); return '第一天下井，你就知道这不是长久的活。'; } return '你下了井。井口的雪光在背后一点点缩小。'; } },
     { t:'在矿口卖热汤', r:s => { s.setCareer('商人',0); s.add({wealth:3,know:1,fame:1}); return '矿区雇工上来时，你的汤锅已经见底。'; } },
     { t:'去矿上问工钱', r:s => { s.add({know:2,will:2,fame:-1}); return '管事把工钱念了一遍。你记住了，也记住了他念漏的那一项。'; } }
   ]

@@ -15,5 +15,6 @@
 - 《明日方舟》的角色、国家、组织、地名、专有名词、剧情文本及官方视觉素材，版权归上海鹰角网络科技有限公司及相关权利人所有。
 - 地图中的部分国家标志/地理参考来自 [PRTS 泰拉大典](https://prts.wiki/w/泰拉大典:地理)；相关素材权利归原权利人所有，不在本项目 MIT/CC 授权范围内。
 - 剧情语料 `corpus/` 不随源码仓库分发；如本地保留，仅用于研究/审计，不构成再分发授权。
+- 本地语料由 `tools/fetch-corpus.ps1` 从 [ArknightsSearch/ArknightsSearch-resource](https://github.com/ArknightsSearch/ArknightsSearch-resource) 下载；该仓库未声明开源许可证，其内容权利归原权利人，本项目不对其再授权。
 
 MIT/CC 授权只覆盖本项目作者有权授权的部分，不授予任何《明日方舟》官方素材或第三方素材的权利。

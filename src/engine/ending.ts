@@ -101,7 +101,7 @@ const SUMMARY_IMPORTANT = /战争|独立|政变|陷落|撤军|登基|被杀|刺�
 
 function summaryClean(text: string, max = 88): string {
   let s = String(text || '')
-    .replace(/^[0-9]{3,4}\s*年[：:]\s*/, '')
+    .replace(/^(?:泰拉历\s*)?[0-9]{3,4}\s*年\s*(?:[春夏秋冬]|[0-9一二三四五六七八九十]+月)?\s*[，,：:]?\s*/, '')
     .replace(/^（第[0-9一二三四五六七八九十百]+阶段）\s*/, '')
     .replace(/\s+/g, ' ')
     .trim();
@@ -158,7 +158,40 @@ function summaryCampaigns(s: State): string {
   return `曾置身于${names.slice(0, 3).join('、')}${more}。`;
 }
 
-function summaryEvents(s: State): string {
+interface SummaryTimelineItem { year: number; month: number; age: number; text: string; }
+
+function summaryChoiceCount(s: State): string {
+  const n = (s.trace || []).filter(t => t.choice).length;
+  return n ? `一生做过${n}次选择。` : '';
+}
+
+function summaryChoiceItems(s: State): SummaryTimelineItem[] {
+  const traces = (s.trace || []).filter(t => t.choice);
+  if (!traces.length) return [];
+  const picked: typeof traces = [];
+  const seen = new Set<string>();
+  const add = (t: typeof traces[number]) => {
+    const key = t.year + ':' + t.eventId + ':' + t.choice;
+    if (seen.has(key) || picked.length >= 4) return;
+    seen.add(key);
+    picked.push(t);
+  };
+  for (const t of traces) if (t.campaign) { add(t); break; }
+  const PIVOT = /conscript|army_pick|army_rebellion|army_bloodpeak|war_front|ursus_officer|ursus_purge|blade_select|blade_trial|blade_after_empire|blade_rebel_legion|blade_chernobog|blade_1102/;
+  for (const t of traces) if (!t.campaign && PIVOT.test(t.eventId)) add(t);
+  add(traces[traces.length - 1]);
+  return picked.map(t => {
+    const where = summaryTraceContext(t, s);
+    return {
+      year: t.year,
+      month: t.month || 1,
+      age: t.age,
+      text: `${where ? where + '，' : ''}你选择「${summaryClean(t.choice || '', 26).replace(/[。；，、]+$/, '')}」`
+    };
+  });
+}
+
+function summaryEventItems(s: State): SummaryTimelineItem[] {
   const all = s.log.filter(e => (e.kind === 'worldSelf' || e.kind === 'world') && e.year > s.birthYear && e.age > 0 && e.year <= s.year && e.text);
   const own = all.filter(e => e.kind === 'worldSelf' && SUMMARY_IMPORTANT.test(e.text));
   const other = all.filter(e => e.kind === 'world' && SUMMARY_IMPORTANT.test(e.text));
@@ -166,10 +199,21 @@ function summaryEvents(s: State): string {
   if (own.length) picks.push(own[0]);
   if (picks.length < 2 && other.length) picks.push(other[0]);
   if (!picks.length && all.length) picks.push(all[0]);
-  picks.sort((a, b) => a.year - b.year || a.month - b.month);
-  return picks
-    .map(e => `泰拉历${e.year}年，${e.age}岁时，${summarySentence(e.text)}`)
-    .join('');
+  return picks.map(e => ({
+    year: e.year,
+    month: e.month || 1,
+    age: e.age,
+    text: summarySentence(e.text)
+  }));
+}
+
+function summaryTimeline(s: State): string {
+  const items = [...summaryChoiceItems(s), ...summaryEventItems(s)]
+    .sort((a, b) => a.year - b.year || a.month - b.month);
+  return items.map(x => {
+    const text = /[。！？…]$/.test(x.text) ? x.text : x.text + '。';
+    return `泰拉历${x.year}年，${x.age}岁时，${text}`;
+  }).join('');
 }
 
 function summaryCause(cause: string): string {
@@ -182,8 +226,10 @@ function summaryDeath(s: State): string {
   if (s.has('abandoned')) return `故事停在泰拉历${s.year}年，${s.age}岁。`;
   if (s.deathCause === '此后的事，史书上还没有写') return '';
   if (!s.alive) {
-    const cause = summaryCause(s.deathCause);
-    return `泰拉历${s.year}年，${s.age}岁时去世。${cause ? '死因是' + cause + '。' : ''}`;
+    const raw = s.deathCause || '';
+    if (/^(死在|阵亡|战死|牺牲|倒在)/.test(raw)) return `泰拉历${s.year}年，${s.age}岁时，你${raw}。`;
+    const cause = summaryCause(raw);
+    return `泰拉历${s.year}年，${s.age}岁时，你去世了。${cause ? '死因是' + cause + '。' : ''}`;
   }
   return `故事停在泰拉历${s.year}年，${s.age}岁。`;
 }
@@ -238,32 +284,8 @@ function summaryTraceContext(t: State['trace'][number], s: State): string {
   }
 }
 
-function summaryChoices(s: State): string {
-  const traces = (s.trace || []).filter(t => t.choice);
-  if (!traces.length) return '';
-  const picked: typeof traces = [];
-  const seen = new Set<string>();
-  const add = (t: typeof traces[number]) => {
-    const key = t.year + ':' + t.eventId + ':' + t.choice;
-    if (seen.has(key) || picked.length >= 4) return;
-    seen.add(key);
-    picked.push(t);
-  };
-  for (const t of traces) if (t.campaign) { add(t); break; }
-  const PIVOT = /conscript|army_pick|army_rebellion|army_bloodpeak|war_front|ursus_officer|ursus_purge|blade_select|blade_trial|blade_after_empire|blade_rebel_legion|blade_chernobog|blade_1102/;
-  for (const t of traces) if (!t.campaign && PIVOT.test(t.eventId)) add(t);
-  add(traces[traces.length - 1]);
-  picked.sort((a, b) => a.year - b.year || a.month - b.month);
-  const bits = picked.map(t => {
-    const where = summaryTraceContext(t, s);
-    const prefix = `${t.age}岁时，`;
-    return `${prefix}${where ? where + '，' : ''}你选择「${summaryClean(t.choice || '', 26)}」`;
-  });
-  return `一生做过${traces.length}次选择。${bits.join('；')}。`;
-}
-
 function makeLifeSummary(s: State): string {
-  return [summaryBirth(s), summaryCareers(s), summaryChoices(s), summaryCampaigns(s), summaryEvents(s), summaryDeath(s), summaryFuture(s)]
+  return [summaryBirth(s), summaryCareers(s), summaryCampaigns(s), summaryChoiceCount(s), summaryTimeline(s), summaryDeath(s), summaryFuture(s)]
     .filter(Boolean).join('');
 }
 
