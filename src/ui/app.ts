@@ -229,8 +229,6 @@ let pendingWhy: string[] = [];
     installMinButton();
     const selectableCount = rows.filter((row) => row.ok).length;
     const riskyCount = rows.filter((row) => row.ok && describeChoice(row.c).includes('☠')).length;
-    const auto = $('#choice-auto');
-    auto.disabled = selectableCount === 0;
     updateAutoButton();
     $('#choice-risk').textContent = riskyCount ? `本页 ${riskyCount} 个选项可能死亡（${autoRun ? '全程自动' : '自动选择'}不规避）` : '';
     $('#choice').classList.remove('hidden');

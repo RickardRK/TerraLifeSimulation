@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T14:19:26.407Z",
+  "generatedAt": "2026-12-04T15:19:59.627Z",
   "runs": [
     {
       "id": "kjerag_silverash_rail_1092",
@@ -105,7 +105,7 @@
       "attempt": 1,
       "year": 1096,
       "month": 2,
-      "eventText": "矿上塌了一段巷道。井口围满了人，家里的管事却先让人把今天的产量册子拿来。他把册子翻到一半，才抬头问你：先救人，还是先封井？",
+      "eventText": "矿上塌了一段巷道。井口的源石尘还没散，家里的管事却先让人把今天的产量册子拿来。他把册子翻到一半，才抬头问你：先救人，还是先封井？",
       "choice": "先下去救人",
       "offered": [
         "先下去救人",
@@ -555,15 +555,15 @@
       "family": "布朗陶",
       "startYear": 1098,
       "endYear": 1100,
-      "age": 24,
+      "age": 23,
       "place": "图里卡姆",
       "career": "商人",
       "pick": 0,
       "found": true,
       "method": "natural-tick",
-      "seed": "kj-target-kjerag_ratatos_caravan_1099-2",
-      "attempt": 2,
-      "year": 1100,
+      "seed": "kj-target-kjerag_ratatos_caravan_1099-0",
+      "attempt": 0,
+      "year": 1099,
       "month": 5,
       "eventText": "山口比往年开得更大。这一季第一支山外商队带着布匹、铁器和一箱谁也没见过的药进了图里卡姆。家里把验货的单子交给你，临出门又补了一句：别只看价钱。",
       "choice": "按市价收下，先做第一笔",
@@ -575,67 +575,13 @@
       "outcome": "你收了货。布匹卖得很快，药却没有几个人敢买。",
       "final": {
         "alive": true,
-        "year": 1100,
+        "year": 1099,
         "month": 5,
-        "age": 24,
+        "age": 23,
         "career": "商人",
         "place": "图里卡姆"
       },
       "picks": [
-        {
-          "id": "witness_death",
-          "choice": "去叫人来抬",
-          "offered": [
-            "上去把人拉出来",
-            "转身走开",
-            "去叫人来抬"
-          ]
-        },
-        {
-          "id": "fire",
-          "choice": "先救人",
-          "offered": [
-            "冲回去拿东西",
-            "先救人"
-          ]
-        },
-        {
-          "id": "bandit",
-          "choice": "转身就跑",
-          "offered": [
-            "把钱给他们",
-            "找打",
-            "转身就跑"
-          ]
-        },
-        {
-          "id": "kjerag_avalanche",
-          "choice": "先把驮兽赶进圈",
-          "offered": [
-            "往山门跑",
-            "去敲村里的钟",
-            "进地窖",
-            "先把驮兽赶进圈"
-          ]
-        },
-        {
-          "id": "thr_vit_high",
-          "choice": "推掉，说自己也一般",
-          "offered": [
-            "教别人怎么干",
-            "自己多接一份活",
-            "推掉，说自己也一般"
-          ]
-        },
-        {
-          "id": "daily_stray_beast",
-          "choice": "叫上几个人一起处理",
-          "offered": [
-            "把它赶走",
-            "扔点吃的过去",
-            "叫上几个人一起处理"
-          ]
-        },
         {
           "id": "kjerag_faith",
           "choice": "问一句：山记得什么",
@@ -646,12 +592,13 @@
           ]
         },
         {
-          "id": "wrong_letter",
-          "choice": "按地址送过去",
+          "id": "kjerag_avalanche",
+          "choice": "先把驮兽赶进圈",
           "offered": [
-            "拆开看看",
-            "原样退回去",
-            "按地址送过去"
+            "往山门跑",
+            "去敲村里的钟",
+            "进地窖",
+            "先把驮兽赶进圈"
           ]
         },
         {
@@ -1099,16 +1046,16 @@
       "family": "希瓦艾什",
       "startYear": 1096,
       "endYear": 1097,
-      "age": 21,
+      "age": 20,
       "place": "图里卡姆",
       "career": "商人",
       "pick": 0,
       "found": true,
       "method": "natural-tick",
-      "seed": "kj-target-kjerag_three_families_1096-0",
-      "attempt": 0,
-      "year": 1097,
-      "month": 1,
+      "seed": "kj-target-kjerag_three_families_1096-2",
+      "attempt": 2,
+      "year": 1096,
+      "month": 2,
       "eventText": "三族议会之前，家里的管事把今年的货单和铁路图塞给你。恩希欧迪斯说，今天要谈的不是谁让一步，是谁先把账算清楚。",
       "choice": "按家里的意思，先把账摆出来",
       "offered": [
@@ -1119,59 +1066,13 @@
       "outcome": "账摆出来之后，屋子里的声音低了一半。有人开始算，有人开始看窗外。",
       "final": {
         "alive": true,
-        "year": 1097,
-        "month": 1,
-        "age": 21,
+        "year": 1096,
+        "month": 2,
+        "age": 20,
         "career": "商人",
         "place": "图里卡姆"
       },
       "picks": [
-        {
-          "id": "thr_vit_high",
-          "choice": "推掉，说自己也一般",
-          "offered": [
-            "教别人怎么干",
-            "自己多接一份活",
-            "推掉，说自己也一般"
-          ]
-        },
-        {
-          "id": "kjerag_mazhu_debate_1096",
-          "choice": "不站边，先问山里的普通人怎么想",
-          "offered": [
-            "站在喀兰贸易这一边",
-            "站在圣山这一边",
-            "不站边，先问山里的普通人怎么想"
-          ]
-        },
-        {
-          "id": "kjerag_faith",
-          "choice": "问一句：山记得什么",
-          "offered": [
-            "听完",
-            "走开",
-            "问一句：山记得什么"
-          ]
-        },
-        {
-          "id": "witness_death",
-          "choice": "去叫人来抬",
-          "offered": [
-            "上去把人拉出来",
-            "转身走开",
-            "去叫人来抬"
-          ]
-        },
-        {
-          "id": "kjerag_avalanche",
-          "choice": "先把驮兽赶进圈",
-          "offered": [
-            "往山门跑",
-            "去敲村里的钟",
-            "进地窖",
-            "先把驮兽赶进圈"
-          ]
-        },
         {
           "id": "kjerag_three_families_1096",
           "choice": "按家里的意思，先把账摆出来",
@@ -1217,11 +1118,11 @@
       "picks": [
         {
           "id": "kjerag_monk_guest",
-          "choice": "去请知客，不自己拿主意",
+          "choice": "去请引路的修士，不自己拿主意",
           "offered": [
             "让他进来，先听他说",
             "按规矩，让他在门外等",
-            "去请知客，不自己拿主意"
+            "去请引路的修士，不自己拿主意"
           ]
         },
         {

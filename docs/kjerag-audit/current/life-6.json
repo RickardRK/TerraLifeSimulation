@@ -1,0 +1,248 @@
+{
+  "seed": "kj-now-6",
+  "family": "布朗陶",
+  "place": "布朗陶林地",
+  "birthYear": 1063,
+  "final": {
+    "year": 1072,
+    "month": 1,
+    "age": 9,
+    "alive": false,
+    "career": "",
+    "place": "布朗陶林地",
+    "ending": "普通的终点"
+  },
+  "picks": [
+    {
+      "id": "child_market",
+      "t": "自己往回走"
+    },
+    {
+      "id": "family_loss",
+      "t": "哭一场，然后照常过日子"
+    }
+  ],
+  "log": [
+    {
+      "age": 0,
+      "year": 1063,
+      "season": 0,
+      "month": 1,
+      "text": "1063 年，你出生在谢拉格的布朗陶领地。猫科。家里几乎一无所有。家里依附于布朗陶家。",
+      "kind": "birth"
+    },
+    {
+      "age": 0,
+      "year": 1063,
+      "season": 0,
+      "month": 1,
+      "text": "你出生前那几年：谢拉格的贵族内部出现了求变的声音，声音不大，但没有停。",
+      "kind": "world"
+    },
+    {
+      "age": 0,
+      "year": 1063,
+      "season": 0,
+      "month": 1,
+      "text": "你出生前那几年：维多利亚有个贵族带着东西跑了。",
+      "kind": "world"
+    },
+    {
+      "age": 0,
+      "year": 1063,
+      "season": 0,
+      "month": 1,
+      "text": "你出生前那几年：乌萨斯和卡西米尔打了近百年的仗，总算停了。",
+      "kind": "world"
+    },
+    {
+      "age": 1,
+      "year": 1064,
+      "season": 0,
+      "month": 1,
+      "text": "你扶着墙站起来，走了两步，摔了，没哭。（体魄 -1、意志 +1）",
+      "kind": "daily"
+    },
+    {
+      "age": 2,
+      "year": 1065,
+      "season": 0,
+      "month": 1,
+      "text": "窗外有人在吵架，你听不懂，只觉得声音大。（意志 -1）",
+      "kind": "daily"
+    },
+    {
+      "age": 2,
+      "year": 1065,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "炎国的尚蜀遭了天灾，山少了一峰。",
+      "kind": "world"
+    },
+    {
+      "age": 2,
+      "year": 1065,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "银灰家的老爷子从维多利亚回来了，带回了工厂、账本和一堆图纸。老贵族们很不高兴。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 3,
+      "year": 1066,
+      "season": 0,
+      "month": 1,
+      "text": "你学会了叫一个称呼，大人们轮流让你再叫一遍。",
+      "kind": "daily"
+    },
+    {
+      "age": 3,
+      "year": 1066,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "维多利亚人朝着一团天灾轰了一炮，说是为了测数据。",
+      "kind": "world"
+    },
+    {
+      "age": 4,
+      "year": 1067,
+      "season": 0,
+      "month": 1,
+      "text": "你蹲在墙根看一队源石虫搬家，看了一下午。（体魄 +1）",
+      "kind": "daily"
+    },
+    {
+      "age": 5,
+      "year": 1068,
+      "season": 0,
+      "month": 1,
+      "text": "大人们压低声音说话，你一靠近他们就不说了。",
+      "kind": "daily"
+    },
+    {
+      "age": 5,
+      "year": 1068,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "莱塔尼亚的选帝侯攻打卡兹戴尔，没打下来。",
+      "kind": "world"
+    },
+    {
+      "age": 6,
+      "year": 1069,
+      "season": 0,
+      "month": 1,
+      "text": "你在废纸上学会了写自己的名字。",
+      "kind": "daily"
+    },
+    {
+      "age": 6,
+      "year": 1069,
+      "season": 2,
+      "month": 7,
+      "text": "集市上人很多。你松开了大人的手，去看一个摊子上会转的铁片。回头的时候，牵着的那只手不见了。",
+      "kind": "event"
+    },
+    {
+      "age": 6,
+      "year": 1069,
+      "season": 2,
+      "month": 7,
+      "text": "▸ 自己往回走",
+      "kind": "choice"
+    },
+    {
+      "age": 6,
+      "year": 1069,
+      "season": 2,
+      "month": 7,
+      "text": "你顺着来路走，居然走回去了。大人正在街口喊你的名字。",
+      "kind": "choice"
+    },
+    {
+      "age": 6,
+      "year": 1069,
+      "season": 3,
+      "month": 10,
+      "text": "家里有人没能熬过这个冬天。葬礼很短，短到你还没想明白\"没了\"是什么意思，就已经结束了。",
+      "kind": "event"
+    },
+    {
+      "age": 6,
+      "year": 1069,
+      "season": 3,
+      "month": 10,
+      "text": "▸ 哭一场，然后照常过日子",
+      "kind": "choice"
+    },
+    {
+      "age": 6,
+      "year": 1069,
+      "season": 3,
+      "month": 10,
+      "text": "日子不等人。你第二天照常起来了。",
+      "kind": "choice"
+    },
+    {
+      "age": 7,
+      "year": 1070,
+      "season": 0,
+      "month": 1,
+      "text": "布朗陶的账房在货栈核货，希瓦艾什的工人从旁边过。",
+      "kind": "daily"
+    },
+    {
+      "age": 8,
+      "year": 1071,
+      "season": 0,
+      "month": 1,
+      "text": "一起玩的孩子又打了一架，你是围观的那批。（声望 +1）",
+      "kind": "daily"
+    },
+    {
+      "age": 9,
+      "year": 1072,
+      "season": 0,
+      "month": 1,
+      "text": "你死了。死因：一次雪崩",
+      "kind": "milestone"
+    }
+  ],
+  "trace": [
+    {
+      "eventId": "child_market",
+      "year": 1069,
+      "month": 7,
+      "age": 6,
+      "career": "",
+      "place": "布朗陶林地",
+      "settlement": "wild",
+      "army": "",
+      "choices": [
+        "站在原地等",
+        "自己往回走",
+        "哭"
+      ],
+      "choice": "自己往回走"
+    },
+    {
+      "eventId": "family_loss",
+      "year": 1069,
+      "month": 10,
+      "age": 6,
+      "career": "",
+      "place": "布朗陶林地",
+      "settlement": "wild",
+      "army": "",
+      "choices": [
+        "哭一场，然后照常过日子",
+        "一个人跑到城外坐到天黑"
+      ],
+      "choice": "哭一场，然后照常过日子"
+    }
+  ]
+}

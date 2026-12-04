@@ -28,7 +28,7 @@ export const KJ_EVENTS_FAMILY_MORE: EventDef[] = [
 },
 {
   id:'kjerag_paleroche_hunt_1093', w:7, once:true,
-  cond:s => s.country==='谢拉格' && s.family==='佩尔罗契' && inYears(1093,1097)(s) && s.age>=14 &&
+  cond:s => s.country==='谢拉格' && s.family==='佩尔罗契' && inYears(1093,1096)(s) && s.age>=14 &&
             atPlace(['圣山','佩尔罗契山麓','佩尔罗契平原','佩尔罗契湖区','溪地','弗根山'])(s),
   text:s => '圣猎要开始了。佩尔罗契家出人护送圣女上山；老猎人把祖传的弓擦了一遍，说今年山里的山雪鬼比往年少。有人低声说，少的那部分，是被山下的铁路惊走的。火塘边的柴烧得噼啪响，谁也没接这句话。',
   choices:[
@@ -39,7 +39,7 @@ export const KJ_EVENTS_FAMILY_MORE: EventDef[] = [
 },
 {
   id:'kjerag_paleroche_saint_1095', w:7, once:true, pri:1,
-  cond:s => s.country==='谢拉格' && s.family==='佩尔罗契' && inYears(1095,1097)(s) && s.age>=16 &&
+  cond:s => s.country==='谢拉格' && s.family==='佩尔罗契' && inYears(1095,1096)(s) && s.age>=16 &&
             atPlace(['圣山','蔓珠院','佩尔罗契山麓','佩尔罗契湖区'])(s),
   text:s => '家里在议论蔓珠院的长老席位。佩尔罗契家守了圣山这么多年，总该有人在藏经阁说得上话。长辈把话说得很慢，像在问你，也像在问自己：你愿不愿意去谋这个差事？',
   choices:[
@@ -61,7 +61,7 @@ export const KJ_EVENTS_FAMILY_MORE: EventDef[] = [
 },
 {
   id:'kjerag_ratatos_caravan_1099', w:6, once:true,
-  cond:s => s.country==='谢拉格' && s.family==='布朗陶' && inYears(1098,1100)(s) && s.age>=16 &&
+  cond:s => s.country==='谢拉格' && s.family==='布朗陶' && inYears(1098,1099)(s) && s.age>=16 &&
             atPlace(['图里卡姆','布朗陶货栈','科林斯镇'])(s),
   text:s => '山口比往年开得更大。这一季第一支山外商队带着布匹、铁器和一箱谁也没见过的药进了图里卡姆。家里把验货的单子交给你，临出门又补了一句：别只看价钱。',
   choices:[
@@ -104,7 +104,7 @@ export const KJ_EVENTS_FAMILY_MORE: EventDef[] = [
 },
 {
   id:'kjerag_mazhu_debate_1096', w:8, once:true, pri:1,
-  cond:s => s.country==='谢拉格' && inYears(1096,1097)(s) && s.age>=18 && atPlace(['蔓珠院','圣山','图里卡姆'])(s),
+  cond:s => s.country==='谢拉格' && s.year===1096 && s.age>=18 && atPlace(['蔓珠院','圣山','图里卡姆'])(s),
   text:s => '三族的人和蔓珠院的长老坐在同一间屋子里。希瓦艾什的人摊开谷地矿区的图，说税和路该由喀兰贸易来管；佩尔罗契的人说，矿区的病还没查清，不能先谈钱；蔓珠院的人只问了一句：大典之后，谁还听山门的？你坐在门边，听得见外面的风。',
   choices:[
     { t:'站在喀兰贸易这一边', r:s => { s.add({know:3,fame:2,fars:2}); return '你说矿区和铁路不能一直靠三家各自的账房。有人点头，也有人把手按在经书上。'; } },
@@ -124,7 +124,7 @@ export const KJ_EVENTS_FAMILY_MORE: EventDef[] = [
 },
 {
   id:'kjerag_three_families_1096', w:8, once:true, pri:2,
-  cond:s => s.country==='谢拉格' && inYears(1096,1097)(s) && s.age>=18 &&
+  cond:s => s.country==='谢拉格' && s.year===1096 && s.age>=18 &&
             ['希瓦艾什','佩尔罗契','布朗陶'].includes(s.family || '') &&
             atPlace(['图里卡姆','圣山','蔓珠院','希瓦艾什领地','佩尔罗契领地','布朗陶领地'])(s),
   text:s => {
