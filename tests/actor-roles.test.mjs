@@ -1,6 +1,7 @@
 /* 角色过滤：选项 roles 之外的身份看不到该选项。 */
 import { createLife, resolveChoices } from '../dist/engine/index.js';
 import { actorOf } from '../dist/data/actors.js';
+import { EVENTS } from '../dist/data/events/index.js';
 
 const problems = [];
 const soldier = createLife({ country: '乌萨斯', seed: 'actor-soldier', birthYear: 1075 });
@@ -24,6 +25,26 @@ if (soldierList.includes('平民选项')) problems.push('军人看到了平民�
 if (civilianList.includes('军人选项')) problems.push('平民看到了军人选项');
 if (!soldierList.includes('军人选项')) problems.push('军人看不到自己的选项');
 if (!civilianList.includes('平民选项')) problems.push('平民看不到自己的选项');
+const inspector = EVENTS.find(e => e.id === 'ursus_inspector');
+if (!inspector) problems.push('缺少 ursus_inspector');
+else {
+  const make = (career) => {
+    const s = createLife({ country: '乌萨斯', seed: 'inspector-' + career, birthYear: 1083 });
+    s.year = 1098; s.month = 2; s.age = 15; s.place = '新城'; s.career = career;
+    return s;
+  };
+  const sol = make('军人');
+  const civ = make('矿工');
+  const nobleSol = make('军人'); nobleSol.estate = '贵族';
+  const solChoices = resolveChoices(inspector, sol).map(c => c.t);
+  if (resolveChoices(inspector, nobleSol).some(c => c.t === '把隔壁的人藏进地窖')) problems.push('贵族军人仍看到平民选项');
+  const civChoices = resolveChoices(inspector, civ).map(c => c.t);
+  if (solChoices.includes('把隔壁的人藏进地窖')) problems.push('军人仍看到藏人的平民选项');
+  if (civChoices.includes('回营报告，让军需官去处理')) problems.push('平民看到军人选项');
+  if (!solChoices.some(x => x.includes('回营'))) problems.push('军人没有军队视角选项');
+  if (String(inspector.text(sol)).includes('整条街的窗户')) problems.push('军人仍使用平民视角正文');
+}
+
 if (problems.length) {
   console.log('✗ 角色过滤回归：');
   for (const p of problems) console.log('  · ' + p);

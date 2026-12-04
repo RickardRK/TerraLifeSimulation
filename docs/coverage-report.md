@@ -6,12 +6,12 @@
 |---|---:|---:|
 | special | 252 | 18 |
 | infected | 254 | 21 |
-| military | 254 | 22 |
+| military | 257 | 22 |
 | student | 247 | 20 |
 | miner | 245 | 19 |
 | civil | 242 | 18 |
 
-总计：事件 **322 / 583**，战役 **27 / 42**。
+总计：事件 **323 / 583**，战役 **27 / 42**。
 
 ## 未覆盖战役
 
@@ -179,7 +179,6 @@
 - student_after_school
 - student_after_entry
 - student_1099_entry
-- vic_noble_purge
 - waste_caravan
 - waste_scavenge
 - waste_join_caravan
@@ -221,3 +220,4 @@
 - karlan_trade
 - kjerag_shrine
 - kjerag_silverash_worker
+- kjerag_paleroche_worker

@@ -1,5 +1,6 @@
 import type { EventDef } from "../../../../types";
 import { atPlace, careerIn, inYears } from "../../../cond";
+import { NON_SOLDIER } from "../../../actors";
 import { URSUS_DISTRICTS, placesAt } from "../../../misc";
 import { ARMIES } from "../../../armies";
 
@@ -8,11 +9,18 @@ export const URSUS_EVENTS_FALL: EventDef[] = [
 {
       id:'ursus_inspector', w:6, once:true, pri:1,
       cond:s => s.country==='乌萨斯' && atPlace(['圣骏堡', '切尔诺伯格', '泽尔格勒', '布列斯克', '新城'])(s) && s.year<=1102 && s.age>=14,
-      text:s => `街口停着一辆黑色的车，没熄火。车上的人不下车，也不问话——${s.year >= 1102 ? '特辖局' : '第三局'}来办一件事。整条街的窗户都关上了，连牙兽都不叫。`,
+      text:s => {
+        const agents = s.year >= 1102 ? '特辖局' : '第三局';
+        return careerIn(['军人', '内卫'])(s)
+          ? `街口停着一辆黑色的车，没熄火。车上的人不下车，也不问话——${agents}来办一件事。营里昨天少了一个人，今天没人提他的名字。`
+          : `街口停着一辆黑色的车，没熄火。车上的人不下车，也不问话——${agents}来办一件事。整条街的窗户都关上了，连牙兽都不叫。`;
+      },
       choices:[
         { t:'低头，快步走开', r:s => { s.add({fars:1,will:1}); return '你走过去，全程没人看你一眼。这大概是那天最好的运气。'; } },
-        { t:'把隔壁的人藏进地窖', r:s => { s.add({will:5,fame:2}); if (s.chance(0.35)) { s.add({vit:-6,fame:-2}); return '门被敲开了。你挨了一顿打，人被带走，你们都没再提这件事。'; } return '车停了一夜，天亮前走了。人还在。'; } },
-        { t:'说一个名字', r:s => { s.add({wealth:1,fame:-4,will:-2}); return '你说了。车开走的时候，有人从窗帘缝里看你。之后那家的人再没出现过。'; } }
+        { t:'把隔壁的人藏进地窖', roles:NON_SOLDIER, when:s => !careerIn(['军人','内卫'])(s), r:s => { s.add({will:5,fame:2}); if (s.chance(0.35)) { s.add({vit:-6,fame:-2}); return '门被敲开了。你挨了一顿打，人被带走，你们都没再提这件事。'; } return '车停了一夜，天亮前走了。人还在。'; } },
+        { t:'说一个名字', roles:NON_SOLDIER, when:s => !careerIn(['军人','内卫'])(s), r:s => { s.add({wealth:1,fame:-4,will:-2}); return '你说了。车开走的时候，有人从窗帘缝里看你。之后那家的人再没出现过。'; } },
+        { t:'回营报告，让军需官去处理', roles:['soldier'], r:s => { s.add({will:2,know:1}); return '你回营报告。军需官听完，只把册子合上，说：这事不用你管，也别再问。'; } },
+        { t:'绕到街角，看他们进了谁家', roles:['soldier'], r:s => { s.add({know:3,fars:2}); if (s.chance(0.25)) { s.add({fame:-2}); return '你看见他们进了营部后院。第二天，后院的值班表换了名字。'; } return '你看清了门牌，也看清了门口站岗的人是谁。'; } }
       ]
     },
 {
