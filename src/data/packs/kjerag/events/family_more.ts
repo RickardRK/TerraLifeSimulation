@@ -19,7 +19,7 @@ export const KJ_EVENTS_FAMILY_MORE: EventDef[] = [
   id:'kjerag_silverash_mine_1094', w:6, once:true, settlement:['town','wild'],
   cond:s => s.country==='谢拉格' && s.family==='希瓦艾什' && inYears(1093,1096)(s) && s.age>=16 &&
             atPlace(['矿区','谷地','希瓦艾什领地','图里卡姆工业区'])(s),
-  text:s => '矿上塌了一段巷道。井口围满了人，家里的管事却先让人把今天的产量册子拿来。他把册子翻到一半，才抬头问你：先救人，还是先封井？',
+  text:s => '矿上塌了一段巷道。井口的源石尘还没散，家里的管事却先让人把今天的产量册子拿来。他把册子翻到一半，才抬头问你：先救人，还是先封井？',
   choices:[
     { t:'先下去救人', r:s => { s.add({will:4,vit:-2,fame:2}); if (s.chance(0.3)) { s.add({vit:-5}); return '你背出两个人。第三个人卡在支架下面，你没来得及。'; } return '你们把活着的人带上来。管事在井口站了很久，最后把今天的产量划掉了；第二天他在账上添了一笔抚恤。'; } },
     { t:'先封井，别让矿脉再塌', r:s => { s.add({know:2,wealth:2,fame:-2}); return '井封了。人没有再下去，矿也没有再塌。第二天，家里的账上多了一笔抚恤。'; } },

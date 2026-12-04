@@ -1,0 +1,1291 @@
+{
+  "generatedAt": "2026-12-04T14:19:26.407Z",
+  "runs": [
+    {
+      "id": "kjerag_silverash_rail_1092",
+      "family": "希瓦艾什",
+      "startYear": 1092,
+      "endYear": 1095,
+      "age": 18,
+      "place": "谷地",
+      "career": "工人",
+      "pick": 0,
+      "found": true,
+      "method": "natural-tick",
+      "seed": "kj-target-kjerag_silverash_rail_1092-0",
+      "attempt": 0,
+      "year": 1092,
+      "month": 11,
+      "eventText": "家里要把一段新轨从谷地铺到图里卡姆。测量的人在山里插了木桩，路线却要从两个村子中间穿过去。长老说，铁轨一过，雪水就改道；工头说，铁轨不过，矿就运不出去。你被叫去听他们吵，谁也没先问你叫什么。",
+      "choice": "按家里的图纸推进",
+      "offered": [
+        "按家里的图纸推进",
+        "去问村里人，能不能改线",
+        "把这件事报给蔓珠院"
+      ],
+      "outcome": "你看着第一段铁轨铺下去。村子没有搬，井水却先浑了；家里人只问工期，没有问井。",
+      "final": {
+        "alive": true,
+        "year": 1092,
+        "month": 11,
+        "age": 18,
+        "career": "工人",
+        "place": "谷地"
+      },
+      "picks": [
+        {
+          "id": "kjerag_faith",
+          "choice": "问一句：山记得什么",
+          "offered": [
+            "听完",
+            "走开",
+            "问一句：山记得什么"
+          ]
+        },
+        {
+          "id": "kjerag_avalanche",
+          "choice": "先把驮兽赶进圈",
+          "offered": [
+            "往山门跑",
+            "去敲村里的钟",
+            "进地窖",
+            "先把驮兽赶进圈"
+          ]
+        },
+        {
+          "id": "thr_fame_low",
+          "choice": "换个地方住",
+          "offered": [
+            "那就认了",
+            "当街闹一次",
+            "换个地方住"
+          ]
+        },
+        {
+          "id": "wrong_letter",
+          "choice": "按地址送过去",
+          "offered": [
+            "拆开看看",
+            "原样退回去",
+            "按地址送过去"
+          ]
+        },
+        {
+          "id": "bandit",
+          "choice": "转身就跑",
+          "offered": [
+            "把钱给他们",
+            "找打",
+            "转身就跑"
+          ]
+        },
+        {
+          "id": "kjerag_silverash_rail_1092",
+          "choice": "按家里的图纸推进",
+          "offered": [
+            "按家里的图纸推进",
+            "去问村里人，能不能改线",
+            "把这件事报给蔓珠院"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kjerag_silverash_mine_1094",
+      "family": "希瓦艾什",
+      "startYear": 1093,
+      "endYear": 1096,
+      "age": 25,
+      "place": "矿区",
+      "career": "工人",
+      "pick": 0,
+      "found": true,
+      "method": "natural-tick",
+      "seed": "kj-target-kjerag_silverash_mine_1094-1",
+      "attempt": 1,
+      "year": 1096,
+      "month": 2,
+      "eventText": "矿上塌了一段巷道。井口围满了人，家里的管事却先让人把今天的产量册子拿来。他把册子翻到一半，才抬头问你：先救人，还是先封井？",
+      "choice": "先下去救人",
+      "offered": [
+        "先下去救人",
+        "先封井，别让矿脉再塌",
+        "把管事支开，自己带人查支架"
+      ],
+      "outcome": "你们把活着的人带上来。管事在井口站了很久，最后把今天的产量划掉了；第二天他在账上添了一笔抚恤。",
+      "final": {
+        "alive": true,
+        "year": 1096,
+        "month": 2,
+        "age": 25,
+        "career": "流民",
+        "place": "矿区"
+      },
+      "picks": [
+        {
+          "id": "payday_feast",
+          "choice": "寄回家里",
+          "offered": [
+            "吃顿好的",
+            "存起来",
+            "寄回家里"
+          ]
+        },
+        {
+          "id": "kjerag_avalanche",
+          "choice": "先把驮兽赶进圈",
+          "offered": [
+            "往山门跑",
+            "去敲村里的钟",
+            "进地窖",
+            "先把驮兽赶进圈"
+          ]
+        },
+        {
+          "id": "promote",
+          "choice": "推掉，说现在还不行",
+          "offered": [
+            "接。",
+            "推掉，说现在还不行"
+          ]
+        },
+        {
+          "id": "kjerag_faith",
+          "choice": "问一句：山记得什么",
+          "offered": [
+            "听完",
+            "走开",
+            "问一句：山记得什么"
+          ]
+        },
+        {
+          "id": "thr_vit_high",
+          "choice": "推掉，说自己也一般",
+          "offered": [
+            "教别人怎么干",
+            "自己多接一份活",
+            "推掉，说自己也一般"
+          ]
+        },
+        {
+          "id": "kjerag_silverash_company",
+          "choice": "问这条线运什么",
+          "offered": [
+            "接这条线",
+            "留在原来的岗位",
+            "问这条线运什么"
+          ]
+        },
+        {
+          "id": "kjerag_silverash_rail_1092",
+          "choice": "把这件事报给蔓珠院",
+          "offered": [
+            "按家里的图纸推进",
+            "去问村里人，能不能改线",
+            "把这件事报给蔓珠院"
+          ]
+        },
+        {
+          "id": "bandit",
+          "choice": "转身就跑",
+          "offered": [
+            "把钱给他们",
+            "找打",
+            "转身就跑"
+          ]
+        },
+        {
+          "id": "kjerag_family_tenancy",
+          "choice": "去货栈或厂里干活",
+          "offered": [
+            "按老规矩办",
+            "问一句能不能少交",
+            "去货栈或厂里干活"
+          ]
+        },
+        {
+          "id": "career_transfer",
+          "choice": "不去了，辞掉这份差事",
+          "offered": [
+            "服从调令",
+            "找人说说，留下",
+            "不去了，辞掉这份差事"
+          ]
+        },
+        {
+          "id": "kjerag_mountain_winter",
+          "choice": "下山找活",
+          "offered": [
+            "提前进山打猎",
+            "把柴火备足",
+            "下山找活"
+          ]
+        },
+        {
+          "id": "kjerag_old_song",
+          "choice": "听一会儿，继续赶路",
+          "offered": [
+            "跟着哼",
+            "问他歌里的山在哪",
+            "听一会儿，继续赶路"
+          ]
+        },
+        {
+          "id": "kjerag_silverash_mine_1094",
+          "choice": "先下去救人",
+          "offered": [
+            "先下去救人",
+            "先封井，别让矿脉再塌",
+            "把管事支开，自己带人查支架"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kjerag_paleroche_hunt_1093",
+      "family": "佩尔罗契",
+      "startYear": 1093,
+      "endYear": 1097,
+      "age": 21,
+      "place": "圣山",
+      "career": "猎人",
+      "pick": 0,
+      "found": true,
+      "method": "natural-tick",
+      "seed": "kj-target-kjerag_paleroche_hunt_1093-1",
+      "attempt": 1,
+      "year": 1094,
+      "month": 8,
+      "eventText": "圣猎要开始了。佩尔罗契家出人护送圣女上山；老猎人把祖传的弓擦了一遍，说今年山里的山雪鬼比往年少。有人低声说，少的那部分，是被山下的铁路惊走的。火塘边的柴烧得噼啪响，谁也没接这句话。",
+      "choice": "按旧规矩走完圣猎",
+      "offered": [
+        "按旧规矩走完圣猎",
+        "劝家里今年少猎一次",
+        "跟着猎队走，但把幼兽放回去"
+      ],
+      "outcome": "你们按旧路走完。猎到的山雪鬼不多，但山里的每个岔口都有人念了名字；回营时，老猎人把最后一块肉留给了没打到猎的人家。",
+      "final": {
+        "alive": true,
+        "year": 1094,
+        "month": 8,
+        "age": 21,
+        "career": "猎人",
+        "place": "圣山"
+      },
+      "picks": [
+        {
+          "id": "kjerag_avalanche",
+          "choice": "先把驮兽赶进圈",
+          "offered": [
+            "往山门跑",
+            "去敲村里的钟",
+            "进地窖",
+            "先把驮兽赶进圈"
+          ]
+        },
+        {
+          "id": "daily_lost_child",
+          "choice": "给他买个饼，先走开",
+          "offered": [
+            "带他挨条街找",
+            "把他送到纠察那儿",
+            "给他买个饼，先走开"
+          ]
+        },
+        {
+          "id": "wrong_letter",
+          "choice": "按地址送过去",
+          "offered": [
+            "拆开看看",
+            "原样退回去",
+            "按地址送过去"
+          ]
+        },
+        {
+          "id": "bandit",
+          "choice": "转身就跑",
+          "offered": [
+            "把钱给他们",
+            "找打",
+            "转身就跑"
+          ]
+        },
+        {
+          "id": "kjerag_faith",
+          "choice": "问一句：山记得什么",
+          "offered": [
+            "听完",
+            "走开",
+            "问一句：山记得什么"
+          ]
+        },
+        {
+          "id": "witness_death",
+          "choice": "去叫人来抬",
+          "offered": [
+            "上去把人拉出来",
+            "转身走开",
+            "去叫人来抬"
+          ]
+        },
+        {
+          "id": "thr_vit_high",
+          "choice": "推掉，说自己也一般",
+          "offered": [
+            "教别人怎么干",
+            "自己多接一份活",
+            "推掉，说自己也一般"
+          ]
+        },
+        {
+          "id": "kjerag_paleroche_hunt_1093",
+          "choice": "按旧规矩走完圣猎",
+          "offered": [
+            "按旧规矩走完圣猎",
+            "劝家里今年少猎一次",
+            "跟着猎队走，但把幼兽放回去"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kjerag_paleroche_saint_1095",
+      "family": "佩尔罗契",
+      "startYear": 1095,
+      "endYear": 1097,
+      "age": 21,
+      "place": "蔓珠院",
+      "career": "修士",
+      "pick": 0,
+      "found": true,
+      "method": "natural-tick",
+      "seed": "kj-target-kjerag_paleroche_saint_1095-0",
+      "attempt": 0,
+      "year": 1096,
+      "month": 6,
+      "eventText": "家里在议论蔓珠院的长老席位。佩尔罗契家守了圣山这么多年，总该有人在藏经阁说得上话。长辈把话说得很慢，像在问你，也像在问自己：你愿不愿意去谋这个差事？",
+      "choice": "去谋，家里需要这个位置",
+      "offered": [
+        "去谋，家里需要这个位置",
+        "不去争，留在圣山做自己的事",
+        "去问圣女怎么看佩尔罗契的人进蔓珠院"
+      ],
+      "outcome": "你开始出入蔓珠院，和长老们议事。讲经堂里的人对你客气，客气得像隔着一层雪；有人叫你名字，也有人只叫你家里的姓。",
+      "final": {
+        "alive": true,
+        "year": 1096,
+        "month": 6,
+        "age": 21,
+        "career": "修士",
+        "place": "蔓珠院"
+      },
+      "picks": [
+        {
+          "id": "kjerag_monk_ritual",
+          "choice": "去扫阶前的雪",
+          "offered": [
+            "把整段念完",
+            "问一句：记住以后要做什么",
+            "去扫阶前的雪"
+          ]
+        },
+        {
+          "id": "kjerag_assembly",
+          "choice": "不站，去给两边倒茶",
+          "offered": [
+            "站在希瓦艾什那边",
+            "站在布朗陶那边",
+            "不站，去给两边倒茶"
+          ]
+        },
+        {
+          "id": "thr_vit_high",
+          "choice": "推掉，说自己也一般",
+          "offered": [
+            "教别人怎么干",
+            "自己多接一份活",
+            "推掉，说自己也一般"
+          ]
+        },
+        {
+          "id": "kjerag_paleroche_saint_1095",
+          "choice": "去谋，家里需要这个位置",
+          "offered": [
+            "去谋，家里需要这个位置",
+            "不去争，留在圣山做自己的事",
+            "去问圣女怎么看佩尔罗契的人进蔓珠院"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kjerag_ratatos_ledger_1095",
+      "family": "布朗陶",
+      "startYear": 1094,
+      "endYear": 1098,
+      "age": 22,
+      "place": "布朗陶货栈",
+      "career": "商人",
+      "pick": 0,
+      "found": true,
+      "method": "natural-tick",
+      "seed": "kj-target-kjerag_ratatos_ledger_1095-0",
+      "attempt": 0,
+      "year": 1096,
+      "month": 3,
+      "eventText": "布朗陶货栈来了一批山外货，账上写的是盐，箱子里却多了一层夹板。管账的人把账本推到你面前，说：夹板里是什么不重要，重要的是谁签的字。",
+      "choice": "按家里的规矩，把货退回去",
+      "offered": [
+        "按家里的规矩，把货退回去",
+        "装作没看见，先把账做平",
+        "把夹板的事告诉蔓珠院"
+      ],
+      "outcome": "货退回去了。货主没有闹，只在门口留了一句话：下次不会走这道门。管事听见了，没抬头。",
+      "final": {
+        "alive": true,
+        "year": 1096,
+        "month": 3,
+        "age": 22,
+        "career": "商人",
+        "place": "布朗陶货栈"
+      },
+      "picks": [
+        {
+          "id": "kjerag_faith",
+          "choice": "问一句：山记得什么",
+          "offered": [
+            "听完",
+            "走开",
+            "问一句：山记得什么"
+          ]
+        },
+        {
+          "id": "kjerag_avalanche",
+          "choice": "先把驮兽赶进圈",
+          "offered": [
+            "往山门跑",
+            "去敲村里的钟",
+            "进地窖",
+            "先把驮兽赶进圈"
+          ]
+        },
+        {
+          "id": "thr_vit_high",
+          "choice": "推掉，说自己也一般",
+          "offered": [
+            "教别人怎么干",
+            "自己多接一份活",
+            "推掉，说自己也一般"
+          ]
+        },
+        {
+          "id": "bandit",
+          "choice": "转身就跑",
+          "offered": [
+            "把钱给他们",
+            "找打",
+            "转身就跑"
+          ]
+        },
+        {
+          "id": "kjerag_ratatos_ledger",
+          "choice": "装作不知道",
+          "offered": [
+            "照实重抄",
+            "私下查那一页",
+            "装作不知道"
+          ]
+        },
+        {
+          "id": "wrong_name",
+          "choice": "从此用这个错名字",
+          "offered": [
+            "要求改回来",
+            "算了，反正一样",
+            "从此用这个错名字"
+          ]
+        },
+        {
+          "id": "betray",
+          "choice": "让他付出代价",
+          "offered": [
+            "去问个明白",
+            "算了，翻篇",
+            "让他付出代价"
+          ]
+        },
+        {
+          "id": "promote",
+          "choice": "推掉，说现在还不行",
+          "offered": [
+            "接。",
+            "推掉，说现在还不行"
+          ]
+        },
+        {
+          "id": "daily_bread_queue",
+          "choice": "转身去别家",
+          "offered": [
+            "把手里那份分他一半",
+            "挤到前面去问还有没有",
+            "转身去别家"
+          ]
+        },
+        {
+          "id": "gamble",
+          "choice": "走开",
+          "offered": [
+            "赌一把",
+            "走开"
+          ]
+        },
+        {
+          "id": "kjerag_ratatos_ledger_1095",
+          "choice": "按家里的规矩，把货退回去",
+          "offered": [
+            "按家里的规矩，把货退回去",
+            "装作没看见，先把账做平",
+            "把夹板的事告诉蔓珠院"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kjerag_ratatos_caravan_1099",
+      "family": "布朗陶",
+      "startYear": 1098,
+      "endYear": 1100,
+      "age": 24,
+      "place": "图里卡姆",
+      "career": "商人",
+      "pick": 0,
+      "found": true,
+      "method": "natural-tick",
+      "seed": "kj-target-kjerag_ratatos_caravan_1099-2",
+      "attempt": 2,
+      "year": 1100,
+      "month": 5,
+      "eventText": "山口比往年开得更大。这一季第一支山外商队带着布匹、铁器和一箱谁也没见过的药进了图里卡姆。家里把验货的单子交给你，临出门又补了一句：别只看价钱。",
+      "choice": "按市价收下，先做第一笔",
+      "offered": [
+        "按市价收下，先做第一笔",
+        "请蔓珠院先看那箱药",
+        "只收布匹和铁器，药退回去"
+      ],
+      "outcome": "你收了货。布匹卖得很快，药却没有几个人敢买。",
+      "final": {
+        "alive": true,
+        "year": 1100,
+        "month": 5,
+        "age": 24,
+        "career": "商人",
+        "place": "图里卡姆"
+      },
+      "picks": [
+        {
+          "id": "witness_death",
+          "choice": "去叫人来抬",
+          "offered": [
+            "上去把人拉出来",
+            "转身走开",
+            "去叫人来抬"
+          ]
+        },
+        {
+          "id": "fire",
+          "choice": "先救人",
+          "offered": [
+            "冲回去拿东西",
+            "先救人"
+          ]
+        },
+        {
+          "id": "bandit",
+          "choice": "转身就跑",
+          "offered": [
+            "把钱给他们",
+            "找打",
+            "转身就跑"
+          ]
+        },
+        {
+          "id": "kjerag_avalanche",
+          "choice": "先把驮兽赶进圈",
+          "offered": [
+            "往山门跑",
+            "去敲村里的钟",
+            "进地窖",
+            "先把驮兽赶进圈"
+          ]
+        },
+        {
+          "id": "thr_vit_high",
+          "choice": "推掉，说自己也一般",
+          "offered": [
+            "教别人怎么干",
+            "自己多接一份活",
+            "推掉，说自己也一般"
+          ]
+        },
+        {
+          "id": "daily_stray_beast",
+          "choice": "叫上几个人一起处理",
+          "offered": [
+            "把它赶走",
+            "扔点吃的过去",
+            "叫上几个人一起处理"
+          ]
+        },
+        {
+          "id": "kjerag_faith",
+          "choice": "问一句：山记得什么",
+          "offered": [
+            "听完",
+            "走开",
+            "问一句：山记得什么"
+          ]
+        },
+        {
+          "id": "wrong_letter",
+          "choice": "按地址送过去",
+          "offered": [
+            "拆开看看",
+            "原样退回去",
+            "按地址送过去"
+          ]
+        },
+        {
+          "id": "kjerag_ratatos_caravan_1099",
+          "choice": "按市价收下，先做第一笔",
+          "offered": [
+            "按市价收下，先做第一笔",
+            "请蔓珠院先看那箱药",
+            "只收布匹和铁器，药退回去"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kjerag_mountain_tax_1092",
+      "family": "山民",
+      "startYear": 1091,
+      "endYear": 1096,
+      "age": 20,
+      "place": "雪线猎村",
+      "career": "猎人",
+      "pick": 0,
+      "found": true,
+      "method": "natural-tick",
+      "seed": "kj-target-kjerag_mountain_tax_1092-1",
+      "attempt": 1,
+      "year": 1093,
+      "month": 5,
+      "eventText": "三族的人上山来收今年的皮子。带队的人说，山路是三家修的，雪线也是三家守的；阿爸把皮捆往身后挪了挪，说，山里的雪不是三家下的。你站在门口，看见带队的人靴子上全是泥。",
+      "choice": "按数交皮子，别让家里难做",
+      "offered": [
+        "按数交皮子，别让家里难做",
+        "跟带队的人争，山里的皮子只交山里的份",
+        "去请蔓珠院的修士来评理"
+      ],
+      "outcome": "皮子交出去了。带队的人在你的名字后面画了一个圈。",
+      "final": {
+        "alive": true,
+        "year": 1093,
+        "month": 5,
+        "age": 20,
+        "career": "猎人",
+        "place": "雪线猎村"
+      },
+      "picks": [
+        {
+          "id": "bandit",
+          "choice": "转身就跑",
+          "offered": [
+            "把钱给他们",
+            "找打",
+            "转身就跑"
+          ]
+        },
+        {
+          "id": "kjerag_assembly",
+          "choice": "不站，去给两边倒茶",
+          "offered": [
+            "站在希瓦艾什那边",
+            "站在布朗陶那边",
+            "不站，去给两边倒茶"
+          ]
+        },
+        {
+          "id": "friend_death",
+          "choice": "不去。去了也没用。",
+          "offered": [
+            "去送他",
+            "不去。去了也没用。"
+          ]
+        },
+        {
+          "id": "thr_vit_high",
+          "choice": "推掉，说自己也一般",
+          "offered": [
+            "教别人怎么干",
+            "自己多接一份活",
+            "推掉，说自己也一般"
+          ]
+        },
+        {
+          "id": "kjerag_avalanche",
+          "choice": "先把驮兽赶进圈",
+          "offered": [
+            "往山门跑",
+            "去敲村里的钟",
+            "进地窖",
+            "先把驮兽赶进圈"
+          ]
+        },
+        {
+          "id": "kjerag_faith",
+          "choice": "问一句：山记得什么",
+          "offered": [
+            "听完",
+            "走开",
+            "问一句：山记得什么"
+          ]
+        },
+        {
+          "id": "promote",
+          "choice": "推掉，说现在还不行",
+          "offered": [
+            "接。",
+            "推掉，说现在还不行"
+          ]
+        },
+        {
+          "id": "wrong_name",
+          "choice": "从此用这个错名字",
+          "offered": [
+            "要求改回来",
+            "算了，反正一样",
+            "从此用这个错名字"
+          ]
+        },
+        {
+          "id": "love",
+          "choice": "算了，我这样的不适合拖累人",
+          "offered": [
+            "走下去",
+            "算了，我这样的不适合拖累人"
+          ]
+        },
+        {
+          "id": "kjerag_mountain_tax_1092",
+          "choice": "按数交皮子，别让家里难做",
+          "offered": [
+            "按数交皮子，别让家里难做",
+            "跟带队的人争，山里的皮子只交山里的份",
+            "去请蔓珠院的修士来评理"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kjerag_mountain_winter_1096",
+      "family": "山民",
+      "startYear": 1094,
+      "endYear": 1098,
+      "age": 21,
+      "place": "雪线猎村",
+      "career": "猎人",
+      "pick": 0,
+      "found": true,
+      "method": "natural-tick",
+      "seed": "kj-target-kjerag_mountain_winter_1096-0",
+      "attempt": 0,
+      "year": 1095,
+      "month": 12,
+      "eventText": "入冬前，山口的雪比往年早。猎队里有人说，再等两天路就封了；也有人说，今年的皮子还没凑够，现在下山，整个冬天都要靠别人。你去看阿爸，阿爸正蹲在门口磨刀，没抬头。",
+      "choice": "带着猎队现在下山",
+      "offered": [
+        "带着猎队现在下山",
+        "再留两天，把最后一趟走完",
+        "留下来守猎村，让年轻人先走"
+      ],
+      "outcome": "你们赶在第一场大雪前下了山。皮子卖得不好，但人都回来了。",
+      "final": {
+        "alive": true,
+        "year": 1095,
+        "month": 12,
+        "age": 21,
+        "career": "猎人",
+        "place": "无名村庄"
+      },
+      "picks": [
+        {
+          "id": "promote",
+          "choice": "推掉，说现在还不行",
+          "offered": [
+            "接。",
+            "推掉，说现在还不行"
+          ]
+        },
+        {
+          "id": "thr_fame_low",
+          "choice": "换个地方住",
+          "offered": [
+            "那就认了",
+            "当街闹一次",
+            "换个地方住"
+          ]
+        },
+        {
+          "id": "debt",
+          "choice": "连夜搬走",
+          "offered": [
+            "把能卖的都卖了",
+            "接一件脏活",
+            "连夜搬走"
+          ]
+        },
+        {
+          "id": "kjerag_faith",
+          "choice": "问一句：山记得什么",
+          "offered": [
+            "听完",
+            "走开",
+            "问一句：山记得什么"
+          ]
+        },
+        {
+          "id": "thr_vit_high",
+          "choice": "推掉，说自己也一般",
+          "offered": [
+            "教别人怎么干",
+            "自己多接一份活",
+            "推掉，说自己也一般"
+          ]
+        },
+        {
+          "id": "kjerag_mountain_winter_1096",
+          "choice": "带着猎队现在下山",
+          "offered": [
+            "带着猎队现在下山",
+            "再留两天，把最后一趟走完",
+            "留下来守猎村，让年轻人先走"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kjerag_mazhu_novice_1094",
+      "family": "山民",
+      "startYear": 1093,
+      "endYear": 1096,
+      "age": 18,
+      "place": "蔓珠院",
+      "career": "修士",
+      "pick": 0,
+      "found": true,
+      "method": "natural-tick",
+      "seed": "kj-target-kjerag_mazhu_novice_1094-4",
+      "attempt": 4,
+      "year": 1094,
+      "month": 6,
+      "eventText": "蔓珠院的引路修士把你带到讲经堂后面。今天的课不是念经，是让你在一页旧册子上找出错字。引路修士把灯往你这边推了推，说：找出来，不一定能改；找不到，也不一定没事。",
+      "choice": "一行一行对，找出所有错字",
+      "offered": [
+        "一行一行对，找出所有错字",
+        "先问这页册子是谁写的",
+        "把册子放回去，说已经看过了"
+      ],
+      "outcome": "你找出七个错字。引路修士看完，把册子合上，说：明天还来。你走的时候，发现他把你找出来的那几处又用指甲轻轻划了一遍。",
+      "final": {
+        "alive": true,
+        "year": 1094,
+        "month": 6,
+        "age": 18,
+        "career": "修士",
+        "place": "蔓珠院"
+      },
+      "picks": [
+        {
+          "id": "daily_bread_queue",
+          "choice": "转身去别家",
+          "offered": [
+            "把手里那份分他一半",
+            "挤到前面去问还有没有",
+            "转身去别家"
+          ]
+        },
+        {
+          "id": "kjerag_faith",
+          "choice": "问一句：山记得什么",
+          "offered": [
+            "听完",
+            "走开",
+            "问一句：山记得什么"
+          ]
+        },
+        {
+          "id": "kjerag_avalanche",
+          "choice": "先把驮兽赶进圈",
+          "offered": [
+            "往山门跑",
+            "去敲村里的钟",
+            "进地窖",
+            "先把驮兽赶进圈"
+          ]
+        },
+        {
+          "id": "wrong_name",
+          "choice": "从此用这个错名字",
+          "offered": [
+            "要求改回来",
+            "算了，反正一样",
+            "从此用这个错名字"
+          ]
+        },
+        {
+          "id": "bandit",
+          "choice": "转身就跑",
+          "offered": [
+            "把钱给他们",
+            "找打",
+            "转身就跑"
+          ]
+        },
+        {
+          "id": "thr_vit_high",
+          "choice": "推掉，说自己也一般",
+          "offered": [
+            "教别人怎么干",
+            "自己多接一份活",
+            "推掉，说自己也一般"
+          ]
+        },
+        {
+          "id": "kjerag_mazhu_novice_1094",
+          "choice": "一行一行对，找出所有错字",
+          "offered": [
+            "一行一行对，找出所有错字",
+            "先问这页册子是谁写的",
+            "把册子放回去，说已经看过了"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kjerag_mazhu_debate_1096",
+      "family": "希瓦艾什",
+      "startYear": 1096,
+      "endYear": 1097,
+      "age": 19,
+      "place": "蔓珠院",
+      "career": "修士",
+      "pick": 0,
+      "found": true,
+      "method": "natural-tick",
+      "seed": "kj-target-kjerag_mazhu_debate_1096-2",
+      "attempt": 2,
+      "year": 1096,
+      "month": 3,
+      "eventText": "三族的人和蔓珠院的长老坐在同一间屋子里。希瓦艾什的人摊开谷地矿区的图，说税和路该由喀兰贸易来管；佩尔罗契的人说，矿区的病还没查清，不能先谈钱；蔓珠院的人只问了一句：大典之后，谁还听山门的？你坐在门边，听得见外面的风。",
+      "choice": "站在喀兰贸易这一边",
+      "offered": [
+        "站在喀兰贸易这一边",
+        "站在圣山这一边",
+        "不站边，先问山里的普通人怎么想"
+      ],
+      "outcome": "你说矿区和铁路不能一直靠三家各自的账房。有人点头，也有人把手按在经书上。",
+      "final": {
+        "alive": true,
+        "year": 1096,
+        "month": 3,
+        "age": 19,
+        "career": "修士",
+        "place": "蔓珠院"
+      },
+      "picks": [
+        {
+          "id": "kjerag_monk_ritual",
+          "choice": "去扫阶前的雪",
+          "offered": [
+            "把整段念完",
+            "问一句：记住以后要做什么",
+            "去扫阶前的雪"
+          ]
+        },
+        {
+          "id": "kjerag_mazhu_debate_1096",
+          "choice": "站在喀兰贸易这一边",
+          "offered": [
+            "站在喀兰贸易这一边",
+            "站在圣山这一边",
+            "不站边，先问山里的普通人怎么想"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kjerag_mazhu_saint_1098",
+      "family": "佩尔罗契",
+      "startYear": 1098,
+      "endYear": 1099,
+      "age": 20,
+      "place": "蔓珠院",
+      "career": "修士",
+      "pick": 0,
+      "found": true,
+      "method": "natural-tick",
+      "seed": "kj-target-kjerag_mazhu_saint_1098-1",
+      "attempt": 1,
+      "year": 1098,
+      "month": 9,
+      "eventText": "戴冠之后，蔓珠院管事的长老换了一批。山下来的人越来越多，有人来朝圣，也有人来问山口什么时候再开。圣女身边的人请你帮忙安排一次接见，话说得很客气，像这件事非你不可。",
+      "choice": "按旧礼安排，不让外人进后殿",
+      "offered": [
+        "按旧礼安排，不让外人进后殿",
+        "让山外的人进来，听听他们要说什么",
+        "推掉这件事，回圣山守自己的岗"
+      ],
+      "outcome": "你把外人挡在后殿外。有人失望，也有人松了口气。",
+      "final": {
+        "alive": true,
+        "year": 1098,
+        "month": 9,
+        "age": 20,
+        "career": "修士",
+        "place": "蔓珠院"
+      },
+      "picks": [
+        {
+          "id": "kjerag_faith",
+          "choice": "问一句：山记得什么",
+          "offered": [
+            "听完",
+            "走开",
+            "问一句：山记得什么"
+          ]
+        },
+        {
+          "id": "far_victoria_war",
+          "choice": "把门关上，等消息",
+          "offered": [
+            "去打听消息，囤点货",
+            "帮逃过来的人",
+            "把门关上，等消息"
+          ]
+        },
+        {
+          "id": "thr_vit_high",
+          "choice": "推掉，说自己也一般",
+          "offered": [
+            "教别人怎么干",
+            "自己多接一份活",
+            "推掉，说自己也一般"
+          ]
+        },
+        {
+          "id": "kjerag_mazhu_saint_1098",
+          "choice": "按旧礼安排，不让外人进后殿",
+          "offered": [
+            "按旧礼安排，不让外人进后殿",
+            "让山外的人进来，听听他们要说什么",
+            "推掉这件事，回圣山守自己的岗"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kjerag_three_families_1096",
+      "family": "希瓦艾什",
+      "startYear": 1096,
+      "endYear": 1097,
+      "age": 21,
+      "place": "图里卡姆",
+      "career": "商人",
+      "pick": 0,
+      "found": true,
+      "method": "natural-tick",
+      "seed": "kj-target-kjerag_three_families_1096-0",
+      "attempt": 0,
+      "year": 1097,
+      "month": 1,
+      "eventText": "三族议会之前，家里的管事把今年的货单和铁路图塞给你。恩希欧迪斯说，今天要谈的不是谁让一步，是谁先把账算清楚。",
+      "choice": "按家里的意思，先把账摆出来",
+      "offered": [
+        "按家里的意思，先把账摆出来",
+        "先谈山里的普通人，再谈账",
+        "不表态，只把每一句话记下来"
+      ],
+      "outcome": "账摆出来之后，屋子里的声音低了一半。有人开始算，有人开始看窗外。",
+      "final": {
+        "alive": true,
+        "year": 1097,
+        "month": 1,
+        "age": 21,
+        "career": "商人",
+        "place": "图里卡姆"
+      },
+      "picks": [
+        {
+          "id": "thr_vit_high",
+          "choice": "推掉，说自己也一般",
+          "offered": [
+            "教别人怎么干",
+            "自己多接一份活",
+            "推掉，说自己也一般"
+          ]
+        },
+        {
+          "id": "kjerag_mazhu_debate_1096",
+          "choice": "不站边，先问山里的普通人怎么想",
+          "offered": [
+            "站在喀兰贸易这一边",
+            "站在圣山这一边",
+            "不站边，先问山里的普通人怎么想"
+          ]
+        },
+        {
+          "id": "kjerag_faith",
+          "choice": "问一句：山记得什么",
+          "offered": [
+            "听完",
+            "走开",
+            "问一句：山记得什么"
+          ]
+        },
+        {
+          "id": "witness_death",
+          "choice": "去叫人来抬",
+          "offered": [
+            "上去把人拉出来",
+            "转身走开",
+            "去叫人来抬"
+          ]
+        },
+        {
+          "id": "kjerag_avalanche",
+          "choice": "先把驮兽赶进圈",
+          "offered": [
+            "往山门跑",
+            "去敲村里的钟",
+            "进地窖",
+            "先把驮兽赶进圈"
+          ]
+        },
+        {
+          "id": "kjerag_three_families_1096",
+          "choice": "按家里的意思，先把账摆出来",
+          "offered": [
+            "按家里的意思，先把账摆出来",
+            "先谈山里的普通人，再谈账",
+            "不表态，只把每一句话记下来"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kjerag_mazhu_open_1101",
+      "family": "希瓦艾什",
+      "startYear": 1102,
+      "endYear": 1103,
+      "age": 22,
+      "place": "蔓珠院",
+      "career": "修士",
+      "pick": 0,
+      "found": true,
+      "method": "natural-tick",
+      "seed": "kj-target-kjerag_mazhu_open_1101-2",
+      "attempt": 2,
+      "year": 1102,
+      "month": 8,
+      "eventText": "那场雪崩之后，山外来的救援队和商队一起到了山口。蔓珠院的长老有人主张把物资全收进藏经阁，按旧规矩分；也有人说，先救山下的人。两拨人都不大声，像怕被殿里的经卷听见。",
+      "choice": "先开藏经阁的仓，救山下的人",
+      "offered": [
+        "先开藏经阁的仓，救山下的人",
+        "按旧规矩，让蔓珠院统一分",
+        "去山口接山外的救援队，让他们把货直接送到村里"
+      ],
+      "outcome": "藏经阁的仓开了。粮食和药先往下送，讲经堂里只剩下一排空架子。",
+      "final": {
+        "alive": true,
+        "year": 1102,
+        "month": 8,
+        "age": 22,
+        "career": "修士",
+        "place": "蔓珠院"
+      },
+      "picks": [
+        {
+          "id": "kjerag_monk_guest",
+          "choice": "去请知客，不自己拿主意",
+          "offered": [
+            "让他进来，先听他说",
+            "按规矩，让他在门外等",
+            "去请知客，不自己拿主意"
+          ]
+        },
+        {
+          "id": "bandit",
+          "choice": "转身就跑",
+          "offered": [
+            "把钱给他们",
+            "找打",
+            "转身就跑"
+          ]
+        },
+        {
+          "id": "kjerag_mazhu_open_1101",
+          "choice": "先开藏经阁的仓，救山下的人",
+          "offered": [
+            "先开藏经阁的仓，救山下的人",
+            "按旧规矩，让蔓珠院统一分",
+            "去山口接山外的救援队，让他们把货直接送到村里"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kjerag_mountain_after_1101",
+      "family": "山民",
+      "startYear": 1102,
+      "endYear": 1103,
+      "age": 20,
+      "place": "山区",
+      "career": "猎人",
+      "pick": 0,
+      "found": true,
+      "method": "natural-tick",
+      "seed": "kj-target-kjerag_mountain_after_1101-25",
+      "attempt": 25,
+      "year": 1102,
+      "month": 7,
+      "eventText": "雪崩过后，山里的路断了两条。三族的人来修路，蔓珠院的人来立碑；有人说，山里的人总算被记进了册子；也有人说，他们只是来认路，不是来认人。你站在断口边，看见第一块新木桩已经钉下去。",
+      "choice": "带三族的人去修最偏的那条路",
+      "offered": [
+        "带三族的人去修最偏的那条路",
+        "先给山里的人立一块自己的碑",
+        "搬下山，去图里卡姆找活"
+      ],
+      "outcome": "你带他们走了半天。路修到一半，三族的人开始争谁来出下一段料。",
+      "final": {
+        "alive": true,
+        "year": 1102,
+        "month": 7,
+        "age": 20,
+        "career": "猎人",
+        "place": "山区"
+      },
+      "picks": [
+        {
+          "id": "kjerag_mountain_after_1101",
+          "choice": "带三族的人去修最偏的那条路",
+          "offered": [
+            "带三族的人去修最偏的那条路",
+            "先给山里的人立一块自己的碑",
+            "搬下山，去图里卡姆找活"
+          ]
+        }
+      ]
+    }
+  ]
+}

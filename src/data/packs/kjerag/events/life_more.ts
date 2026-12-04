@@ -197,10 +197,10 @@ export const KJ_EVENTS_LIFE_MORE: EventDef[] = [
   {
     id:'kjerag_mazhu_outer', w:6, once:true,
     cond:s => s.country==='谢拉格' && s.career==='修士' && s.careerTier<=1 && inYears(1091,1103)(s) && s.age>=16 && atPlace(['蔓珠院','圣山'])(s),
-    text:s => '你在蔓珠院外院做事。内院的门今天开得比平时早，出来的人脸色不太一样；没有人告诉你里面发生了什么。',
+    text:s => '你在蔓珠院的前院做事。后殿的门今天开得比平时早，出来的人脸色不太一样；没有人告诉你里面发生了什么。',
     choices:[
-      { t:'把外院的事做好', r:s => { s.add({will:2,know:1}); return '你把水缸挑满，把经堂扫干净。内院的门又关上了。'; } },
-      { t:'找相熟的执事问一句', r:s => { s.add({know:2,fars:1}); if (s.chance(0.25)) { s.add({fame:-1}); return '执事说：不该问的别问。你记住了。'; } return '执事只说：大人物的事，我们做不了主。'; } },
+      { t:'把前院的事做好', r:s => { s.add({will:2,know:1}); return '你把水缸挑满，把讲经堂扫干净。后殿的门又关上了。'; } },
+      { t:'找相熟的长老问一句', r:s => { s.add({know:2,fars:1}); if (s.chance(0.25)) { s.add({fame:-1}); return '长老说：不该问的别问。你记住了。'; } return '长老只说：大人物的事，我们做不了主。'; } },
       { t:'去门口听', r:s => { s.add({fars:2,know:1}); return '你听见里面有人提到“还政”两个字。别的话听不清。'; } }
     ]
   },

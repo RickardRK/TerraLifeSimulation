@@ -21,7 +21,8 @@ export function startApp(doc: Document = document, win: Window = window): void {
   let speed = 1;
   let paused = false;
   let finished = false;
-  let rendered = 0;
+  let autoRun = false;
+let rendered = 0;
   let mapKey = '';
   let overlayKey = '';
   let pendingList: import('../types').Choice[] = [];
@@ -230,9 +231,21 @@ let pendingWhy: string[] = [];
     const riskyCount = rows.filter((row) => row.ok && describeChoice(row.c).includes('☠')).length;
     const auto = $('#choice-auto');
     auto.disabled = selectableCount === 0;
-    auto.textContent = '自动选择';
-    $('#choice-risk').textContent = riskyCount ? `本页 ${riskyCount} 个选项可能死亡（自动选择不规避）` : '';
+    updateAutoButton();
+    $('#choice-risk').textContent = riskyCount ? `本页 ${riskyCount} 个选项可能死亡（${autoRun ? '全程自动' : '自动选择'}不规避）` : '';
     $('#choice').classList.remove('hidden');
+  }
+
+  function updateAutoButton(): void {
+    const b = $('#choice-auto');
+    b.textContent = autoRun ? '手动选择' : '全程自动';
+    b.classList.toggle('on', autoRun);
+  }
+
+  function toggleAuto(): void {
+    autoRun = !autoRun;
+    updateAutoButton();
+    if (autoRun && life && life.pending) autoPick();
   }
 
   function autoPick(): void {
@@ -267,7 +280,10 @@ let pendingWhy: string[] = [];
     const r = tick(life);
     renderNew();
     if (r.kind === 'death' || !life.alive) { finish(); return; }
-    if (r.kind === 'event') showChoice(r.ev);
+    if (r.kind === 'event') {
+      showChoice(r.ev);
+      if (autoRun && life.pending) autoPick();
+    }
     renderHeader();
     renderStats();
   }
@@ -296,6 +312,8 @@ let pendingWhy: string[] = [];
     overlayKey = '';
     finished = false;
     paused = false;
+    autoRun = false;
+    updateAutoButton();
     speed = 1;
     $('#log').innerHTML = '';
     $('#seedbox').textContent = 'seed · ' + seed;
@@ -352,7 +370,7 @@ let pendingWhy: string[] = [];
   }
 
   /* 事件绑定 */
-  $('#choice-auto').onclick = autoPick;
+  $('#choice-auto').onclick = toggleAuto;
   $('#btn-start').onclick = startLife;
   $('#btn-pause').onclick = () => {
     paused = !paused;

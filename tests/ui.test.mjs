@@ -91,3 +91,22 @@ console.log('最好一次：步数', best.steps, '｜选择', best.picks, '｜�
 
 if (!runs.every(r => r.ended)) { console.log('有跑次没有走到结局'); process.exit(1); }
 if (best.log < 10) { console.log('日志异常：没有一条像样的人生'); process.exit(1); }
+
+/* 自动按钮：点一次进入全程自动，再点一次回手动；全程自动不应残留待选面板。 */
+document.querySelector('#btn-again').onclick();
+const autoBtn = document.querySelector('#choice-auto');
+autoBtn.onclick();
+if (autoBtn.textContent !== '手动选择') { console.log('自动按钮没有切到手动选择态：' + autoBtn.textContent); process.exit(1); }
+autoBtn.onclick();
+if (autoBtn.textContent !== '全程自动') { console.log('自动按钮没有切回全程自动态：' + autoBtn.textContent); process.exit(1); }
+autoBtn.onclick();
+let autoSteps = 0, autoPicks = 0, autoStuck = false;
+while (tickFn && autoSteps++ < 1600) {
+  const panel = document.querySelector('#choice');
+  const opts = document.querySelector('#choice-opts');
+  if (!panel.classList.contains('hidden') && opts.children.length) { autoStuck = true; break; }
+  tickFn();
+}
+if (autoStuck) { console.log('全程自动仍残留待选面板'); process.exit(1); }
+if (!document.querySelector('#end').classList.contains('hidden')) autoPicks = autoSteps;
+console.log('全程自动：', autoSteps, '步，进结局', !document.querySelector('#end').classList.contains('hidden'));

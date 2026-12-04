@@ -31,7 +31,7 @@ export const KJ_EVENTS_ASSEMBLY: EventDef[] = [
 {
     id:'kjerag_festival', w:5, once:true, month:12, settlement:['town','wild'],
     cond:s => s.country==='谢拉格' && s.age>=12,
-    text:s => '一年一度的雪山大典。三族的人都上山，蔓珠院的人在最前面。老人说，这一天上山的人，山都记着。',
+    text:s => '一年一度的大典。三族的人都上山，蔓珠院的人在最前面。老人说，这一天上山的人，山都记着。',
     choices:[
       { t:'跟着上山', r:s => { s.add({will:2,fame:1,vit:-1}); return '你跟着走了两天。山顶的风把人的话都吹散了。'; } },
       { t:'留在村里看家', r:s => { s.add({wealth:1,know:1}); return '你留下了。整座村子空了一天，安静得不太习惯。'; } },
@@ -46,7 +46,7 @@ export const KJ_EVENTS_ASSEMBLY: EventDef[] = [
   text:s => {
     const f = s.family || '';
     const who = f === '山民' ? '山里的猎户也来了几个，站在最外圈。' : f ? `${f}家的车队插着自家的旗子。` : '你不姓三家的姓，站在人群里，谁也不多看你一眼。';
-    return `十二月的雪山大典到了。三族、蔓珠院、喀兰贸易，还有从山口进来的外人，全都聚在圣山脚下。${who}有人说这是千年未有的大典，也有人说这是千年未有的麻烦。`;
+    return `十二月的大典到了。三族、蔓珠院、喀兰贸易，还有从山口进来的外人，全都聚在圣山脚下。${who}有人说这是千年未有的大典，也有人说这是千年未有的麻烦。`;
   },
   choices:[
     { t:'去圣山，看看会发生什么', r:s => { s.flag('kj_assembly_origin=' + s.place); s.startCampaign('kjerag_assembly'); s.add({will:2}); return '你收好行囊，往图里卡姆的站台走。雪比往年深，路上的人比往年多。'; } },

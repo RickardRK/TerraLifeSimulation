@@ -1,12 +1,12 @@
 import type { CampaignDef } from "../../campaigns/types";
 
 export const CAMPAIGNS_KJERAG: Record<string, CampaignDef> = {
-  /* ── 1097 风雪过境 / 圣山大典：政治多视角，不是纯军事战役 ── */
+  /* ── 1097 风雪过境 / 大典：政治多视角，不是纯军事战役 ── */
   kjerag_assembly: {
     dailyExposure: 0,
     dailyTone: 'quiet',
     id: 'kjerag_assembly',
-    name: '圣山大典',
+    name: '风雪过境',
     intensity: 5,
     year: 1097,
     month: 12,
@@ -20,9 +20,9 @@ export const CAMPAIGNS_KJERAG: Record<string, CampaignDef> = {
         ]
       },
       {
-        text: '三族的人在蔓珠院议事。希瓦艾什和布朗陶的人各坐一边，中间那条长桌空着，谁也没先坐下。蔓珠院的人坐在更里面，圣女的座位也空着。',
+        text: '三族的人在蔓珠院议事。希瓦艾什和布朗陶的人各坐一边，中间那条长桌空着，谁也没先坐下。蔓珠院的人坐在更里面，圣女的座位也空着——按旧例，戴冠之前，她不能坐进这间屋子。',
         choices: [
-          { t: '站在希瓦艾什这一边', r: s => { s.flag('kj_1097_council'); s.add({know:2,fame:2}); return '你站在希瓦艾什的旗子下面。有人递给你一杯热酒，也有人没看你。'; } },
+          { t: '站在希瓦艾什这一边', r: s => { s.flag('kj_1097_council'); s.add({know:2,fame:2}); return '你站在希瓦艾什的旗子下面。有人递给你一杯热酒，也有人不再看你。'; } },
           { t: '站在佩尔罗契这一边', r: s => { s.flag('kj_1097_aktos_side'); s.add({will:3,vit:1}); return '你站到佩尔罗契的队列里。老兵们挪了挪，给你让出一块地方。'; } },
           { t: '站在布朗陶这一边', r: s => { s.flag('kj_1097_ratatos_side'); s.add({fars:2,know:2}); return '你站到布朗陶的账房旁边。算盘声一直没停。'; } },
           { t: '不站队，先看', r: s => { s.flag('kj_1097_neutral'); s.add({fars:2,will:1}); return '你没有站到任何一面旗子下。雪落在肩上，谁也没有来赶你。'; } }
@@ -33,11 +33,11 @@ export const CAMPAIGNS_KJERAG: Record<string, CampaignDef> = {
         choices: [
           { t: '帮领民说话', r: s => { s.flag('kj_1097_valley_people'); s.add({fame:3,will:2,wealth:-1}); return '你站到人群前面。管事看了你一眼，把账本合上了。'; } },
           { t: '帮矿上维持秩序', r: s => { s.flag('kj_1097_valley_order'); s.add({will:2,fame:-1,vit:1}); return '你挡在矿口。有人骂你，有人往你脚边扔了一块石头。'; } },
-          { t: '去把两边管事的叫来', r: s => { s.flag('kj_1097_valley_talk'); s.add({know:3,fars:2}); return '你把两边叫到一间空仓房里。门关上以后，声音低了下去。'; } }
+          { t: '去把两边管事的叫来', r: s => { s.flag('kj_1097_valley_talk'); s.add({know:3,fars:2}); return '你把两边叫到一间空仓房里。门一关，他们先对骂，后来开始算各自的账；你站在门边，听明白了谁在怕什么。'; } }
         ]
       },
       {
-        text: '圣猎的队伍上山。雪很深，老猎人说今年的兽比往年凶。蔓珠院的人走在最前，圣女恩雅也在队伍里——这是她第一次亲自参加圣猎。',
+        text: '圣猎的队伍上山。雪很深，老猎人说今年的山雪鬼比往年凶。蔓珠院的人走在最前，圣女恩雅也在队伍里——这是她第一次亲自参加圣猎。',
         choices: [
           { t: '护在圣女周围', r: s => { s.flag('kj_1097_saint_guard'); s.add({vit:2,will:3,fame:2}); return '你跟在圣女侧后方。她走得很稳，没有回头看。'; }, when: s => s.family === '佩尔罗契' || ['卫士','修士'].includes(s.career) },
           { t: '在人群外维持秩序', r: s => { s.flag('kj_1097_hunt_crowd'); s.add({will:2,fame:1}); return '你站在人群外，把往前挤的人挡回去。圣女从你面前走过，你没有伸手。'; } },
@@ -58,7 +58,7 @@ export const CAMPAIGNS_KJERAG: Record<string, CampaignDef> = {
         choices: [
           { t: '留在圣山听新秩序', r: s => { s.flag('kj_1097_new_order'); s.add({know:3,will:2,fame:1}); return '你留下来听完。新规矩不多，但每一条都有人记。'; } },
           { t: '回图里卡姆继续做工', r: s => { s.flag('kj_1097_work'); s.add({wealth:2,know:1}); return '你回到车站。货车照常进出，只是站台上的人看你的眼神变了。'; } },
-          { t: '回自己的领地', r: s => { s.flag('kj_1097_home'); s.add({will:2,fars:1}); return '你回到领地。雪把路盖住了，家里的狗先认出了你。'; } }
+          { t: '回自己的领地', r: s => { s.flag('kj_1097_home'); s.add({will:2,fars:1}); return '你回到领地。雪把路盖住了，家里的牙兽先认出了你。'; } }
         ]
       }
     ],
@@ -96,13 +96,13 @@ export const CAMPAIGNS_KJERAG: Record<string, CampaignDef> = {
         choices: [
           { t: '去帮着立像', r: s => { s.flag('kj_1100_statue'); s.add({vit:2,will:2,fame:1}); return '你拉了一整天绳子。布被风吹起来的时候，所有人都抬了头。'; } },
           { t: '去看维多利亚人的营地', r: s => { s.flag('kj_1100_victoria_watch'); s.add({fars:3,know:2}); return '营地里的旗子是开斯特的。他们说是来观礼，可营帐的位置正对着湖心岛。'; } },
-          { t: '去问喀兰贸易的人', r: s => { s.flag('kj_1100_karlan'); s.add({know:3,fars:1}); return '管事笑了笑，说：你只要知道，今天不该出事。'; } }
+          { t: '去问喀兰贸易的人', r: s => { s.flag('kj_1100_karlan'); s.add({know:3,fars:1}); return '管事没有正面回答，只把一张列车时刻表推给你。你看出来，末班车比原定早了两个小时。'; } }
         ]
       },
       {
         text: '弗根山那边传来消息：有个从乌萨斯来的姑娘在找亲戚，带着一张旧照片。照片上的男人穿着谢拉格的衣服，背后的山和这里很像。',
         choices: [
-          { t: '帮她找照片上的地方', r: s => { s.flag('kj_1100_liexia'); s.add({fars:2,know:2}); return '你们走了半天，找到一个废弃的猎屋。门框上刻着两个名字，其中一个被雪磨掉了。'; } },
+          { t: '帮她找照片上的地方', r: s => { s.flag('kj_1100_liexia'); s.add({fars:2,know:2}); return '你们走了半天，找到一个废弃的猎屋。门框上刻着两个名字，其中一个被雪磨掉了；她伸手摸了摸剩下的那个，没有说是不是。'; } },
           { t: '把消息报给蔓珠院', r: s => { s.flag('kj_1100_report'); s.add({will:2,know:1}); return '蔓珠院的人听完，只问了一句：她一个人来的？'; } },
           { t: '不插手', r: s => { s.add({will:1}); return '你没有去。山里的寻亲故事很多，大部分都没有下文。'; } }
         ]
@@ -110,7 +110,7 @@ export const CAMPAIGNS_KJERAG: Record<string, CampaignDef> = {
       {
         text: '揭幕前夜，有人看见几个戴灰礼帽的人绕到湖心岛，在耶拉冈德像前停住；锏带着人在山道上追了一段，回来时只说：他们不是来看像的。',
         choices: [
-          { t: '跟着去湖心岛看看', r: s => { s.flag('kj_1100_lake'); s.add({fars:2,know:2}); if (s.risk(0.2)) { s.add({vit:-3}); return '你远远看见灰礼帽的人在石像前停住。有人从背后推了你一把，你摔进雪里。'; } return '你远远看见灰礼帽的人在石像前停住，像是在等什么。'; } },
+          { t: '跟着去湖心岛看看', r: s => { s.flag('kj_1100_lake'); s.add({fars:2,know:2}); if (s.risk(0.2)) { s.add({vit:-3}); return '你远远看见灰礼帽的人在石像前停住。有人从背后推了你一把，你摔进雪里。'; } return '你看见灰礼帽的人把一只小箱子放在石像脚下，又退进雪里；他们没有点灯。'; } },
           { t: '去告警', r: s => { s.flag('kj_1100_alert'); s.add({fame:2,will:2}); return '你找到卫士。他们听完，脸色比雪还白。'; } },
           { t: '回住处，关紧门', r: s => { s.add({will:1}); return '你把门关上。外面有人走过，脚步很慢。'; } }
         ]
@@ -134,7 +134,7 @@ export const CAMPAIGNS_KJERAG: Record<string, CampaignDef> = {
       {
         text: '耶拉冈德像的布被风吹开了一角。石像的眼睛朝着湖面，也朝着山口。有人说这是神迹，有人说这是警告。列车在远处鸣笛，三号站台的灯一直亮着。',
         choices: [
-          { t: '记住这一天', r: s => { s.flag('kj_1100_end'); s.add({know:3,will:1}); return '你记住的不是石像，是它背后那些没有拔出来的东西。'; } },
+          { t: '记住这一天', r: s => { s.flag('kj_1100_end'); s.add({know:3,will:1}); return '你记住的不是石像，是湖边那些撤走一半、又停下来的炮位。'; } },
           { t: '去站台送客', r: s => { s.flag('kj_1100_end'); s.add({fame:1,wealth:1}); return '列车开走时，站台上的人比来的时候少。'; } },
           { t: '回村里过冬', r: s => { s.flag('kj_1100_end'); s.add({will:2,vit:1}); return '你回到村里。雪把山口封了，但铁路没有停。'; } }
         ]
@@ -153,10 +153,10 @@ export const CAMPAIGNS_KJERAG: Record<string, CampaignDef> = {
     month: 12,
     stages: [
       {
-        text: '十二月八日之前，谢拉格的观测站只记到一场雪。大长老在蔓珠院咳了一夜，恩雅守到天亮。没有人知道，这是谢拉格有史以来第一场天灾的前一天。',
+        text: '十二月八日之前，谢拉格的观测站只记到一场雪。大长老在蔓珠院咳嗽了一夜，恩雅守到天亮。没有人知道，这是谢拉格有史以来第一场天灾的前一天。',
         choices: [
           { t: '守在蔓珠院', when: s => s.career === '修士' && s.careerTier >= 1, r: s => { s.flag('kj_1101_elder'); s.add({will:2,know:1}); return '你听见里面的人在低声说话。天亮时，念经的声音停了一次。'; } },
-          { t: '在蔓珠院外院安置伤员', r: s => { s.flag('kj_1101_outer'); s.add({will:2,know:1}); return '你留在外院，把送进来的人按能走、不能走分开。内院的门始终没有开。'; } },
+          { t: '在蔓珠院前院安置伤员', r: s => { s.flag('kj_1101_outer'); s.add({will:2,know:1}); return '你留在前院，把送进来的人按能走、不能走分开。后殿的门始终没有开。'; } },
           { t: '去观测站帮忙', r: s => { s.flag('kj_1101_observe'); s.add({know:2,fars:2}); return '仪器上的数字开始跳。值守的人说：这不是雪。'; } },
           { t: '回图里卡姆安顿家人', r: s => { s.flag('kj_1101_capital'); s.add({will:2,fars:1}); return '车站的钟停在八点。你带着家人往站台走，路上已经有人在跑。'; } }
         ]
@@ -166,7 +166,7 @@ export const CAMPAIGNS_KJERAG: Record<string, CampaignDef> = {
         choices: [
           { t: '去站台救人', r: s => { s.flag('kj_1101_rescue'); s.add({fame:3,will:3,vit:-2}); if (s.risk(0.25)) { s.add({vit:-6}); return '你从翻倒的车厢里拖出两个人。第三次回头时，站台的顶塌了。'; } return '你从翻倒的车厢里拖出两个人。他们没问你的名字。'; } },
           { t: '往圣山方向走', r: s => { s.flag('kj_1101_mountain'); s.add({fars:2,will:2}); return '你逆着人流往山上走。越往上，雪越安静。'; } },
-          { t: '先找能烧的东西', r: s => { s.flag('kj_1101_supply'); s.add({know:2,vit:1}); return '你从倒塌的仓房里拖出半袋煤。街上的人看着你，也看着那半袋煤。'; } }
+          { t: '先找能烧的东西', r: s => { s.flag('kj_1101_supply'); s.add({know:2,vit:1}); return '你从倒塌的仓房里拖出半袋干柴。刚走到街口就有人围上来，有人问价，有人直接问分不分；你把柴护在怀里，先往家走。'; } }
         ]
       },
       {
@@ -181,12 +181,12 @@ export const CAMPAIGNS_KJERAG: Record<string, CampaignDef> = {
         text: '开斯特公爵的舰队停在边境山口外。船上的人说，他们是来救灾的；可随船来的还有工兵和测绘员。维多利亚的旗子在雪里很显眼。',
         choices: [
           { t: '去山口看情况', r: s => { s.flag('kj_1101_border'); s.add({fars:3,know:2}); return '你看见他们在雪地上画线。线画到谢拉格这一边时，没有人抬头。'; } },
-          { t: '去问喀兰贸易', r: s => { s.flag('kj_1101_karlan'); s.add({know:2,will:2}); return '管事说：他们不是来救人的。可我们缺的东西，他们船上都有。'; } },
+          { t: '去问喀兰贸易', r: s => { s.flag('kj_1101_karlan'); s.add({know:2,will:2}); return '管事说：他们不是来救人的。可我们缺的东西，他们都有。'; } },
           { t: '回圣山报信', r: s => { s.flag('kj_1101_alarm'); s.add({will:3,fame:1}); return '你跑回圣山。钟响了三下，又响了三下。'; } }
         ]
       },
       {
-        text: '圣山上的旧矿道塌了一截，卫士把整条路封了。你只能站到洞外，远远看见恩雅和茱安娜、埃琳娜先后走进洞口。雪从石缝里往下掉，洞里没有灯。',
+        text: '圣山上的旧矿道塌了一截，卫士把整条路封了。你只能站到洞外，远远看见恩雅和茱安娜、埃琳娜先后走进洞口。雪从石缝里往下掉，洞里只有一盏油灯，光小得照不亮脚下的石缝。',
         choices: [
           { t: '留在洞外，等卫士传话', r: s => { s.flag('kj_1101_truth_guard'); s.add({will:3,fars:2}); return '你等在洞外。卫士换了两班，没有人说里面看见了什么。'; } },
           { t: '把她们进去的顺序记在心里', r: s => { s.flag('kj_1101_truth_witness'); s.add({fars:2,will:2,know:1}); return '你记住了恩雅走在最前面，茱安娜在中间，埃琳娜最后回头看了一眼。'; } },
@@ -202,7 +202,7 @@ export const CAMPAIGNS_KJERAG: Record<string, CampaignDef> = {
         ]
       },
       {
-        text: '第二次天灾的云在湖上聚起来，又被什么推开了。没有人说得清是恩雅的祈祷，还是山本身。开斯特的舰队退了，雪也停了；图里卡姆还在，谢拉格第一次在同一天里失去又保住自己的首都。',
+        text: '第二次天灾的云在湖上聚起来，又被什么推开了，云层中透出了太阳金色的光芒。没有人说得清是恩雅的祈祷，还是耶拉冈德本身。开斯特的舰队退了，雪也停了；图里卡姆还在，谢拉格第一次在同一天里失去又保住自己的首都。',
         choices: [
           { t: '留在圣山听恩雅说话', r: s => { s.flag('kj_1101_enya_leader'); s.add({will:3,know:2,fame:1}); return '恩雅的声音不大。台下的人没有欢呼，只是站着。'; } },
           { t: '回图里卡姆重建', r: s => { s.flag('kj_1101_rebuild'); s.add({vit:2,wealth:1,know:2}); return '图里卡姆的站台修了三天才重新通车。第一批车运的不是货，是人。'; } },

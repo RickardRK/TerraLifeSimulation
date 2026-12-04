@@ -42,7 +42,7 @@ const THRESHOLDS: ThrRule[] = [
     choices: [
       { t: '教别人怎么干', r: s => { s.add({ fame: 3, will: 2 }); return '你教了几个人干活儿。他们学得慢，但学会了就不容易再忘。'; } },
       { t: '自己多接一份活', r: s => { s.add({ wealth: 4, vit: -2 }); return '你多接了一份。钱是多了，就是晚上躺下的时候，骨头咔咔响。'; } },
-      { t: '推掉，说自己也一般', r: s => { s.add({ will: 2, fame: -1 }); return '你推了。后来他们找了别人，事情办得也还行。'; } }
+      { t: '推掉，说自己也一般', r: s => { s.add({ will: 2, fame: -1 }); return '你推了。过了几天，他们找了别人，事情办得也还行。'; } }
     ]
   },
   {
@@ -301,7 +301,7 @@ export const EVENTS: EventDef[] = [
     cond:s => careerIn(['矿工','军人','佣兵','骑士','渔民','水手','猎人'])(s) && s.age>=18,
     text:s => '出事的时候没有预兆；你只记得一声闷响，然后是自己身上发生的变化：手心是热的，喉咙里是腥的。',
     choices:[
-      { t:'撑住，别让人看出来', r:s => { s.add({vit:-4,will:3}); return '你自己包了一下。后来那条腿在阴天会提醒你。'; } },
+      { t:'撑住，别让人看出来', r:s => { s.add({vit:-4,will:3}); return '你自己包了一下。那条腿在阴天会提醒你。'; } },
       { t:'去诊所', r:s => { s.add({vit:-2,wealth:-2}); return '医生缝了十一针，收了你半个月工钱。'; } },
       { t:'就这样吧，听天由命', r:s => { if (s.chance(0.3)) { s.die('伤口烂了，没能撑过那个月'); return '你没能撑过去。'; } s.add({vit:-6}); return '命大。伤口长歪了，人还在。'; } }
     ]
@@ -360,7 +360,7 @@ export const EVENTS: EventDef[] = [
 {
     id:'love', w:4, once:true,
     cond:s => s.age>=17 && s.age<=40 && !s.has('married'),
-    text:s => '你在药铺门口等雨停，她也在等。你们因为一句听错的价钱一起笑了；雨停之后，谁也没先走。',
+    text:s => '你在店铺门口等雨停，她也在等。你们因为一句听错的价钱一起笑了；雨停之后，谁也没先走。',
     choices:[
       { t:'走下去', r:s => { if (s.chance(0.75)) { s.flag('married'); s.add({will:3,fame:1}); return '你们在一起了。日子并没有变好，但变得不那么难熬。'; } s.add({will:-2}); return '你们没能走下去，原因后来你自己也说不清。'; } },
       { t:'算了，我这样的不适合拖累人', r:s => { s.add({will:2,fame:-1}); return '你没有开口。她走的时候回头看了一眼，你正好在看别处。'; } }
@@ -428,7 +428,7 @@ export const EVENTS: EventDef[] = [
     text:s => '身体开始不听话了。先是膝盖，然后是腰，后来是早上起床这件事本身。',
     choices:[
       { t:'去看医生', r:s => { s.add({wealth:-2,vit:2}); return '医生说没什么大毛病，就是"用得太久了"。'; } },
-      { t:'不管，照旧', r:s => { s.add({vit:-2,will:2}); return '你照旧干活。疼的时候咬咬牙，后来连牙都懒得咬了。'; } }
+      { t:'不管，照旧', r:s => { s.add({vit:-2,will:2}); return '你照旧干活。疼的时候咬咬牙，到最后连牙都懒得咬。'; } }
     ]
   },
 
@@ -468,7 +468,7 @@ export const EVENTS: EventDef[] = [
     text:s => '牌桌边有人招呼你，说今天手气好，说输了算他的。你知道他在说谎，你还是坐下了。',
     choices:[
       { t:'赌一把', r:s => { if (s.chance(0.35)) { s.add({wealth:4,fame:1}); return '你赢了。钱揣在怀里，一路走回家都没敢回头。'; } s.add({wealth:-3,will:-1}); return '你输光了。出门的时候，风把门帘吹到了你脸上。'; } },
-      { t:'走开', r:s => { s.add({will:2}); return '你走了。身后传来一阵笑，听起来不像在笑你。'; } }
+      { t:'走开', r:s => { s.add({will:2}); return '你走开。身后的笑跟了几步，停在拐角。'; } }
     ]
   },
 
@@ -509,7 +509,7 @@ export const EVENTS: EventDef[] = [
         .filter(k => !CAREERS[k] || !CAREERS[k].rare).slice(), s);
       const out = pool.map(c => ({
         t: '总得干点什么，去当' + c,
-        r: st => { st.setCareer(c, 0); st.add({ will: 1 }); return '你去了。工钱不高，但至少有人管你叫「做' + c + '的」。'; }
+        r: st => { st.setCareer(c, 0); st.add({ will: 1 }); return '你去了。' + jobEntryLine({ id: c, local: c, stat: (CAREERS[c] || {}).stat || 'will' }); }
       }));
       out.push({ t: '继续混', r: st => { st.setCareer('流民', 0); st.add({ fars: 1, will: -1 }); return '你继续混着。混久了，也就没人再问你干什么了。'; } });
       return out;
@@ -583,7 +583,7 @@ export const EVENTS: EventDef[] = [
     text:s => '集市上有人围了一圈。中间那个人说，这瓶药能让矿石病「停下来」，价钱是普通药的三倍。',
     choices:[
       { t:'当场戳穿他', r:s => { s.add({will:2,fame:2}); if (s.chance(0.3)) { s.add({vit:-3}); return '他被说急了，动了手。你们被巡街的人一起拉开。'; } return '围观的人散了。他把剩下的半瓶药泼在你的袖子上。'; } },
-      { t:'不吭声，走开', r:s => { s.add({know:1}); return '你走了。走出两条街，还听见他在喊。'; } },
+      { t:'不吭声，走开', r:s => { s.add({know:1}); return '你走开。拐过两条街，叫卖声还追在背后。'; } },
       { t:'跟着学一手', r:s => { s.add({know:3,will:-1}); if (s.chance(0.25)) { s.add({wealth:-2}); return '你花了钱听他说完。到最后发现他自己也不信。'; } return '你听他讲了半小时。他讲的那套话术，后来你听过很多次。'; } }
     ]
   },
@@ -594,7 +594,7 @@ export const EVENTS: EventDef[] = [
     cond:s => s.age>=14,
     text:s => '地面开始有规律地颤。老人说是天灾要来，也有人说是远处的矿炸了。',
     choices:[
-      { t:'收拾东西就走', r:s => { s.add({fars:2,wealth:-2,will:2}); return '你走了。三天后回来，房子还在，但仓库的东西都没了。'; } },
+      { t:'收拾东西就走', r:s => { s.add({fars:2,wealth:-2,will:2}); return '你连夜走了。三天后回来，房子还在，仓库却空了。'; } },
       { t:'留下看情况', r:s => { s.add({will:3}); if (s.chance(0.3)) { s.add({vit:-6,wealth:-2}); return '天灾擦着边上过去了，你的仓库屋顶没了一半。'; } return '什么都没发生。你白紧张了两天。'; } },
       { t:'挨家敲门，叫大家走', r:s => { s.add({fame:3,will:2,wealth:-1}); return '你敲了十几户。走了一半，另一半说你疯了。'; } }
     ]
@@ -607,7 +607,7 @@ export const EVENTS: EventDef[] = [
     text:s => '街上有人叫住你，说你不记得他了。你想了想，认出来了——那年你们一起排过队。',
     choices:[
       { t:'请他喝一杯', r:s => { s.add({wealth:-1,fame:1,will:1}); return '你们喝到打烊。他说的事你有一半不记得。'; } },
-      { t:'借他一笔钱', r:s => { if (s.stats.wealth>=2) { s.add({wealth:-2,will:2}); return '他收下钱，说下个月还。下个月他没来，后来也没来。'; } s.add({will:1}); return '你摸了摸口袋，说手头也紧。他点点头，说理解。'; } },
+      { t:'借他一笔钱', r:s => { if (s.stats.wealth>=2) { s.add({wealth:-2,will:2}); return '他收下钱，说下个月还。下个月他没来，再也没来。'; } s.add({will:1}); return '你摸了摸口袋，说手头也紧。他点点头，说理解。'; } },
       { t:'说认错人了', r:s => { s.add({will:1,fame:-1}); return '他看了你一会儿，说对不起，然后走了。'; } }
     ]
   },
@@ -690,7 +690,7 @@ export const EVENTS: EventDef[] = [
   {
     id:'no_career_fallback', careerEntry:true, w:8, once:true, pri:1,
     cond:s => s.age>=22 && (!s.career || s.career==='流民') && !s.has('retired'),
-    text:s => '你已经不算年轻了，还没有一行是正经的。帮你的人托关系问了几处，说先干着，别挑了。',
+    text:s => '你已经不算年轻了，还没有一行是正经的。帮你的人托关系问了几处，回话都差不多：先干着，别挑了。',
     choices: s => {
       const pool = ((COUNTRIES[s.country] || {}).careers || ['工匠'])
         .filter(k => !CAREERS[k] || !CAREERS[k].rare)
@@ -708,7 +708,7 @@ export const EVENTS: EventDef[] = [
       const pick = pool;
       const c = pick[Math.floor(s.rng() * pick.length)] || '流民';
       return [
-        { t: '去' + (CAREERS[c] ? CAREERS[c].stages[0] : c), r: st => { st.setCareer(c, 0); st.add({ will: 1, wealth: 1 }); return '你去了。第一天没出什么岔子，第二天也没有。'; } },
+        { t: '去' + (CAREERS[c] ? CAREERS[c].stages[0] : c), r: st => { st.setCareer(c, 0); st.add({ will: 1, wealth: 1 }); return '你去了。' + jobEntryLine({ id: c, local: c, stat: (CAREERS[c] || {}).stat || 'will' }) + '第一天没出什么岔子，第二天也没有。'; } },
         { t: '再等等，看有没有别的', r: st => { st.add({ will: 2, wealth: -1 }); return '你等了半年。托人问过的那些地方，都换了人。'; } },
         { t: '自己找活，不靠人介绍', r: st => { st.setCareer('流民', 0); st.add({ fars: 2, will: 2 }); return '你开始自己找活。哪里有活就往哪里去，一天一结。'; } }
       ];
@@ -724,7 +724,7 @@ export const EVENTS: EventDef[] = [
     choices:[
       { t:'按医嘱吃药', r:s => { s.cure(6); s.add({wealth:-2,will:2}); return '药很苦，你按时吃。但片子上的阴影没有再大。'; } },
       { t:'问还能撑多久', r:s => { s.add({know:2,will:-1}); return '医生没有给数字，只说看你怎么过。'; } },
-      { t:'不治了，把钱留给家里', r:s => { s.add({wealth:2,will:-2}); return '你拿了药出门，转头就退了。那笔钱后来买了过冬的柴。'; } }
+      { t:'不治了，把钱留给家里', r:s => { s.add({wealth:2,will:-2}); return '你拿了药出门，转头就退了。那笔钱最后买了过冬的柴。'; } }
     ]
   },
 
@@ -874,7 +874,7 @@ export const EVENTS: EventDef[] = [
     choices:[
       { t:'报名', roles:['civilian','student','noble','infected','retired'], r:s => { s.add({ wealth:4, vit:-3 }); s.expose(4); return '你在观察室待了七天。出来时手背上多了个针眼，账上多了三个月的钱。'; } },
       { t:'打听一下之前的人', r:s => { s.add({ know:2, fars:2 }); if (s.chance(0.5)) { s.add({ vit:-1 }); return '你问到的两个人都不肯细说，其中一个说话时一直在抖腿。'; } s.add({ wealth:1 }); return '你打听下来，觉得还算靠谱，报了名。'; } },
-      { t:'不接', r:s => { s.add({ will:1 }); return '你没去。那天晚上，隔壁有人收拾东西去排队了。'; } }
+      { t:'不接', r:s => { s.add({ will:1 }); return '你没去。那天晚上隔壁一直有动静，天没亮就有人去排队了。'; } }
     ]
   },
 
@@ -913,7 +913,7 @@ export const EVENTS: EventDef[] = [
     text:s => '一辆运货的车翻了，压住了路边一个人。他还在动，声音不大。围着的人越来越多，没有人上前。',
     choices:[
       { t:'上去把人拉出来', r:s => { s.add({ will:-3, vit:-2, know:1 }); if (s.chance(0.5)) { s.add({ will:-2 }); return '你拉的时候，他的手抓着你的袖子。但等你好不容易把他拖出来，人已经不动了。'; } return '你把人拖出来，他喘了两口气，又被抬走了。你手上一股铁味。'; } },
-      { t:'转身走开', r:s => { s.add({ will:-2, fars:1 }); return '你走了。走出半条街，才发现自己一直在听那点声音还在不在。'; } },
+      { t:'转身走开', r:s => { s.add({ will:-2, fars:1 }); return '你转身走开。走出半条街，才发现自己一直在听那点声音还在不在。'; } },
       { t:'去叫人来抬', r:s => { s.add({ will:-1, fame:1 }); return '你跑去找人。回来的时候，围的人更多了，地上只剩一滩黑色。'; } }
     ]
   }
@@ -1069,7 +1069,7 @@ export const EVENTS: EventDef[] = [
     choices:[
       { t:'去扛货', r:s => { s.add({wealth:2,vit:-1}); return '你扛了一天。晚上结钱的时候，手心磨破了。'; } },
       { t:'帮着记数', r:s => { s.add({know:2,wealth:1}); return '你记数。管事的人看你写得快，多给了一点。'; } },
-      { t:'不去', r:s => { s.add({will:1}); return '你没去。商队第二天早上就走了。'; } }
+      { t:'不去', r:s => { s.add({will:1}); return '你没去。商队第二天一早就走了，门口只剩下几道车辙。'; } }
     ]
   },
 
@@ -1081,7 +1081,7 @@ export const EVENTS: EventDef[] = [
     choices:[
       { t:'跟着搬', r:s => { s.add({wealth:2,vit:1}); s.expose(4); return '你搬了一夜。机器一直在响。'; } },
       { t:'多问一句这活干什么', r:s => { s.add({know:2,fars:1}); return '工头说：不该问的别问。你还是看了两眼。'; } },
-      { t:'走开', r:s => { s.add({fars:1}); return '你走了。厂门口又围上了一批人。'; } }
+      { t:'走开', r:s => { s.add({fars:1}); return '你没进厂。门里传出一声闷响，接着是工头的骂声；你继续往前走。'; } }
     ]
   },
 
@@ -1093,7 +1093,7 @@ export const EVENTS: EventDef[] = [
     choices:[
       { t:'挤进去听', r:s => { s.add({know:2,fars:1}); return '你听了一上午。判词很长，你只记住一句：依法。'; } },
       { t:'把听到的传给外面的人', r:s => { s.add({fame:2,fars:1}); if (s.chance(0.2)) { s.add({fame:-2}); return '你传得太快，被门口的人盯上了。'; } return '你把里面的话一句句传出去。外面的人越围越多。'; } },
-      { t:'走开', r:s => { s.add({will:1}); return '你走了。审到天黑才散。'; } }
+      { t:'走开', r:s => { s.add({will:1}); return '你没留下。审到天黑才散，门口的人还在等消息。'; } }
     ]
   },
 
@@ -1117,7 +1117,7 @@ export const EVENTS: EventDef[] = [
     choices:[
       { t:'下地', r:s => { s.add({vit:2,wealth:1}); return '你干到天黑。腰直不起来，但饭是热的。'; } },
       { t:'帮着看秤', r:s => { s.add({know:1,wealth:1,fars:1}); return '你看秤。有人想让你少报两斤，你没答应。'; } },
-      { t:'不去', r:s => { s.add({will:1}); return '你没去。地头上的人一直喊到中午。'; } }
+      { t:'不去', r:s => { s.add({will:1}); return '你没去。到傍晚，地头上还有人弯腰；割不完的麦子立在风里。'; } }
     ]
   }
   ,
@@ -1130,7 +1130,7 @@ export const EVENTS: EventDef[] = [
     choices:[
       { t:'去端盘子', r:s => { s.add({wealth:2,fame:1,know:1}); return '你端了一晚上。听见的比看见的多——有人提了三个名字，语气都不太好。'; } },
       { t:'站门口听', r:s => { s.add({fars:2,know:1}); return '你站在门口。进来的人互相打量，出门的人互相点头。'; } },
-      { t:'不去', r:s => { s.add({will:1}); return '你没去。宅邸的灯亮到后半夜。'; } }
+      { t:'不去', r:s => { s.add({will:1}); return '你没去。半夜路过那条街，宅邸门口的车还没散，车夫靠在车辕上打盹。'; } }
     ]
   },
 
@@ -1239,7 +1239,7 @@ export const EVENTS: EventDef[] = [
     text:s => '你在一份不该看到的档案里，看见了一个名字。那名字属于一个三年前被宣布「自愿退学」的人，后面还附着一串没有编号的实验记录。',
     choices:[
       { t:'把档案交上去', r:s => { s.flag('forbidden_turned_in'); s.add({know:1,will:1,wealth:1}); if (s.risk(0.25)) { s.die('被秘密处理'); return '你交了上去。几天后，有人来问你为什么看过那一页。'; } return '你交了上去。档案被收走，你的名字被记在「配合调查」一栏。'; } },
-      { t:'把那一页烧掉', r:s => { s.flag('forbidden_burned'); s.add({fars:2,will:2}); if (s.risk(0.35)) { s.die('在实验室里出了事故'); return '火刚点着，通风口就响了。后来他们说是实验事故。'; } return '你烧了那一页。灰落进水池，没有人问。'; } },
+      { t:'把那一页烧掉', r:s => { s.flag('forbidden_burned'); s.add({fars:2,will:2}); if (s.risk(0.35)) { s.die('在实验室里出了事故'); return '火刚点着，通风口就响了。最后他们说是实验事故。'; } return '你烧了那一页。灰落进水池，没有人问。'; } },
       { t:'继续查下去', r:s => { s.flag('forbidden_seeking'); s.add({know:4,fars:3,will:2}); if (s.risk(0.45)) { s.die('被秘密处理'); return '你查到了第四个人。第五个人的名字还没写完，门就开了。'; } return '你查到了第四个人。第五个名字，你一直没敢写下来。'; } },
       { t:'装作没看见', r:s => { s.add({will:2,know:1}); return '你把档案放回原处，手上的粉笔灰擦了三次。'; } }
     ]
@@ -1263,7 +1263,7 @@ export const EVENTS: EventDef[] = [
     choices:[
       { t:'把手艺教给年轻人', r:s => { s.flag('legacy_taught'); s.add({fame:3,will:2}); return '你带了两个年轻人。他们学得慢，但学会了就不会忘。'; } },
       { t:'把东西交给信得过的人', r:s => { s.flag('legacy_given'); s.add({wealth:-2,fame:2,will:1}); return '你把手上剩下的东西交了出去。交出去那天，你在门口站了很久。'; } },
-      { t:'写下来，留给后来的人', r:s => { s.flag('legacy_written'); s.add({know:4,fame:1}); return '你写了很多页。字不好看，但每一页都是真的。'; } },
+      { t:'写下来，留给后来的人', r:s => { s.flag('legacy_written'); s.add({know:4,fame:1}); return '你写了很多页。字不漂亮，但每一页都是真的。'; } },
       { t:'什么也不留', r:s => { s.flag('legacy_none'); s.add({will:2,fars:2}); return '你把东西处理干净。你不欠谁，也不想让谁欠你。'; } }
     ]
   },
@@ -1286,7 +1286,7 @@ export const EVENTS: EventDef[] = [
     cond:s => s.country!=='维多利亚' && inYears(1097, 1098)(s) && s.age>=16,
     text:s => '维多利亚的仗打到了第二年。商路断了，粮价跟着往上走；有人从那边逃过来，带着一两个没讲完的故事。你这里离战场很远，但消息一天比一天近。',
     choices:[
-      { t:'去打听消息，囤点货', r:s => { s.add({know:2,fars:2,wealth:-2}); return '你囤了些粮和药。后来价格涨了，你没有全卖，留了一部分给熟人。'; } },
+      { t:'去打听消息，囤点货', r:s => { s.add({know:2,fars:2,wealth:-2}); return '你囤了些粮和药。等到价格涨了，你没有全卖，留了一部分给熟人。'; } },
       { t:'帮逃过来的人', r:s => { s.add({fame:3,will:2,wealth:-2}); return '你给几家人腾了地方。他们说了很多遍谢谢，也说了很多遍那边的事。'; } },
       { t:'把门关上，等消息', r:s => { s.add({will:2,wealth:1}); return '你把门关上。仗离你很远，日子照旧，只是粮价贵了一点。'; } }
     ]

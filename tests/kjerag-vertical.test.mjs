@@ -26,7 +26,7 @@ if(sl && !sl.stages[3].text.includes('湖心岛'))problems.push('银心湖没有
 if(cat && cat.dailyExposure!==2)problems.push('雪山降临天灾暴露量不是2');
 if(c && c.dailyExposure!==0)problems.push('圣山大典不应有源石暴露');
 if(sl && sl.dailyExposure!==0)problems.push('银心湖列车不应有源石暴露');
-if(cat){const z=createLife({country:'谢拉格',seed:'kjerag-mazhu-gate',birthYear:1080});z.year=1101;z.month=12;z.age=21;z.career='修士';z.careerTier=0;z.place='蔓珠院';z.family='佩尔罗契';const opts=cat.stages[0].choices.filter(x=>!x.when||x.when(z)).map(x=>x.t);if(opts.includes('守在蔓珠院'))problems.push('蔓珠院杂役仍能守内院');if(!opts.includes('在蔓珠院外院安置伤员'))problems.push('蔓珠院杂役缺少外院选项');}
+if(cat){const z=createLife({country:'谢拉格',seed:'kjerag-mazhu-gate',birthYear:1080});z.year=1101;z.month=12;z.age=21;z.career='修士';z.careerTier=0;z.place='蔓珠院';z.family='佩尔罗契';const opts=cat.stages[0].choices.filter(x=>!x.when||x.when(z)).map(x=>x.t);if(opts.includes('守在蔓珠院'))problems.push('蔓珠院杂役仍能守内院');if(!opts.includes('在蔓珠院前院安置伤员'))problems.push('蔓珠院杂役缺少外院选项');}
 const fp=EVENTS.find(x=>x.id==='kjerag_family_politics');const fs1=createLife({country:'谢拉格',seed:'kjerag-fp-gate',birthYear:1070});fs1.year=1096;fs1.month=6;fs1.age=26;fs1.family='希瓦艾什';fs1.estate='平民';fs1.career='工人';fs1.careerTier=1;if(fp&&fp.cond(fs1))problems.push('tier1工人仍能进入三族决策室');fs1.careerTier=2;if(fp&&!fp.cond(fs1))problems.push('tier2工人无法进入三族决策室');
 const ws=createLife({country:'谢拉格',seed:'kjerag-info-veil',birthYear:1085});ws.year=1097;ws.month=6;ws.log=[];logWorld(ws);if(ws.log.some(e=>e.kind==='world'&&/市长被暗杀|小丘郡出了事|耀骑士回来/.test(e.text)))problems.push('谢拉格1097仍能看到精确维多利亚事件');
 if(problems.length){console.log('✗ 谢拉格垂直切片回归');for(const p of problems)console.log(' · '+p);process.exit(1);}
