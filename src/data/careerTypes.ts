@@ -18,7 +18,7 @@ export const CAREER_TYPE: Record<string, CareerType> = {
   /* 政治 */
   '文官': 'politics', '议员': 'politics', '乐师': 'trade', '术师': 'trade',
   '公证人': 'politics', '修士': 'politics', '天师': 'politics', '萨满': 'politics',
-  '工头': 'politics', '流民': 'other'
+  '流民': 'other'
 };
 
 export function careerTypeOf(id: string): CareerType {

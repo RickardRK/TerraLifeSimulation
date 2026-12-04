@@ -23,6 +23,8 @@ export function startApp(doc: Document = document, win: Window = window): void {
   let finished = false;
   let autoRun = false;
 let rendered = 0;
+let renderedRev = 0;
+let deltaTimer: number | null = null;
   let mapKey = '';
   let overlayKey = '';
   let pendingList: import('../types').Choice[] = [];
@@ -99,6 +101,40 @@ let pendingWhy: string[] = [];
     return p && DUCHY_NAMES.has(p) ? p + '·某座移动城市' : p;
   }
 
+  const FOCUS_OPTIONS = [
+    { key: 'work', label: '拼命攒钱', desc: '财富 +2，体魄 -1/年' },
+    { key: 'health', label: '保重身体', desc: '体魄 +2，财富 -1/年' },
+    { key: 'craft', label: '钻研本行', desc: '主属性 +1/年' },
+    { key: 'quiet', label: '低调求生', desc: '远见 +1，声望 -1/年' }
+  ] as const;
+
+  function renderFocus(): void {
+    const bar = $('#focus-bar');
+    if (!bar) return;
+    if (!life || life.age < 15) { bar.classList.add('hidden'); return; }
+    bar.classList.remove('hidden');
+    bar.innerHTML = '';
+    const label = doc.createElement('b');
+    label.textContent = '年度重心';
+    bar.appendChild(label);
+    if (life.focus) {
+      const active = FOCUS_OPTIONS.find(o => o.key === life!.focus);
+      const span = doc.createElement('span');
+      span.textContent = active ? active.label : life.focus;
+      bar.appendChild(span);
+      return;
+    }
+    for (const o of FOCUS_OPTIONS) {
+      const b = doc.createElement('button');
+      b.type = 'button';
+      b.className = 'focus-btn';
+      b.textContent = o.label;
+      b.title = o.desc;
+      b.onclick = () => { if (life) { life.focus = o.key; renderFocus(); } };
+      bar.appendChild(b);
+    }
+  }
+
   function renderHeader(): void {
     if (!life) return;
     $('#h-name').textContent = life.name;
@@ -127,7 +163,7 @@ let pendingWhy: string[] = [];
       inf.style.width = life.infection + '%';
       inf.className = life.infection > 60 ? '' : 'ok';
     }
-    const key = life.country + '|' + (life.place || '') + '|' + (life.district || '');
+    const key = life.country + '|' + (life.place || '') + '|' + (life.district || '') + '|' + life.year;
     const mapBox = $('#map-svg');
     if (mapBox) {
       if (key !== mapKey) {
@@ -146,11 +182,17 @@ let pendingWhy: string[] = [];
       }
       $('#map-overlay-place').textContent = life.country + ' · ' + (life.place || '—') + ' · ' + life.year + '.' + (life.month || 1);
     }
+    renderFocus();
   }
 
   function renderNew(): void {
     if (!life) return;
     const box = $('#log');
+    if (life.logRev !== renderedRev) {
+      box.innerHTML = '';
+      rendered = 0;
+      renderedRev = life.logRev;
+    }
     for (let i = rendered; i < life.log.length; i++) {
       const e = life.log[i];
       const el = doc.createElement('div');
@@ -227,6 +269,9 @@ let pendingWhy: string[] = [];
       opts.appendChild(b);
     });
     installMinButton();
+    $('#choice').classList.remove('collapsed');
+    const minBtn = $('#choice-min');
+    if (minBtn) minBtn.textContent = '─';
     const selectableCount = rows.filter((row) => row.ok).length;
     const riskyCount = rows.filter((row) => row.ok && describeChoice(row.c).includes('☠')).length;
     updateAutoButton();
@@ -269,7 +314,8 @@ let pendingWhy: string[] = [];
     renderNew();
     renderStats(delta);
     renderHeader();
-    win.setTimeout(() => { lastDelta = {}; if (life) renderStats(); }, 1800);
+    if (deltaTimer !== null && typeof (win as any).clearTimeout === 'function') (win as any).clearTimeout(deltaTimer);
+    deltaTimer = win.setTimeout(() => { lastDelta = {}; deltaTimer = null; if (life) renderStats(); }, 1800);
     if (r && r.dead) finish();
   }
 
@@ -297,15 +343,76 @@ let pendingWhy: string[] = [];
     restartTimer();
   }
 
-  function startLife(): void {
+  function makeLifeFromForm(reroll = false): State {
+    if (reroll) ($('#f-seed') as HTMLInputElement).value = '';
     const name = ($('#f-name') as HTMLInputElement).value.trim();
     const gender = (($('#f-gender') as HTMLSelectElement).value || undefined) as '男' | '女' | undefined;
     const country = ($('#f-country') as HTMLSelectElement).value || undefined;
     const seed = ($('#f-seed') as HTMLInputElement).value.trim()
       || ('S' + Date.now().toString(36) + Math.floor(Math.random() * 1e4));
+    return createLife({ name: name || undefined, gender, country, seed });
+  }
 
-    life = createLife({ name: name || undefined, gender, country, seed });
+  function emblemSvg(country: string): string {
+    const code = country === '乌萨斯' ? 'URSUS' : country === '维多利亚' ? 'VICTORIA' : country === '谢拉格' ? 'KJERAG' : 'TERRA';
+    return '<svg viewBox="0 0 120 120" role="img" aria-label="' + country + ' 徽记">' +
+      '<circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="2" opacity=".45"/>' +
+      '<circle cx="60" cy="60" r="45" fill="none" stroke="currentColor" stroke-width="1" opacity=".25" stroke-dasharray="3 5"/>' +
+      '<path d="M60 16 L74 46 L104 50 L82 70 L88 100 L60 84 L32 100 L38 70 L16 50 L46 46 Z" fill="none" stroke="currentColor" stroke-width="2" opacity=".8"/>' +
+      '<text x="60" y="65" text-anchor="middle" font-size="12" letter-spacing="1" fill="currentColor" font-family="monospace">' + code + '</text>' +
+      '</svg>';
+  }
+
+  function showBirth(): void {
+    if (!life) return;
+    const place = life.place || life.district || life.birthCountry;
+    $('#birth-emblem').innerHTML = emblemSvg(life.birthCountry);
+    $('#birth-name').textContent = life.name;
+    $('#birth-meta').textContent = life.birthYear + ' 年 · ' + life.birthCountry + ' · ' + place;
+    const tags = $('#birth-tags');
+    tags.innerHTML = '';
+    const addTag = (text: string) => { const el = doc.createElement('span'); el.className = 'birth-tag'; el.textContent = text; tags.appendChild(el); };
+    addTag('种族 · ' + life.race.n);
+    addTag('阶层 · ' + life.estate);
+    if (life.family) addTag('族属 · ' + (life.family === '山民' ? '山民' : life.family + '家'));
+    addTag('性别 · ' + life.gender);
+    const box = $('#birth-stats');
+    box.innerHTML = '';
+    for (const k of Object.keys(STAT_LABEL)) {
+      const row = doc.createElement('div');
+      row.className = 'birth-stat';
+      const label = doc.createElement('span');
+      label.textContent = STAT_LABEL[k];
+      const val = doc.createElement('b');
+      const v = life.stats[k as StatKey];
+      val.textContent = k === 'wealth' ? (v >= 0 ? '+' + v : String(v)) : String(v);
+      const track = doc.createElement('i');
+      const pct = k === 'wealth' ? Math.min(100, Math.abs(v) * 8) : v;
+      track.style.width = Math.max(0, Math.min(100, pct)) + '%';
+      row.appendChild(label);
+      row.appendChild(val);
+      row.appendChild(track);
+      box.appendChild(row);
+    }
+    $('#birth-seed').textContent = 'RECORD // ' + life.seed;
+    $('#start').classList.add('hidden');
+    $('#end').classList.add('hidden');
+    $('#game').classList.add('hidden');
+    $('#import').classList.add('hidden');
+    $('#birth').classList.remove('hidden');
+  }
+
+  function startLife(reroll = false): void {
+    life = makeLifeFromForm(reroll);
+    showBirth();
+  }
+
+  function activateLife(s: State): void {
+    life = s;
     rendered = 0;
+    renderedRev = 0;
+    if (deltaTimer !== null && typeof (win as any).clearTimeout === 'function') (win as any).clearTimeout(deltaTimer);
+    deltaTimer = null;
     mapKey = '';
     overlayKey = '';
     finished = false;
@@ -314,8 +421,10 @@ let pendingWhy: string[] = [];
     updateAutoButton();
     speed = 1;
     $('#log').innerHTML = '';
-    $('#seedbox').textContent = 'seed · ' + seed;
+    $('#seedbox').textContent = 'seed · ' + s.seed;
     $('#start').classList.add('hidden');
+    $('#birth').classList.add('hidden');
+    $('#import').classList.add('hidden');
     $('#end').classList.add('hidden');
     $('#game').classList.remove('hidden');
     $('#btn-pause').textContent = '暂停';
@@ -324,7 +433,67 @@ let pendingWhy: string[] = [];
     renderStats();
     renderHeader();
     renderNew();
+    if (!s.alive) { finish(); return; }
     restartTimer();
+  }
+
+  function confirmBirth(): void {
+    if (!life) return;
+    activateLife(life);
+  }
+
+  function replayFromData(data: any): State {
+    if (!data || typeof data.seed !== 'string' || typeof data.country !== 'string') {
+      throw new Error('回放缺少 seed / country');
+    }
+    if (!Array.isArray(data.choices)) throw new Error('回放缺少 choices');
+    const s = createLife({ country: data.country, seed: data.seed, birthYear: data.birthYear });
+    if (data.focus) s.focus = data.focus;
+    let i = 0, guard = 0;
+    while (s.alive && i < data.choices.length && guard++ < 14000) {
+      const r = tick(s);
+      if (r.kind !== 'event') continue;
+      const list = resolveChoices(r.ev, s);
+      if (!list.length) { s.pending = null; continue; }
+      const want = data.choices[i];
+      if (!want) break;
+      if (want.id && want.id !== r.ev.id) throw new Error('回放事件不一致：期望 ' + want.id + '，实际 ' + r.ev.id);
+      const idx = list.findIndex(c => c.t === want.choice);
+      if (idx < 0) throw new Error('回放选项不存在：' + r.ev.id + ' 中的「' + want.choice + '」');
+      choose(s, idx, list);
+      i++;
+    }
+    if (i !== data.choices.length) throw new Error('回放提前结束：只消费了 ' + i + '/' + data.choices.length + ' 个选择');
+    return s;
+  }
+
+  function openImport(): void {
+    $('#start').classList.add('hidden');
+    $('#birth').classList.add('hidden');
+    $('#end').classList.add('hidden');
+    $('#game').classList.add('hidden');
+    $('#import').classList.remove('hidden');
+    $('#import-msg').textContent = '';
+  }
+
+  function closeImport(): void {
+    $('#import').classList.add('hidden');
+    $('#start').classList.remove('hidden');
+  }
+
+  function runImport(): void {
+    const msg = $('#import-msg');
+    try {
+      const raw = ($('#import-json') as HTMLTextAreaElement).value.trim();
+      if (!raw) throw new Error('请先粘贴回放 JSON');
+      const data = JSON.parse(raw);
+      const s = replayFromData(data);
+      activateLife(s);
+      if (!s.alive) finish();
+      msg.textContent = '';
+    } catch (err) {
+      msg.textContent = '导入失败：' + ((err as Error).message || String(err));
+    }
   }
 
   function finish(): void {
@@ -341,18 +510,42 @@ let pendingWhy: string[] = [];
     $('#e-age').textContent = life.age + ' 岁';
     $('#e-career').textContent = e.career;
     $('#e-fame').textContent = String(life.stats.fame);
-    $('#e-rankword').textContent = e.rankText;
+    const rankword = $('#e-rankword');
+    rankword.textContent = e.rankText;
+    const rankCell = (rankword as any).closest ? (rankword as any).closest('.egrid > div') : null;
+    if (rankCell) rankCell.classList.toggle('hidden', !e.rankText);
 
     /* 成就 */
+    const achv = $('#e-achv');
+    achv.innerHTML = '';
     const got = achievementNames(life);
-    $('#e-achv').innerHTML = got.length
-      ? got.map(n => `<span class="tag">${n}</span>`).join('')
-      : '<span class="none">这一生没有留下什么标签。</span>';
+    if (got.length) {
+      for (const n of got) {
+        const tag = doc.createElement('span');
+        tag.className = 'tag';
+        tag.textContent = n;
+        achv.appendChild(tag);
+      }
+    } else {
+      const none = doc.createElement('span');
+      none.className = 'none';
+      none.textContent = '这一生没有留下什么标签。';
+      achv.appendChild(none);
+    }
 
+    const tl = $('#e-tl');
+    tl.innerHTML = '';
     const marks = life.log.filter(x => x.kind !== 'daily').slice(-16);
-    $('#e-tl').innerHTML = marks
-      .map(x => `<div><b>${x.age === 0 ? '出生' : x.age + '岁'}</b>${x.text}</div>`)
-      .join('');
+    for (const x of marks) {
+      const line = doc.createElement('div');
+      const b = doc.createElement('b');
+      b.textContent = x.age === 0 ? '出生' : x.age + '岁';
+      const span = doc.createElement('span');
+      span.textContent = x.text;
+      line.appendChild(b);
+      line.appendChild(span);
+      tl.appendChild(line);
+    }
 
     $('#game').classList.add('hidden');
     $('#end').classList.remove('hidden');
@@ -369,7 +562,13 @@ let pendingWhy: string[] = [];
 
   /* 事件绑定 */
   $('#choice-auto').onclick = toggleAuto;
-  $('#btn-start').onclick = startLife;
+  $('#btn-start').onclick = () => startLife();
+  $('#btn-import-open').onclick = openImport;
+  $('#btn-import-close').onclick = closeImport;
+  $('#btn-import-run').onclick = runImport;
+  $('#btn-birth-confirm').onclick = confirmBirth;
+  $('#btn-birth-reroll').onclick = () => startLife(true);
+  $('#btn-birth-back').onclick = () => { $('#birth').classList.add('hidden'); $('#start').classList.remove('hidden'); };
   $('#btn-pause').onclick = () => {
     paused = !paused;
     $('#btn-pause').textContent = paused ? '继续' : '暂停';
@@ -403,6 +602,7 @@ let pendingWhy: string[] = [];
       birthYear: life.birthYear,
       name: life.name,
       gender: life.gender,
+      focus: life.focus,
       choices: life.trace.filter(t => t.choice).map(t => ({ id: t.eventId, choice: t.choice }))
     };
     try {
@@ -429,12 +629,13 @@ let pendingWhy: string[] = [];
     if (!life) return;
     $('#map-overlay').classList.remove('hidden');
     $('#map-overlay-svg').innerHTML = renderMap(life);
-    overlayKey = life.country + '|' + (life.place || '') + '|' + (life.district || '');
+    overlayKey = life.country + '|' + (life.place || '') + '|' + (life.district || '') + '|' + life.year;
     $('#map-overlay-place').textContent = life.country + ' · ' + (life.place || '—') + ' · ' + life.year + '.' + (life.month || 1);
   };
   $('#map-panel').onclick = () => { if (life) $('#btn-map').click(); };
-  $('#btn-map').onclick = openMap;
+  $('#btn-map').onclick = (ev?: MouseEvent) => { ev?.stopPropagation(); openMap(); };
   $('#btn-map-mobile').onclick = openMap;
+  $('#btn-stats-mobile').onclick = () => { $('#stats').classList.toggle('mobile-open'); };
   $('#btn-map-close').onclick = () => $('#map-overlay').classList.add('hidden');
   $('#map-overlay').onclick = (e: MouseEvent) => { if (e.target === $('#map-overlay')) $('#map-overlay').classList.add('hidden'); };
 
@@ -454,6 +655,7 @@ let pendingWhy: string[] = [];
 
   if (qs.get('auto')) {
     startLife();
+    confirmBirth();
     if (qs.get('speed')) setSpeed(Number(qs.get('speed')));
     let ff = Math.min(80, Math.max(0, Number(qs.get('ff')) || 0));
     let guard = 0;
@@ -462,8 +664,11 @@ let pendingWhy: string[] = [];
       ff--;
       let inner = 0;
       while (life.pending && life.alive && inner++ < 12) {
-        const list = resolveChoices(life.pending, life);
-        pick(Math.floor(Math.random() * list.length));
+        showChoice(life.pending);
+        if (!life.pending) break;
+        const candidates = pendingList.map((_, i) => i).filter(i => pendingOk[i]);
+        if (!candidates.length) { life.pending = null; break; }
+        pick(candidates[Math.floor(Math.random() * candidates.length)]);
       }
     }
     renderNew();

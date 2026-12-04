@@ -69,6 +69,7 @@ vm.runInContext(script, ctx, { timeout: 20000 });
 
 function runOnce() {
   document.querySelector('#btn-start').onclick();
+  document.querySelector('#btn-birth-confirm').onclick();
   let steps = 0, picks = 0;
   while (tickFn && steps++ < 1200) {
     const panel = document.querySelector('#choice');

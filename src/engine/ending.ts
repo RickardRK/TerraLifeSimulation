@@ -50,7 +50,7 @@ const ENDINGS: EndingRule[] = [
   { id: 'op', test: s => s.career === '干员', title: '罗德岛干员', text: '你的档案在人事部排到了第三排。上面写着：可用，需随访。' },
 
   /* ── 职业线结局 ── */
-  { id: 'foreman', test: s => s.career === '工头', title: '带班的人', text: '你带了半辈子的班。有人恨你，也有人在你走的那天，把安全帽放在你的工具柜上。' },
+  { id: 'foreman', test: s => s.career === '工人' && s.has('foreman'), title: '带班的人', text: '你带了半辈子的班。有人恨你，也有人在你走的那天，把安全帽放在你的工具柜上。' },
   { id: 'midlevel', test: s => s.career === '公司职员' && s.careerTier >= 2, title: '中层', text: '你有一间带窗的桌子，一份不薄不厚的退休金，和一柜子没再打开过的报告。' },
   { id: 'courier', test: s => s.career === '信使' && s.careerTier >= 2, title: '走过所有路', text: '你走过的路加起来，能绕这片大地好几圈。没有一条是你的。' },
   { id: 'pit', test: s => s.career === '矿工' && s.careerTier >= 2 && s.age >= 45, title: '一辈子下井', text: '你从井口下来，又从井口上去。最后一次上去的时候，你没有回头看。' },

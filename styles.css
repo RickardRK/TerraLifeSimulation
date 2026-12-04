@@ -239,6 +239,8 @@ footer#ctrl{
 /* 窄屏 */
 @media (max-width:1000px){
   aside#stats{display:none}
+  aside#stats.mobile-open{display:block;position:fixed;left:8px;right:8px;top:80px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:45;overflow:auto;padding:12px;background:rgba(8,13,16,.97);border:1px solid var(--c-border);border-radius:4px}
+  #btn-stats-mobile{display:inline-flex}
   #game{inset:8px}
   main#log{padding:20px 20px 160px}
 }
@@ -507,7 +509,7 @@ footer#ctrl{
 .country-hex .hex-grid-path{stroke:rgba(255,255,255,.13)}
 
 /* ───────── 手机版：竖屏 / 横屏 ───────── */
-#btn-map-mobile{display:none}
+#btn-map-mobile,#btn-stats-mobile{display:none}
 button{touch-action:manipulation}
 html,body{overflow-x:hidden}
 #start,#end{width:100%;max-width:100%}
@@ -659,3 +661,40 @@ html[data-font] .choice-foot,html[data-font] #choice-risk{font-size:calc(10px * 
   .font-ctl-end{margin-top:14px}
   .font-btn{padding:5px 8px;font-size:10px}
 }
+
+/* 回放导入 */
+.go.secondary{margin-top:8px;background:transparent;border-color:var(--c-border);color:var(--muted)}
+.go.secondary:hover{color:var(--crt-green);border-color:var(--crt-green-dim)}
+.import-json{width:100%;min-height:220px;resize:vertical;background:#080d10;border:1px solid var(--c-border);color:#c9d5d9;padding:12px;font:12px/1.6 var(--font-mono);border-radius:3px;outline:none}
+.import-json:focus{border-color:var(--crt-green-dim)}
+#import .acts{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+
+/* 出生档案 */
+.birth-card{display:grid;grid-template-columns:170px 1fr;gap:22px;align-items:start;margin:24px 0 18px;padding:18px;border:1px solid var(--c-border);background:linear-gradient(135deg,rgba(57,255,116,.045),rgba(0,0,0,.18));border-radius:4px}
+.birth-emblem{color:var(--crt-green);width:170px;height:170px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 12px rgba(57,255,116,.12))}
+.birth-emblem svg{width:100%;height:100%}
+.birth-main{min-width:0}
+.birth-kicker{font:10px/1.4 var(--font-mono);letter-spacing:.2em;color:var(--crt-green-dim);margin-bottom:6px}
+.birth-main h2{font-size:26px;margin:0 0 6px;color:var(--paper)}
+.birth-meta{font:11px/1.6 var(--font-mono);color:var(--muted);letter-spacing:.04em}
+.birth-tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.birth-tag{border:1px solid var(--c-border);padding:3px 8px;font:10px/1.3 var(--font-mono);color:var(--ink-2);border-radius:2px}
+.birth-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 14px}
+.birth-stat{display:grid;grid-template-columns:42px 28px 1fr;align-items:center;gap:6px;font:10px/1.2 var(--font-mono);color:var(--muted)}
+.birth-stat b{font-size:11px;color:var(--paper);text-align:right}
+.birth-stat i{display:block;height:4px;background:var(--crt-green-dim);opacity:.6;grid-column:3;max-width:100%}
+.birth-seed{margin-top:14px;font:9px/1.4 var(--font-mono);letter-spacing:.08em;color:var(--muted);overflow-wrap:anywhere}
+@media (max-width:700px){
+  .birth-card{grid-template-columns:1fr;gap:12px;padding:14px}
+  .birth-emblem{width:100px;height:100px;margin:0 auto}
+  .birth-main h2{font-size:22px}
+  .birth-stats{grid-template-columns:1fr}
+}
+
+/* 年度重心 */
+.focus-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:7px 16px;border-bottom:1px solid var(--c-border);background:rgba(57,255,116,.025);font:10px/1.4 var(--font-mono);color:var(--muted)}
+.focus-bar b{color:var(--crt-green-dim);letter-spacing:.08em;margin-right:4px}
+.focus-btn{background:transparent;border:1px solid var(--c-border);color:var(--muted);padding:4px 8px;font:10px/1.2 var(--font-mono);cursor:pointer;border-radius:2px}
+.focus-btn:hover{color:var(--crt-green);border-color:var(--crt-green-dim)}
+.focus-btn.active{color:var(--crt-green);border-color:var(--crt-green);background:rgba(57,255,116,.10)}
+@media (max-width:700px){.focus-bar{padding:6px 10px}.focus-btn{padding:4px 6px}}

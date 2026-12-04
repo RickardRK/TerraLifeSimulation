@@ -1,4 +1,5 @@
 import { EVENTS } from '../data/events/index';
+import { EVENT_META } from '../data/eventMeta';
 import { MOBILE_PLACES } from '../data/ursus';
 import { COUNTRIES } from '../data/countries';
 import { tagsOf, RANDOM_TAG_POOL } from '../data/cityProfile';
@@ -50,10 +51,9 @@ const COUNTRY_NAMES = Object.keys(COUNTRIES);
 const BUCKET = new Map<string, EventDef[]>();
 const GLOBAL: EventDef[] = [];
 for (const e of EVENTS) {
-  const src = e.cond.toString();
-  const named = COUNTRY_NAMES.filter(c => src.includes("'" + c + "'"));
-  const negated = named.some(c => src.includes("s.country!=='" + c + "'") || src.includes('s.country!=="' + c + '"'));
-  if (!named.length || negated) { GLOBAL.push(e); continue; }
+  /* 事件元数据由 tools/gen-event-meta.mjs 在构建期生成；不再在运行时扫 cond 源码。 */
+  const named = (EVENT_META[e.id] && EVENT_META[e.id].countries) || [];
+  if (!named.length) { GLOBAL.push(e); continue; }
   for (const c of named) {
     const arr = BUCKET.get(c) || [];
     arr.push(e);
@@ -70,7 +70,7 @@ function eventChoiceSource(ev: EventDef): string {
     }).join('\n');
   } catch (err) { return ''; }
 }
-for (const ev of EVENTS) STARTS_CAMPAIGN.set(ev, /startCampaign\b/.test(eventChoiceSource(ev)));
+for (const ev of EVENTS) STARTS_CAMPAIGN.set(ev, !!(EVENT_META[ev.id] && EVENT_META[ev.id].startsCampaign));
 function startsCampaign(e: EventDef): boolean {
   return STARTS_CAMPAIGN.get(e) || false;
 }
@@ -135,9 +135,7 @@ export function careerEntryOpen(s: State, e: EventDef): boolean {
 }
 
 function lateOnly(e: EventDef): boolean {
-  const c = e.cond.toString();
-  /* 1103 只留明确写 year===1103 的事件（目前基本只剩收尾），且不含 1102 */
-  return /1103/.test(c) && !/1102/.test(c);
+  return !!(EVENT_META[e.id] && EVENT_META[e.id].lateOnly);
 }
 
 

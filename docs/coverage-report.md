@@ -5,7 +5,7 @@
 | profile | 事件 | 战役 |
 |---|---:|---:|
 | special | 252 | 18 |
-| infected | 253 | 21 |
+| infected | 255 | 21 |
 | military | 257 | 22 |
 | student | 247 | 20 |
 | miner | 246 | 19 |

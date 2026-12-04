@@ -49,6 +49,7 @@ if (existsSync(packRoot)) {
 
 const eventFiles = eventSources;
 const TAIL = [
+  'data/eventMeta.js',
   'data/events/index.js',
   'engine/rng.js', 'engine/state.js', 'engine/events.js', 'engine/achievements.js', 'engine/tick.js', 'engine/ending.js',
   'ui/map.js', 'ui/app.js', 'main.js'

@@ -26,13 +26,13 @@
 <section id="start" class="screen console-panel">
   <div class="console-label">BORN IN TERRA // LIFE FEED 01</div>
   <div class="kicker">BORN IN TERRA / PERSONAL CHRONICLE</div>
-  <h1>泰拉一生<small>ONE LIFE, ONE YEAR A MINUTE</small></h1>
+  <h1>泰拉一生<small>ONE LIFE, ONE YEAR IN SECONDS</small></h1>
   <p class="lede">
     每一分钟，这片大地上都有一个人出生。<br />
     你成为其中一员，按年活下去。你没法选择父母，也没法选择这片土地先给你什么。
   </p>
   <div class="rules">
-    <b>一年等于一分钟</b>，可调至 x8。<br />
+    <b>一年约八秒</b>，可调至 x8。<br />
     <b>重大选择会停下时间</b>，小事不会等你。<br />
     <b>出身地随机</b>，也可以自己指定：有的地方安稳，有的地方不太安稳。<br />
     没有事件的年份，会缩成<b>一行日常</b>。<br />
@@ -63,12 +63,47 @@
       <input id="f-seed" placeholder="相同种子 + 相同选择 = 相同一生" />
     </div>
     <button class="go" id="btn-start">开始这一生</button>
+    <button class="go secondary" id="btn-import-open" type="button">导入回放</button>
   </div>
 
   <p class="warn">
     含死亡、疾病、暴力与精神压力描写，建议 15 岁以上。这是一款同人性质的文字模拟小品，
     世界观来自《明日方舟》，不涉及官方立场。
   </p>
+</section>
+
+<!-- 出生档案 -->
+<section id="birth" class="screen console-panel hidden">
+  <div class="console-label">BIRTH RECORD // CIVIL ARCHIVE</div>
+  <div class="birth-card">
+    <div id="birth-emblem" class="birth-emblem"></div>
+    <div class="birth-main">
+      <div class="birth-kicker">出生记录</div>
+      <h2 id="birth-name">—</h2>
+      <div id="birth-meta" class="birth-meta"></div>
+      <div id="birth-tags" class="birth-tags"></div>
+      <div id="birth-stats" class="birth-stats"></div>
+      <div id="birth-seed" class="birth-seed"></div>
+    </div>
+  </div>
+  <div class="acts">
+    <button class="primary" id="btn-birth-confirm">确认出生</button>
+    <button id="btn-birth-reroll">重新抽一次</button>
+    <button id="btn-birth-back">返回</button>
+  </div>
+</section>
+
+<!-- 回放导入 -->
+<section id="import" class="screen console-panel hidden">
+  <div class="console-label">REPLAY // ARCHIVE IMPORT</div>
+  <h2>导入一局回放</h2>
+  <p class="lede">粘贴「复制回放 JSON」得到的内容，重新走完同一局。相同种子 + 相同选择 = 相同一生。</p>
+  <textarea id="import-json" class="import-json" spellcheck="false" placeholder='{"v":1,"seed":"...","country":"谢拉格","choices":[...]}'></textarea>
+  <p id="import-msg" class="warn"></p>
+  <div class="acts">
+    <button class="primary" id="btn-import-run">开始复盘</button>
+    <button id="btn-import-close">返回开始</button>
+  </div>
 </section>
 
 <!-- 正文 -->
@@ -88,6 +123,8 @@
       <div class="bar"><i id="h-inf" class="ok"></i></div>
     </div>
   </header>
+
+  <div id="focus-bar" class="focus-bar hidden"></div>
 
   <div class="body">
     <div id="career-bar"></div>
@@ -118,6 +155,7 @@
     <button class="sp" data-speed="8">x8</button>
     <button class="sp" id="btn-abandon">放弃这一生</button>
     <button class="sp" id="btn-map-mobile" title="打开地图">地图</button>
+    <button class="sp" id="btn-stats-mobile" title="查看属性和职业进度">属性</button>
     <button class="sp" data-font-action="-1" title="减小字号">A−</button>
     <button class="sp" data-font-action="1" title="增大字号">A+</button>
     <div class="seedbox" id="seedbox"></div>

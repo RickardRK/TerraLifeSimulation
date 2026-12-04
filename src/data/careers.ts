@@ -6,7 +6,7 @@ export const CAREERS: Record<string, Career> =  {
   '军人':   { stages:['新兵','士兵','军士','军士长'],                 stat:'vit',  pay:2, desc:'国家的刀，服从是第一课。' },
   '佣兵':   { stages:['散兵','佣兵','老兵','队长'],                 stat:'vit',  pay:2, desc:'把命租出去，按天结算。' },
   '农人':   { stages:['帮工','农人','老农','庄园管事'],             stat:'vit',  pay:1, desc:'看天吃饭，天不太讲道理。' },
-  '工匠':   { stages:['学徒','工匠','巧匠','工头'],                 stat:'know', pay:2, desc:'手上过得去，日子就过得去。' },
+  '工匠':   { stages:['学徒','工匠','巧匠','大匠'],                 stat:'know', pay:2, desc:'手上过得去，日子就过得去。' },
   '商人':   { stages:['伙计','行商','商人','商队主'],               stat:'know', pay:3, desc:'低买高卖，别问货从哪来。' },
   '匪徒':   { stages:['扒手','混混','匪徒','头目'],                 stat:'fars',  pay:1, desc:'来钱快，去得也快。' },
   '猎人':   { stages:['猎户下手','猎人','老猎人','猎队长'],             stat:'fars',  pay:1, desc:'跟野兽讲道理没用，只能比它快。' },
@@ -40,7 +40,7 @@ export const CAREERS: Record<string, Career> =  {
 
   /* —— 地方 —— */
   '拓荒者': { stages:['拓荒队员','拓荒者','拓荒队长','拓荒承包商'], stat:'vit',  pay:2, desc:'跟政府或公司签合同，去地块外种地、开矿、修站。' },
-  '工人':   { stages:['临时工','工人','技工','工头'],               stat:'vit',  pay:2, desc:'机器的另一头是人。' },
+  '工人':   { stages:['临时工','工人','技工','车间主管'],           stat:'vit',  pay:2, desc:'机器的另一头是人。' },
   '牧民':   { stages:['牧工','牧民','老牧人','牧场主'],             stat:'vit',  pay:1, desc:'跟着水草走，不跟着国家走。' },
   '沙民':   { stages:['沙民','向导','沙队头人','绿洲主'],           stat:'will', pay:1, desc:'沙海里认路，比什么都值钱。' },
   '清道夫': { stages:['跑腿','清道夫','老手','掌柜'],               stat:'fars',  pay:2, desc:'家族有事，你到得比谁都快。' },
@@ -48,7 +48,6 @@ export const CAREERS: Record<string, Career> =  {
   '公司职员':{ stages:['文员','职员','部门主管','经理'],            stat:'know', pay:3, desc:'报表、指标、和你没关系的大生意。' },
   '深潜员': { stages:['见习深潜员','深潜员','深潜队长','首席深潜员'],stat:'know', pay:3, rare:1, desc:'往下走七十二小时，再上来。' },
   '水手':   { stages:['见习','水手','舵手','船长'],                 stat:'vit',  pay:2, desc:'船比人可靠。' },
-  '工头':   { stages:['带班','工头','总管','把总'],                   stat:'will', pay:2, desc:'站在工人和上头之间的那个位置。' },
   '深海猎人': { stages:['见习猎人','深海猎人','猎队长','深海猎人头领'], stat:'vit', pay:3, rare:1, desc:'下去的人，回来的比不回来的少。' },
   '起义矿工': { stages:['罢工矿工','起义矿工','矿工代表','矿工领袖'], stat:'will', pay:1, desc:'矿灯戴在头上，名单记在心里。' },
   '学生':     { stages:['旁听生','学生','学生代表','学生领袖'], stat:'know', pay:0, desc:'课停了，人没散。' },

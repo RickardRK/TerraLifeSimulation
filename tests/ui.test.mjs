@@ -80,10 +80,11 @@ function runOnce() {
 
 /* 随机人生可能早夭：跑三次，取最好的一次 */
 document.querySelector('#btn-start').onclick();
+document.querySelector('#btn-birth-confirm').onclick();
 const runs = [];
 for (let i = 0; i < 3; i++) {
   runs.push(runOnce());
-  if (i < 2) document.querySelector('#btn-again').onclick();
+  if (i < 2) { document.querySelector('#btn-again').onclick(); document.querySelector('#btn-birth-confirm').onclick(); }
 }
 const best = runs.reduce((a, b) => (b.log > a.log ? b : a));
 console.log('UI 三次：', runs.map(r => r.log + '条/' + (r.ended ? '结局' : '未完')).join('  '));
@@ -94,6 +95,7 @@ if (best.log < 10) { console.log('日志异常：没有一条像样的人生'); 
 
 /* 自动按钮：点一次进入全程自动，再点一次回手动；全程自动不应残留待选面板。 */
 document.querySelector('#btn-again').onclick();
+document.querySelector('#btn-birth-confirm').onclick();
 const autoBtn = document.querySelector('#choice-auto');
 autoBtn.onclick();
 if (autoBtn.textContent !== '手动选择') { console.log('自动按钮没有切到手动选择态：' + autoBtn.textContent); process.exit(1); }
@@ -110,3 +112,13 @@ while (tickFn && autoSteps++ < 1600) {
 if (autoStuck) { console.log('全程自动仍残留待选面板'); process.exit(1); }
 if (!document.querySelector('#end').classList.contains('hidden')) autoPicks = autoSteps;
 console.log('全程自动：', autoSteps, '步，进结局', !document.querySelector('#end').classList.contains('hidden'));
+
+/* 回放导入：用已录制的维多利亚回放 JSON 复盘。 */
+const replayData = JSON.parse(readFileSync(new URL('./fixtures/victoria-audit-9.json', import.meta.url), 'utf8'));
+document.querySelector('#btn-home').onclick();
+document.querySelector('#btn-import-open').onclick();
+document.querySelector('#import-json').value = JSON.stringify(replayData);
+document.querySelector('#btn-import-run').onclick();
+const importOk = !document.querySelector('#end').classList.contains('hidden') || !document.querySelector('#game').classList.contains('hidden');
+if (!importOk) { console.log('回放导入失败：' + document.querySelector('#import-msg').textContent); process.exit(1); }
+console.log('回放导入通过');

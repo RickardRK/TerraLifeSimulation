@@ -741,14 +741,14 @@ export const EVENTS: EventDef[] = [
   }
   ,
 
-  /* ───────── 转型：工人转工头 ───────── */
+  /* ───────── 转型：工人带班 ───────── */
   {
     id:'switch_foreman', careerEntry:true, w:5, once:true,
     cond:s => s.career==='工人' && s.age>=30,
     text:s => '车间要选一个带班的人。上头看中了你，工友们也在看你。',
     choices:[
-      { t:'当，按上头的规矩来', r:s => { s.setCareer('工头',0); s.add({wealth:2,fame:1,will:-1}); return '你戴上了不一样的帽子。第一天，就有人在你面前把该说的咽了回去。'; } },
-      { t:'当，但替工友说话', r:s => { s.setCareer('工头',0); s.add({fame:3,will:3,wealth:-1}); if (s.chance(0.3)) { s.add({wealth:-2}); return '你替他们争了一次停工，被扣了一个月奖金。工友们自己凑钱补给了你。'; } return '你定了一条规矩：出事先停手。上面不满意，但事故少了一半。'; } },
+      { t:'当，按上头的规矩来', r:s => { s.setCareer('工人',1); s.flag('foreman'); s.add({wealth:2,fame:1,will:-1}); return '你戴上了不一样的帽子。第一天，就有人在你面前把该说的咽了回去。'; } },
+      { t:'当，但替工友说话', r:s => { s.setCareer('工人',1); s.flag('foreman'); s.add({fame:3,will:3,wealth:-1}); if (s.chance(0.3)) { s.add({wealth:-2}); return '你替他们争了一次停工，被扣了一个月奖金。工友们自己凑钱补给了你。'; } return '你定了一条规矩：出事先停手。上面不满意，但事故少了一半。'; } },
       { t:'不当，还是干活省心', r:s => { s.add({will:1,know:1}); return '你推了。第二天，位置给了别人，你照旧站在原来的工位上。'; } }
     ]
   }

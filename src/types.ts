@@ -179,7 +179,8 @@ export type TickResult =
   | { kind: 'pending' }
   | { kind: 'death'; cause: string }
   | { kind: 'event'; ev: EventDef }
-  | { kind: 'daily'; line: string };
+  | { kind: 'daily'; line: string }
+  | { kind: 'none' };
 
 export interface Ending {
   title: string;
@@ -284,6 +285,12 @@ export interface State {
   achievements: string[];
   firedAge: Record<string, number>;
   log: LogEntry[];
+  /** 日志发生中间插入/重排时递增，UI 用来决定是否全量重绘 */
+  logRev: number;
+  /** 15 岁后选定一次的年度重心 */
+  focus?: 'work' | 'health' | 'craft' | 'quiet';
+  worldTlYear?: number;
+  worldTlForeign?: number;
   /** 结构化事件轨迹：用于回放和自动审计，不显示在 UI */
   trace: TraceEntry[];
 

@@ -176,6 +176,7 @@ export function logWorld(s: State): void {
     const key = x.tl.y * 12 + x.month;
     let at = s.log.findIndex(y => (y.year * 12 + y.month) > key || ((y.year * 12 + y.month) === key && (y.day || 1) > x.day));
     if (at < 0) at = s.log.length;
+    if (at < s.log.length) s.logRev++;
     s.log.splice(at, 0, entry);
   }
 }
@@ -368,6 +369,18 @@ export function tick(s: State): TickResult {
     }
     if (s.alive && s.stats.will >= 92 && s.chance(0.3)) {
       s.add({ will: -1 });
+    }
+
+    /* 年度重心：15 岁后选定一次，持续影响每年的小结算 */
+    if (s.alive && s.age >= 15 && s.focus) {
+      if (s.focus === 'work') s.add({ wealth: 2, vit: -1 });
+      else if (s.focus === 'health') s.add({ vit: 2, wealth: -1 });
+      else if (s.focus === 'quiet') s.add({ fars: 1, fame: -1 });
+      else if (s.focus === 'craft') {
+        const lc = localCareer(s.country, s.career || '');
+        const st = lc ? lc.stat : ((CAREERS[s.career] || { stat: 'know' }).stat || 'know');
+        s.add({ [st]: 1 });
+      }
     }
 
     /* 一年一次的身体与处境变化 */

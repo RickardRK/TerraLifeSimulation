@@ -239,6 +239,9 @@ export function createLife(opts: LifeOptions = {}): State {
     achievements: [],
     firedAge: {},
     log: [],
+    logRev: 0,
+    worldTlYear: 0,
+    worldTlForeign: 0,
     trace: [],
     alive: true,
     deathCause: '',
@@ -446,6 +449,7 @@ export function createLife(opts: LifeOptions = {}): State {
         }
       }
       s.log.sort((a, b) => (a.year * 12 + a.month) - (b.year * 12 + b.month));
+      s.logRev++;
       const op = OPENERS[id];
       const opText = op && op[campaignPerspective(cdef, s.career, s)];
       if (opText) s.logYear(opText, 'milestone');
@@ -480,7 +484,8 @@ export function createLife(opts: LifeOptions = {}): State {
       const entry = { age: s.age, year: s.year, season: s.season, month: s.month, text: body, kind: kind || 'daily' };
       const key = s.year * 12 + s.month;
       const at = s.log.findIndex(x => x.year * 12 + x.month > key);
-      if (at < 0) s.log.push(entry); else s.log.splice(at, 0, entry);
+      if (at < 0) s.log.push(entry);
+      else { s.log.splice(at, 0, entry); s.logRev++; }
     }
   };
 
