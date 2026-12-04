@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "name": "migrate-u",
+    "country": "乌萨斯",
+    "place": "圣骏堡",
+    "offered": [
+      "留在原地，哪儿也不去",
+      "搬到无名村庄",
+      "搬到乡下",
+      "干脆出国，去维多利亚"
+    ],
+    "choice": "干脆出国，去维多利亚"
+  },
+  "final": {
+    "country": "维多利亚",
+    "place": "伦蒂尼姆",
+    "settlement": "town"
+  }
+}

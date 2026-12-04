@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
+<title>泰拉一生 · Born in Terra</title>
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<div class="crt-overlay" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- 开始 -->
+<section id="start" class="screen console-panel">
+  <div class="console-label">BORN IN TERRA // LIFE FEED 01</div>
+  <div class="kicker">BORN IN TERRA / PERSONAL CHRONICLE</div>
+  <h1>泰拉一生<small>ONE LIFE, ONE YEAR A MINUTE</small></h1>
+  <p class="lede">
+    每一分钟，这片大地上都有一个人出生。<br />
+    你成为其中一员，按年活下去。你没法选择父母，也没法选择这片土地先给你什么。
+  </p>
+  <div class="rules">
+    <b>一年等于一分钟</b>，可调至 x8。<br />
+    <b>重大选择会停下时间</b>，小事不会等你。<br />
+    <b>出身地随机</b>，也可以自己指定：有的地方安稳，有的地方不太安稳。<br />
+    没有事件的年份，会缩成<b>一行日常</b>。<br />
+    选项下方的灰字是<b>数值影响</b>：<b>?</b> 表示只在某种结果下发生，<b>⚠</b> 是出岔子的概率，<b>☠</b> 表示可能死。
+  </div>
+
+  <div class="form">
+    <div class="field">
+      <label>姓名</label>
+      <input id="f-name" placeholder="留空则随机" maxlength="16" />
+    </div>
+    <div class="field">
+      <label>性别</label>
+      <select id="f-gender">
+        <option value="">随机</option>
+        <option value="男">男</option>
+        <option value="女">女</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>出身地</label>
+      <select id="f-country"><option value="">随机</option></select>
+    </div>
+    <div class="field">
+      <label>种子（可选）</label>
+      <input id="f-seed" placeholder="相同种子 + 相同选择 = 相同一生" />
+    </div>
+    <button class="go" id="btn-start">开始这一生</button>
+  </div>
+
+  <p class="warn">
+    含死亡、疾病、暴力与精神压力描写，建议 15 岁以上。这是一款同人性质的文字模拟小品，
+    世界观来自《明日方舟》，不涉及官方立场。
+  </p>
+</section>
+
+<!-- 正文 -->
+<section id="game" class="screen hidden">
+  <div class="console-label console-label-game">LIVE FEED // 泰拉历观测终端</div>
+  <header id="hud">
+    <div class="who"><span id="h-name">—</span><span id="h-age">0 岁</span></div>
+    <div class="meta">
+      <div>泰拉历 <b id="h-year">—</b></div>
+      <div>国家 <b id="h-country">—</b> · 阶层 <b id="h-estate">—</b> · 种族 <b id="h-race">—</b></div>
+      <div>职业 <b id="h-career">—</b></div>
+      <div class="hbuild">构建 <b id="h-build">__BUILD__</b></div>
+    </div>
+    <div class="inf status-badge">
+      <span class="pulse-dot"></span>
+      <span id="h-inf-label">未感染</span>
+      <div class="bar"><i id="h-inf" class="ok"></i></div>
+    </div>
+  </header>
+
+  <div class="body">
+    <div id="career-bar"></div>
+    <aside id="stats"></aside>
+    <main id="log"></main>
+  </div>
+
+      <aside id="map-panel" aria-label="泰拉关系地图">
+      <div class="map-head"><span>TERRA // 观测图</span><b id="map-year">—</b><button id="btn-map" class="map-open" title="展开地图">⤢</button></div>
+      <div id="map-svg"></div>
+      <div class="map-foot"><span id="map-place">—</span><span class="map-legend"><i class="lg-here"></i>当前位置 <i class="lg-ghost"></i>不可达</span></div>
+    </aside>
+
+  <div id="choice" class="hidden">
+    <div class="ev" id="choice-text"></div>
+    <div class="opts" id="choice-opts"></div>
+  </div>
+
+  <footer id="ctrl">
+    <button class="sp on" id="btn-pause">暂停</button>
+    <button class="sp" data-speed="1">x1</button>
+    <button class="sp" data-speed="2">x2</button>
+    <button class="sp" data-speed="4">x4</button>
+    <button class="sp" data-speed="8">x8</button>
+    <button class="sp" id="btn-abandon">放弃这一生</button>
+    <div class="seedbox" id="seedbox"></div>
+  </footer>
+</section>
+
+<!-- 全屏地图 -->
+<section id="map-overlay" class="hidden" aria-label="泰拉地图">
+  <div class="map-overlay-head">
+    <div><span class="console-label">TERRA // STRATEGIC OVERVIEW</span><b id="map-overlay-title">观测图</b></div>
+    <button id="btn-map-close" class="sp">关闭</button>
+  </div>
+  <div id="map-overlay-svg"></div>
+  <div class="map-overlay-foot"><span id="map-overlay-place">—</span><span>示意关系图 · 非精确国界</span></div>
+</section>
+
+<!-- 结局 -->
+<section id="end" class="screen console-panel hidden">
+  <div class="console-label">BORN IN TERRA // END OF RECORD</div>
+  <div class="rank"><small>RANK</small><span id="e-rank">—</span></div>
+  <h2 class="etitle" id="e-title">—</h2>
+  <p class="espan" id="e-span"></p>
+  <p class="etext" id="e-text"></p>
+  <div class="egrid">
+    <div><span>寿数</span><b id="e-age">—</b></div>
+    <div><span>职业</span><b id="e-career">—</b></div>
+    <div><span>声望</span><b id="e-fame">—</b></div>
+    <div><span>评价</span><b id="e-rankword">—</b></div>
+  </div>
+  <div class="achv" id="e-achv"></div>
+  <div class="tl" id="e-tl"></div>
+  <div class="acts">
+    <button class="primary" id="btn-again">再来一局</button>
+    <button id="btn-copy">复制这一生</button>
+    <button id="btn-copy-replay" title="复制本局的种子与全部选择，可用于复盘。">复制回放 JSON</button>
+    <button id="btn-home">回到开始</button>
+  </div>
+</section>
+
+<script type="module" src="./dist/main.js"></script>
+</body>
+</html>

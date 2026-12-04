@@ -1,0 +1,146 @@
+[
+  {
+    "file": "u-to-v-miner.json",
+    "meta": {
+      "name": "u-to-v-miner",
+      "country": "乌萨斯",
+      "birthYear": 1052,
+      "startYear": 1070,
+      "startMonth": 6,
+      "career": "矿工",
+      "race": "乌萨斯"
+    },
+    "final": {
+      "alive": false,
+      "country": "乌萨斯",
+      "birthCountry": "乌萨斯",
+      "career": "流民",
+      "place": "乡下",
+      "army": "",
+      "ending": "史书之外",
+      "year": 1104,
+      "month": 1
+    },
+    "picks": 76
+  },
+  {
+    "file": "u-to-v-worker.json",
+    "meta": {
+      "name": "u-to-v-worker",
+      "country": "乌萨斯",
+      "birthYear": 1052,
+      "startYear": 1070,
+      "startMonth": 6,
+      "career": "工人",
+      "race": "萨卡兹"
+    },
+    "final": {
+      "alive": false,
+      "country": "乌萨斯",
+      "birthCountry": "乌萨斯",
+      "career": "流民",
+      "place": "圣骏堡",
+      "army": "",
+      "ending": "史书之外",
+      "year": 1104,
+      "month": 1
+    },
+    "picks": 94
+  },
+  {
+    "file": "v-to-u-worker.json",
+    "meta": {
+      "name": "v-to-u-worker",
+      "country": "维多利亚",
+      "birthYear": 1052,
+      "startYear": 1070,
+      "startMonth": 6,
+      "career": "工人",
+      "race": "瓦伊凡"
+    },
+    "final": {
+      "alive": false,
+      "country": "乌萨斯",
+      "birthCountry": "维多利亚",
+      "career": "希尔达追随者",
+      "place": "远北矿区",
+      "army": "",
+      "ending": "史书之外",
+      "year": 1104,
+      "month": 1
+    },
+    "picks": 83
+  },
+  {
+    "file": "v-levy.json",
+    "meta": {
+      "name": "v-levy",
+      "country": "维多利亚",
+      "birthYear": 1033,
+      "startYear": 1053,
+      "startMonth": 1,
+      "career": "矿工",
+      "race": "札拉克"
+    },
+    "final": {
+      "alive": false,
+      "country": "维多利亚",
+      "birthCountry": "维多利亚",
+      "career": "干员",
+      "place": "伦蒂尼姆",
+      "army": "",
+      "ending": "罗德岛干员",
+      "year": 1096,
+      "month": 1
+    },
+    "picks": 79
+  },
+  {
+    "file": "u-born-v-move.json",
+    "meta": {
+      "name": "u-born-v-move",
+      "country": "乌萨斯",
+      "birthYear": 1035,
+      "startYear": 1053,
+      "startMonth": 6,
+      "career": "矿工",
+      "race": "依特拉"
+    },
+    "final": {
+      "alive": false,
+      "country": "乌萨斯",
+      "birthCountry": "乌萨斯",
+      "career": "流民",
+      "place": "乌卡边境",
+      "army": "",
+      "ending": "没留下名字的人",
+      "year": 1090,
+      "month": 1
+    },
+    "picks": 62
+  },
+  {
+    "file": "v-to-u-infected.json",
+    "meta": {
+      "name": "v-to-u-infected",
+      "country": "维多利亚",
+      "birthYear": 1042,
+      "startYear": 1060,
+      "startMonth": 6,
+      "career": "流民",
+      "race": "卡特斯"
+    },
+    "final": {
+      "alive": false,
+      "country": "乌萨斯",
+      "birthCountry": "维多利亚",
+      "career": "工匠",
+      "place": "乌卡边境",
+      "army": "",
+      "ending": "一场意外",
+      "year": 1072,
+      "month": 1
+    },
+    "picks": 36
+  }
+]

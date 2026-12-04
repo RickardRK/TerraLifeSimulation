@@ -1,0 +1,93 @@
+/* UI 冒烟：极简 DOM 桩 + 手动驱动定时器，跑完一整条命 */
+import { readFileSync } from 'node:fs';
+import { startApp } from '../dist/ui/app.js';
+
+const html = readFileSync(new URL('../release/index.html', import.meta.url), 'utf8');
+
+function makeEl(id = '', cls = '') {
+  const classes = new Set(cls.split(/\s+/).filter(Boolean));
+  return {
+    id, children: [], style: {}, dataset: {}, value: '', textContent: '',
+    get innerHTML() { return this._html || ''; },
+    set innerHTML(v) { this._html = v; if (v === '') this.children = []; },
+    scrollTop: 0, scrollHeight: 0, onclick: null,
+    classList: {
+      add: c => classes.add(c),
+      remove: c => classes.delete(c),
+      toggle: (c, on) => { (on === undefined ? !classes.has(c) : on) ? classes.add(c) : classes.delete(c); },
+      contains: c => classes.has(c)
+    },
+    appendChild(c) { this.children.push(c); return c; },
+    addEventListener() {},
+    querySelector() { return makeEl(); }
+  };
+}
+
+/* 解析每个带 id 的标签，同时取 class */
+const registry = new Map();
+for (const tag of html.match(/<[a-z]+[^>]*\bid="[^"]+"[^>]*>/gi) || []) {
+  const id = /id="([^"]+)"/.exec(tag)?.[1];
+  const cls = /class="([^"]*)"/.exec(tag)?.[1] || '';
+  if (id) registry.set(id, makeEl(id, cls));
+}
+
+const speedBtns = ['1', '2', '4', '8'].map(n => { const e = makeEl('', 'sp'); e.dataset.speed = n; return e; });
+
+const document = {
+  querySelector(sel) {
+    if (sel.startsWith('#')) {
+      const id = sel.slice(1);
+      if (!registry.has(id)) registry.set(id, makeEl(id));
+      return registry.get(id);
+    }
+    return makeEl();
+  },
+  querySelectorAll(sel) { return sel === '[data-speed]' ? speedBtns : []; },
+  createElement() { return makeEl(); },
+  addEventListener() {}
+};
+
+let tickFn = null;
+const window = {
+  location: { search: '' },
+  setInterval: (fn) => { tickFn = fn; return 1; },
+  clearInterval: () => { tickFn = null; },
+  setTimeout: () => 1,
+  scrollTo() {}
+};
+
+startApp(document, window);
+
+function runOnce() {
+  let steps = 0, picks = 0;
+  while (tickFn && steps++ < 1200) {
+    const panel = document.querySelector('#choice');
+    const opts = document.querySelector('#choice-opts');
+    if (!panel.classList.contains('hidden') && opts.children.length) {
+      opts.children[0].onclick();
+      picks++;
+      if (!tickFn) break;
+      continue;
+    }
+    tickFn();
+  }
+  return {
+    steps, picks,
+    log: document.querySelector('#log').children.length,
+    ended: !document.querySelector('#end').classList.contains('hidden')
+  };
+}
+
+/* 随机人生可能早夭：跑三次，取最好的一次 */
+document.querySelector('#btn-start').onclick();
+const runs = [];
+for (let i = 0; i < 3; i++) {
+  runs.push(runOnce());
+  if (i < 2) document.querySelector('#btn-again').onclick();
+}
+const best = runs.reduce((a, b) => (b.log > a.log ? b : a));
+console.log('UI 三次：', runs.map(r => r.log + '条/' + (r.ended ? '结局' : '未完')).join('  '));
+console.log('最好一次：步数', best.steps, '｜选择', best.picks, '｜日志', best.log, '条');
+
+if (!runs.every(r => r.ended)) { console.log('有跑次没有走到结局'); process.exit(1); }
+if (best.log < 10) { console.log('日志异常：没有一条像样的人生'); process.exit(1); }

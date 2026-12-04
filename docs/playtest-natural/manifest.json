@@ -1,0 +1,34 @@
+[
+  {
+    "name": "hilda",
+    "ok": true,
+    "file": "hilda.json",
+    "picks": 14,
+    "ending": "史书之外"
+  },
+  {
+    "name": "selfsave",
+    "ok": true,
+    "file": "selfsave.json",
+    "picks": 30,
+    "ending": "史书之外"
+  },
+  {
+    "name": "deep",
+    "ok": true,
+    "file": "deep.json",
+    "picks": 33,
+    "ending": "史书之外"
+  },
+  {
+    "name": "retire",
+    "ok": false
+  },
+  {
+    "name": "move",
+    "ok": true,
+    "file": "move.json",
+    "picks": 49,
+    "ending": "阵亡"
+  }
+]

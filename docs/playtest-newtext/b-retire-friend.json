@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "name": "b-retire-friend",
+    "flags": [
+      "retired",
+      "retire_friend"
+    ]
+  },
+  "final": {
+    "ending": "还有人在",
+    "text": "你去找了几个老朋友。有的人还在，有的人只留下一个地址。"
+  }
+}

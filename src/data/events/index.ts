@@ -1,0 +1,46 @@
+import type { EventDef } from "../../types";
+import { EVENTS as MOD0 } from "./generic";  // generic
+import { EVENTS as MOD1 } from "./multi";  // multi
+import { EVENTS as MOD2 } from "./东";  // 东
+import { EVENTS as MOD3 } from "../packs/ursus/events/index";  // 乌萨斯（拆成 4 片）
+import { EVENTS as MOD4 } from "./伊比利亚";  // 伊比利亚
+import { EVENTS as MOD5 } from "./卡兹戴尔";  // 卡兹戴尔
+import { EVENTS as MOD6 } from "./卡西米尔";  // 卡西米尔
+import { EVENTS as MOD7 } from "./叙拉古";  // 叙拉古
+import { EVENTS as MOD8 } from "./哥伦比亚";  // 哥伦比亚
+import { EVENTS as MOD9 } from "./拉特兰";  // 拉特兰
+import { EVENTS as MOD10 } from "./炎";  // 炎
+import { EVENTS as MOD11 } from "./玻利瓦尔";  // 玻利瓦尔
+import { EVENTS as MOD12 } from "../packs/victoria/events/index";  // 维多利亚（拆成 8 片）
+import { EVENTS as MOD13 } from "./荒地";  // 荒地
+import { EVENTS as MOD14 } from "./莱塔尼亚";  // 莱塔尼亚
+import { EVENTS as MOD15 } from "./萨尔贡";  // 萨尔贡
+import { EVENTS as MOD16 } from "./萨米";  // 萨米
+import { EVENTS as MOD17 } from "../packs/kjerag/events/index";  // 谢拉格（拆成 4 片）
+import { EVENTS as MOD18 } from "./阿戈尔";  // 阿戈尔
+import { EVENTS as MOD19 } from "./雷姆必拓";  // 雷姆必拓
+import { EVENTS as MOD20 } from "./echoes";  // 阵营选择回声
+
+export const EVENTS: EventDef[] = [
+  ...MOD0,
+  ...MOD1,
+  ...MOD2,
+  ...MOD3,
+  ...MOD4,
+  ...MOD5,
+  ...MOD6,
+  ...MOD7,
+  ...MOD8,
+  ...MOD9,
+  ...MOD10,
+  ...MOD11,
+  ...MOD12,
+  ...MOD13,
+  ...MOD14,
+  ...MOD15,
+  ...MOD16,
+  ...MOD17,
+  ...MOD18,
+  ...MOD19,
+  ...MOD20,
+];

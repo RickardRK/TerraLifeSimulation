@@ -1,0 +1,36 @@
+import { KJ_REGIONS, KJ_ALL_PLACES, KJ_REGION_NAMES, KJ_MIGRATION_PLACES, KJ_PLACE_SETTLEMENT, rollKjeragIdentity } from '../../kjerag';
+import type { CountryPack } from '../types';
+
+export const KJERAG_PACK: CountryPack = {
+  id: 'kjerag',
+  name: '谢拉格',
+  playable: true,
+  eventPrefix: 'kjerag_',
+  identity: {
+    rollBirth: (rng, pick) => rollKjeragIdentity(rng, pick)
+  },
+  geography: {
+    regions: KJ_REGIONS.map(r => ({ name: r.name, kind: r.kind, family: r.family, places: r.places, desc: r.desc })),
+    ownsPlace: (place) => [...KJ_REGION_NAMES, ...KJ_ALL_PLACES].includes(place),
+    exilePlace: '无名村庄',
+    placesAt: () => [...new Set([...KJ_REGION_NAMES, ...KJ_ALL_PLACES])],
+    migrationPlaces: () => [...KJ_MIGRATION_PLACES],
+    initialSettlement: (place) => KJ_PLACE_SETTLEMENT[place] || 'wild',
+    settlementOf: (place) => KJ_PLACE_SETTLEMENT[place],
+    dailyLines: (s) => s.settlement === 'wild' ? [
+      '风从雪线那边刮过来，带着碎冰，打在脸上像细针。',
+      '雪把路盖住了，没人知道下面踩的是石头还是空洞。',
+      '山里的夜长，火堆边的人说话都压得很低。'
+    ] : []
+  },
+  careerIds: ['牧民','猎人','工人','商人','修士','信使','卫士','公司职员'],
+  timeline: { openness: 0.2, neighbors: ['维多利亚','哥伦比亚','卡西米尔','莱塔尼亚'] },
+  campaignIds: ['kjerag_assembly', 'kjerag_silverlake', 'kjerag_catastrophe'],
+  eventAllowed: (e, s) => {
+    /* 谢拉格没有可移动城市；通用天灾事件一律不刷，本地只保留雪崩。 */
+    if (e.disaster) return false;
+    /* 通用职业日常带乌萨斯工头/黑货口吻，谢拉格用本地职业线替换。 */
+    if (e.id === 'career_shift' || e.id === 'career_deal') return false;
+    return true;
+  }
+};

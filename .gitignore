@@ -1,0 +1,14 @@
+dist/
+corpus/
+docs/playtest-debug/
+docs/playtest-coverage/
+docs/playtest-targeted/
+docs/playtest-replays/
+docs/deep-audit/
+docs/review-rounds/
+*.tmp
+release/
+*.zip
+泰拉一生.html
+!index.html
+node_modules/

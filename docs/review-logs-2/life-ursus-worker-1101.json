@@ -1,0 +1,1966 @@
+{
+  "meta": {
+    "name": "ursus-worker-1101",
+    "seed": "review2-ursus-worker-1101",
+    "country": "乌萨斯",
+    "birthYear": 1076,
+    "startYear": 1101,
+    "startMonth": 1,
+    "age": 25,
+    "career": "工人",
+    "army": "",
+    "estate": "平民",
+    "place": "圣骏堡",
+    "infected": false,
+    "notes": "定向接续样本：状态在 startYear 被预置，出生到接续点之间没有个人事件。"
+  },
+  "final": {
+    "alive": false,
+    "career": "图林追随者",
+    "army": "",
+    "estate": "平民",
+    "place": "乡下",
+    "infection": 0,
+    "ending": "史书之外",
+    "year": 1104,
+    "month": 1
+  },
+  "picks": [
+    {
+      "id": "ursus_collapse_witness",
+      "choice": "帮忙把人抬出来",
+      "offered": [
+        "帮忙把人抬出来",
+        "站在井口看着",
+        "回去接着干"
+      ]
+    },
+    {
+      "id": "ursus_mine_1101",
+      "choice": "收拾东西，换个地方活",
+      "offered": [
+        "去北方，听说那边还在挖",
+        "跟着罢工的人走",
+        "收拾东西，换个地方活"
+      ]
+    },
+    {
+      "id": "ursus_inspector",
+      "choice": "说一个名字",
+      "offered": [
+        "低头，快步走开",
+        "把隔壁的人藏进地窖",
+        "说一个名字"
+      ]
+    },
+    {
+      "id": "ursus_1101_trouble",
+      "choice": "去卡托加",
+      "offered": [
+        "去卡托加",
+        "留下来"
+      ]
+    },
+    {
+      "id": "camp_katorga_0",
+      "choice": "站在第二排",
+      "offered": [
+        "先开口",
+        "站在第二排",
+        "负责把牌子递出去",
+        "先去看厂里的告示"
+      ]
+    },
+    {
+      "id": "camp_katorga_1",
+      "choice": "咬死不知道",
+      "offered": [
+        "咬死不知道",
+        "把责任揽到自己身上",
+        "供出三个名字",
+        "说自己是替班来的"
+      ]
+    },
+    {
+      "id": "camp_katorga_2",
+      "choice": "带人帮忙开路",
+      "offered": [
+        "带人帮忙开路",
+        "去搬档案",
+        "先把老弱送出去",
+        "带路去看连接处"
+      ]
+    },
+    {
+      "id": "camp_katorga_3",
+      "choice": "找能垫脚的东西",
+      "offered": [
+        "从缺口挤进去",
+        "在下面递工具",
+        "去找工具砸锁",
+        "找能垫脚的东西"
+      ]
+    },
+    {
+      "id": "camp_katorga_4",
+      "choice": "回去看看厂子还在不在",
+      "offered": [
+        "带人往外冲",
+        "留下组织撤退",
+        "把名单和档案带出去",
+        "回去看看厂子还在不在"
+      ]
+    },
+    {
+      "id": "ursus_worker_strike",
+      "choice": "留在厂里等开工",
+      "offered": [
+        "留在厂里等开工",
+        "去听审会看看"
+      ]
+    },
+    {
+      "id": "ursus_capital_falls",
+      "choice": "去广场，看是谁赢了",
+      "offered": [
+        "守着家，哪也不去",
+        "去广场，看是谁赢了",
+        "带着家人往南走",
+        "把存粮分给邻居"
+      ]
+    },
+    {
+      "id": "time_forward",
+      "choice": "上街去看看",
+      "offered": [
+        "上街去看看",
+        "先回家，把家人聚齐",
+        "趁乱离开这座城"
+      ]
+    },
+    {
+      "id": "camp_forward_0",
+      "choice": "去第五仓库附近接应",
+      "offered": [
+        "去卡托加，看看还能不能帮上忙",
+        "去第五仓库附近接应",
+        "先送家里人出城"
+      ]
+    },
+    {
+      "id": "camp_forward_1",
+      "choice": "去城墙上看联合军到哪了",
+      "offered": [
+        "帮工人把剩下的东西藏起来",
+        "跟罗德岛的人去安排出城",
+        "去城墙上看联合军到哪了"
+      ]
+    },
+    {
+      "id": "camp_forward_2",
+      "choice": "去救被压在街垒下面的人",
+      "offered": [
+        "给进城的人带路",
+        "去救被压在街垒下面的人",
+        "留在地窖里等外面安静"
+      ]
+    },
+    {
+      "id": "camp_forward_3",
+      "choice": "去找第五集团军的人",
+      "offered": [
+        "护着平民往地下走",
+        "跟整合运动一起往城外撤",
+        "去找第五集团军的人"
+      ]
+    },
+    {
+      "id": "camp_forward_4",
+      "choice": "去广场，看最后是谁在管事",
+      "offered": [
+        "去皇宫外救人",
+        "躲进地下室，等火过去",
+        "去广场，看最后是谁在管事"
+      ]
+    },
+    {
+      "id": "camp_forward_5",
+      "choice": "去找失散的同伴",
+      "offered": [
+        "留在城里，参与重建",
+        "离开圣骏堡，去别处生活",
+        "去找失散的同伴"
+      ]
+    },
+    {
+      "id": "student_new_ursus",
+      "choice": "去大会门口听",
+      "offered": [
+        "去大会门口听",
+        "回厂里干活",
+        "先打听名单上有没有熟人"
+      ]
+    },
+    {
+      "id": "camp_new_ursus_order_0",
+      "choice": "去工厂看看开没开工",
+      "offered": [
+        "去告示栏前听人念",
+        "去工厂看看开没开工",
+        "先把自家门前的牌子换了"
+      ]
+    },
+    {
+      "id": "camp_new_ursus_order_1",
+      "choice": "去旁听",
+      "offered": [
+        "去旁听",
+        "把消息抄下来传出去",
+        "不掺和，回去干活"
+      ]
+    },
+    {
+      "id": "camp_new_ursus_order_2",
+      "choice": "连夜出城",
+      "offered": [
+        "按时去",
+        "连夜出城",
+        "把身份证明烧了，留下"
+      ]
+    },
+    {
+      "id": "camp_new_ursus_order_3",
+      "choice": "去登记，领新的身份",
+      "offered": [
+        "去登记，领新的身份",
+        "不登记，先看着",
+        "去找当年一起逃出来的人"
+      ]
+    },
+    {
+      "id": "ursus_tulin",
+      "choice": "跟着她走",
+      "offered": [
+        "跟着她走",
+        "问她真名",
+        "不信，走开"
+      ]
+    },
+    {
+      "id": "tulin_zerograd",
+      "choice": "跟整合运动一起干",
+      "offered": [
+        "跟整合运动一起干",
+        "只查自己的事"
+      ]
+    },
+    {
+      "id": "tulin_aftermath2",
+      "choice": "把名字一个个念一遍",
+      "offered": [
+        "把名单交出去",
+        "自己留着",
+        "把名字一个个念一遍"
+      ]
+    },
+    {
+      "id": "tulin_after",
+      "choice": "把活着的人带出去",
+      "offered": [
+        "把活着的人带出去",
+        "回去找没出来的人",
+        "把名字记下来，往后再说"
+      ]
+    }
+  ],
+  "trace": [
+    {
+      "eventId": "ursus_collapse_witness",
+      "year": 1101,
+      "month": 4,
+      "age": 25,
+      "career": "工人",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "帮忙把人抬出来",
+        "站在井口看着",
+        "回去接着干"
+      ],
+      "choice": "帮忙把人抬出来"
+    },
+    {
+      "eventId": "ursus_mine_1101",
+      "year": 1101,
+      "month": 7,
+      "age": 25,
+      "career": "工人",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "去北方，听说那边还在挖",
+        "跟着罢工的人走",
+        "收拾东西，换个地方活"
+      ],
+      "choice": "收拾东西，换个地方活"
+    },
+    {
+      "eventId": "ursus_inspector",
+      "year": 1101,
+      "month": 9,
+      "age": 25,
+      "career": "工人",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "低头，快步走开",
+        "把隔壁的人藏进地窖",
+        "说一个名字"
+      ],
+      "choice": "说一个名字"
+    },
+    {
+      "eventId": "ursus_1101_trouble",
+      "year": 1101,
+      "month": 11,
+      "age": 25,
+      "career": "工人",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "去卡托加",
+        "留下来"
+      ],
+      "choice": "去卡托加"
+    },
+    {
+      "eventId": "camp_katorga_0",
+      "year": 1101,
+      "month": 12,
+      "age": 25,
+      "career": "工人",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "campaign": "katorga",
+      "choices": [
+        "先开口",
+        "站在第二排",
+        "负责把牌子递出去",
+        "先去看厂里的告示"
+      ],
+      "choice": "站在第二排"
+    },
+    {
+      "eventId": "camp_katorga_1",
+      "year": 1101,
+      "month": 12,
+      "age": 25,
+      "career": "工人",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "campaign": "katorga",
+      "choices": [
+        "咬死不知道",
+        "把责任揽到自己身上",
+        "供出三个名字",
+        "说自己是替班来的"
+      ],
+      "choice": "咬死不知道"
+    },
+    {
+      "eventId": "camp_katorga_2",
+      "year": 1101,
+      "month": 12,
+      "age": 25,
+      "career": "工人",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "campaign": "katorga",
+      "choices": [
+        "带人帮忙开路",
+        "去搬档案",
+        "先把老弱送出去",
+        "带路去看连接处"
+      ],
+      "choice": "带人帮忙开路"
+    },
+    {
+      "eventId": "camp_katorga_3",
+      "year": 1101,
+      "month": 12,
+      "age": 25,
+      "career": "工人",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "campaign": "katorga",
+      "choices": [
+        "从缺口挤进去",
+        "在下面递工具",
+        "去找工具砸锁",
+        "找能垫脚的东西"
+      ],
+      "choice": "找能垫脚的东西"
+    },
+    {
+      "eventId": "camp_katorga_4",
+      "year": 1101,
+      "month": 12,
+      "age": 25,
+      "career": "工人",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "campaign": "katorga",
+      "choices": [
+        "带人往外冲",
+        "留下组织撤退",
+        "把名单和档案带出去",
+        "回去看看厂子还在不在"
+      ],
+      "choice": "回去看看厂子还在不在"
+    },
+    {
+      "eventId": "ursus_worker_strike",
+      "year": 1102,
+      "month": 1,
+      "age": 26,
+      "career": "工人",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "留在厂里等开工",
+        "去听审会看看"
+      ],
+      "choice": "留在厂里等开工"
+    },
+    {
+      "eventId": "ursus_capital_falls",
+      "year": 1102,
+      "month": 2,
+      "age": 26,
+      "career": "工人",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "守着家，哪也不去",
+        "去广场，看是谁赢了",
+        "带着家人往南走",
+        "把存粮分给邻居"
+      ],
+      "choice": "去广场，看是谁赢了"
+    },
+    {
+      "eventId": "time_forward",
+      "year": 1102,
+      "month": 3,
+      "age": 26,
+      "career": "工人",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "上街去看看",
+        "先回家，把家人聚齐",
+        "趁乱离开这座城"
+      ],
+      "choice": "上街去看看"
+    },
+    {
+      "eventId": "camp_forward_0",
+      "year": 1102,
+      "month": 3,
+      "age": 26,
+      "career": "工人",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "campaign": "forward",
+      "choices": [
+        "去卡托加，看看还能不能帮上忙",
+        "去第五仓库附近接应",
+        "先送家里人出城"
+      ],
+      "choice": "去第五仓库附近接应"
+    },
+    {
+      "eventId": "camp_forward_1",
+      "year": 1102,
+      "month": 3,
+      "age": 26,
+      "career": "工人",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "campaign": "forward",
+      "choices": [
+        "帮工人把剩下的东西藏起来",
+        "跟罗德岛的人去安排出城",
+        "去城墙上看联合军到哪了"
+      ],
+      "choice": "去城墙上看联合军到哪了"
+    },
+    {
+      "eventId": "camp_forward_2",
+      "year": 1102,
+      "month": 3,
+      "age": 26,
+      "career": "工人",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "campaign": "forward",
+      "choices": [
+        "给进城的人带路",
+        "去救被压在街垒下面的人",
+        "留在地窖里等外面安静"
+      ],
+      "choice": "去救被压在街垒下面的人"
+    },
+    {
+      "eventId": "camp_forward_3",
+      "year": 1102,
+      "month": 3,
+      "age": 26,
+      "career": "工人",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "campaign": "forward",
+      "choices": [
+        "护着平民往地下走",
+        "跟整合运动一起往城外撤",
+        "去找第五集团军的人"
+      ],
+      "choice": "去找第五集团军的人"
+    },
+    {
+      "eventId": "camp_forward_4",
+      "year": 1102,
+      "month": 3,
+      "age": 26,
+      "career": "工人",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "campaign": "forward",
+      "choices": [
+        "去皇宫外救人",
+        "躲进地下室，等火过去",
+        "去广场，看最后是谁在管事"
+      ],
+      "choice": "去广场，看最后是谁在管事"
+    },
+    {
+      "eventId": "camp_forward_5",
+      "year": 1102,
+      "month": 3,
+      "age": 26,
+      "career": "工人",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "campaign": "forward",
+      "choices": [
+        "留在城里，参与重建",
+        "离开圣骏堡，去别处生活",
+        "去找失散的同伴"
+      ],
+      "choice": "去找失散的同伴"
+    },
+    {
+      "eventId": "student_new_ursus",
+      "year": 1102,
+      "month": 4,
+      "age": 26,
+      "career": "工人",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "去大会门口听",
+        "回厂里干活",
+        "先打听名单上有没有熟人"
+      ],
+      "choice": "去大会门口听"
+    },
+    {
+      "eventId": "camp_new_ursus_order_0",
+      "year": 1102,
+      "month": 4,
+      "age": 26,
+      "career": "工人",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "campaign": "new_ursus_order",
+      "choices": [
+        "去告示栏前听人念",
+        "去工厂看看开没开工",
+        "先把自家门前的牌子换了"
+      ],
+      "choice": "去工厂看看开没开工"
+    },
+    {
+      "eventId": "camp_new_ursus_order_1",
+      "year": 1102,
+      "month": 4,
+      "age": 26,
+      "career": "工人",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "campaign": "new_ursus_order",
+      "choices": [
+        "去旁听",
+        "把消息抄下来传出去",
+        "不掺和，回去干活"
+      ],
+      "choice": "去旁听"
+    },
+    {
+      "eventId": "camp_new_ursus_order_2",
+      "year": 1102,
+      "month": 4,
+      "age": 26,
+      "career": "工人",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "campaign": "new_ursus_order",
+      "choices": [
+        "按时去",
+        "连夜出城",
+        "把身份证明烧了，留下"
+      ],
+      "choice": "连夜出城"
+    },
+    {
+      "eventId": "camp_new_ursus_order_3",
+      "year": 1102,
+      "month": 4,
+      "age": 26,
+      "career": "流民",
+      "place": "乡下",
+      "settlement": "wild",
+      "army": "",
+      "campaign": "new_ursus_order",
+      "choices": [
+        "去登记，领新的身份",
+        "不登记，先看着",
+        "去找当年一起逃出来的人"
+      ],
+      "choice": "去登记，领新的身份"
+    },
+    {
+      "eventId": "ursus_tulin",
+      "year": 1102,
+      "month": 5,
+      "age": 26,
+      "career": "流民",
+      "place": "乡下",
+      "settlement": "wild",
+      "army": "",
+      "choices": [
+        "跟着她走",
+        "问她真名",
+        "不信，走开"
+      ],
+      "choice": "跟着她走"
+    },
+    {
+      "eventId": "tulin_zerograd",
+      "year": 1102,
+      "month": 6,
+      "age": 26,
+      "career": "图林追随者",
+      "place": "乡下",
+      "settlement": "wild",
+      "army": "",
+      "choices": [
+        "跟整合运动一起干",
+        "只查自己的事"
+      ],
+      "choice": "跟整合运动一起干"
+    },
+    {
+      "eventId": "tulin_aftermath2",
+      "year": 1102,
+      "month": 7,
+      "age": 26,
+      "career": "图林追随者",
+      "place": "泽尔格勒",
+      "settlement": "town",
+      "army": "",
+      "choices": [
+        "把名单交出去",
+        "自己留着",
+        "把名字一个个念一遍"
+      ],
+      "choice": "把名字一个个念一遍"
+    },
+    {
+      "eventId": "tulin_after",
+      "year": 1102,
+      "month": 10,
+      "age": 26,
+      "career": "图林追随者",
+      "place": "泽尔格勒",
+      "settlement": "town",
+      "army": "",
+      "choices": [
+        "把活着的人带出去",
+        "回去找没出来的人",
+        "把名字记下来，往后再说"
+      ],
+      "choice": "把活着的人带出去"
+    }
+  ],
+  "log": [
+    {
+      "age": 0,
+      "year": 1076,
+      "season": 0,
+      "month": 1,
+      "text": "1076 年，你出生在乌萨斯的苔原。狼。嗅觉和人情都灵。家里几乎一无所有。",
+      "kind": "birth"
+    },
+    {
+      "age": 0,
+      "year": 1076,
+      "season": 0,
+      "month": 1,
+      "text": "你出生前那几年：先皇死了，新皇七岁。乌萨斯对外扩张的脚步，就这么停了。",
+      "kind": "world"
+    },
+    {
+      "age": 0,
+      "year": 1076,
+      "season": 0,
+      "month": 1,
+      "text": "你出生前那几年：冬天，第六集团军处死省议员，同第三、第四、第八集团军起兵围攻圣骏堡；第五集团军迎面打过去，第二、第七集团军从卡西米尔回援。这一打就是三年，报纸上叫「大叛乱」。",
+      "kind": "world"
+    },
+    {
+      "age": 0,
+      "year": 1076,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1076 年：大叛乱平定。第六、第八集团军被裁撤，九支集团军只剩七支。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 1,
+      "year": 1077,
+      "season": 2,
+      "month": 9,
+      "day": 1,
+      "text": "1077 年：莱塔尼亚的巫王死了。现在掌权的是双子女皇。",
+      "kind": "world"
+    },
+    {
+      "age": 1,
+      "year": 1077,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1077 年：石棺事件。研究所的人一夜之间没了大半，活下来的几个改了名字。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 4,
+      "year": 1080,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1080 年：东国换了章程，说是要按官厅办事。",
+      "kind": "world"
+    },
+    {
+      "age": 6,
+      "year": 1082,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1082 年：谢拉格的大族出了车祸，两口子都死了。",
+      "kind": "world"
+    },
+    {
+      "age": 7,
+      "year": 1083,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1083 年：哥伦比亚有两个人开了间实验室，叫莱茵生命。听说来头不小。",
+      "kind": "world"
+    },
+    {
+      "age": 8,
+      "year": 1084,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1084 年：雷姆必拓的荒地底下挖出一艘船，比城还大。",
+      "kind": "world"
+    },
+    {
+      "age": 10,
+      "year": 1086,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1086 年：卡兹戴尔又内战了。",
+      "kind": "world"
+    },
+    {
+      "age": 13,
+      "year": 1089,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1089 年：雷姆必拓挖出来的那艘大船，据说修好能开了。",
+      "kind": "world"
+    },
+    {
+      "age": 14,
+      "year": 1090,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1090 年：谢拉格的山口开了，开始跟外面做生意。",
+      "kind": "world"
+    },
+    {
+      "age": 14,
+      "year": 1090,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1090 年：雷姆必拓那艘大船上，据说醒了一个人。",
+      "kind": "world"
+    },
+    {
+      "age": 15,
+      "year": 1091,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1091 年：卡兹戴尔的两派从摩擦变成了战争。",
+      "kind": "world"
+    },
+    {
+      "age": 15,
+      "year": 1091,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1091 年：卡西米尔的特锦赛，冠军是临光家的长女，之后她走了。",
+      "kind": "world"
+    },
+    {
+      "age": 16,
+      "year": 1092,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1092 年：叙拉古有个家族在哥伦比亚断了根，据说是自己人动的手。",
+      "kind": "world"
+    },
+    {
+      "age": 17,
+      "year": 1093,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1093 年：乌萨斯的感染者凑钱租了屋子，互相买药、互相看着别死。没有人给它起名字，后来的人管它叫整合运动的前身。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 17,
+      "year": 1093,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1093 年：塔露拉身边的阿丽娜死了。同一年，塔露拉开始听见一个不是自己的声音。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 17,
+      "year": 1093,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1093 年：龙门开了家物流公司，老板是个说唱歌手。",
+      "kind": "world"
+    },
+    {
+      "age": 18,
+      "year": 1094,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1094 年：卡西米尔的冠军是个感染者。往后感染者也能参赛了。",
+      "kind": "world"
+    },
+    {
+      "age": 18,
+      "year": 1094,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1094 年：卡兹戴尔的军队进了维多利亚的首都，说是来调停。",
+      "kind": "world"
+    },
+    {
+      "age": 18,
+      "year": 1094,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1094 年：卡兹戴尔的特蕾西娅死了。之后有一家叫罗德岛的公司冒了出来。",
+      "kind": "world"
+    },
+    {
+      "age": 19,
+      "year": 1095,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1095 年：萨米有个雪祀在喊世界要完了，没人理他。",
+      "kind": "world"
+    },
+    {
+      "age": 19,
+      "year": 1095,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1095 年：哥伦比亚的莱茵生命出了事：防卫科的塞雷娅走了。",
+      "kind": "world"
+    },
+    {
+      "age": 20,
+      "year": 1096,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1096 年：十二月，切尔诺伯格出事了。整合运动进了城，广播只说「局势可控」，然后连广播也停了。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 21,
+      "year": 1097,
+      "season": 2,
+      "month": 9,
+      "day": 1,
+      "text": "1097 年：伦蒂尼姆的市长被暗杀了。城里的议会投了降。",
+      "kind": "world"
+    },
+    {
+      "age": 21,
+      "year": 1097,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1097 年：旧切城那边在修新城，说是给活下来的人住。军队也跟着驻进去了。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 21,
+      "year": 1097,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1097 年：切城之后，整合运动崩了。塔露拉被俘，九带着还愿意走的人离队，仍打着整合运动的名号。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 21,
+      "year": 1097,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1097 年：卡西米尔的耀骑士回来了，拿了冠军。",
+      "kind": "world"
+    },
+    {
+      "age": 21,
+      "year": 1097,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1097 年：谢拉格的雪山大典上出了乱子，之后山口彻底开了。",
+      "kind": "world"
+    },
+    {
+      "age": 22,
+      "year": 1098,
+      "season": 2,
+      "month": 9,
+      "day": 1,
+      "text": "1098 年：塔拉宣布独立了。维多利亚的公爵们最后也认了。",
+      "kind": "world"
+    },
+    {
+      "age": 22,
+      "year": 1098,
+      "season": 3,
+      "month": 10,
+      "day": 1,
+      "text": "1098 年：伦蒂尼姆的萨卡兹撤了。",
+      "kind": "world"
+    },
+    {
+      "age": 22,
+      "year": 1098,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1098 年：维多利亚说不设国王了。",
+      "kind": "world"
+    },
+    {
+      "age": 22,
+      "year": 1098,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1098 年：九带人进了伦蒂尼姆，收的不只是感染者。口号换了：受压迫的不只是感染者。同一年，他们劫走了罗德岛手里的塔露拉。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 23,
+      "year": 1099,
+      "season": 0,
+      "month": 3,
+      "day": 1,
+      "text": "1099 年：拉特兰开了万国峰会。教皇在石塔下讲了很久。",
+      "kind": "world"
+    },
+    {
+      "age": 23,
+      "year": 1099,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1099 年：维多利亚的新议会开始办公，城里还在清理废墟。",
+      "kind": "world"
+    },
+    {
+      "age": 23,
+      "year": 1099,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1099 年：维多利亚的新议会开始做事，城外的军队还没走。",
+      "kind": "world"
+    },
+    {
+      "age": 24,
+      "year": 1100,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1100 年：维多利亚的开斯特公爵派人去了谢拉格。",
+      "kind": "world"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 1,
+      "month": 4,
+      "text": "井下塌了一段。挖开的时候，里面三个人，两个还热着。你认识其中一个，上周还借过他的镐。",
+      "kind": "event"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 1,
+      "month": 4,
+      "text": "▸ 帮忙把人抬出来",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 1,
+      "month": 4,
+      "text": "你抬的是认识的那个。抬到井口，你才发现自己一直在跟他说话。",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 2,
+      "month": 7,
+      "day": 1,
+      "text": "七月，远北矿区戒严。矿脉枯了，消息封得很死，连车都进不去。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 2,
+      "month": 7,
+      "text": "矿脉枯了。是真的枯了——井下的灯还亮着，可石头里已经没有东西了。上头说这是谣言，说再造谣就送去北方。",
+      "kind": "event"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 2,
+      "month": 7,
+      "text": "▸ 收拾东西，换个地方活",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 2,
+      "month": 7,
+      "text": "你把能卖的都卖了，买了一张往南的车票。矿上的事，从此跟你没关系。",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 2,
+      "month": 9,
+      "text": "街口停着一辆黑色的车，没熄火。车上的人不下车，也不问话——第三局来办一件事。整条街的窗户都关上了，连牙兽都不叫。",
+      "kind": "event"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 2,
+      "month": 9,
+      "text": "▸ 说一个名字",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 2,
+      "month": 9,
+      "text": "你说了。车开走的时候，有人从窗帘缝里看你。之后那家的人再没出现过。",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 3,
+      "month": 10,
+      "day": 1,
+      "text": "十月，远北的矿工往圣骏堡走，带头的叫雷尔金。路上有几个村子被烧了，没人说是谁点的火。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 3,
+      "month": 11,
+      "text": "▸ 去卡托加",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "text": "这一年事情一桩接一桩：远北戒严，矿工往边境走，卡托加那边封了区。每一个消息后面都跟着一句：缺人。",
+      "kind": "event"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "text": "你认得这堵墙——以前在这儿干过活。",
+      "kind": "milestone"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "text": "（第1阶段）你去了卡托加。街上的人在搬东西，也有人在墙上写字。",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "谢拉格下了有史以来第一场天灾。",
+      "kind": "world"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "乌萨斯在北边新建的城开始接收移民。人们叫它泽尔格勒，说那地方是照着图纸一次盖起来的。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "第五集团军驻地的东部矿场枯竭，一滴源石也榨不出来。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "玻利瓦尔乱了，听说有上百万人正在往北走。",
+      "kind": "world"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "拉特兰出了怪事：全城的人做了同一个梦。",
+      "kind": "world"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "day": 24,
+      "text": "十二月二十四日，圣骏堡举行冬季舞会。萨列夫格勒区的学生举牌抗议，与军警起了冲突；皇帝费奥多尔在混乱中失踪，被当作暴动者一同送进卡托加区。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "text": "（第2阶段）集会那天，礼堂里站了三十几个人。名单上写着谁负责印、谁负责传、谁喊第一句。你是第三个。",
+      "kind": "event"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "text": "（第2阶段）▸ 站在第二排",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "text": "（第2阶段）你在第二排。第一排的人被按倒的时候，你退了两步，又站回去。",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "text": "（第3阶段）审讯室很小，桌子后面的人问了三遍同一个问题：名单是谁写的。你说不知道。他合上册子，说：好，那你们一起负责。",
+      "kind": "event"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "text": "（第3阶段）▸ 咬死不知道",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "text": "（第3阶段）你被关了两天。出来的时候，腿是麻的。",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "text": "（第4阶段）卡托加区的封锁又紧了一层：巴普洛维奇的人加高了墙，门口架起重弩，进出都要名单。学生们在各处凿墙、望风、传话——住在这里的人还没搬完，他们想把路先开出来。",
+      "kind": "event"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "text": "（第4阶段）▸ 带人帮忙开路",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "text": "（第4阶段）你们把铁皮和床架拖到路口。后面的人还在往外搬东西。",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "text": "（第5阶段）新的一年，一月三日。墙外堆着东西，一层层垫上去——那是伊戈尔大帝的雕像，被推倒了，砸成几块。第一批人踩着它往上爬。墙那一面是有人的，隔着水泥能听见声音。",
+      "kind": "event"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "text": "（第5阶段）▸ 找能垫脚的东西",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "text": "（第5阶段）你搬来几块板子垫在雕像上。后面的人好爬了些。",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "text": "（第6阶段）一月三日天亮的时候，封锁线退了一点。墙上的口子被撑大了，人一批批往外走。有人数着数，数到一半就不数了。",
+      "kind": "event"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "text": "（第6阶段）▸ 回去看看厂子还在不在",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "text": "战役结束了。",
+      "kind": "milestone"
+    },
+    {
+      "age": 25,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "text": "厂子的门开着，里面空了。",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 0,
+      "month": 1,
+      "text": "厂子停了三天。说是能源要重新分配，可配给站门口的队伍一天比一天长。有人来叫你去卡托加：那边在闹，缺人手。",
+      "kind": "event"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 0,
+      "month": 1,
+      "text": "▸ 留在厂里等开工",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 0,
+      "month": 1,
+      "text": "你留下了。第四天，厂子开了半天，又停了。",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 0,
+      "month": 1,
+      "day": 1,
+      "text": "一月，泽尔格勒出了事：城被自己的军队轰了一遍。一月二十三日，公民大会通过《冬季资源调配紧急法》，皇帝宣布解散帝国议会。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 0,
+      "month": 1,
+      "day": 1,
+      "text": "卡托加事件：学生推倒伊戈尔大帝的雕像砸开城墙，冲出封锁区。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 0,
+      "month": 1,
+      "day": 1,
+      "text": "卡托加事件的听证会在圣骏堡召开；学生联合大会借机袭击监狱，救出被关押的同伴。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 0,
+      "month": 1,
+      "day": 1,
+      "text": "图林带着北原矿工进了泽尔格勒，在安置房里与整合运动碰上了头。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 0,
+      "month": 2,
+      "day": 1,
+      "text": "二月，圣骏堡的城门从里面打开了。皇女纳斯塔霞进了琥珀宫，皇帝出逃。帝国的名字还挂着，但已经没有人听它的话了。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 0,
+      "month": 2,
+      "text": "圣骏堡打起来了。第一天还有人赌三天就结束，第三天没人赌了，所有人都去找面粉和火柴。",
+      "kind": "event"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 0,
+      "month": 2,
+      "text": "▸ 去广场，看是谁赢了",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 0,
+      "month": 2,
+      "text": "你去看了。旗子换了，念的名字也换了。人群里有哭的，也有笑的。",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "三月的一天，城里的岗哨换了人。有人在传：女大公回来了，皇女的车驾跟着她。也有人说，这只是开始。",
+      "kind": "event"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "▸ 上街去看看",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "厂子停了。你站在门口，看别人也站在门口。",
+      "kind": "milestone"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "（第1阶段）你出了门。街上的人比你想的多，也比你想的安静。",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "（第2阶段）三月，圣骏堡的冬天还没结束。巴别尔大街的老剧院外，学生谢尔戈被特辖局逼上露台，把罢工报纸撒向人群；卡托加区的工人继续停工，第五仓库的物资被工会悄悄转移。城里同时传来贵族府邸被查、特辖局挨家抓人的消息。",
+      "kind": "event"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "（第2阶段）▸ 去第五仓库附近接应",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "（第2阶段）仓库外面躺着一排空箱子。有人从后墙翻出来，把一卷名单塞进你手里。",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "（第3阶段）谢尔戈的死让各工会联合罢工。学生联合大会在铁河区秘密开会；特辖局追查卡特琳娜名单上的线人。罗德岛在安排感染者从卡托加出口出城；城外又传来消息：整合运动的残部和第一集团军达成了协议，正往圣骏堡开来。",
+      "kind": "event"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "（第3阶段）▸ 去城墙上看联合军到哪了",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "（第3阶段）你看见远处有一条很长的队伍。旗子不多，但走得很稳。",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "（第4阶段）联合军到了城外。整合运动从东侧城门入城，第一集团军随后从南侧压住城防；特辖局在铁河区和第五仓库设卡，贵族们开始烧信件、转移财产，工厂停了，面包房门口排到街角。",
+      "kind": "event"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "（第4阶段）▸ 去救被压在街垒下面的人",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "（第4阶段）你搬开石块，拖出两个人。第三个只听见声音，没能拖出来。",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "（第5阶段）第一集团军突然调转方向，对刚进城的整合运动动手。协议成了一张废纸；第五集团军和罗德岛在街口顶住，圣骏堡变成一场巷战。学生把谢尔戈的名字印上新的传单，贵族府邸门口挤满讨说法的人。",
+      "kind": "event"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "（第5阶段）▸ 去找第五集团军的人",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "（第5阶段）第五集团军的人在街口架起防线。他们没问你属于哪一边，只让你把伤员往里送。",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "（第6阶段）皇宫区起火。费奥多尔、圣愚纳斯塔霞、塔露拉和米拉娜的消息混在一起，没人说得清哪一条是真的；旧贵族的旗和旧帝国的旗一起在火里落了下来。",
+      "kind": "event"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "（第6阶段）▸ 去广场，看最后是谁在管事",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "（第6阶段）广场上换了三拨人。最后一拨没有旗，也没有口号，只是开始搬尸体。",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "（第7阶段）天亮，大火熄灭。乌萨斯的帝国时代结束，新政府还没有名字；学生准备复课，贵族府邸门口有人在挨个念名字：有人被带走，有人交出了庄园契书；工人开始清理街道。",
+      "kind": "event"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "（第7阶段）▸ 去找失散的同伴",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "战役结束了。",
+      "kind": "milestone"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "你沿着伤员被送走的方向一路问。有人说见过，有人说没有。",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 1,
+      "month": 4,
+      "day": 1,
+      "text": "春天，乌萨斯帝国正式解散，改称「新乌萨斯」。感染者第一次被写进法律上的平等条款。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 1,
+      "month": 4,
+      "text": "四月，圣骏堡的告示换了三种写法。有人在大堂门口发传单，说这次要开一场真的公民大会。",
+      "kind": "event"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 1,
+      "month": 4,
+      "text": "▸ 去大会门口听",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 1,
+      "month": 4,
+      "text": "厂子重新开工。工钱换了一种算法。",
+      "kind": "milestone"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 1,
+      "month": 4,
+      "text": "（第1阶段）你去了。门口站了很多人，没有人拦。",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 1,
+      "month": 4,
+      "text": "（第2阶段）新政府的告示换了三种写法。街上有人在拆牌子，也有人在捡牌子。",
+      "kind": "event"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 1,
+      "month": 4,
+      "text": "（第2阶段）▸ 去工厂看看开没开工",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 1,
+      "month": 4,
+      "text": "（第2阶段）工厂开了半天，又停了。管事的说在等新章程。",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 1,
+      "month": 4,
+      "text": "（第3阶段）圣骏堡第一次公民大会，议题是感染者的权利。开会的地方原来叫议会。",
+      "kind": "event"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 1,
+      "month": 4,
+      "text": "（第3阶段）▸ 去旁听",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 1,
+      "month": 4,
+      "text": "（第3阶段）你站在门外听。里面吵得很厉害，但没人拍桌子。",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 1,
+      "month": 4,
+      "text": "（第4阶段）旧人的名单贴到第三批。有人来通知你去「办个手续」，时间定在明天上午。",
+      "kind": "event"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 1,
+      "month": 4,
+      "text": "（第4阶段）▸ 连夜出城",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 1,
+      "month": 4,
+      "text": "（第4阶段）你走得很快，只带了一个包。出城的时候，岗哨在打瞌睡。",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 1,
+      "month": 4,
+      "text": "（第5阶段）春天，帝国的名字正式作废。感染者第一次被写进法律上的平等条款。",
+      "kind": "event"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 1,
+      "month": 4,
+      "text": "（第5阶段）▸ 去登记，领新的身份",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 1,
+      "month": 4,
+      "text": "战役结束了。",
+      "kind": "milestone"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 1,
+      "month": 4,
+      "text": "登记的人查了册子，抬头看了你一眼，说：下一个。",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 1,
+      "month": 5,
+      "text": "队伍里那个女孩说自己叫图林。有人笑，说图林是个死人，是个传说。她说不——图林是一个位置，谁站在那里，谁就是图林。",
+      "kind": "event"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 1,
+      "month": 5,
+      "text": "▸ 跟着她走",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 1,
+      "month": 5,
+      "text": "你转行了：流民 → 图林追随者",
+      "kind": "milestone"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 1,
+      "month": 5,
+      "text": "你跟着她走了。她走路很快，说话时下巴抬着，一句是一句。",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 1,
+      "month": 6,
+      "text": "你们装成感染者混进泽尔格勒。安置房里有人住过的痕迹，桌上的药盒开着，人不见了。半夜，地下层里另一支队伍上来接头——袖标是橙色的。",
+      "kind": "event"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 1,
+      "month": 6,
+      "text": "▸ 跟整合运动一起干",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 1,
+      "month": 6,
+      "text": "你到的时候，这件事已经过去了。",
+      "kind": "milestone"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 1,
+      "month": 6,
+      "text": "两边的人握了手。他们说石墙里是燃料工厂，我们去看看。",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 2,
+      "month": 7,
+      "text": "合流之后，口号换了，可你还是习惯说「图林那边」。有人纠正你：现在没有那边了。",
+      "kind": "event"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 2,
+      "month": 7,
+      "text": "▸ 把名字一个个念一遍",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 2,
+      "month": 7,
+      "text": "你念了一遍。念完之后，把册子合上。",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 3,
+      "month": 10,
+      "text": "第一集团军炮轰泽尔格勒的时候，你们正在往外撤。队伍里的人回头看，城还在，只是不会再动了。",
+      "kind": "event"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 3,
+      "month": 10,
+      "text": "▸ 把活着的人带出去",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 3,
+      "month": 10,
+      "text": "你带出去四十几个人。名字没记全，可都活着。",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "炎国的京城出了大事，具体是什么，传过来的说法都不一样。",
+      "kind": "world"
+    },
+    {
+      "age": 26,
+      "year": 1102,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "雷姆必拓的通讯全断了。",
+      "kind": "world"
+    },
+    {
+      "age": 27,
+      "year": 1103,
+      "season": 0,
+      "month": 1,
+      "text": "【成就】识字 —— 学识 ≥ 60",
+      "kind": "achv"
+    },
+    {
+      "age": 27,
+      "year": 1103,
+      "season": 0,
+      "month": 1,
+      "text": "【成就】见过世面 —— 18 岁后离开过出生地",
+      "kind": "achv"
+    },
+    {
+      "age": 27,
+      "year": 1103,
+      "season": 0,
+      "month": 1,
+      "text": "地里的活不等人，天不亮就得下田。",
+      "kind": "daily"
+    },
+    {
+      "age": 28,
+      "year": 1104,
+      "season": 0,
+      "month": 1,
+      "text": "此后的事，史书上还没有写。",
+      "kind": "milestone"
+    }
+  ]
+}

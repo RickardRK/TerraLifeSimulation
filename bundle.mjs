@@ -1,0 +1,133 @@
+// 打一个「双击就能玩」的单文件版本：泰拉一生.html
+// 浏览器用 file:// 打开时不允许加载 ES module，所以这里把 dist 里的模块拼成一个经典脚本。
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = dirname(fileURLToPath(import.meta.url));
+const DIST = join(ROOT, 'dist');
+
+const ORDER = [
+  'util.js',
+  'data/races.js', 'data/careerPools.js', 'data/countries.js', 'data/ursus.js', 'data/kjerag.js', 'data/packs/types.js', 'data/packs/kjerag/index.js', 'data/packs/ursus/index.js', 'data/packs/victoria/index.js', 'data/packs/index.js', 'data/careers.js', 'data/careerTypes.js', 'data/careerTables.js', 'data/packs/ursus/campaigns.js', 'data/packs/victoria/campaigns.js', 'data/packs/victoria/campaigns-tara.js', 'data/packs/kjerag/campaigns.js', 'data/campaigns/index.js', 'data/victoria.js', 'data/cond.js', 'data/cityProfile.js', 'data/perspective.js', 'data/stageExtras.js', 'data/names.js', 'data/misc.js', 'data/migrationEvent.js', 'data/timeline.js', 'data/actors.js', 'data/achievements.js', 'data/armies.js', 'data/mapIcons.js', 'data/map.js'
+];
+
+const eventDir = join(DIST, 'data', 'events');
+import { readdirSync } from 'node:fs';
+import { existsSync } from 'node:fs';
+
+/* 事件来源：
+   1. data/events 下的平铺事件（generic/multi/其他国家）
+   2. data/events/<国家>/（仍留在旧目录的国家事件）
+   3. data/packs/<slug>/events/（乌萨斯、维多利亚、谢拉格）
+   顺序必须保持旧 bundle 的 EVENTS 顺序，避免单文件回放漂移。 */
+const eventSources = [];
+const flatEvents = readdirSync(eventDir)
+  .filter(f => f.endsWith('.js') && f !== 'index.js' && f !== '乌萨斯.js')
+  .sort((a, b) => (a === 'generic.js' ? -1 : b === 'generic.js' ? 1 : a === 'multi.js' ? -1 : b === 'multi.js' ? 1 : a.localeCompare(b)));
+for (const f of flatEvents) eventSources.push({ file: join(eventDir, f), key: f, part: false });
+
+const eventDirs = readdirSync(eventDir, { withFileTypes: true })
+  .filter(d => d.isDirectory()).map(d => d.name).sort();
+for (const d of eventDirs) {
+  const files = readdirSync(join(eventDir, d)).filter(f => f.endsWith('.js')).sort();
+  for (const f of files.filter(x => x !== 'index.js')) eventSources.push({ file: join(eventDir, d, f), key: d + '/' + f, part: true });
+  if (files.includes('index.js')) eventSources.push({ file: join(eventDir, d, 'index.js'), key: d + '/index.js', part: false });
+}
+
+const packRoot = join(DIST, 'data', 'packs');
+if (existsSync(packRoot)) {
+  for (const d of readdirSync(packRoot, { withFileTypes: true }).filter(x => x.isDirectory()).map(x => x.name).sort()) {
+    const evDir = join(packRoot, d, 'events');
+    if (!existsSync(evDir)) continue;
+    const files = readdirSync(evDir).filter(f => f.endsWith('.js')).sort();
+    for (const f of files.filter(x => x !== 'index.js')) eventSources.push({ file: join(evDir, f), key: d + '/events/' + f, part: true });
+    if (files.includes('index.js')) eventSources.push({ file: join(evDir, 'index.js'), key: d + '/events/index.js', part: false });
+  }
+}
+
+const eventFiles = eventSources;
+const TAIL = [
+  'data/events/index.js',
+  'engine/rng.js', 'engine/state.js', 'engine/events.js', 'engine/achievements.js', 'engine/tick.js', 'engine/ending.js',
+  'ui/map.js', 'ui/app.js', 'main.js'
+];
+
+function strip(code, isEventModule) {
+  let out = code
+    // 去掉 import（含多行写法）
+    .replace(/^import[\s\S]*?from\s+['"][^'"]+['"];?[ \t]*$/gm, '')
+    .replace(/^import\s+['"][^'"]+['"];?[ \t]*$/gm, '')
+    // 去掉 export 前缀
+    .replace(/^export\s+(const|function|class|let|var)\s/gm, '$1 ')
+    .replace(/^export\s*\{[^}]*\};?$/gm, '')
+    .replace(/^export\s*\{[^}]*\}\s*from\s*['"][^'"]+['"];?[ \t]*$/gm, '');
+  if (isEventModule) {
+    // 每个事件模块都导出 EVENTS，拼在一起会重名
+    out = out.replace(/const EVENTS\s*[:=]/, 'const __EVENTS_' + Math.random().toString(36).slice(2, 7));
+  }
+  return out;
+}
+
+let parts = ['(function () {', '"use strict";'];
+const evNames = [];
+for (const f of ORDER) parts.push(strip(readFileSync(join(DIST, f), 'utf8'), false));
+
+eventFiles.forEach((f, i) => {
+  const name = 'EV' + i;
+  const isPart = f.part;
+  if (!isPart) evNames.push(name);
+  let code = readFileSync(f.file, 'utf8');
+  code = code
+    .replace(/^import[\s\S]*?from\s+['"][^'"]+['"];?[ \t]*$/gm, '')
+    .replace(/^import\s+['"][^'"]+['"];?[ \t]*$/gm, '');
+  code = code.replace(/^export\s+const\s+EVENTS\s*=\s*/m, 'const ' + name + ' = ');
+  if (f.part) code = code.replace(/^export\s+/gm, '');
+  code = code.replace(/^export\s+/gm, '');
+  parts.push(code);
+});
+
+/* 事件汇总 */
+parts.push('const EVENTS = [' + evNames.map(n => '...' + n).join(', ') + '];');
+
+/* 其余模块（去掉对 index.js 的再导出） */
+for (const f of TAIL) {
+  if (f === 'data/events/index.js') continue;
+  parts.push(strip(readFileSync(join(DIST, f), 'utf8'), false));
+}
+
+parts.push('})();');
+
+const css = readFileSync(join(ROOT, 'styles.css'), 'utf8');
+const shell = readFileSync(join(ROOT, 'index.html'), 'utf8');
+
+/* 构建戳：用户截图/反馈时能确认是不是旧页面。 */
+const BUILD = new Intl.DateTimeFormat('sv-SE', {
+  timeZone: 'Asia/Shanghai',
+  year: 'numeric', month: '2-digit', day: '2-digit',
+  hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+}).format(new Date()) + ' UTC+08';
+const BUILD_HASH = createHash('sha256').update(parts.join('\n')).digest('hex').slice(0, 8);
+const BUILD_LABEL = BUILD + ' · ' + BUILD_HASH;
+
+/* 注意：替换串里有 $ 字符，必须用函数形式，否则 $$ 会被当成转义 */
+const html = shell
+  .replace(/__BUILD__/g, () => BUILD_LABEL)
+  .replace('<link rel="stylesheet" href="./styles.css" />', () => '<style>\n' + css + '\n</style>')
+  .replace('<script type="module" src="./dist/main.js"></script>',
+    () => '<script>\n' + parts.join('\n\n') + '\n</script>');
+
+writeFileSync(join(ROOT, '泰拉一生.html'), html, 'utf8');
+console.log('bundle → 泰拉一生.html（单文件，双击可玩）');
+
+
+/* 打完包顺手刷新文档，避免 docs 与代码脱节 */
+import { execFileSync } from 'node:child_process';
+import { dirname as _dirname } from 'node:path';
+import { fileURLToPath as _fileURLToPath } from 'node:url';
+const DOCS_ROOT = _dirname(_fileURLToPath(import.meta.url));
+for (const tool of ['tools/dump-special.mjs', 'tools/dump-branches.mjs', 'tools/dump-events.mjs']) {
+  try { execFileSync(process.execPath, [tool], { stdio: 'inherit', cwd: DOCS_ROOT }); }
+  catch (e) { console.warn('文档生成失败:', tool, e.message); }
+}

@@ -1,0 +1,1882 @@
+{
+  "seed": "auto-r3-乌萨斯-0",
+  "country": "乌萨斯",
+  "birthYear": 1063,
+  "name": "瓦连京·斯米尔诺夫",
+  "gender": "男",
+  "final": {
+    "age": 28,
+    "year": 1091,
+    "alive": false,
+    "country": "乌萨斯",
+    "birthCountry": "乌萨斯",
+    "place": "远北矿区",
+    "district": "远北矿区",
+    "career": "军人",
+    "careerTier": 0,
+    "race": "鲁珀",
+    "family": "",
+    "estate": "平民",
+    "deathCause": "伤口烂了，没能撑过那个月",
+    "ending": "死于病与伤"
+  },
+  "trace": [
+    {
+      "eventId": "child_market",
+      "year": 1068,
+      "month": 10,
+      "age": 5,
+      "career": "",
+      "place": "远北矿区",
+      "settlement": "wild",
+      "army": "",
+      "choices": [
+        "站在原地等",
+        "自己往回走",
+        "哭"
+      ],
+      "choice": "站在原地等"
+    },
+    {
+      "eventId": "child_fall",
+      "year": 1069,
+      "month": 12,
+      "age": 6,
+      "career": "",
+      "place": "远北矿区",
+      "settlement": "wild",
+      "army": "",
+      "choices": [
+        "护住头，顺着滚下去",
+        "死抓着不松手",
+        "喊人"
+      ],
+      "choice": "护住头，顺着滚下去"
+    },
+    {
+      "eventId": "ursus_death_notice",
+      "year": 1076,
+      "month": 2,
+      "age": 13,
+      "career": "",
+      "place": "远北矿区",
+      "settlement": "wild",
+      "army": "",
+      "choices": [
+        "过去陪她坐一会儿",
+        "把门关上",
+        "去问那个人，怎么死的",
+        "把自家的柴分一半过去"
+      ],
+      "choice": "把门关上"
+    },
+    {
+      "eventId": "season_thaw",
+      "year": 1076,
+      "month": 3,
+      "age": 13,
+      "career": "",
+      "place": "远北矿区",
+      "settlement": "wild",
+      "army": "",
+      "choices": [
+        "下去帮着推",
+        "绕路走",
+        "趁乱搭车"
+      ],
+      "choice": "趁乱搭车"
+    },
+    {
+      "eventId": "bandit",
+      "year": 1077,
+      "month": 2,
+      "age": 14,
+      "career": "",
+      "place": "远北矿区",
+      "settlement": "wild",
+      "army": "",
+      "choices": [
+        "把钱给他们",
+        "打",
+        "转身就跑"
+      ],
+      "choice": "转身就跑"
+    },
+    {
+      "eventId": "teen_work",
+      "year": 1077,
+      "month": 8,
+      "age": 14,
+      "career": "",
+      "place": "远北矿区",
+      "settlement": "wild",
+      "army": "",
+      "choices": [
+        "去矿上当矿工",
+        "去厂里当临时工",
+        "去村社当佃农",
+        "离开这里，去别处找活",
+        "哪也不去，混着"
+      ],
+      "choice": "哪也不去，混着"
+    },
+    {
+      "eventId": "tag_industry_shift",
+      "year": 1077,
+      "month": 10,
+      "age": 14,
+      "career": "流民",
+      "place": "远北矿区",
+      "settlement": "wild",
+      "army": "",
+      "choices": [
+        "跟着搬",
+        "多问一句这活干什么",
+        "走开"
+      ],
+      "choice": "多问一句这活干什么"
+    },
+    {
+      "eventId": "teen_stopped",
+      "year": 1078,
+      "month": 12,
+      "age": 15,
+      "career": "流民",
+      "place": "远北矿区",
+      "settlement": "wild",
+      "army": "",
+      "choices": [
+        "照实说",
+        "说了个假名字",
+        "转身就跑"
+      ],
+      "choice": "照实说"
+    },
+    {
+      "eventId": "catastrophe",
+      "year": 1079,
+      "month": 1,
+      "age": 16,
+      "career": "流民",
+      "place": "远北矿区",
+      "settlement": "wild",
+      "army": "",
+      "choices": [
+        "往城外跑",
+        "留下来救人"
+      ],
+      "choice": "往城外跑"
+    },
+    {
+      "eventId": "witness_death",
+      "year": 1079,
+      "month": 2,
+      "age": 16,
+      "career": "流民",
+      "place": "远北矿区",
+      "settlement": "wild",
+      "army": "",
+      "choices": [
+        "上去把人拉出来",
+        "转身走开",
+        "去叫人来抬"
+      ],
+      "choice": "上去把人拉出来"
+    },
+    {
+      "eventId": "ursus_freeholder",
+      "year": 1079,
+      "month": 7,
+      "age": 16,
+      "career": "流民",
+      "place": "远北矿区",
+      "settlement": "wild",
+      "army": "",
+      "choices": [
+        "卖了，换点盐和铁",
+        "不卖，自己想办法",
+        "跟着城市走"
+      ],
+      "choice": "不卖，自己想办法"
+    },
+    {
+      "eventId": "teen_crush",
+      "year": 1079,
+      "month": 8,
+      "age": 16,
+      "career": "流民",
+      "place": "远北矿区",
+      "settlement": "wild",
+      "army": "",
+      "choices": [
+        "第二天去找他",
+        "把扣子收起来",
+        "装作没收到"
+      ],
+      "choice": "把扣子收起来"
+    },
+    {
+      "eventId": "teen_infect",
+      "year": 1080,
+      "month": 5,
+      "age": 17,
+      "career": "流民",
+      "place": "远北矿区",
+      "settlement": "wild",
+      "army": "",
+      "choices": [
+        "问清楚",
+        "装作没这回事",
+        "当场问：能治吗，多少钱"
+      ],
+      "choice": "装作没这回事"
+    },
+    {
+      "eventId": "plague",
+      "year": 1081,
+      "month": 2,
+      "age": 18,
+      "career": "流民",
+      "place": "远北矿区",
+      "settlement": "wild",
+      "army": "",
+      "choices": [
+        "闭门不出",
+        "去帮忙抬人"
+      ],
+      "choice": "去帮忙抬人"
+    },
+    {
+      "eventId": "conscript",
+      "year": 1081,
+      "month": 5,
+      "age": 18,
+      "career": "流民",
+      "place": "远北矿区",
+      "settlement": "wild",
+      "army": "",
+      "choices": [
+        "去。至少管饭。",
+        "逃。夜里就走。",
+        "花钱买人替"
+      ],
+      "choice": "花钱买人替"
+    },
+    {
+      "eventId": "ursus_army_pick",
+      "year": 1081,
+      "month": 6,
+      "age": 18,
+      "career": "军人",
+      "place": "远北矿区",
+      "settlement": "wild",
+      "army": "",
+      "choices": [
+        "申请第二集团军（守旧）",
+        "申请第四集团军（封矿）",
+        "申请第九兵团（残部）",
+        "随便，听调遣"
+      ],
+      "choice": "申请第二集团军（守旧）"
+    },
+    {
+      "eventId": "wrong_letter",
+      "year": 1081,
+      "month": 8,
+      "age": 18,
+      "career": "军人",
+      "place": "远北矿区",
+      "settlement": "wild",
+      "army": "第二集团军",
+      "choices": [
+        "拆开看",
+        "原样退回去",
+        "按地址送过去"
+      ],
+      "choice": "原样退回去"
+    },
+    {
+      "eventId": "injury",
+      "year": 1082,
+      "month": 9,
+      "age": 19,
+      "career": "军人",
+      "place": "远北矿区",
+      "settlement": "wild",
+      "army": "第二集团军",
+      "choices": [
+        "撑住，别让人看出来",
+        "去诊所",
+        "就这样吧，听天由命"
+      ],
+      "choice": "去诊所"
+    },
+    {
+      "eventId": "ursus_purge_squad",
+      "year": 1083,
+      "month": 2,
+      "age": 20,
+      "career": "军人",
+      "place": "远北矿区",
+      "settlement": "wild",
+      "army": "第二集团军",
+      "choices": [
+        "照着命令做",
+        "放走几个",
+        "装病退出这次任务"
+      ],
+      "choice": "照着命令做"
+    },
+    {
+      "eventId": "love",
+      "year": 1083,
+      "month": 4,
+      "age": 20,
+      "career": "军人",
+      "place": "远北矿区",
+      "settlement": "wild",
+      "army": "第二集团军",
+      "choices": [
+        "走下去",
+        "算了，我这样的不适合拖累人"
+      ],
+      "choice": "走下去"
+    },
+    {
+      "eventId": "ursus_officer",
+      "year": 1083,
+      "month": 5,
+      "age": 20,
+      "career": "军人",
+      "place": "远北矿区",
+      "settlement": "wild",
+      "army": "第二集团军",
+      "choices": [
+        "去考",
+        "托人递话",
+        "不去，留在连队里"
+      ],
+      "choice": "去考"
+    },
+    {
+      "eventId": "place_farwell_collapse",
+      "year": 1084,
+      "month": 3,
+      "age": 21,
+      "career": "军人",
+      "place": "远北矿区",
+      "settlement": "wild",
+      "army": "第二集团军",
+      "choices": [
+        "跟着下去挖",
+        "去叫救护",
+        "别下去，等专业的人"
+      ],
+      "choice": "跟着下去挖"
+    },
+    {
+      "eventId": "payday_feast",
+      "year": 1084,
+      "month": 5,
+      "age": 21,
+      "career": "军人",
+      "place": "远北矿区",
+      "settlement": "wild",
+      "army": "第二集团军",
+      "choices": [
+        "吃顿好的",
+        "存起来",
+        "寄回家里"
+      ],
+      "choice": "寄回家里"
+    },
+    {
+      "eventId": "ursus_border_patrol",
+      "year": 1085,
+      "month": 8,
+      "age": 22,
+      "career": "军人",
+      "place": "远北矿区",
+      "settlement": "wild",
+      "army": "第二集团军",
+      "choices": [
+        "追上去，按条例办",
+        "把脚印踩乱",
+        "跟过去看看"
+      ],
+      "choice": "把脚印踩乱"
+    },
+    {
+      "eventId": "catastrophe_sign",
+      "year": 1085,
+      "month": 10,
+      "age": 22,
+      "career": "军人",
+      "place": "远北矿区",
+      "settlement": "wild",
+      "army": "第二集团军",
+      "choices": [
+        "收拾东西就走",
+        "留下看情况",
+        "挨家敲门，叫大家走"
+      ],
+      "choice": "挨家敲门，叫大家走"
+    },
+    {
+      "eventId": "ursus_tavern",
+      "year": 1085,
+      "month": 11,
+      "age": 22,
+      "career": "军人",
+      "place": "远北矿区",
+      "settlement": "wild",
+      "army": "第二集团军",
+      "choices": [
+        "站在自由民这边",
+        "谁都不帮，喝酒",
+        "站到那个年轻人那边",
+        "替两边各买一轮酒"
+      ],
+      "choice": "谁都不帮，喝酒"
+    },
+    {
+      "eventId": "season_cold",
+      "year": 1085,
+      "month": 12,
+      "age": 22,
+      "career": "军人",
+      "place": "远北矿区",
+      "settlement": "wild",
+      "army": "第二集团军",
+      "choices": [
+        "提前囤柴",
+        "去城里找活干，熬过这几个月"
+      ],
+      "choice": "去城里找活干，熬过这几个月"
+    },
+    {
+      "eventId": "old_acquaintance",
+      "year": 1086,
+      "month": 3,
+      "age": 23,
+      "career": "军人",
+      "place": "远北矿区",
+      "settlement": "wild",
+      "army": "第二集团军",
+      "choices": [
+        "请他喝一杯",
+        "借他一笔钱",
+        "说认错人了"
+      ],
+      "choice": "借他一笔钱"
+    },
+    {
+      "eventId": "good_inheritance",
+      "year": 1086,
+      "month": 6,
+      "age": 23,
+      "career": "军人",
+      "place": "远北矿区",
+      "settlement": "wild",
+      "army": "第二集团军"
+    },
+    {
+      "eventId": "career_transfer",
+      "year": 1086,
+      "month": 8,
+      "age": 23,
+      "career": "军人",
+      "place": "远北矿区",
+      "settlement": "wild",
+      "army": "第二集团军",
+      "choices": [
+        "服从调令",
+        "找人说说，留下",
+        "不去了，辞掉这份差事"
+      ],
+      "choice": "找人说说，留下"
+    },
+    {
+      "eventId": "ursus_ethnic",
+      "year": 1087,
+      "month": 6,
+      "age": 24,
+      "career": "军人",
+      "place": "远北矿区",
+      "settlement": "wild",
+      "army": "第二集团军",
+      "choices": [
+        "去办一张更硬的身份证明",
+        "换个街区住",
+        "回他一句",
+        "记住那张脸"
+      ],
+      "choice": "换个街区住"
+    },
+    {
+      "eventId": "daily_lost_child",
+      "year": 1089,
+      "month": 2,
+      "age": 26,
+      "career": "军人",
+      "place": "远北矿区",
+      "settlement": "wild",
+      "army": "第二集团军",
+      "choices": [
+        "带他挨条街找",
+        "把他送到纠察那儿",
+        "给他买个饼，先走开"
+      ],
+      "choice": "把他送到纠察那儿"
+    },
+    {
+      "eventId": "child",
+      "year": 1091,
+      "month": 3,
+      "age": 28,
+      "career": "军人",
+      "place": "远北矿区",
+      "settlement": "wild",
+      "army": "第二集团军",
+      "choices": [
+        "给他起个名字",
+        "（什么也不做，等这段过去）"
+      ],
+      "choice": "（什么也不做，等这段过去）"
+    },
+    {
+      "eventId": "daily_bread_queue",
+      "year": 1091,
+      "month": 6,
+      "age": 28,
+      "career": "军人",
+      "place": "远北矿区",
+      "settlement": "wild",
+      "army": "第二集团军",
+      "choices": [
+        "把手里那份分他一半",
+        "挤到前面去问还有没有",
+        "转身去别家"
+      ],
+      "choice": "挤到前面去问还有没有"
+    },
+    {
+      "eventId": "injury",
+      "year": 1091,
+      "month": 7,
+      "age": 28,
+      "career": "军人",
+      "place": "远北矿区",
+      "settlement": "wild",
+      "army": "第二集团军",
+      "choices": [
+        "撑住，别让人看出来",
+        "去诊所",
+        "就这样吧，听天由命"
+      ],
+      "choice": "就这样吧，听天由命"
+    }
+  ],
+  "log": [
+    {
+      "age": 0,
+      "year": 1063,
+      "season": 0,
+      "month": 1,
+      "text": "1063 年，你出生在乌萨斯的远北矿区。狼。嗅觉和人情都灵。家里寻常人家。",
+      "kind": "birth"
+    },
+    {
+      "age": 0,
+      "year": 1063,
+      "season": 0,
+      "month": 1,
+      "text": "你出生前那几年：乌萨斯和卡西米尔打了近百年的仗，总算停了。边境上多了一批没回去的人。",
+      "kind": "world"
+    },
+    {
+      "age": 1,
+      "year": 1064,
+      "season": 0,
+      "month": 1,
+      "text": "母亲把你裹在怀里，火塘里的柴噼啪响。",
+      "kind": "daily"
+    },
+    {
+      "age": 2,
+      "year": 1065,
+      "season": 0,
+      "month": 1,
+      "text": "你扶着墙站起来，走了两步，摔了，没哭。（体魄 -1、意志 +1）",
+      "kind": "daily"
+    },
+    {
+      "age": 2,
+      "year": 1065,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "炎国的尚蜀遭了天灾，山少了一峰。",
+      "kind": "world"
+    },
+    {
+      "age": 3,
+      "year": 1066,
+      "season": 0,
+      "month": 1,
+      "text": "窗外有人在吵架，你听不懂，只觉得声音大。（意志 -1）",
+      "kind": "daily"
+    },
+    {
+      "age": 3,
+      "year": 1066,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "维多利亚人朝着一团天灾轰了一炮，说是为了测数据。",
+      "kind": "world"
+    },
+    {
+      "age": 4,
+      "year": 1067,
+      "season": 0,
+      "month": 1,
+      "text": "你捡到一枚生锈的硬币，藏在了枕头底下。（财富 +1）",
+      "kind": "daily"
+    },
+    {
+      "age": 5,
+      "year": 1068,
+      "season": 0,
+      "month": 1,
+      "text": "一起玩的孩子又打了一架，你是围观的那批。（声望 +1）",
+      "kind": "daily"
+    },
+    {
+      "age": 5,
+      "year": 1068,
+      "season": 3,
+      "month": 10,
+      "text": "集市上人很多。你松开了大人的手，去看一个摊子上会转的铁片。回头的时候，牵着的那只手不见了。",
+      "kind": "event"
+    },
+    {
+      "age": 5,
+      "year": 1068,
+      "season": 3,
+      "month": 10,
+      "text": "▸ 站在原地等",
+      "kind": "choice"
+    },
+    {
+      "age": 5,
+      "year": 1068,
+      "season": 3,
+      "month": 10,
+      "text": "你站在原地，看着人流。很久以后，大人才从人群里挤出来，脸是白的。",
+      "kind": "choice"
+    },
+    {
+      "age": 6,
+      "year": 1069,
+      "season": 0,
+      "month": 1,
+      "text": "极夜还没过去，换班的人打着手电走。",
+      "kind": "daily"
+    },
+    {
+      "age": 6,
+      "year": 1069,
+      "season": 3,
+      "month": 12,
+      "text": "你和别的孩子爬上了草垛。最高的那一层踩下去是空的，你伸手去抓，抓住了一把草。",
+      "kind": "event"
+    },
+    {
+      "age": 6,
+      "year": 1069,
+      "season": 3,
+      "month": 12,
+      "text": "▸ 护住头，顺着滚下去",
+      "kind": "choice"
+    },
+    {
+      "age": 6,
+      "year": 1069,
+      "season": 3,
+      "month": 12,
+      "text": "你滚到地上，膝盖破了，人没事。别的孩子在上面笑得直不起腰。",
+      "kind": "choice"
+    },
+    {
+      "age": 7,
+      "year": 1070,
+      "season": 0,
+      "month": 1,
+      "text": "街口设了卡，进出的人都要报名字。",
+      "kind": "daily"
+    },
+    {
+      "age": 7,
+      "year": 1070,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "切尔诺伯格城外挖出了一口石棺，用整列火车拉进了城。请来的科学家名单很长，后来短了。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 8,
+      "year": 1071,
+      "season": 0,
+      "month": 1,
+      "text": "你第一次看见源石——大人说是\"石头里的火\"，你看不出火在哪。",
+      "kind": "daily"
+    },
+    {
+      "age": 9,
+      "year": 1072,
+      "season": 0,
+      "month": 1,
+      "text": "厂区的汽笛响过三遍，天才亮。",
+      "kind": "daily"
+    },
+    {
+      "age": 9,
+      "year": 1072,
+      "season": 1,
+      "month": 6,
+      "day": 1,
+      "text": "维多利亚的国王被吊死了。王室跑了，议会当家。",
+      "kind": "world"
+    },
+    {
+      "age": 9,
+      "year": 1072,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "血峰战役。乌萨斯往东打，输得莫名其妙，地也丢了，皇帝一年后郁郁而死。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 10,
+      "year": 1073,
+      "season": 0,
+      "month": 1,
+      "text": "巡边的人回来得比平时晚。",
+      "kind": "daily"
+    },
+    {
+      "age": 10,
+      "year": 1073,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "先皇死了，新皇七岁。乌萨斯对外扩张的脚步，就这么停了。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 11,
+      "year": 1074,
+      "season": 0,
+      "month": 1,
+      "text": "家里今天多了一口吃的，谁也没说是哪来的。",
+      "kind": "daily"
+    },
+    {
+      "age": 11,
+      "year": 1074,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "冬季，第六集团军发兵占领格里高利省，处死省议会；随后以第六集团军为首的数个集团军围攻圣骏堡。年末，第五集团军发起反击，「大叛乱」爆发。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 12,
+      "year": 1075,
+      "season": 0,
+      "month": 1,
+      "text": "矿区的喇叭又在念伤亡名单，念到一半停了电。",
+      "kind": "daily"
+    },
+    {
+      "age": 12,
+      "year": 1075,
+      "season": 0,
+      "month": 3,
+      "day": 1,
+      "text": "春季，乌萨斯第二、第七集团军从卡西米尔前线回援圣骏堡，战火蔓延乌萨斯全境。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 13,
+      "year": 1076,
+      "season": 0,
+      "month": 1,
+      "text": "你收到一封不认识的地址寄来的信，拆开是空的。",
+      "kind": "daily"
+    },
+    {
+      "age": 13,
+      "year": 1076,
+      "season": 0,
+      "month": 2,
+      "text": "穿军装的人敲开了隔壁的门，递过去一张纸和一个铁盒。隔壁的女人看了很久，问他：这上面写的是他吗。",
+      "kind": "event"
+    },
+    {
+      "age": 13,
+      "year": 1076,
+      "season": 0,
+      "month": 2,
+      "text": "▸ 把门关上",
+      "kind": "choice"
+    },
+    {
+      "age": 13,
+      "year": 1076,
+      "season": 0,
+      "month": 2,
+      "text": "你关上了门。那天晚上，你听见隔壁有很小的声音。",
+      "kind": "choice"
+    },
+    {
+      "age": 13,
+      "year": 1076,
+      "season": 0,
+      "month": 3,
+      "text": "开春的路全化成了泥。前面一辆车的轮子陷进去了，车夫在骂，后面堵了很长一串。",
+      "kind": "event"
+    },
+    {
+      "age": 13,
+      "year": 1076,
+      "season": 0,
+      "month": 3,
+      "text": "▸ 趁乱搭车",
+      "kind": "choice"
+    },
+    {
+      "age": 13,
+      "year": 1076,
+      "season": 0,
+      "month": 3,
+      "text": "你付了钱，坐在车尾。一路颠得骨头疼。",
+      "kind": "choice"
+    },
+    {
+      "age": 13,
+      "year": 1076,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "冬季，大叛乱平定。第六、第八集团军被裁撤，九支集团军只剩七支。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 14,
+      "year": 1077,
+      "season": 0,
+      "month": 1,
+      "text": "认识的人里又走了一个，你没去送。",
+      "kind": "daily"
+    },
+    {
+      "age": 14,
+      "year": 1077,
+      "season": 0,
+      "month": 2,
+      "text": "路上有人拦住了你。三个人，两把刀，一把是豁口的。要钱，也要你身上的东西。",
+      "kind": "event"
+    },
+    {
+      "age": 14,
+      "year": 1077,
+      "season": 0,
+      "month": 2,
+      "text": "▸ 转身就跑",
+      "kind": "choice"
+    },
+    {
+      "age": 14,
+      "year": 1077,
+      "season": 0,
+      "month": 2,
+      "text": "你跑得比他们想象中快。",
+      "kind": "choice"
+    },
+    {
+      "age": 14,
+      "year": 1077,
+      "season": 0,
+      "month": 3,
+      "day": 1,
+      "text": "石棺事件。研究所的人一夜之间没了大半，活下来的几个改了名字。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 14,
+      "year": 1077,
+      "season": 2,
+      "month": 8,
+      "text": "你到了该给自己找条路的年纪。镇上能干的活不多，能选的路更少。（有 1 条路，你够不上。）",
+      "kind": "event"
+    },
+    {
+      "age": 14,
+      "year": 1077,
+      "season": 2,
+      "month": 8,
+      "text": "▸ 哪也不去，混着",
+      "kind": "choice"
+    },
+    {
+      "age": 14,
+      "year": 1077,
+      "season": 2,
+      "month": 8,
+      "text": "你成了街上那种「看着眼熟但叫不出名字」的人。",
+      "kind": "choice"
+    },
+    {
+      "age": 14,
+      "year": 1077,
+      "season": 3,
+      "month": 10,
+      "text": "厂里赶工，临时招人。工头说：不用你会什么，跟着搬就行，别碰机器。",
+      "kind": "event"
+    },
+    {
+      "age": 14,
+      "year": 1077,
+      "season": 3,
+      "month": 10,
+      "text": "▸ 多问一句这活干什么",
+      "kind": "choice"
+    },
+    {
+      "age": 14,
+      "year": 1077,
+      "season": 3,
+      "month": 10,
+      "text": "工头说：不该问的别问。你还是看了两眼。",
+      "kind": "choice"
+    },
+    {
+      "age": 15,
+      "year": 1078,
+      "season": 0,
+      "month": 1,
+      "text": "听说北边又起了天灾，路上多了一批逃难的人。",
+      "kind": "daily"
+    },
+    {
+      "age": 15,
+      "year": 1078,
+      "season": 3,
+      "month": 12,
+      "text": "有人在路口拦下你，问你家在哪、家里几口人、昨天这个时候在干什么。他手里拿着册子，笔一直没落。",
+      "kind": "event"
+    },
+    {
+      "age": 15,
+      "year": 1078,
+      "season": 3,
+      "month": 12,
+      "text": "▸ 照实说",
+      "kind": "choice"
+    },
+    {
+      "age": 15,
+      "year": 1078,
+      "season": 3,
+      "month": 12,
+      "text": "你说完，他在册子上写了一行，挥手让你走。",
+      "kind": "choice"
+    },
+    {
+      "age": 16,
+      "year": 1079,
+      "season": 0,
+      "month": 1,
+      "text": "天灾来了。先是一阵低鸣，接着地面从中间裂开，远处的天边亮了一下，然后黑了。",
+      "kind": "event"
+    },
+    {
+      "age": 16,
+      "year": 1079,
+      "season": 0,
+      "month": 1,
+      "text": "▸ 往城外跑",
+      "kind": "choice"
+    },
+    {
+      "age": 16,
+      "year": 1079,
+      "season": 0,
+      "month": 1,
+      "text": "你挤上了最后一班车。回头看见地平线上冒着一根黑柱。",
+      "kind": "choice"
+    },
+    {
+      "age": 16,
+      "year": 1079,
+      "season": 0,
+      "month": 2,
+      "text": "一辆运货的车翻了，压住了路边一个人。他还在动，声音不大。围着的人越来越多，没有人上前。",
+      "kind": "event"
+    },
+    {
+      "age": 16,
+      "year": 1079,
+      "season": 0,
+      "month": 2,
+      "text": "▸ 上去把人拉出来",
+      "kind": "choice"
+    },
+    {
+      "age": 16,
+      "year": 1079,
+      "season": 0,
+      "month": 2,
+      "text": "你拉的时候，他的手抓着你的袖子。等你好不容易把他拖出来，人已经不动了。",
+      "kind": "choice"
+    },
+    {
+      "age": 16,
+      "year": 1079,
+      "season": 2,
+      "month": 7,
+      "text": "移动城市停在二十里外，收皮子、收粮、收人手。管事把价压到一半，说今年就这个价，卖不卖随你。",
+      "kind": "event"
+    },
+    {
+      "age": 16,
+      "year": 1079,
+      "season": 2,
+      "month": 7,
+      "text": "▸ 不卖，自己想办法",
+      "kind": "choice"
+    },
+    {
+      "age": 16,
+      "year": 1079,
+      "season": 2,
+      "month": 7,
+      "text": "皮子压在手里，发霉了一半。",
+      "kind": "choice"
+    },
+    {
+      "age": 16,
+      "year": 1079,
+      "season": 2,
+      "month": 8,
+      "text": "有人在你回家的路上等你。他没说几句话，只是把一样东西塞给你，然后转身走了。你打开看，是一枚磨得很亮的扣子。",
+      "kind": "event"
+    },
+    {
+      "age": 16,
+      "year": 1079,
+      "season": 2,
+      "month": 8,
+      "text": "▸ 把扣子收起来",
+      "kind": "choice"
+    },
+    {
+      "age": 16,
+      "year": 1079,
+      "season": 2,
+      "month": 8,
+      "text": "你把扣子收进衣袋。很多年以后，你还记得那天回去的路。",
+      "kind": "choice"
+    },
+    {
+      "age": 17,
+      "year": 1080,
+      "season": 0,
+      "month": 1,
+      "text": "有传闻说某位大人物死了，第二天又说没死。",
+      "kind": "daily"
+    },
+    {
+      "age": 17,
+      "year": 1080,
+      "season": 1,
+      "month": 5,
+      "text": "体检那天，医生在你的小臂上按了按，又看了看灯。他没说话，先把单子翻了过去。你等着他开口，等到手心出汗。",
+      "kind": "event"
+    },
+    {
+      "age": 17,
+      "year": 1080,
+      "season": 1,
+      "month": 5,
+      "text": "▸ 装作没这回事",
+      "kind": "choice"
+    },
+    {
+      "age": 17,
+      "year": 1080,
+      "season": 1,
+      "month": 5,
+      "text": "你没多问就走了。手上什么也没有，可你还是把手缩进了袖子。",
+      "kind": "choice"
+    },
+    {
+      "age": 18,
+      "year": 1081,
+      "season": 0,
+      "month": 1,
+      "text": "路上没什么人，只有远处的灯。",
+      "kind": "daily"
+    },
+    {
+      "age": 18,
+      "year": 1081,
+      "season": 0,
+      "month": 2,
+      "text": "城里开始有人病倒。先是发热，然后是咳血。诊所挂出了拒诊的牌子，街上空了一半。",
+      "kind": "event"
+    },
+    {
+      "age": 18,
+      "year": 1081,
+      "season": 0,
+      "month": 2,
+      "text": "▸ 去帮忙抬人",
+      "kind": "choice"
+    },
+    {
+      "age": 18,
+      "year": 1081,
+      "season": 0,
+      "month": 2,
+      "text": "你没病。你把这个归结于运气，别人说是因为你心好。",
+      "kind": "choice"
+    },
+    {
+      "age": 18,
+      "year": 1081,
+      "season": 1,
+      "month": 5,
+      "text": "征兵的人在村口支了张桌子。他说这是义务，也说这是机会。后面那句话他说得比较轻。",
+      "kind": "event"
+    },
+    {
+      "age": 18,
+      "year": 1081,
+      "season": 1,
+      "month": 5,
+      "text": "▸ 花钱买人替",
+      "kind": "choice"
+    },
+    {
+      "age": 18,
+      "year": 1081,
+      "season": 1,
+      "month": 5,
+      "text": "你转行了：流民 → 军人",
+      "kind": "milestone"
+    },
+    {
+      "age": 18,
+      "year": 1081,
+      "season": 1,
+      "month": 5,
+      "text": "你没钱。你去了，然后在第一次行军里学会了闭嘴。",
+      "kind": "choice"
+    },
+    {
+      "age": 18,
+      "year": 1081,
+      "season": 1,
+      "month": 6,
+      "text": "军务处的人翻着册子，问你有没有想去的地方。他说得客气，但笔尖一直悬着没落。",
+      "kind": "event"
+    },
+    {
+      "age": 18,
+      "year": 1081,
+      "season": 1,
+      "month": 6,
+      "text": "▸ 申请第二集团军（守旧）",
+      "kind": "choice"
+    },
+    {
+      "age": 18,
+      "year": 1081,
+      "season": 1,
+      "month": 6,
+      "text": "你被分到了第二集团军。老贵族的部队，讲究血统与资历。",
+      "kind": "choice"
+    },
+    {
+      "age": 18,
+      "year": 1081,
+      "season": 2,
+      "month": 8,
+      "text": "信差把你的名字念错了一个字，但把信留下了。信封上的地址不是你的，笔迹很用力。",
+      "kind": "event"
+    },
+    {
+      "age": 18,
+      "year": 1081,
+      "season": 2,
+      "month": 8,
+      "text": "▸ 原样退回去",
+      "kind": "choice"
+    },
+    {
+      "age": 18,
+      "year": 1081,
+      "season": 2,
+      "month": 8,
+      "text": "你把信交还信差。他道了谢，说这两天出错的信不止一封。",
+      "kind": "choice"
+    },
+    {
+      "age": 19,
+      "year": 1082,
+      "season": 0,
+      "month": 1,
+      "text": "你把坏掉的东西修了修，又能用一年。",
+      "kind": "daily"
+    },
+    {
+      "age": 19,
+      "year": 1082,
+      "season": 2,
+      "month": 9,
+      "text": "出事的时候没有预兆。你只记得一声闷响，然后是自己身上的味道，热的，腥的。",
+      "kind": "event"
+    },
+    {
+      "age": 19,
+      "year": 1082,
+      "season": 2,
+      "month": 9,
+      "text": "▸ 去诊所",
+      "kind": "choice"
+    },
+    {
+      "age": 19,
+      "year": 1082,
+      "season": 2,
+      "month": 9,
+      "text": "医生缝了十一针，收了你半个月工钱。",
+      "kind": "choice"
+    },
+    {
+      "age": 20,
+      "year": 1083,
+      "season": 0,
+      "month": 1,
+      "text": "种子涨价了，说是去年的收成不好。（财富 -1）",
+      "kind": "daily"
+    },
+    {
+      "age": 20,
+      "year": 1083,
+      "season": 0,
+      "month": 2,
+      "text": "命令下来了：清一个感染者聚落。他们不叫它聚落，叫「污染点」。同行的还有个纠察，带着一本册子。",
+      "kind": "event"
+    },
+    {
+      "age": 20,
+      "year": 1083,
+      "season": 0,
+      "month": 2,
+      "text": "▸ 照着命令做",
+      "kind": "choice"
+    },
+    {
+      "age": 20,
+      "year": 1083,
+      "season": 0,
+      "month": 2,
+      "text": "你做了。册子上划掉的名字，你后来还能背出几个。",
+      "kind": "choice"
+    },
+    {
+      "age": 20,
+      "year": 1083,
+      "season": 1,
+      "month": 4,
+      "text": "你遇见了一个人。不是什么惊天动地的场面，就是在某个午后，你们因为同一件小事笑了。",
+      "kind": "event"
+    },
+    {
+      "age": 20,
+      "year": 1083,
+      "season": 1,
+      "month": 4,
+      "text": "▸ 走下去",
+      "kind": "choice"
+    },
+    {
+      "age": 20,
+      "year": 1083,
+      "season": 1,
+      "month": 4,
+      "text": "你们在一起了。日子并没有变好，但变得不那么难熬。",
+      "kind": "choice"
+    },
+    {
+      "age": 20,
+      "year": 1083,
+      "season": 1,
+      "month": 5,
+      "text": "军官学校的名额下来了：一半按血统，一半按战功。你在那一半里，但不知道是哪一个一半。",
+      "kind": "event"
+    },
+    {
+      "age": 20,
+      "year": 1083,
+      "season": 1,
+      "month": 5,
+      "text": "▸ 去考",
+      "kind": "choice"
+    },
+    {
+      "age": 20,
+      "year": 1083,
+      "season": 1,
+      "month": 5,
+      "text": "你没考上。教官说你「差点」，差在哪他没说。",
+      "kind": "choice"
+    },
+    {
+      "age": 21,
+      "year": 1084,
+      "season": 0,
+      "month": 1,
+      "text": "风把沙压成一道一道的纹，早上起来要先把帐篷口清出来。",
+      "kind": "daily"
+    },
+    {
+      "age": 21,
+      "year": 1084,
+      "season": 0,
+      "month": 3,
+      "text": "井口那边一声闷响，接着是哨子。有人喊三号巷道塌了，下面还有人。",
+      "kind": "event"
+    },
+    {
+      "age": 21,
+      "year": 1084,
+      "season": 0,
+      "month": 3,
+      "text": "▸ 跟着下去挖",
+      "kind": "choice"
+    },
+    {
+      "age": 21,
+      "year": 1084,
+      "season": 0,
+      "month": 3,
+      "text": "你被抬上来的时候，耳朵里全是嗡嗡声。挖出来三个人，活着两个。",
+      "kind": "choice"
+    },
+    {
+      "age": 21,
+      "year": 1084,
+      "season": 1,
+      "month": 5,
+      "text": "发工钱的日子。钱不多，但今天可以自己说了算——是存着，还是吃顿好的。",
+      "kind": "event"
+    },
+    {
+      "age": 21,
+      "year": 1084,
+      "season": 1,
+      "month": 5,
+      "text": "▸ 寄回家里",
+      "kind": "choice"
+    },
+    {
+      "age": 21,
+      "year": 1084,
+      "season": 1,
+      "month": 5,
+      "text": "你把钱寄回去。回信只有一行字：收到了，别乱花。",
+      "kind": "choice"
+    },
+    {
+      "age": 22,
+      "year": 1085,
+      "season": 0,
+      "month": 1,
+      "text": "这一年没什么值得写的，日子就这么过去了。",
+      "kind": "daily"
+    },
+    {
+      "age": 22,
+      "year": 1085,
+      "season": 2,
+      "month": 8,
+      "text": "巡逻队在雪线上发现了一串脚印，通向萨米那边。按条例，越境者一律扣下；可脚印只有一双，走得很慢。",
+      "kind": "event"
+    },
+    {
+      "age": 22,
+      "year": 1085,
+      "season": 2,
+      "month": 8,
+      "text": "▸ 把脚印踩乱",
+      "kind": "choice"
+    },
+    {
+      "age": 22,
+      "year": 1085,
+      "season": 2,
+      "month": 8,
+      "text": "你踩乱了脚印。这件事后来被报了上去，你在检讨里写「风雪过大」。",
+      "kind": "choice"
+    },
+    {
+      "age": 22,
+      "year": 1085,
+      "season": 3,
+      "month": 10,
+      "text": "地面开始有规律地颤。老人说是天灾要来，也有人说是远处的矿炸了。",
+      "kind": "event"
+    },
+    {
+      "age": 22,
+      "year": 1085,
+      "season": 3,
+      "month": 10,
+      "text": "▸ 挨家敲门，叫大家走",
+      "kind": "choice"
+    },
+    {
+      "age": 22,
+      "year": 1085,
+      "season": 3,
+      "month": 10,
+      "text": "你敲了十几户。走了一半，另一半说你疯了。",
+      "kind": "choice"
+    },
+    {
+      "age": 22,
+      "year": 1085,
+      "season": 3,
+      "month": 11,
+      "text": "酒馆里三张桌子吵成了一桌：一边是自由民，一边是退伍的兵，一边是个穿得还算体面的年轻人。他们吵的是同一件事——这片地到底该听谁的。",
+      "kind": "event"
+    },
+    {
+      "age": 22,
+      "year": 1085,
+      "season": 3,
+      "month": 11,
+      "text": "▸ 谁都不帮，喝酒",
+      "kind": "choice"
+    },
+    {
+      "age": 22,
+      "year": 1085,
+      "season": 3,
+      "month": 11,
+      "text": "你喝到打烊。出门的时候，雪已经埋到脚踝。",
+      "kind": "choice"
+    },
+    {
+      "age": 22,
+      "year": 1085,
+      "season": 3,
+      "month": 12,
+      "text": "今年冬天比往年冷。柴价翻了一倍，有人开始拆自家的篱笆。",
+      "kind": "event"
+    },
+    {
+      "age": 22,
+      "year": 1085,
+      "season": 3,
+      "month": 12,
+      "text": "▸ 去城里找活干，熬过这几个月",
+      "kind": "choice"
+    },
+    {
+      "age": 22,
+      "year": 1085,
+      "season": 3,
+      "month": 12,
+      "text": "你在城里找了份零活，一直干到开春。",
+      "kind": "choice"
+    },
+    {
+      "age": 23,
+      "year": 1086,
+      "season": 0,
+      "month": 1,
+      "text": "开春了，路边的雪化成一摊一摊的黑水。",
+      "kind": "daily"
+    },
+    {
+      "age": 23,
+      "year": 1086,
+      "season": 0,
+      "month": 3,
+      "text": "街上有人叫住你，说你不记得他了。你想了想，认出来了——那年你们一起排过队。",
+      "kind": "event"
+    },
+    {
+      "age": 23,
+      "year": 1086,
+      "season": 0,
+      "month": 3,
+      "text": "▸ 借他一笔钱",
+      "kind": "choice"
+    },
+    {
+      "age": 23,
+      "year": 1086,
+      "season": 0,
+      "month": 3,
+      "text": "他收下钱，说下个月还。下个月他没来，后来也没来。",
+      "kind": "choice"
+    },
+    {
+      "age": 23,
+      "year": 1086,
+      "season": 1,
+      "month": 6,
+      "text": "一个多年没来往的远亲死了，留下一间旧铺子和一笔现钱。没有人跟你争。（财富 +8，声望 +2）",
+      "kind": "event"
+    },
+    {
+      "age": 23,
+      "year": 1086,
+      "season": 2,
+      "month": 8,
+      "text": "调令下来了：调你去别处。文书上写的是「工作需要」，落款盖着章。家里的事、手上的活，都得放下。",
+      "kind": "event"
+    },
+    {
+      "age": 23,
+      "year": 1086,
+      "season": 2,
+      "month": 8,
+      "text": "▸ 找人说说，留下",
+      "kind": "choice"
+    },
+    {
+      "age": 23,
+      "year": 1086,
+      "season": 2,
+      "month": 8,
+      "text": "你去说了几句好话，递了点东西。调令撤了。",
+      "kind": "choice"
+    },
+    {
+      "age": 24,
+      "year": 1087,
+      "season": 0,
+      "month": 1,
+      "text": "你把攒下的钱数了两遍，还是不够。",
+      "kind": "daily"
+    },
+    {
+      "age": 24,
+      "year": 1087,
+      "season": 1,
+      "month": 6,
+      "text": "你的证件上写着「乌萨斯国民」。街上的人不这么叫你，他们叫你「异族」——按他们的说法，乌萨斯是两个词：一个是国民，一个是民族。你只占前一个。",
+      "kind": "event"
+    },
+    {
+      "age": 24,
+      "year": 1087,
+      "season": 1,
+      "month": 6,
+      "text": "▸ 换个街区住",
+      "kind": "choice"
+    },
+    {
+      "age": 24,
+      "year": 1087,
+      "season": 1,
+      "month": 6,
+      "text": "新街区的人也不热情，但至少没人天天把这个词挂在嘴上。",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1088,
+      "season": 0,
+      "month": 1,
+      "text": "有人问你以后打算怎么办，你说再看看。",
+      "kind": "daily"
+    },
+    {
+      "age": 26,
+      "year": 1089,
+      "season": 0,
+      "month": 1,
+      "text": "又有一支勘探队没回来，报纸只登了一小块。",
+      "kind": "daily"
+    },
+    {
+      "age": 26,
+      "year": 1089,
+      "season": 0,
+      "month": 2,
+      "text": "一个孩子在路口站着，不哭，也不动。问他家在哪，他指了指西边，又说不是。",
+      "kind": "event"
+    },
+    {
+      "age": 26,
+      "year": 1089,
+      "season": 0,
+      "month": 2,
+      "text": "▸ 把他送到纠察那儿",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1089,
+      "season": 0,
+      "month": 2,
+      "text": "纠察问了几个问题，在本子上记了一行，让他坐在长凳上等。",
+      "kind": "choice"
+    },
+    {
+      "age": 27,
+      "year": 1090,
+      "season": 0,
+      "month": 1,
+      "text": "井口的风带着硫味，吸一口就想咳。（体魄 -1）",
+      "kind": "daily"
+    },
+    {
+      "age": 28,
+      "year": 1091,
+      "season": 0,
+      "month": 1,
+      "text": "极夜还没过去，换班的人打着手电走。",
+      "kind": "daily"
+    },
+    {
+      "age": 28,
+      "year": 1091,
+      "season": 0,
+      "month": 3,
+      "text": "家里多了一个人。他很小，很吵，抱在怀里的时候你不敢动。",
+      "kind": "event"
+    },
+    {
+      "age": 28,
+      "year": 1091,
+      "season": 0,
+      "month": 3,
+      "text": "▸ （什么也不做，等这段过去）",
+      "kind": "choice"
+    },
+    {
+      "age": 28,
+      "year": 1091,
+      "season": 0,
+      "month": 3,
+      "text": "你什么也没做。日子照样过去了。",
+      "kind": "choice"
+    },
+    {
+      "age": 28,
+      "year": 1091,
+      "season": 1,
+      "month": 6,
+      "text": "面包房前排了半条街。轮到你前面那个人时，柜台上说今天的份额没了。他站着没动，后面的人开始敲窗户。",
+      "kind": "event"
+    },
+    {
+      "age": 28,
+      "year": 1091,
+      "season": 1,
+      "month": 6,
+      "text": "▸ 挤到前面去问还有没有",
+      "kind": "choice"
+    },
+    {
+      "age": 28,
+      "year": 1091,
+      "season": 1,
+      "month": 6,
+      "text": "伙计从底下摸出两个，塞给你，让你别声张。",
+      "kind": "choice"
+    },
+    {
+      "age": 28,
+      "year": 1091,
+      "season": 2,
+      "month": 7,
+      "text": "出事的时候没有预兆。你只记得一声闷响，然后是自己身上的味道，热的，腥的。",
+      "kind": "event"
+    },
+    {
+      "age": 28,
+      "year": 1091,
+      "season": 2,
+      "month": 7,
+      "text": "▸ 就这样吧，听天由命",
+      "kind": "choice"
+    },
+    {
+      "age": 28,
+      "year": 1091,
+      "season": 2,
+      "month": 7,
+      "text": "你死了。死因：伤口烂了，没能撑过那个月",
+      "kind": "milestone"
+    },
+    {
+      "age": 28,
+      "year": 1091,
+      "season": 2,
+      "month": 7,
+      "text": "你没能撑过去。",
+      "kind": "choice"
+    }
+  ],
+  "choices": [
+    {
+      "id": "child_market",
+      "choice": "站在原地等"
+    },
+    {
+      "id": "child_fall",
+      "choice": "护住头，顺着滚下去"
+    },
+    {
+      "id": "ursus_death_notice",
+      "choice": "把门关上"
+    },
+    {
+      "id": "season_thaw",
+      "choice": "趁乱搭车"
+    },
+    {
+      "id": "bandit",
+      "choice": "转身就跑"
+    },
+    {
+      "id": "teen_work",
+      "choice": "哪也不去，混着"
+    },
+    {
+      "id": "tag_industry_shift",
+      "choice": "多问一句这活干什么"
+    },
+    {
+      "id": "teen_stopped",
+      "choice": "照实说"
+    },
+    {
+      "id": "catastrophe",
+      "choice": "往城外跑"
+    },
+    {
+      "id": "witness_death",
+      "choice": "上去把人拉出来"
+    },
+    {
+      "id": "ursus_freeholder",
+      "choice": "不卖，自己想办法"
+    },
+    {
+      "id": "teen_crush",
+      "choice": "把扣子收起来"
+    },
+    {
+      "id": "teen_infect",
+      "choice": "装作没这回事"
+    },
+    {
+      "id": "plague",
+      "choice": "去帮忙抬人"
+    },
+    {
+      "id": "conscript",
+      "choice": "花钱买人替"
+    },
+    {
+      "id": "ursus_army_pick",
+      "choice": "申请第二集团军（守旧）"
+    },
+    {
+      "id": "wrong_letter",
+      "choice": "原样退回去"
+    },
+    {
+      "id": "injury",
+      "choice": "去诊所"
+    },
+    {
+      "id": "ursus_purge_squad",
+      "choice": "照着命令做"
+    },
+    {
+      "id": "love",
+      "choice": "走下去"
+    },
+    {
+      "id": "ursus_officer",
+      "choice": "去考"
+    },
+    {
+      "id": "place_farwell_collapse",
+      "choice": "跟着下去挖"
+    },
+    {
+      "id": "payday_feast",
+      "choice": "寄回家里"
+    },
+    {
+      "id": "ursus_border_patrol",
+      "choice": "把脚印踩乱"
+    },
+    {
+      "id": "catastrophe_sign",
+      "choice": "挨家敲门，叫大家走"
+    },
+    {
+      "id": "ursus_tavern",
+      "choice": "谁都不帮，喝酒"
+    },
+    {
+      "id": "season_cold",
+      "choice": "去城里找活干，熬过这几个月"
+    },
+    {
+      "id": "old_acquaintance",
+      "choice": "借他一笔钱"
+    },
+    {
+      "id": "career_transfer",
+      "choice": "找人说说，留下"
+    },
+    {
+      "id": "ursus_ethnic",
+      "choice": "换个街区住"
+    },
+    {
+      "id": "daily_lost_child",
+      "choice": "把他送到纠察那儿"
+    },
+    {
+      "id": "child",
+      "choice": "（什么也不做，等这段过去）"
+    },
+    {
+      "id": "daily_bread_queue",
+      "choice": "挤到前面去问还有没有"
+    },
+    {
+      "id": "injury",
+      "choice": "就这样吧，听天由命"
+    }
+  ]
+}

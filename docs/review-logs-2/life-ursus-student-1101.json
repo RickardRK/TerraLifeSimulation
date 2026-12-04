@@ -1,0 +1,753 @@
+{
+  "meta": {
+    "name": "ursus-student-1101",
+    "seed": "review2-ursus-student-1101",
+    "country": "乌萨斯",
+    "birthYear": 1081,
+    "startYear": 1101,
+    "startMonth": 1,
+    "age": 20,
+    "career": "学生",
+    "army": "",
+    "estate": "平民",
+    "place": "圣骏堡",
+    "infected": false,
+    "notes": "定向接续样本：状态在 startYear 被预置，出生到接续点之间没有个人事件。"
+  },
+  "final": {
+    "alive": false,
+    "career": "学生",
+    "army": "",
+    "estate": "平民",
+    "place": "圣骏堡",
+    "infection": 0,
+    "ending": "史书之外",
+    "year": 1104,
+    "month": 1
+  },
+  "picks": [
+    {
+      "id": "student_line",
+      "choice": "去，坐第一排",
+      "offered": [
+        "去，坐第一排",
+        "站门外听",
+        "把纸交给纠察"
+      ]
+    },
+    {
+      "id": "student_aftermath2",
+      "choice": "说清楚",
+      "offered": [
+        "说清楚",
+        "把责任揽下来",
+        "不承认"
+      ]
+    },
+    {
+      "id": "witness_death",
+      "choice": "转身走开",
+      "offered": [
+        "上去把人拉出来",
+        "转身走开",
+        "去叫人来抬"
+      ]
+    },
+    {
+      "id": "student_print",
+      "choice": "这次算了",
+      "offered": [
+        "用背面",
+        "换个地方印",
+        "这次算了"
+      ]
+    },
+    {
+      "id": "ursus_capital_falls",
+      "choice": "把存粮分给邻居",
+      "offered": [
+        "守着家，哪也不去",
+        "去广场，看是谁赢了",
+        "带着家人往南走",
+        "把存粮分给邻居"
+      ]
+    }
+  ],
+  "trace": [
+    {
+      "eventId": "student_line",
+      "year": 1101,
+      "month": 2,
+      "age": 20,
+      "career": "学生",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "去，坐第一排",
+        "站门外听",
+        "把纸交给纠察"
+      ],
+      "choice": "去，坐第一排"
+    },
+    {
+      "eventId": "student_aftermath2",
+      "year": 1101,
+      "month": 6,
+      "age": 20,
+      "career": "学生",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "说清楚",
+        "把责任揽下来",
+        "不承认"
+      ],
+      "choice": "说清楚"
+    },
+    {
+      "eventId": "witness_death",
+      "year": 1101,
+      "month": 8,
+      "age": 20,
+      "career": "学生",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "上去把人拉出来",
+        "转身走开",
+        "去叫人来抬"
+      ],
+      "choice": "转身走开"
+    },
+    {
+      "eventId": "student_print",
+      "year": 1101,
+      "month": 11,
+      "age": 20,
+      "career": "学生",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "用背面",
+        "换个地方印",
+        "这次算了"
+      ],
+      "choice": "这次算了"
+    },
+    {
+      "eventId": "ursus_capital_falls",
+      "year": 1102,
+      "month": 2,
+      "age": 21,
+      "career": "学生",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "守着家，哪也不去",
+        "去广场，看是谁赢了",
+        "带着家人往南走",
+        "把存粮分给邻居"
+      ],
+      "choice": "把存粮分给邻居"
+    }
+  ],
+  "log": [
+    {
+      "age": 0,
+      "year": 1081,
+      "season": 0,
+      "month": 1,
+      "text": "1081 年，你出生在乌萨斯的无名小镇。狼。嗅觉和人情都灵。家里寻常人家。",
+      "kind": "birth"
+    },
+    {
+      "age": 0,
+      "year": 1081,
+      "season": 0,
+      "month": 1,
+      "text": "你出生前那几年：东国换了章程，说是要按官厅办事。",
+      "kind": "world"
+    },
+    {
+      "age": 1,
+      "year": 1082,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1082 年：谢拉格的大族出了车祸，两口子都死了。",
+      "kind": "world"
+    },
+    {
+      "age": 2,
+      "year": 1083,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1083 年：哥伦比亚有两个人开了间实验室，叫莱茵生命。听说来头不小。",
+      "kind": "world"
+    },
+    {
+      "age": 3,
+      "year": 1084,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1084 年：雷姆必拓的荒地底下挖出一艘船，比城还大。",
+      "kind": "world"
+    },
+    {
+      "age": 5,
+      "year": 1086,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1086 年：卡兹戴尔又内战了。",
+      "kind": "world"
+    },
+    {
+      "age": 8,
+      "year": 1089,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1089 年：雷姆必拓挖出来的那艘大船，据说修好能开了。",
+      "kind": "world"
+    },
+    {
+      "age": 9,
+      "year": 1090,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1090 年：雷姆必拓那艘大船上，据说醒了一个人。",
+      "kind": "world"
+    },
+    {
+      "age": 9,
+      "year": 1090,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1090 年：谢拉格的山口开了，开始跟外面做生意。",
+      "kind": "world"
+    },
+    {
+      "age": 10,
+      "year": 1091,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1091 年：卡兹戴尔的两派从摩擦变成了战争。",
+      "kind": "world"
+    },
+    {
+      "age": 10,
+      "year": 1091,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1091 年：卡西米尔的特锦赛，冠军是临光家的长女，之后她走了。",
+      "kind": "world"
+    },
+    {
+      "age": 11,
+      "year": 1092,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1092 年：叙拉古有个家族在哥伦比亚断了根，据说是自己人动的手。",
+      "kind": "world"
+    },
+    {
+      "age": 12,
+      "year": 1093,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1093 年：乌萨斯的感染者凑钱租了屋子，互相买药、互相看着别死。没有人给它起名字，后来的人管它叫整合运动的前身。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 12,
+      "year": 1093,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1093 年：塔露拉身边的阿丽娜死了。同一年，塔露拉开始听见一个不是自己的声音。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 12,
+      "year": 1093,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1093 年：龙门开了家物流公司，老板是个说唱歌手。",
+      "kind": "world"
+    },
+    {
+      "age": 13,
+      "year": 1094,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1094 年：卡兹戴尔的特蕾西娅死了。之后有一家叫罗德岛的公司冒了出来。",
+      "kind": "world"
+    },
+    {
+      "age": 13,
+      "year": 1094,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1094 年：卡兹戴尔的军队进了维多利亚的首都，说是来调停。",
+      "kind": "world"
+    },
+    {
+      "age": 13,
+      "year": 1094,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1094 年：卡西米尔的冠军是个感染者。往后感染者也能参赛了。",
+      "kind": "world"
+    },
+    {
+      "age": 14,
+      "year": 1095,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1095 年：萨米有个雪祀在喊世界要完了，没人理他。",
+      "kind": "world"
+    },
+    {
+      "age": 14,
+      "year": 1095,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1095 年：哥伦比亚的莱茵生命出了事：防卫科的塞雷娅走了。",
+      "kind": "world"
+    },
+    {
+      "age": 15,
+      "year": 1096,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1096 年：十二月，切尔诺伯格出事了。整合运动进了城，广播只说「局势可控」，然后连广播也停了。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 16,
+      "year": 1097,
+      "season": 2,
+      "month": 9,
+      "day": 1,
+      "text": "1097 年：伦蒂尼姆的市长被暗杀了。城里的议会投了降。",
+      "kind": "world"
+    },
+    {
+      "age": 16,
+      "year": 1097,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1097 年：旧切城那边在修新城，说是给活下来的人住。军队也跟着驻进去了。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 16,
+      "year": 1097,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1097 年：切城之后，整合运动崩了。塔露拉被俘，九带着还愿意走的人离队，仍打着整合运动的名号。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 16,
+      "year": 1097,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1097 年：卡西米尔的耀骑士回来了，拿了冠军。",
+      "kind": "world"
+    },
+    {
+      "age": 16,
+      "year": 1097,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1097 年：谢拉格的雪山大典上出了乱子，之后山口彻底开了。",
+      "kind": "world"
+    },
+    {
+      "age": 17,
+      "year": 1098,
+      "season": 2,
+      "month": 9,
+      "day": 1,
+      "text": "1098 年：塔拉宣布独立了。维多利亚的公爵们最后也认了。",
+      "kind": "world"
+    },
+    {
+      "age": 17,
+      "year": 1098,
+      "season": 3,
+      "month": 10,
+      "day": 1,
+      "text": "1098 年：伦蒂尼姆的萨卡兹撤了。",
+      "kind": "world"
+    },
+    {
+      "age": 17,
+      "year": 1098,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1098 年：维多利亚说不设国王了。",
+      "kind": "world"
+    },
+    {
+      "age": 17,
+      "year": 1098,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1098 年：九带人进了伦蒂尼姆，收的不只是感染者。口号换了：受压迫的不只是感染者。同一年，他们劫走了罗德岛手里的塔露拉。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 18,
+      "year": 1099,
+      "season": 3,
+      "month": 10,
+      "day": 1,
+      "text": "1099 年：叙拉古的沃尔西尼出了大事：部长被暗杀。",
+      "kind": "world"
+    },
+    {
+      "age": 18,
+      "year": 1099,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1099 年：一本叫《大地巡旅》的书年底出版了。厚得像块砖，写书的人走了二十三年。",
+      "kind": "world"
+    },
+    {
+      "age": 18,
+      "year": 1099,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1099 年：维多利亚的新议会开始办公，城里还在清理废墟。",
+      "kind": "world"
+    },
+    {
+      "age": 19,
+      "year": 1100,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1100 年：维多利亚的开斯特公爵派人去了谢拉格。",
+      "kind": "world"
+    },
+    {
+      "age": 20,
+      "year": 1101,
+      "season": 0,
+      "month": 2,
+      "text": "学校停了课，人没散。有人把印好的纸塞进你手里，说下周三在旧礼堂，来不来自己看。纸上的字很硬，写的是谁该为饿死的人负责。",
+      "kind": "event"
+    },
+    {
+      "age": 20,
+      "year": 1101,
+      "season": 0,
+      "month": 2,
+      "text": "▸ 去，坐第一排",
+      "kind": "choice"
+    },
+    {
+      "age": 20,
+      "year": 1101,
+      "season": 0,
+      "month": 2,
+      "text": "你去了。礼堂里挤了三百人，站着的比坐着的多。散会时有人开始念名单。",
+      "kind": "choice"
+    },
+    {
+      "age": 20,
+      "year": 1101,
+      "season": 1,
+      "month": 6,
+      "text": "运动散了之后，宿舍里安静得不像话。有人在墙上写了一句，第二天被刮掉了。",
+      "kind": "event"
+    },
+    {
+      "age": 20,
+      "year": 1101,
+      "season": 1,
+      "month": 6,
+      "text": "▸ 说清楚",
+      "kind": "choice"
+    },
+    {
+      "age": 20,
+      "year": 1101,
+      "season": 1,
+      "month": 6,
+      "text": "你说清楚了。记录的人写完，抬头看了你一眼。",
+      "kind": "choice"
+    },
+    {
+      "age": 20,
+      "year": 1101,
+      "season": 2,
+      "month": 7,
+      "day": 1,
+      "text": "七月，远北矿区戒严。矿脉枯了，消息封得很死，连车都进不去。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 20,
+      "year": 1101,
+      "season": 2,
+      "month": 8,
+      "text": "一辆运货的车翻了，压住了路边一个人。他还在动，声音不大。围着的人越来越多，没有人上前。",
+      "kind": "event"
+    },
+    {
+      "age": 20,
+      "year": 1101,
+      "season": 2,
+      "month": 8,
+      "text": "▸ 转身走开",
+      "kind": "choice"
+    },
+    {
+      "age": 20,
+      "year": 1101,
+      "season": 2,
+      "month": 8,
+      "text": "你走了。走出半条街，才发现自己一直在听那点声音还在不在。",
+      "kind": "choice"
+    },
+    {
+      "age": 20,
+      "year": 1101,
+      "season": 3,
+      "month": 10,
+      "day": 1,
+      "text": "十月，远北的矿工往圣骏堡走，带头的叫雷尔金。路上有几个村子被烧了，没人说是谁点的火。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 20,
+      "year": 1101,
+      "season": 3,
+      "month": 11,
+      "text": "印刷所的纸用完了。有人提议用旧报纸的背面，也有人说那样一眼就会被认出来。",
+      "kind": "event"
+    },
+    {
+      "age": 20,
+      "year": 1101,
+      "season": 3,
+      "month": 11,
+      "text": "▸ 这次算了",
+      "kind": "choice"
+    },
+    {
+      "age": 20,
+      "year": 1101,
+      "season": 3,
+      "month": 11,
+      "text": "你们把蜡纸收起来。下一次用的时候，纸已经硬了。",
+      "kind": "choice"
+    },
+    {
+      "age": 20,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "谢拉格下了有史以来第一场天灾。",
+      "kind": "world"
+    },
+    {
+      "age": 20,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "乌萨斯在北边新建的城开始接收移民。人们叫它泽尔格勒，说那地方是照着图纸一次盖起来的。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 20,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "第五集团军驻地的东部矿场枯竭，一滴源石也榨不出来。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 20,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "拉特兰出了怪事：全城的人做了同一个梦。",
+      "kind": "world"
+    },
+    {
+      "age": 20,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "那阵子，罗德岛那艘大船出了事。有人说船没了，也有人说只是换了个地方停。",
+      "kind": "world"
+    },
+    {
+      "age": 20,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "day": 24,
+      "text": "十二月二十四日，圣骏堡举行冬季舞会。萨列夫格勒区的学生举牌抗议，与军警起了冲突；皇帝费奥多尔在混乱中失踪，被当作暴动者一同送进卡托加区。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 21,
+      "year": 1102,
+      "season": 0,
+      "month": 1,
+      "text": "一支车队从镇上过，发了几张传单，没人当真。",
+      "kind": "daily"
+    },
+    {
+      "age": 21,
+      "year": 1102,
+      "season": 0,
+      "month": 1,
+      "day": 1,
+      "text": "一月，泽尔格勒出了事：城被自己的军队轰了一遍。一月二十三日，公民大会通过《冬季资源调配紧急法》，皇帝宣布解散帝国议会。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 21,
+      "year": 1102,
+      "season": 0,
+      "month": 1,
+      "day": 1,
+      "text": "卡托加事件：学生推倒伊戈尔大帝的雕像砸开城墙，冲出封锁区。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 21,
+      "year": 1102,
+      "season": 0,
+      "month": 1,
+      "day": 1,
+      "text": "卡托加事件的听证会在圣骏堡召开；学生联合大会借机袭击监狱，救出被关押的同伴。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 21,
+      "year": 1102,
+      "season": 0,
+      "month": 1,
+      "day": 1,
+      "text": "图林带着北原矿工进了泽尔格勒，在安置房里与整合运动碰上了头。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 21,
+      "year": 1102,
+      "season": 0,
+      "month": 2,
+      "day": 1,
+      "text": "二月，圣骏堡的城门从里面打开了。皇女纳斯塔霞进了琥珀宫，皇帝出逃。帝国的名字还挂着，但已经没有人听它的话了。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 21,
+      "year": 1102,
+      "season": 0,
+      "month": 2,
+      "text": "圣骏堡打起来了。第一天还有人赌三天就结束，第三天没人赌了，所有人都去找面粉和火柴。",
+      "kind": "event"
+    },
+    {
+      "age": 21,
+      "year": 1102,
+      "season": 0,
+      "month": 2,
+      "text": "▸ 把存粮分给邻居",
+      "kind": "choice"
+    },
+    {
+      "age": 21,
+      "year": 1102,
+      "season": 0,
+      "month": 2,
+      "text": "你把面分成小份，挨家送。有人接了就走，有人抱着袋子哭了。",
+      "kind": "choice"
+    },
+    {
+      "age": 21,
+      "year": 1102,
+      "season": 1,
+      "month": 4,
+      "day": 1,
+      "text": "春天，乌萨斯帝国正式解散，改称「新乌萨斯」。感染者第一次被写进法律上的平等条款。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 21,
+      "year": 1102,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "炎国的京城出了大事，具体是什么，传过来的说法都不一样。",
+      "kind": "world"
+    },
+    {
+      "age": 21,
+      "year": 1102,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "雷姆必拓的通讯全断了。",
+      "kind": "world"
+    },
+    {
+      "age": 22,
+      "year": 1103,
+      "season": 0,
+      "month": 1,
+      "text": "征兵告示又换了一张，条件比上次低。",
+      "kind": "daily"
+    },
+    {
+      "age": 23,
+      "year": 1104,
+      "season": 0,
+      "month": 1,
+      "text": "此后的事，史书上还没有写。",
+      "kind": "milestone"
+    }
+  ]
+}

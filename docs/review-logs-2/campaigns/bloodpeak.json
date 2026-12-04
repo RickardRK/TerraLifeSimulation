@@ -1,0 +1,385 @@
+{
+  "meta": {
+    "id": "bloodpeak",
+    "country": "乌萨斯",
+    "place": "乌卡边境",
+    "career": "军人",
+    "army": "第四集团军",
+    "notes": "直接进入战役的专项样本；不含入口事件。"
+  },
+  "year": 1072,
+  "month": 9,
+  "campaignDone": true,
+  "final": {
+    "alive": true,
+    "career": "军人",
+    "place": "乌卡边境",
+    "ending": "退伍兵",
+    "year": 1072,
+    "month": 9
+  },
+  "picks": [
+    {
+      "id": "camp_bloodpeak_0",
+      "choice": "拦住传令兵，问前面到底怎么了",
+      "offered": [
+        "按命令压上去",
+        "先带人修工事",
+        "拦住传令兵，问前面到底怎么了"
+      ]
+    },
+    {
+      "id": "camp_bloodpeak_1",
+      "choice": "跟着人流跑",
+      "offered": [
+        "收拢散兵，一起走",
+        "跟着人流跑",
+        "留下来掩护伤员"
+      ]
+    },
+    {
+      "id": "camp_bloodpeak_2",
+      "choice": "按命令把尸体埋了",
+      "offered": [
+        "把军牌都收起来",
+        "按命令把尸体埋了",
+        "什么也不做，回去复命"
+      ]
+    },
+    {
+      "id": "camp_bloodpeak_3",
+      "choice": "把番号和名字抄一份，藏起来",
+      "offered": [
+        "把真实经过写下来",
+        "照着「战略转移」签字",
+        "把番号和名字抄一份，藏起来"
+      ]
+    }
+  ],
+  "log": [
+    {
+      "age": 0,
+      "year": 1047,
+      "season": 0,
+      "month": 1,
+      "text": "1047 年，你出生在乌萨斯的乌卡边境。鹿。记性好，也稳。萨米的主体。家里几乎一无所有。",
+      "kind": "birth"
+    },
+    {
+      "age": 0,
+      "year": 1047,
+      "season": 0,
+      "month": 1,
+      "text": "编年史从 1051 年才有可靠记录。在那之前，世界只留下零散传闻；在那之前，你的生活还不会和编年史交叉。",
+      "kind": "world"
+    },
+    {
+      "age": 4,
+      "year": 1051,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1051 年：拉特兰把一名患病的女人赶出了城。",
+      "kind": "world"
+    },
+    {
+      "age": 7,
+      "year": 1054,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1054 年：炎国的宫里在谈改革。",
+      "kind": "world"
+    },
+    {
+      "age": 8,
+      "year": 1055,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1055 年：炎国的一所学宫开始向更多人开门。",
+      "kind": "world"
+    },
+    {
+      "age": 9,
+      "year": 1056,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1056 年：哥伦比亚的军队换了一个听命的人。",
+      "kind": "world"
+    },
+    {
+      "age": 11,
+      "year": 1058,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1058 年：有学者说，矿石病和源石工业是一回事的两面。",
+      "kind": "world"
+    },
+    {
+      "age": 11,
+      "year": 1058,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1058 年：哥伦比亚在西南边境加派了人。",
+      "kind": "world"
+    },
+    {
+      "age": 11,
+      "year": 1058,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1058 年：一座矿关了，矿区的人散了。",
+      "kind": "world"
+    },
+    {
+      "age": 12,
+      "year": 1059,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1059 年：一位很有名的演员说不演了。",
+      "kind": "world"
+    },
+    {
+      "age": 13,
+      "year": 1060,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1060 年：萨米那边来了外国的科考队。",
+      "kind": "world"
+    },
+    {
+      "age": 14,
+      "year": 1061,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1061 年：塔露拉的父亲爱德华·雅特利亚斯带着诸王长眠之所的钥匙出逃，辗转到了龙门。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 14,
+      "year": 1061,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1061 年：谢拉格的山里，有人开始提改规矩。",
+      "kind": "world"
+    },
+    {
+      "age": 15,
+      "year": 1062,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1062 年：乌萨斯和卡西米尔打了近百年的仗，总算停了。边境上多了一批没回去的人。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 15,
+      "year": 1062,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1062 年：炎国的宫里出了事：老皇帝死了，新皇帝登基，太师被处死。",
+      "kind": "world"
+    },
+    {
+      "age": 18,
+      "year": 1065,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1065 年：炎国的尚蜀遭了天灾，山少了一峰。",
+      "kind": "world"
+    },
+    {
+      "age": 18,
+      "year": 1065,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1065 年：谢拉格有个老贵族从维多利亚回来了，带回了工厂和账本。",
+      "kind": "world"
+    },
+    {
+      "age": 19,
+      "year": 1066,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1066 年：维多利亚人朝着一团天灾轰了一炮，说是为了测数据。",
+      "kind": "world"
+    },
+    {
+      "age": 21,
+      "year": 1068,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1068 年：莱塔尼亚的选帝侯攻打卡兹戴尔，没打下来。",
+      "kind": "world"
+    },
+    {
+      "age": 22,
+      "year": 1069,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1069 年：拉特兰开始往各国派「万国信使」。",
+      "kind": "world"
+    },
+    {
+      "age": 23,
+      "year": 1070,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1070 年：切尔诺伯格城外挖出了一口石棺，用整列火车拉进了城。请来的科学家名单很长，后来短了。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 24,
+      "year": 1071,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1071 年：雷姆必拓的矿区宣布自己说了算，源石的价钱跟着晃了一下。",
+      "kind": "world"
+    },
+    {
+      "age": 25,
+      "year": 1072,
+      "season": 0,
+      "month": 9,
+      "text": "你站在第二梯队里。前面的旗子一倒，你就知道该跑了。",
+      "kind": "milestone"
+    },
+    {
+      "age": 25,
+      "year": 1072,
+      "season": 0,
+      "month": 9,
+      "text": "集团军群在荒原上排开。上头说，东边的防线一天就破了，你们是第二梯队。",
+      "kind": "event"
+    },
+    {
+      "age": 25,
+      "year": 1072,
+      "season": 0,
+      "month": 9,
+      "text": "▸ 拦住传令兵，问前面到底怎么了",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1072,
+      "season": 0,
+      "month": 9,
+      "text": "传令兵说了三个字：没守住。然后就走了。",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1072,
+      "season": 0,
+      "month": 9,
+      "text": "（第2阶段）第一道防线没了。传令的人换了三拨，最后一拨说：往西走，能走多少算多少。",
+      "kind": "event"
+    },
+    {
+      "age": 25,
+      "year": 1072,
+      "season": 0,
+      "month": 9,
+      "text": "（第2阶段）▸ 跟着人流跑",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1072,
+      "season": 0,
+      "month": 9,
+      "text": "（第2阶段）你跑得比谁都快。跑到天黑，身边已经没有认识的人了。",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1072,
+      "season": 0,
+      "month": 9,
+      "text": "（第3阶段）雪化了一层，露出下面一层。再化一层，又露出下面一层。收尸队一年来两次。",
+      "kind": "event"
+    },
+    {
+      "age": 25,
+      "year": 1072,
+      "season": 0,
+      "month": 9,
+      "text": "（第3阶段）▸ 按命令把尸体埋了",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1072,
+      "season": 0,
+      "month": 9,
+      "text": "（第3阶段）你们埋了三天。第四天，新的雪盖上来，就什么也看不出来了。",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1072,
+      "season": 0,
+      "month": 9,
+      "text": "你开始咳嗽，手背上出现第一颗结晶。",
+      "kind": "milestone"
+    },
+    {
+      "age": 25,
+      "year": 1072,
+      "season": 0,
+      "month": 9,
+      "text": "（第4阶段）烟一直没有散，嗓子像塞了把沙子。",
+      "kind": "daily"
+    },
+    {
+      "age": 25,
+      "year": 1072,
+      "season": 0,
+      "month": 9,
+      "text": "（第4阶段）皇帝一年后死了。军务处的册子上，你们这一仗被写成「战略转移」。",
+      "kind": "event"
+    },
+    {
+      "age": 25,
+      "year": 1072,
+      "season": 0,
+      "month": 9,
+      "text": "（第4阶段）▸ 把番号和名字抄一份，藏起来",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1072,
+      "season": 0,
+      "month": 9,
+      "text": "你抄了一份。很多年后，有人拿着它来问你：这上面有没有我父亲。",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1072,
+      "season": 0,
+      "month": 9,
+      "text": "战役结束了。",
+      "kind": "milestone"
+    }
+  ]
+}

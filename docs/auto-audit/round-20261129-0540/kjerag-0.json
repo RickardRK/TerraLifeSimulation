@@ -1,0 +1,501 @@
+{
+  "seed": "auto-r1-谢拉格-0",
+  "country": "谢拉格",
+  "birthYear": 1075,
+  "name": "洛桑·云杉",
+  "gender": "男",
+  "final": {
+    "age": 13,
+    "year": 1102,
+    "alive": true,
+    "country": "谢拉格",
+    "birthCountry": "谢拉格",
+    "place": "无名村庄",
+    "district": "山区",
+    "career": "",
+    "careerTier": 0,
+    "race": "萨卡兹",
+    "family": "山民",
+    "estate": "平民",
+    "deathCause": "",
+    "ending": "太早"
+  },
+  "trace": [
+    {
+      "eventId": "child_fall",
+      "year": 1096,
+      "month": 9,
+      "age": 7,
+      "career": "",
+      "place": "无名村庄",
+      "settlement": "wild",
+      "army": "",
+      "choices": [
+        "护住头，顺着滚下去",
+        "死抓着不松手",
+        "喊人"
+      ],
+      "choice": "死抓着不松手"
+    },
+    {
+      "eventId": "family_loss",
+      "year": 1096,
+      "month": 10,
+      "age": 7,
+      "career": "",
+      "place": "无名村庄",
+      "settlement": "wild",
+      "army": "",
+      "choices": [
+        "哭一场，然后照常过日子",
+        "一个人跑到城外坐到天黑"
+      ],
+      "choice": "哭一场，然后照常过日子"
+    },
+    {
+      "eventId": "teen_work",
+      "year": 1102,
+      "month": 3,
+      "age": 13,
+      "career": "",
+      "place": "无名村庄",
+      "settlement": "wild",
+      "army": ""
+    }
+  ],
+  "log": [
+    {
+      "age": 0,
+      "year": 1089,
+      "season": 0,
+      "month": 1,
+      "text": "1089 年，你出生在谢拉格的山区。被记住名字的民族，也是被记恨的民族。家里几乎一无所有。你出生在雪线以上的山民聚落。",
+      "kind": "birth"
+    },
+    {
+      "age": 0,
+      "year": 1089,
+      "season": 0,
+      "month": 1,
+      "text": "你出生前那几年：卡兹戴尔又内战了。",
+      "kind": "world"
+    },
+    {
+      "age": 1,
+      "year": 1090,
+      "season": 0,
+      "month": 1,
+      "text": "窗外有人在吵架，你听不懂，只觉得声音大。（意志 -1）",
+      "kind": "daily"
+    },
+    {
+      "age": 1,
+      "year": 1090,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "恩希欧迪斯从维多利亚回来，办起了喀兰贸易。山口开了，谢拉格开始跟外头做生意。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 2,
+      "year": 1091,
+      "season": 0,
+      "month": 1,
+      "text": "你病了几天，退烧的那天，母亲才吃了第一口饭。（体魄 -1）",
+      "kind": "daily"
+    },
+    {
+      "age": 2,
+      "year": 1091,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "卡兹戴尔的两派从摩擦变成了战争。",
+      "kind": "world"
+    },
+    {
+      "age": 2,
+      "year": 1091,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "卡西米尔的特锦赛，冠军是临光家的长女，之后她走了。",
+      "kind": "world"
+    },
+    {
+      "age": 3,
+      "year": 1092,
+      "season": 0,
+      "month": 1,
+      "text": "你扶着墙站起来，走了两步，摔了，没哭。（体魄 -1、意志 +1）",
+      "kind": "daily"
+    },
+    {
+      "age": 3,
+      "year": 1092,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "叙拉古有个家族在哥伦比亚断了根，据说是自己人动的手。",
+      "kind": "world"
+    },
+    {
+      "age": 4,
+      "year": 1093,
+      "season": 0,
+      "month": 1,
+      "text": "大人们压低声音说话，你一靠近他们就不说了。",
+      "kind": "daily"
+    },
+    {
+      "age": 5,
+      "year": 1094,
+      "season": 0,
+      "month": 1,
+      "text": "你在废纸上学会了写自己的名字。",
+      "kind": "daily"
+    },
+    {
+      "age": 5,
+      "year": 1094,
+      "season": 2,
+      "month": 9,
+      "day": 1,
+      "text": "卡兹戴尔的军队进了维多利亚的首都，说是来调停。",
+      "kind": "world"
+    },
+    {
+      "age": 5,
+      "year": 1094,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "卡西米尔的冠军是个感染者。往后感染者也能参赛了。",
+      "kind": "world"
+    },
+    {
+      "age": 6,
+      "year": 1095,
+      "season": 0,
+      "month": 1,
+      "text": "蔓珠院的修士从街上过，没人敢挡路。",
+      "kind": "daily"
+    },
+    {
+      "age": 6,
+      "year": 1095,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "萨米有个雪祀在喊世界要完了，没人理他。",
+      "kind": "world"
+    },
+    {
+      "age": 6,
+      "year": 1095,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "哥伦比亚的莱茵生命出了事：防卫科的塞雷娅走了。",
+      "kind": "world"
+    },
+    {
+      "age": 7,
+      "year": 1096,
+      "season": 0,
+      "month": 1,
+      "text": "你第一次看见源石——大人说是\"石头里的火\"，你看不出火在哪。",
+      "kind": "daily"
+    },
+    {
+      "age": 7,
+      "year": 1096,
+      "season": 2,
+      "month": 9,
+      "text": "你和别的孩子爬上了草垛。最高的那一层踩下去是空的，你伸手去抓，抓住了一把草。",
+      "kind": "event"
+    },
+    {
+      "age": 7,
+      "year": 1096,
+      "season": 2,
+      "month": 9,
+      "text": "▸ 死抓着不松手",
+      "kind": "choice"
+    },
+    {
+      "age": 7,
+      "year": 1096,
+      "season": 2,
+      "month": 9,
+      "text": "你抓着草垛边缘，一直挂到有人来把你拉上去。手心磨掉一层皮。",
+      "kind": "choice"
+    },
+    {
+      "age": 7,
+      "year": 1096,
+      "season": 3,
+      "month": 10,
+      "text": "家里有人没能熬过这个冬天。葬礼很短，短到你还没想明白\"没了\"是什么意思，就已经结束了。",
+      "kind": "event"
+    },
+    {
+      "age": 7,
+      "year": 1096,
+      "season": 3,
+      "month": 10,
+      "text": "▸ 哭一场，然后照常过日子",
+      "kind": "choice"
+    },
+    {
+      "age": 7,
+      "year": 1096,
+      "season": 3,
+      "month": 10,
+      "text": "日子不等人。你第二天照常起来了。",
+      "kind": "choice"
+    },
+    {
+      "age": 8,
+      "year": 1097,
+      "season": 0,
+      "month": 1,
+      "text": "家里今天多了一口吃的，谁也没说是哪来的。",
+      "kind": "daily"
+    },
+    {
+      "age": 8,
+      "year": 1097,
+      "season": 2,
+      "month": 9,
+      "day": 1,
+      "text": "伦蒂尼姆的市长被暗杀了。城里的议会投了降。",
+      "kind": "world"
+    },
+    {
+      "age": 8,
+      "year": 1097,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "冬天的雪山大典上出了乱子。之后山口彻底开了，圣女和喀兰贸易说了算。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 8,
+      "year": 1097,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "卡西米尔的耀骑士回来了，拿了冠军。",
+      "kind": "world"
+    },
+    {
+      "age": 8,
+      "year": 1097,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "维多利亚的小丘郡出了事，官方的说法是演习事故。",
+      "kind": "world"
+    },
+    {
+      "age": 9,
+      "year": 1098,
+      "season": 0,
+      "month": 1,
+      "text": "布朗陶的账房在关口核货，希瓦艾什的工人从旁边过。",
+      "kind": "daily"
+    },
+    {
+      "age": 9,
+      "year": 1098,
+      "season": 2,
+      "month": 7,
+      "day": 1,
+      "text": "维多利亚那边有人进了一座古墓，带出了国剑。",
+      "kind": "world"
+    },
+    {
+      "age": 9,
+      "year": 1098,
+      "season": 2,
+      "month": 8,
+      "day": 1,
+      "text": "伦蒂尼姆有一片城区和主城断开了。",
+      "kind": "world"
+    },
+    {
+      "age": 9,
+      "year": 1098,
+      "season": 2,
+      "month": 8,
+      "day": 1,
+      "text": "整合运动的残部在维多利亚活动，口号换了。",
+      "kind": "world"
+    },
+    {
+      "age": 9,
+      "year": 1098,
+      "season": 2,
+      "month": 8,
+      "day": 1,
+      "text": "维多利亚那边，温德米尔公爵战死了。",
+      "kind": "world"
+    },
+    {
+      "age": 10,
+      "year": 1099,
+      "season": 0,
+      "month": 1,
+      "text": "开春了，路边的雪化成一摊一摊的黑水。",
+      "kind": "daily"
+    },
+    {
+      "age": 10,
+      "year": 1099,
+      "season": 3,
+      "month": 11,
+      "day": 1,
+      "text": "哥伦比亚有人说，他们把天捅了个洞。报纸上写的是实验事故。",
+      "kind": "world"
+    },
+    {
+      "age": 10,
+      "year": 1099,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "维多利亚的新议会开始办公，城里还在清理废墟。",
+      "kind": "world"
+    },
+    {
+      "age": 10,
+      "year": 1099,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "维多利亚的新议会开始做事，城外的军队还没走。",
+      "kind": "world"
+    },
+    {
+      "age": 10,
+      "year": 1099,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "一本叫《大地巡旅》的书年底出版了。厚得像块砖，写书的人走了二十三年。",
+      "kind": "world"
+    },
+    {
+      "age": 11,
+      "year": 1100,
+      "season": 0,
+      "month": 1,
+      "text": "有人把新打的粮摊在院子里晒。",
+      "kind": "daily"
+    },
+    {
+      "age": 11,
+      "year": 1100,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "谢拉格的耶拉冈德像落成后，山口商路比往年更忙；维多利亚的商队开始定期走这条线。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 12,
+      "year": 1101,
+      "season": 0,
+      "month": 1,
+      "text": "你蹲在墙根看一队源石虫搬家，看了一下午。（体魄 +1）",
+      "kind": "daily"
+    },
+    {
+      "age": 12,
+      "year": 1101,
+      "season": 3,
+      "month": 10,
+      "day": 1,
+      "text": "乌萨斯的矿工成群往圣骏堡走，带头的叫什么没人说得清。",
+      "kind": "world"
+    },
+    {
+      "age": 12,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "day": 0,
+      "text": "十二月八日，谢拉格下了有史以来第一场天灾。火车站没了。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 12,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "圣骏堡的冬季舞会上出了乱子，皇帝不见了。",
+      "kind": "world"
+    },
+    {
+      "age": 12,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "玻利瓦尔乱了，听说有上百万人正在往北走。",
+      "kind": "world"
+    },
+    {
+      "age": 13,
+      "year": 1102,
+      "season": 0,
+      "month": 1,
+      "text": "你收到一封不认识的地址寄来的信，拆开是空的。",
+      "kind": "daily"
+    },
+    {
+      "age": 13,
+      "year": 1102,
+      "season": 0,
+      "month": 1,
+      "day": 1,
+      "text": "乌萨斯那边打起来了，听说连议会都被解散了。",
+      "kind": "world"
+    },
+    {
+      "age": 13,
+      "year": 1102,
+      "season": 0,
+      "month": 2,
+      "day": 1,
+      "text": "乌萨斯的首都陷落了。皇帝跑了，皇女进了宫。",
+      "kind": "world"
+    },
+    {
+      "age": 13,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "你到了该给自己找条路的年纪。镇上能干的活不多，能选的路更少。（有 5 条路，你够不上。）",
+      "kind": "event"
+    }
+  ],
+  "choices": [
+    {
+      "id": "child_fall",
+      "choice": "死抓着不松手"
+    },
+    {
+      "id": "family_loss",
+      "choice": "哭一场，然后照常过日子"
+    },
+    {
+      "id": "teen_work",
+      "choice": "去当猎队（猎童）"
+    }
+  ]
+}

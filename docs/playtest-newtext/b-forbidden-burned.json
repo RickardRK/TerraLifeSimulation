@@ -1,0 +1,12 @@
+{
+  "meta": {
+    "name": "b-forbidden-burned",
+    "flags": [
+      "forbidden_burned"
+    ]
+  },
+  "final": {
+    "ending": "烧掉的那一页",
+    "text": "你把那一页烧了。后来很多年，你都记得火苗卷过纸边时，那个名字最后消失的样子。"
+  }
+}

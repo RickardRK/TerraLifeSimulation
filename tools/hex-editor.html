@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>泰拉六边形地图编辑器</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#06100c;color:#cfe7d8;font:14px/1.55 "Microsoft YaHei",system-ui,sans-serif}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px;padding:18px;max-width:1600px;margin:auto}
+h1{font-size:18px;margin:0 0 4px;color:#9dffb8;letter-spacing:.08em}.sub{color:#779b86;font-size:12px;margin-bottom:10px;line-height:1.65}
+.panel{background:rgba(8,24,18,.82);border:1px solid rgba(120,220,160,.18);border-radius:8px;padding:12px}
+#stage{width:100%;height:auto;background:#050d09;border:1px solid rgba(120,220,160,.16);border-radius:6px;cursor:crosshair}
+.hex{stroke:rgba(140,230,180,.18);stroke-width:1;transition:filter .1s}.hex:hover{filter:brightness(1.7)}
+.empty{fill:rgba(120,220,160,.025)}.ursus{fill:rgba(216,65,65,.38);stroke:rgba(255,110,110,.7)}.victoria{fill:rgba(255,145,55,.38);stroke:rgba(255,180,90,.7)}.kjerag{fill:rgba(79,160,150,.38);stroke:rgba(130,235,215,.75)}
+.brushes{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.brush{background:#10281c;color:#b9d8c5;border:1px solid rgba(130,255,180,.22);border-radius:5px;padding:7px 10px;cursor:pointer;font:13px inherit;display:flex;align-items:center;gap:6px}
+.brush.on{outline:2px solid #9dffb8;background:#1a4a31;color:#fff}.sw{width:12px;height:12px;border-radius:2px;border:1px solid rgba(255,255,255,.25)}
+textarea{width:100%;box-sizing:border-box;background:#04100a;color:#bfffd3;border:1px solid rgba(120,220,160,.2);border-radius:6px;padding:10px;font:12px/1.65 Consolas,monospace;resize:vertical}
+pre{white-space:pre-wrap;background:#04100a;border:1px solid rgba(120,220,160,.16);padding:9px;border-radius:6px;font:12px/1.6 Consolas,monospace;color:#a8e9bd;max-height:330px;overflow:auto}
+button{background:#123c28;color:#c8ffdc;border:1px solid rgba(130,255,180,.28);border-radius:5px;padding:7px 10px;margin:4px 4px 0 0;cursor:pointer;font:13px inherit}button:hover{background:#1a5639}
+.hint{color:#7fa48b;font-size:12px;margin:10px 0 6px}.legend{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 8px;font-size:12px}.dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+kbd{background:#132a1e;border:1px solid #315a41;border-radius:3px;padding:1px 4px;font:11px Consolas}
+@media(max-width:1050px){.wrap{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<div class="panel"><h1>TERRA // HEX BLOCK EDITOR</h1><div class="sub">先选颜色，再点六边形涂色；右键清空。编辑的是 13 行 × 18 列的真正游戏区块，画布已加宽到 1200×620，所以乌萨斯可以拉得很长。</div>
+<div class="brushes">
+  <button class="brush on" data-brush="U"><i class="sw" style="background:#c33"></i>U 乌萨斯</button>
+  <button class="brush" data-brush="V"><i class="sw" style="background:#ff9a3c"></i>V 维多利亚</button>
+  <button class="brush" data-brush="K"><i class="sw" style="background:#4fb8a8"></i>K 谢拉格</button>
+  <button class="brush" data-brush="."><i class="sw" style="background:#223"></i>. 橡皮</button>
+</div>
+<svg id="stage" viewBox="0 0 1200 620" role="img" aria-label="六边形地图编辑器"></svg>
+<div class="legend"><span><i class="dot" style="background:#c33"></i>乌萨斯</span><span><i class="dot" style="background:#ff9a3c"></i>维多利亚</span><span><i class="dot" style="background:#4fb8a8"></i>谢拉格</span><span><i class="dot" style="background:#223"></i>空</span></div>
+<div class="hint">行 r 中心 y=46+r×45；列 c 中心 x=240+c×51.96（奇数行右移半格）。城市点/连线不跟随区块移动。</div>
+</div>
+<div class="panel"><h1>EXPORT</h1><div class="sub">改完复制下面整段，替换 <code>src/data/map.ts</code> 的 <code>MAP_HEX_MASK</code>。</div>
+<pre id="out"></pre>
+<button id="copy">复制 MAP_HEX_MASK</button><button id="download">下载 mask.txt</button><button id="reset">恢复初始</button>
+<div class="hint">使用：<kbd>node build.mjs</kbd> → <kbd>node bundle.mjs</kbd> → <kbd>node tools/make-site.mjs</kbd>。也可以把 <kbd>mask.txt</kbd> 发给我。</div>
+</div></div>
+<script>
+const ROWS=13,COLS=18,R=30,W=Math.sqrt(3)*R,H=1.5*R,X0=240,Y0=46;
+const INIT=["..............UUU.","......UU.U..UUUUUU","......UUUUUUUUUUUU",".......UUUUUUUUU..","...K......UU.UUU..","..K.........UU..U.","..........UU....UU",".....VV...UU......",".......VV.........","....V.VVVV........","....VVVVV.........","......V.V.........",".................."];
+let mask=INIT.slice(), brush='U';
+const COLORS={'.':'empty',U:'ursus',V:'victoria',K:'kjerag'};
+const stage=document.getElementById('stage');
+function pts(cx,cy){let a=[];for(let i=0;i<6;i++){const t=Math.PI/180*(30+60*i);a.push((cx+R*Math.cos(t)).toFixed(1)+','+(cy+R*Math.sin(t)).toFixed(1));}return a.join(' ');}
+function draw(){
+  let s='';
+  for(let r=0;r<ROWS;r++){
+    const y=Y0+r*H, base=X0+(r%2?W/2:0);
+    for(let c=0;c<COLS;c++){
+      const x=base+c*W, ch=mask[r][c];
+      s+='<polygon class="hex '+COLORS[ch]+'" data-r="'+r+'" data-c="'+c+'" points="'+pts(x,y)+'"><title>r'+r+' c'+c+' · '+ch+'</title></polygon>';
+    }
+  }
+  stage.innerHTML=s;
+  const out=mask.map(l=>"  '"+l+"',").join('\n');
+  document.getElementById('out').textContent='export const MAP_HEX_MASK = [\n'+out+'\n];';
+}
+document.querySelectorAll('.brush').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.brush').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');brush=b.dataset.brush;
+});
+stage.addEventListener('click',e=>{
+  const p=e.target.closest('polygon'); if(!p)return;
+  const r=+p.dataset.r,c=+p.dataset.c; const line=mask[r].split(''); line[c]=brush; mask[r]=line.join(''); draw();
+});
+stage.addEventListener('contextmenu',e=>{
+  const p=e.target.closest('polygon'); if(!p)return; e.preventDefault();
+  const r=+p.dataset.r,c=+p.dataset.c; const line=mask[r].split(''); line[c]='.'; mask[r]=line.join(''); draw();
+});
+function copyText(t){navigator.clipboard?.writeText(t).catch(()=>{});const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();}
+document.getElementById('copy').onclick=()=>{copyText(document.getElementById('out').textContent);const b=document.getElementById('copy');b.textContent='已复制';setTimeout(()=>b.textContent='复制 MAP_HEX_MASK',1200);};
+document.getElementById('download').onclick=()=>{const blob=new Blob([document.getElementById('out').textContent+'\n'],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mask.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);};
+document.getElementById('reset').onclick=()=>{mask=INIT.slice();draw();};
+draw();
+</script></body></html>

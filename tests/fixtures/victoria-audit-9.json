@@ -1,0 +1,127 @@
+{
+  "seed": "auto-replay-vic-r4-9",
+  "country": "维多利亚",
+  "birthYear": 1068,
+  "gender": "男",
+  "name": "奥斯瓦尔德·斯通",
+  "choices": [
+    {
+      "id": "child_escort",
+      "choice": "问一句他怎么了"
+    },
+    {
+      "id": "child_market",
+      "choice": "站在原地等"
+    },
+    {
+      "id": "teen_work",
+      "choice": "去商行当伙计"
+    },
+    {
+      "id": "teen_crush",
+      "choice": "第二天去找他"
+    },
+    {
+      "id": "teen_stopped",
+      "choice": "照实说"
+    },
+    {
+      "id": "teen_first_job",
+      "choice": "去干"
+    },
+    {
+      "id": "fire",
+      "choice": "冲回去拿东西"
+    },
+    {
+      "id": "witness_death",
+      "choice": "上去把人拉出来"
+    },
+    {
+      "id": "career_deal",
+      "choice": "接下来"
+    },
+    {
+      "id": "daily_bread_queue",
+      "choice": "把手里那份分他一半"
+    },
+    {
+      "id": "wrong_name",
+      "choice": "要求改回来"
+    },
+    {
+      "id": "wrong_letter",
+      "choice": "拆开看"
+    },
+    {
+      "id": "payday_feast",
+      "choice": "吃顿好的"
+    },
+    {
+      "id": "victoria_move",
+      "choice": "留在原地，哪儿也不去"
+    },
+    {
+      "id": "market_shark",
+      "choice": "当场戳穿他"
+    },
+    {
+      "id": "love",
+      "choice": "走下去"
+    },
+    {
+      "id": "vic_duke_levy",
+      "choice": "报名"
+    },
+    {
+      "id": "vic_duke_choice",
+      "choice": "写温德米尔"
+    },
+    {
+      "id": "plague",
+      "choice": "闭门不出"
+    },
+    {
+      "id": "career_drill",
+      "choice": "跟着练到底"
+    },
+    {
+      "id": "thr_vit_high",
+      "choice": "教别人怎么干"
+    },
+    {
+      "id": "betray",
+      "choice": "去问个明白"
+    },
+    {
+      "id": "daily_lost_child",
+      "choice": "带他挨条街找"
+    },
+    {
+      "id": "old_acquaintance",
+      "choice": "请他喝一杯"
+    },
+    {
+      "id": "friend_death",
+      "choice": "去送他"
+    },
+    {
+      "id": "injury",
+      "choice": "撑住，别让人看出来"
+    },
+    {
+      "id": "vic_council_surrender_1097",
+      "choice": "出门看看"
+    },
+    {
+      "id": "payday_feast",
+      "choice": "吃顿好的"
+    }
+  ],
+  "expect": {
+    "age": 30,
+    "career": "军人",
+    "camps": [],
+    "ending": "阵亡"
+  }
+}
