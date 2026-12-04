@@ -14,6 +14,11 @@ import { MAP_ICON_URSUS, MAP_ICON_VICTORIA, MAP_ICON_KJERAG } from '../data/mapI
 import { KJERAG_PORTRAITS } from '../data/portraits';
 import { initLocale, t } from '../i18n/index';
 
+function nixieDigits(n: number | string): string {
+  const raw = String(n);
+  return '<span class="nixie-stack"><span class="nixie-ghost" aria-hidden="true">' + String.fromCharCode(36).repeat(raw.length) + '</span><span class="nixie-live">' + raw + '</span></span>';
+}
+
 const STAT_LABEL: Record<string, string> = {
   vit: '体魄', fars: '远见', arts: '源石技艺', know: '学识',
   will: '意志', fame: '声望', wealth: '财富'
@@ -165,8 +170,8 @@ let pendingWhy: string[] = [];
   function renderHeader(): void {
     if (!life) return;
     $('#h-name').textContent = life.name;
-    $('#h-age').textContent = life.age + ' 岁';
-    $('#h-year').textContent = life.campaign ? `战役 · ${life.year} 年 ${life.month || 1} 月` : String(life.year) + ' · ' + (life.month || 1) + '月';
+    $('#h-age').innerHTML = nixieDigits(life.age) + ' 岁';
+    $('#h-year').innerHTML = (life.campaign ? '战役 · ' : '') + nixieDigits(life.year) + ' 年 ' + nixieDigits(life.month || 1) + ' 月';
     const here = life.place
       ? life.country + (life.country === '谢拉格' && life.district && life.district !== life.place ? ' · ' + life.district : '') + ' · ' + placeLabel(life.place)
       : life.country;
@@ -188,7 +193,7 @@ let pendingWhy: string[] = [];
       inf.style.width = '0%';
       inf.className = 'ok';
     } else {
-      lab.textContent = '感染 ' + Math.round(life.infection) + '%';
+      lab.innerHTML = '感染 ' + nixieDigits(Math.round(life.infection)) + '%';
       inf.style.width = life.infection + '%';
       inf.className = life.infection > 60 ? '' : 'ok';
     }
@@ -202,7 +207,7 @@ let pendingWhy: string[] = [];
         mapBox.innerHTML = renderMap(life, true);
         mapKey = key;
       }
-      $('#map-year').textContent = String(life.year) + '.' + (life.month || 1);
+      $('#map-year').innerHTML = nixieDigits(life.year) + '.' + nixieDigits(life.month || 1);
       $('#map-place').textContent = life.country + ' · ' + (life.place || '—');
     }
     const overlay = $('#map-overlay');
@@ -641,13 +646,13 @@ let pendingWhy: string[] = [];
     finished = true;
     if (timer !== null) win.clearInterval(timer);
     const e = makeEnding(life);
-    $('#e-rank').textContent = String(e.score);
+    $('#e-rank').innerHTML = nixieDigits(e.score);
     $('#e-title').textContent = e.title;
     $('#e-text').textContent = e.text + (life.deathCause && life.deathCause !== '此后的事，史书上还没有写' ? '（死因：' + life.deathCause + '）' : '');
     $('#e-summary').textContent = e.summary || '';
     $('#e-summary-wrap').classList.toggle('hidden', !e.summary);
     $('#e-span').textContent = life.birthYear + ' — ' + life.year + '　·　' + life.birthCountry;
-    $('#e-age').textContent = life.age + ' 岁';
+    $('#e-age').innerHTML = nixieDigits(life.age) + ' 岁';
     $('#e-career').textContent = e.career;
     $('#e-fame').textContent = String(life.stats.fame);
     const rankword = $('#e-rankword');
