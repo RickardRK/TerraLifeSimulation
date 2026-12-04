@@ -1,6 +1,7 @@
 # 泰拉一生 · Born in Terra
 
 一个《明日方舟》世界观下的文字人生模拟器：随机出生在泰拉，按年长大、择业、经历天灾与战争，最后得到一段被记下来的结局。
+**更新计划：**谢拉格完善中。接下来做拉特兰/米诺斯等剧情相对独立的地方，卡兹戴尔可能要等到最后。同时罗德岛巴别塔事件链也没做
 
 **English:** Terra Life Simulation — an Arknights-inspired text life simulator in TypeScript: born on Terra, grow up year by year, choose a career, live through disasters and wars, and leave behind a recorded life.
 
