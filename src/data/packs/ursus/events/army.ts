@@ -268,7 +268,7 @@ export const URSUS_EVENTS_ARMY: EventDef[] = [
       choices:[
         { t:'追上去，按条例办', r:s => { s.add({fame:2,will:2,wealth:1}); return '是个老人，怀里抱着一只死了的驮兽幼崽。你们把他押回去了，一路上他一句话也没说。'; } },
         { t:'把脚印踩乱', r:s => { s.add({will:4,fame:-2}); if (s.chance(0.3)) { s.add({fame:-3}); return '你踩乱了脚印。这件事后来被报了上去，你在检讨里写「风雪过大」。'; } return '你把脚印踩乱，回队里报告说没有发现。'; } },
-        { t:'跟过去看看', r:s => { s.add({know:3,will:2}); if (s.chance(0.35)) { s.add({vit:-6}); return '你在雪线上走了半天，什么也没找到，回来时冻伤了两个脚趾。'; } return '脚印的尽头是一个空营地，火堆还是温的。'; } }
+        { t:'跟过去看看', r:s => { s.add({know:3,will:2}); if (s.chance(0.35)) { s.add({vit:-6}); return '你在雪线上走了半天，什么也没找到，差点迷失在风雪中。'; } return '脚印的尽头是一个空营地，火堆还是温的。'; } }
       ]
     }
 ];
