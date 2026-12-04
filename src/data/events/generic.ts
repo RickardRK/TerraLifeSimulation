@@ -707,11 +707,16 @@ export const EVENTS: EventDef[] = [
         .filter(k => !(k === '军人' && s.has('deserter')));
       const pick = pool;
       const c = pick[Math.floor(s.rng() * pick.length)] || '流民';
-      return [
-        { t: '去' + (CAREERS[c] ? CAREERS[c].stages[0] : c), r: st => { st.setCareer(c, 0); st.add({ will: 1, wealth: 1 }); return '你去了。' + jobEntryLine({ id: c, local: c, stat: (CAREERS[c] || {}).stat || 'will' }) + '第一天没出什么岔子，第二天也没有。'; } },
-        { t: '再等等，看有没有别的', r: st => { st.add({ will: 2, wealth: -1 }); return '你等了半年。托人问过的那些地方，都换了人。'; } },
-        { t: '自己找活，不靠人介绍', r: st => { st.setCareer('流民', 0); st.add({ fars: 2, will: 2 }); return '你开始自己找活。哪里有活就往哪里去，一天一结。'; } }
-      ];
+      const out = [];
+      if (c === '学者') {
+        out.push({ t: '去学院旁听', r: st => { st.setCareer('学者', 0); st.add({ will: 1, wealth: 1 }); return '你进了学院，坐在最后几排。讲义很难，但没有人赶你走。'; } });
+        out.push({ t: '去旁听生', r: st => { st.setCareer('学生', 0); st.add({ know: 2, will: 1 }); return '你坐进了教室最后一排。点名的先生跳过了你，下课后有人把一张油印的纸塞进你手里。'; } });
+      } else {
+        out.push({ t: '去' + (CAREERS[c] ? CAREERS[c].stages[0] : c), r: st => { st.setCareer(c, 0); st.add({ will: 1, wealth: 1 }); return '你去了。' + jobEntryLine({ id: c, local: c, stat: (CAREERS[c] || {}).stat || 'will' }) + '第一天没出什么岔子，第二天也没有。'; } });
+      }
+      out.push({ t: '再等等，看有没有别的', r: st => { st.add({ will: 2, wealth: -1 }); return '你等了半年。托人问过的那些地方，都换了人。'; } });
+      out.push({ t: '自己找活，不靠人介绍', r: st => { st.setCareer('流民', 0); st.add({ fars: 2, will: 2 }); return '你开始自己找活。哪里有活就往哪里去，一天一结。'; } });
+      return out;
     }
   }
   ,

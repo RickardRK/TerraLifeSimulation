@@ -193,12 +193,15 @@ function summaryChoiceItems(s: State): SummaryTimelineItem[] {
 
 function summaryEventItems(s: State): SummaryTimelineItem[] {
   const all = s.log.filter(e => (e.kind === 'worldSelf' || e.kind === 'world') && e.year > s.birthYear && e.age > 0 && e.year <= s.year && e.text);
-  const own = all.filter(e => e.kind === 'worldSelf' && SUMMARY_IMPORTANT.test(e.text));
-  const other = all.filter(e => e.kind === 'world' && SUMMARY_IMPORTANT.test(e.text));
+  /* 先本国的 worldSelf，再本国的普通记录；只有本国没有可写内容时才从外国事件补。
+     战役/大典这类本国大事由 SUMMARY_IMPORTANT 命中，排在最前。 */
+  const own = all.filter(e => e.kind === 'worldSelf');
+  const foreign = all.filter(e => e.kind === 'world');
   const picks: typeof all = [];
-  if (own.length) picks.push(own[0]);
-  if (picks.length < 2 && other.length) picks.push(other[0]);
-  if (!picks.length && all.length) picks.push(all[0]);
+  for (const e of own) if (SUMMARY_IMPORTANT.test(e.text)) { picks.push(e); if (picks.length >= 2) break; }
+  if (picks.length < 2) for (const e of own) if (!picks.includes(e)) { picks.push(e); if (picks.length >= 2) break; }
+  /* 本国至少有一条可写记录时，不再用外国新闻凑数；只有完全没有本国记录才补外国。 */
+  if (!picks.length && foreign.length) picks.push(foreign[0]);
   return picks.map(e => ({
     year: e.year,
     month: e.month || 1,

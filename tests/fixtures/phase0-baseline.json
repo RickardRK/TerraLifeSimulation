@@ -8,8 +8,8 @@
     "乌萨斯": [
       {
         "seed": "baseline-乌萨斯-0",
-        "h": "118179a5c99bc5ab",
-        "picks": 78
+        "h": "da3dfa6f7f2c6844",
+        "picks": 44
       },
       {
         "seed": "baseline-乌萨斯-1",
@@ -23,13 +23,13 @@
       },
       {
         "seed": "baseline-乌萨斯-3",
-        "h": "39018ec48d02e457",
+        "h": "36235d5125324cd1",
         "picks": 78
       },
       {
         "seed": "baseline-乌萨斯-4",
-        "h": "51103c1b2d7d9256",
-        "picks": 75
+        "h": "1dc755c21eac7a0c",
+        "picks": 66
       },
       {
         "seed": "baseline-乌萨斯-5",
@@ -38,8 +38,8 @@
       },
       {
         "seed": "baseline-乌萨斯-6",
-        "h": "3928d0e9249b7c07",
-        "picks": 76
+        "h": "2cbed1e4cb90e88c",
+        "picks": 62
       },
       {
         "seed": "baseline-乌萨斯-7",
@@ -48,8 +48,8 @@
       },
       {
         "seed": "baseline-乌萨斯-8",
-        "h": "a6a332498fbc565e",
-        "picks": 37
+        "h": "cd812b7519c7f886",
+        "picks": 13
       },
       {
         "seed": "baseline-乌萨斯-9",
@@ -88,13 +88,13 @@
       },
       {
         "seed": "baseline-乌萨斯-16",
-        "h": "1a2064fc848cd8d5",
-        "picks": 89
+        "h": "b641dbb4f3fea2c7",
+        "picks": 86
       },
       {
         "seed": "baseline-乌萨斯-17",
-        "h": "a1db1d2dc38965b0",
-        "picks": 72
+        "h": "c79fd2f5a334ca5a",
+        "picks": 57
       },
       {
         "seed": "baseline-乌萨斯-18",
@@ -128,7 +128,7 @@
       },
       {
         "seed": "baseline-乌萨斯-24",
-        "h": "10d358b59002c891",
+        "h": "6ee95d3852693794",
         "picks": 39
       },
       {
@@ -178,8 +178,8 @@
       },
       {
         "seed": "baseline-乌萨斯-34",
-        "h": "2fbafd2c38e03310",
-        "picks": 72
+        "h": "28dc5587ee0f8415",
+        "picks": 74
       },
       {
         "seed": "baseline-乌萨斯-35",
@@ -188,8 +188,8 @@
       },
       {
         "seed": "baseline-乌萨斯-36",
-        "h": "648e12aff61e1b47",
-        "picks": 86
+        "h": "06ef39bb3d8f2ca3",
+        "picks": 76
       },
       {
         "seed": "baseline-乌萨斯-37",
@@ -203,8 +203,8 @@
       },
       {
         "seed": "baseline-乌萨斯-39",
-        "h": "d52efc8ceddcdfd7",
-        "picks": 81
+        "h": "c116fab7fab9da8e",
+        "picks": 90
       }
     ],
     "维多利亚": [
@@ -220,8 +220,8 @@
       },
       {
         "seed": "baseline-维多利亚-2",
-        "h": "93b57cc471c6a45a",
-        "picks": 64
+        "h": "d4f6ebd9717b4ac6",
+        "picks": 66
       },
       {
         "seed": "baseline-维多利亚-3",
@@ -295,8 +295,8 @@
       },
       {
         "seed": "baseline-维多利亚-17",
-        "h": "58237cbdbf30e56b",
-        "picks": 65
+        "h": "3744ad07ad06f54c",
+        "picks": 39
       },
       {
         "seed": "baseline-维多利亚-18",
@@ -315,8 +315,8 @@
       },
       {
         "seed": "baseline-维多利亚-21",
-        "h": "a30ccbaea30f4b77",
-        "picks": 68
+        "h": "648b986667c1fe32",
+        "picks": 62
       },
       {
         "seed": "baseline-维多利亚-22",
@@ -330,8 +330,8 @@
       },
       {
         "seed": "baseline-维多利亚-24",
-        "h": "cf43c53e53bd0109",
-        "picks": 66
+        "h": "6d75d9721a2a5220",
+        "picks": 60
       },
       {
         "seed": "baseline-维多利亚-25",
@@ -345,8 +345,8 @@
       },
       {
         "seed": "baseline-维多利亚-27",
-        "h": "f660010f51d02b2d",
-        "picks": 84
+        "h": "cead6376796a6cbb",
+        "picks": 85
       },
       {
         "seed": "baseline-维多利亚-28",
@@ -365,8 +365,8 @@
       },
       {
         "seed": "baseline-维多利亚-31",
-        "h": "624702bf50cfc415",
-        "picks": 59
+        "h": "9bc1eabfaf235c49",
+        "picks": 70
       },
       {
         "seed": "baseline-维多利亚-32",
@@ -390,8 +390,8 @@
       },
       {
         "seed": "baseline-维多利亚-36",
-        "h": "1fb70219dce1e867",
-        "picks": 67
+        "h": "e27dd5350499e892",
+        "picks": 68
       },
       {
         "seed": "baseline-维多利亚-37",
@@ -400,8 +400,8 @@
       },
       {
         "seed": "baseline-维多利亚-38",
-        "h": "d646ce8af64d809a",
-        "picks": 68
+        "h": "f2a8768364ba202c",
+        "picks": 93
       },
       {
         "seed": "baseline-维多利亚-39",

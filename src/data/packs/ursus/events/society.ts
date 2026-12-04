@@ -103,7 +103,7 @@ export const URSUS_EVENTS_SOCIETY: EventDef[] = [
     },
 {
       id:'ursus_zamos', w:7, once:true,
-      cond:s => s.country==='乌萨斯' && inYears(1102, 1102)(s) && s.career!=='军人' &&
+      cond:s => s.country==='乌萨斯' && inYears(1102, 1102)(s) && s.month<=2 && s.career!=='军人' &&
                 (careerIn(['游击队员', '流民'])(s) || !s.career) && (s.infected || s.has('reunion')) && s.age>=16,
       text:s => '扎莫列斯的动力层坏了，整座城动不了。上头说，先把人送出去；也有人说，守着城，让城里的人先走。',
       choices:[

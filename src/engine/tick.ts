@@ -30,6 +30,8 @@ function checkDeath(s: State): boolean {
   if (s.infected) p += 0.004;
   if (s.age > 60) p += (s.age - 60) * 0.002;
   if (s.stats.vit < 15) p += 0.02;
+  if (s.focus === 'health') p *= 0.65;
+  if (s.focus === 'quiet') p *= 0.8;
   if (s.rng() < p) {
     let causes = s.age < 12
       ? ['一场没来由的急病', '一次意外']
@@ -395,6 +397,38 @@ export function tick(s: State): TickResult {
       const artsHelp = s.stats.arts >= 70 ? 1 : 0;
       const slow = Math.max(0, (s.has('rhodes') ? 1 : (s.stats.wealth >= 3 ? 1 : 2)) - artsHelp);
       s.infection = clamp(s.infection + slow + Math.floor(s.rng() * 2), 0, 100);
+
+      /* 感染爆发：25/40/60 三档。60 以后每年还有持续恶化风险。
+         官方口径里能撑过 60 的已经是少数，所以 60 这一档明显更凶。 */
+      let burst = 0;
+      for (const th of [25, 40, 60]) {
+        if (s.infection >= th && !s.has('infection_burst_' + th)) {
+          s.flag('infection_burst_' + th);
+          burst = th;
+        }
+      }
+      if (burst) {
+        const texts: Record<number, string> = {
+          25: '体检报告上第一次出现「源石结晶沉积」。医生把声音放得很低，让你半年后再来。',
+          40: '你咳出一小块带血的结晶。医生看了一眼，把病历翻到背面去写。',
+          60: '感染爆发了。你烧了七天，退烧时连指甲都发黑。诊所的人说，能熬过这一关的，不多。'
+        };
+        s.logYear(texts[burst], 'event');
+        const deathP = (burst >= 60 ? 0.35 : burst >= 40 ? 0.18 : 0.08) * (s.focus === 'health' ? 0.65 : 1);
+        if (s.chance(deathP)) {
+          s.die('矿石病急性发作');
+          if (!s.alive) return { kind: 'death', cause: s.deathCause };
+        }
+        s.add({ vit: burst >= 60 ? -3 : burst >= 40 ? -2 : -1 });
+      } else if (s.infection >= 60) {
+        /* 撑过 60 不是通关：之后每年都可能急性恶化。 */
+        const p = (0.05 + (s.infection - 60) * 0.003) * (s.focus === 'health' ? 0.65 : 1);
+        if (s.chance(p)) {
+          s.logYear('这一年感染反复发作，你咳得直不起腰。', 'event');
+          s.die('矿石病急性发作');
+          if (!s.alive) return { kind: 'death', cause: s.deathCause };
+        }
+      }
     }
     if (s.career && s.rng() < 0.55) {
       const st = (CAREERS[s.career] || { stat: '' }).stat;
@@ -410,7 +444,7 @@ export function tick(s: State): TickResult {
 
     /* 在行当里待够年头、本事也够，就自然往上走一格 */
     if (s.career && s.careerTier < 3 && s.age >= 20) {
-      const need = 6 * (s.careerTier + 1);
+      const need = (s.focus === 'craft' ? 5 : 6) * (s.careerTier + 1);
       const years = s.year - s.careerSince;
       const lc = localCareer(s.country, s.career);
       const statOk = !lc || (s.stats[lc.stat] || 0) >= [0, lc.gate.min - 5, lc.gate.min + 10, lc.gate.min + 25][s.careerTier + 1];
@@ -438,6 +472,7 @@ export function tick(s: State): TickResult {
       const upkeep = 1 + (s.careerTier >= 2 ? 1 : 0);
       const net = pay - upkeep;
       if (net !== 0) s.add({ wealth: net });
+      if (s.focus === 'work') s.add({ wealth: Math.max(1, Math.round(pay * 0.5)) });
     } else if (s.stats.wealth > 8) {
       s.add({ wealth: 1 });        // 无业但有钱：利息
     }

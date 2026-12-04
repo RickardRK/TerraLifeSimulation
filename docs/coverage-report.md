@@ -4,14 +4,14 @@
 
 | profile | 事件 | 战役 |
 |---|---:|---:|
-| special | 252 | 18 |
-| infected | 255 | 21 |
-| military | 257 | 22 |
-| student | 247 | 20 |
-| miner | 246 | 19 |
-| civil | 242 | 18 |
+| special | 244 | 18 |
+| infected | 261 | 22 |
+| military | 266 | 23 |
+| student | 256 | 21 |
+| miner | 235 | 17 |
+| civil | 259 | 19 |
 
-总计：事件 **323 / 597**，战役 **27 / 42**。
+总计：事件 **332 / 597**，战役 **29 / 42**。
 
 ## 未覆盖战役
 
@@ -57,11 +57,11 @@
 - hilda_search
 - blade_after_empire
 - miner_uprising
+- miner_shift_change
 - miner_after_close
 - miner_aftermath
 - miner_blacklist
 - miner_heard
-- ursus_north_mine
 - ursus_infected_enlist
 - ursus_army_fifth
 - chain_ursus_coup
@@ -79,10 +79,6 @@
 - ursus_hearing_1102
 - ursus_purge_merchant
 - chain_ursus_bureau
-- student_leaflet
-- student_missing
-- student_print
-- student_aftermath2
 - student_dance
 - student_katorga
 - ursus_black_snake
@@ -154,7 +150,6 @@
 - vic_small_hill_siege
 - student_royal_tomb
 - vic_ghost_hat
-- student_steamknight
 - vic_parliament_vote
 - vic_wellington_tara_1098
 - tara_nasrsha_rite
@@ -162,14 +157,12 @@
 - deep_pool_ledger
 - deep_pool_disband
 - vic_selfsave_swear
-- vic_selfsave_doctor
-- vic_selfsave_radio
 - vic_selfsave_after_veterans
 - vic_selfsave_after
 - vic_selfsave_1099
 - court_aftermath
 - court_withdraw
-- reunion_vic_selfsave
+- reunion_vic_court
 - reunion_vic_split
 - reunion_after_vic
 - vic_after_medicine
@@ -177,8 +170,6 @@
 - vic_after_strike
 - vic_after_crown
 - student_after_school
-- student_after_entry
-- student_1099_entry
 - waste_caravan
 - waste_scavenge
 - waste_join_caravan
@@ -221,3 +212,12 @@
 - kjerag_shrine
 - kjerag_silverash_worker
 - kjerag_paleroche_worker
+- kjerag_ratatos_worker
+- kjerag_assembly
+- kjerag_mazhu
+- kjerag_festival
+- kjerag_assembly_entry
+- kjerag_reform_1090
+- kjerag_mine_1094
+- kjerag_saint_1096
+- kjerag_after_1097

@@ -124,8 +124,6 @@
     </div>
   </header>
 
-  <div id="focus-bar" class="focus-bar hidden"></div>
-
   <div class="body">
     <div id="career-bar"></div>
     <aside id="stats"></aside>
@@ -156,6 +154,8 @@
     <button class="sp" id="btn-abandon">放弃这一生</button>
     <button class="sp" id="btn-map-mobile" title="打开地图">地图</button>
     <button class="sp" id="btn-stats-mobile" title="查看属性和职业进度">属性</button>
+    <button class="sp" id="btn-relations" title="查看人情网">人情</button>
+    <button class="sp" id="btn-career-route" title="查看职业路线">路线</button>
     <button class="sp" data-font-action="-1" title="减小字号">A−</button>
     <button class="sp" data-font-action="1" title="增大字号">A+</button>
     <div class="seedbox" id="seedbox"></div>
@@ -172,6 +172,28 @@
   <div class="map-overlay-foot"><span id="map-overlay-place">—</span><span>示意关系图 · 非精确国界</span></div>
 </section>
 
+<!-- 人情网 -->
+<section id="relations-overlay" class="hidden" aria-label="人情网">
+  <div class="rel-overlay-head">
+    <div><span class="console-label">SOCIAL // TRUST OVERVIEW</span><b>人情网</b></div>
+    <button class="sp" id="btn-relations-close">关闭</button>
+  </div>
+  <div class="rel-stage" id="rel-stage">
+    <svg id="rel-lines" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div id="rel-nodes" class="rel-nodes"></div>
+  </div>
+  <div class="rel-foot"><div id="rel-detail" class="rel-detail">选一个人，看看你们之间留下了什么。</div><button class="sp" id="btn-rel-act" type="button">回去看看</button></div>
+</section>
+
+<!-- 职业路线 -->
+<section id="career-overlay" class="hidden" aria-label="职业路线">
+  <div class="rel-overlay-head">
+    <div><span class="console-label">CAREER // PROMOTION TRACK</span><b>职业路线</b></div>
+    <button class="sp" id="btn-career-close">关闭</button>
+  </div>
+  <div id="career-body" class="career-body"></div>
+</section>
+
 <!-- 结局 -->
 <section id="end" class="screen console-panel hidden">
   <div class="console-label">BORN IN TERRA // END OF RECORD</div>
@@ -183,6 +205,11 @@
     <div class="lifesum-head">LIFE IN ONE PARAGRAPH // 人生总结</div>
     <p class="lifesum-text" id="e-summary"></p>
   </div>
+  <div class="dossier-wrap">
+    <div class="dossier-head"><span class="console-label">PERSONAL ARCHIVE // 7 CLUES</span><b>人生档案</b></div>
+    <div id="e-dossier" class="dossier-slot"></div>
+  </div>
+
   <div class="egrid">
     <div><span>寿数</span><b id="e-age">—</b></div>
     <div><span>职业</span><b id="e-career">—</b></div>

@@ -29,3 +29,20 @@ if (problems.length) {
   process.exit(1);
 }
 console.log('✓ 人生总结回归通过：出生 / 职业 / 事件 / 死亡');
+
+/* 本国事件优先于外国新闻；战役选择优先于普通选择。 */
+const k = createLife({ country: '谢拉格', seed: 'ending-local', birthYear: 1040 });
+k.name = '本地人';
+k.year = 1100; k.age = 60;
+k.logYear('外国的天灾烧了半个城。', 'world');
+k.logYear('谢拉格的大典结束了。', 'worldSelf');
+k.alive = false; k.deathCause = '寿终';
+const ke = makeEnding(k);
+if (ke.summary && !ke.summary.includes('谢拉格的大典结束了')) problems.push('总结没有优先本国事件');
+if (ke.summary && ke.summary.includes('外国的天灾烧了半个城')) problems.push('有本国事件时仍混入外国新闻');
+const c = createLife({ country: '谢拉格', seed: 'ending-campaign', birthYear: 1040 });
+c.year = 1100; c.age = 60; c.alive = false; c.deathCause = '寿终';
+c.trace.push({ eventId: 'camp_kjerag_assembly_0', year: 1097, month: 12, age: 57, career: '', place: '', army: '', campaign: 'kjerag_assembly', choice: '跟着希瓦艾什的货车走' });
+c.trace.push({ eventId: 'conscript', year: 1098, month: 1, age: 58, career: '', place: '', army: '', choice: '去。' });
+const ce = makeEnding(c);
+if (ce.summary && !ce.summary.includes('风雪过境')) problems.push('总结没有优先播报战役');

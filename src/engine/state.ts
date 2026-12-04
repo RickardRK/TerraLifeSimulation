@@ -255,7 +255,10 @@ export function createLife(opts: LifeOptions = {}): State {
       /* 国家底子 × 城市难度 × 感染者政策（只对感染者本人加压） */
       const base = countryDanger(s.country) * cityDifficulty(s.place, s.country);
       const pol = (COUNTRIES[s.country] || {}).infectedPolicy || 'mixed';
-      return base * policyPressure(pol, s.infected);
+      let d = base * policyPressure(pol, s.infected);
+      if (s.focus === 'quiet') d *= 0.8;
+      if (s.focus === 'health') d *= 0.9;
+      return d;
     },
     has: (k: string) => s.flags.has(k),
     flag: (k: string) => { s.flags.add(k); },
@@ -404,6 +407,8 @@ export function createLife(opts: LifeOptions = {}): State {
       const skill = s.stats.vit * 0.7 + s.stats.arts * 0.6;
       const cut = Math.min(0.45, Math.max(0, (skill - 45) / 110));
       const mul = s.campaign && s.campaignIntensity ? s.campaignIntensity : 1;
+      if (s.focus === 'health') p *= 0.65;
+      if (s.focus === 'quiet') p *= 0.8;
       return s.rng() < p * (1 - cut) * mul;
     },
 
@@ -459,7 +464,7 @@ export function createLife(opts: LifeOptions = {}): State {
       if (s.has('retired')) return null;
       if (!s.career) return null;
       const lc = localCareer(s.country, s.career);
-      const need = (SPECIAL_CAREERS.includes(s.career) ? 4 : 6) * (s.careerTier + 1);
+      const need = (SPECIAL_CAREERS.includes(s.career) ? 4 : 6) * (s.careerTier + 1) - (s.focus === 'craft' ? 1 : 0);
       const years = Math.max(0, s.year - s.careerSince);
       const statKey = lc ? lc.stat : 'will';
       const needStat = lc ? [0, lc.gate.min - 5, lc.gate.min + 10, lc.gate.min + 25][Math.min(3, s.careerTier + 1)] : 0;

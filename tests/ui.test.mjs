@@ -81,6 +81,12 @@ function runOnce() {
 /* 随机人生可能早夭：跑三次，取最好的一次 */
 document.querySelector('#btn-start').onclick();
 document.querySelector('#btn-birth-confirm').onclick();
+document.querySelector('#btn-career-route').onclick();
+if (!document.querySelector('#career-body').innerHTML) { console.log('职业路线面板为空'); process.exit(1); }
+document.querySelector('#btn-career-close').onclick();
+document.querySelector('#btn-relations').onclick();
+if (document.querySelector('#relations-overlay').classList.contains('hidden')) { console.log('人情网没有打开'); process.exit(1); }
+document.querySelector('#btn-relations-close').onclick();
 const runs = [];
 for (let i = 0; i < 3; i++) {
   runs.push(runOnce());
@@ -113,6 +119,8 @@ if (autoStuck) { console.log('全程自动仍残留待选面板'); process.exit(
 if (!document.querySelector('#end').classList.contains('hidden')) autoPicks = autoSteps;
 console.log('全程自动：', autoSteps, '步，进结局', !document.querySelector('#end').classList.contains('hidden'));
 
+const dossierHtml = document.querySelector('#e-dossier').innerHTML;
+if (!dossierHtml.includes('dossier-sheet') || !dossierHtml.includes('ARCHIVE STYLE')) { console.log('人生档案没有渲染'); process.exit(1); }
 /* 回放导入：用已录制的维多利亚回放 JSON 复盘。 */
 const replayData = JSON.parse(readFileSync(new URL('./fixtures/victoria-audit-9.json', import.meta.url), 'utf8'));
 document.querySelector('#btn-home').onclick();
