@@ -138,7 +138,7 @@ header#hud::before{content:"";position:absolute;left:22px;right:22px;bottom:-2px
 #game.critical .status-badge{border-color:#6f302c;color:#ff9a8d}
 #game.critical .pulse-dot{background:#ff4b3e;box-shadow:0 0 9px #ff4b3e}
 #game.critical .inf{color:#d98d82}
-@media (min-width:1200px){main#log{max-width:900px;margin:0 auto;width:100%}}
+@media (min-width:1200px){main#log{max-width:900px;margin:0 auto 0 0;width:100%}}
 
 .inf{margin-left:auto;display:flex;align-items:center;gap:9px;font-size:11px;color:var(--muted)}
 .status-badge{
@@ -881,3 +881,8 @@ html[data-font] .choice-foot,html[data-font] #choice-risk{font-size:calc(10px * 
 .rel-mini-node span{display:block;margin-top:2px;font-size:7px;line-height:1.2;letter-spacing:.02em;color:#7e918b;white-space:nowrap}
 .rel-mini-open{width:100%;padding:5px;border:1px solid #2c353d;background:#0d1418;color:#91a39c;font:9px/1.2 var(--font-mono);letter-spacing:.12em;cursor:pointer}
 .rel-mini-open:hover{color:var(--crt-green);border-color:var(--crt-green-dim)}
+
+/* 人情网年龄锁 */
+.rel-mini-locked{min-height:78px}
+.rel-mini-locked-text{display:flex;align-items:center;justify-content:center;height:52px;margin-top:5px;border:1px dashed #243038;color:#5f706b;font:9px/1.4 var(--font-mono);letter-spacing:.1em}
+.sp:disabled{opacity:.34;cursor:not-allowed}

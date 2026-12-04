@@ -84,9 +84,8 @@ document.querySelector('#btn-birth-confirm').onclick();
 document.querySelector('#btn-career-route').onclick();
 if (!document.querySelector('#career-body').innerHTML) { console.log('职业路线面板为空'); process.exit(1); }
 document.querySelector('#btn-career-close').onclick();
-document.querySelector('#btn-relations').onclick();
-if (document.querySelector('#relations-overlay').classList.contains('hidden')) { console.log('人情网没有打开'); process.exit(1); }
-document.querySelector('#btn-relations-close').onclick();
+if (!document.querySelector('#stats').innerHTML.includes('rel-mini-locked')) { console.log('人情网预览没有年龄锁'); process.exit(1); }
+if (!document.querySelector('#btn-relations').disabled) { console.log('人情网按钮没有年龄锁'); process.exit(1); }
 const runs = [];
 for (let i = 0; i < 3; i++) {
   runs.push(runOnce());

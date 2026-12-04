@@ -87,6 +87,7 @@ let pendingWhy: string[] = [];
 
   function relationMiniHtml(): string {
     if (!life) return '';
+    if (life.age < RELATION_OPEN_AGE) return '<div class="rel-mini rel-mini-locked"><div class="rel-mini-head"><span>人情网</span><b>未开放</b></div><div class="rel-mini-locked-text">' + RELATION_OPEN_AGE + ' 岁后开放</div></div>';
     const all = relationNodes();
     const nodes = all.slice(0, 4);
     const esc = (s: unknown): string => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c] as string));
@@ -108,6 +109,8 @@ let pendingWhy: string[] = [];
     h += '</div><button type="button" class="rel-mini-open" data-rel-open>展开人情网</button></div>';
     return h;
   }
+
+  const RELATION_OPEN_AGE = 6;
 
   let lastDelta: Record<string, number> = {};
 
@@ -176,6 +179,8 @@ let pendingWhy: string[] = [];
     $('#h-estate').textContent = (familyLabel ? familyLabel + ' · ' : '') + life.estate;
     $('#h-race').textContent = life.race.n;
     $('#h-career').textContent = life.careerName() + (life.army ? ' · ' + life.army : '');
+    const relBtn = $('#btn-relations') as HTMLButtonElement | null;
+    if (relBtn) { relBtn.disabled = life.age < RELATION_OPEN_AGE; relBtn.title = life.age < RELATION_OPEN_AGE ? RELATION_OPEN_AGE + ' 岁后开放人情网' : '查看人情网'; }
     const inf = $('#h-inf');
     const lab = $('#h-inf-label');
     if (!life.infected) {
@@ -1041,7 +1046,7 @@ let pendingWhy: string[] = [];
   }
 
   function openRelations(): void {
-    if (!life) return;
+    if (!life || life.age < RELATION_OPEN_AGE) return;
     renderRelations();
     $('#relations-overlay').classList.remove('hidden');
   }
