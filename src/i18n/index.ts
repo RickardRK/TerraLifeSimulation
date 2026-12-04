@@ -48,7 +48,8 @@ function normalize(raw: string | null | undefined): Locale | null {
   return null;
 }
 
-/** query 优先，其次 localStorage，最后 zh-CN；支持 ?lang=en-US / ?lang=en */
+/** query 优先，其次 localStorage，默认 zh-CN；不根据浏览器语言自动切英文。
+    只有显式 ?lang=en-US / ?lang=en 或保存过 locale 才使用英文。 */
 export function initLocale(search = ''): Locale {
   const q = new URLSearchParams(search).get('lang');
   const fromQuery = normalize(q);
@@ -58,11 +59,8 @@ export function initLocale(search = ''): Locale {
       const saved = normalize(localStorage.getItem('terra-locale'));
       if (saved) { current = saved; return current; }
     }
-    if (typeof navigator !== 'undefined') {
-      const nav = normalize(navigator.language);
-      if (nav) { current = nav; return current; }
-    }
   } catch (err) { /* 隐私模式下 localStorage 可能不可用 */ }
+  current = 'zh-CN';
   return current;
 }
 
