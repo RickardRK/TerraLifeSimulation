@@ -184,6 +184,8 @@ export type TickResult =
 export interface Ending {
   title: string;
   text: string;
+  /** 结算页的人生总结，按出生、职业、参与事件、死亡与身后事自动生成 */
+  summary: string;
   score: number;
   rank: string;
   rankText: string;
@@ -307,7 +309,8 @@ export interface State {
   setCareerIfEmpty: (key: string, tier?: number) => void;
   promote: (force?: boolean) => boolean;
   exile: () => void;
-  die: (cause?: string) => void;
+  /** noSave=true 表示这次死亡不可被「体魄硬朗」的鬼门关检定救回 */
+  die: (cause?: string, noSave?: boolean) => void;
   careerName: () => string;
   /** 离开特殊职业（整合、图林、起义、学生）——之后才能被普通转职覆盖 */
   leaveCareer: () => void;

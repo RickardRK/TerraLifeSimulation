@@ -83,12 +83,7 @@ export function logWorld(s: State): void {
     const own = !!(tl.c && tl.c.includes(s.country));
     const month = tl.m || (tl.y < s.year ? 12 : (s.month || 1));
     const age = Math.max(0, tl.y - s.birthYear);
-    const veil = !own && s.country === '谢拉格' && tl.y <= 1097;
-    const body = veil
-      ? (/战争|政变|独立|被杀|刺杀|天灾|起义|革命|陷落/.test(tl.t)
-        ? '山口的商队带来消息：山外又出事了，具体情形没人说得清。'
-        : '山口有商队来往，带来了一些山外的消息。')
-      : (own ? tl.t : (tl.alt || tl.t));
+    const body = own ? tl.t : (tl.alt || tl.t);
     const text = (tl.y === s.year ? '' : tl.y + ' 年：') + body;
     due.push({ i, tl, own, month, day: textDay(text), age, text });
   }
@@ -129,10 +124,19 @@ export function logWorld(s: State): void {
   const hush = pack?.timeline?.infoHush;
   const hushed = !!hush && s.year < hush.untilYear;
   if (hushed) {
-    /* 封闭国家只透出一条模糊消息，不逐条播报外国大事。 */
-    if (foreignDue.length && !s.has('info_hush_' + s.year)) {
+    /* 封闭国家：重要/邻国消息照常播报几条，其余压成一条模糊商队消息。 */
+    const normalPerYear = Math.max(1, hush!.normalPerYear ?? 1);
+    const normal = foreignDue
+      .filter(x => near(x) || important(x))
+      .sort((a, b) => (near(b) ? 1 : 0) - (near(a) ? 1 : 0) || (important(b) ? 1 : 0) - (important(a) ? 1 : 0) || hash(a) - hash(b))
+      .slice(0, Math.min(normalPerYear, foreignLeft));
+    picked.push(...normal);
+    foreignLeft -= normal.length;
+    s.worldTlForeign = (s.worldTlForeign || 0) + normal.length;
+    const rest = foreignDue.filter(x => !normal.includes(x));
+    if (rest.length && !s.has('info_hush_' + s.year)) {
       s.flag('info_hush_' + s.year);
-      const d = foreignDue[0];
+      const d = rest[0];
       picked.push({
         ...d,
         text: (d.tl.y === s.year ? '' : d.tl.y + ' 年：') + (hush!.text || '山外传来一些模糊的消息。')

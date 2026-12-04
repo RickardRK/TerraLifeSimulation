@@ -177,7 +177,7 @@ export const VIC_EVENTS_TARA: EventDef[] = [
     choices:[
       { t:'跟他们走', r:s => { if (s.risk(0.8)) { s.die('被深池处理'); return '你跟着灯走。走进巷子深处，灯灭了。'; } s.add({will:-3,fame:-3,wealth:-2}); s.flag('dp_spared'); return '你被带到一间没有窗的屋子。首领坐在桌后，问了几个名字。最后说：走吧，别再回来。'; } },
       { t:'从后窗跑', r:s => { if (s.risk(0.5)) { s.die('被深池处理'); return '你从后窗翻出去，巷口有人在等。'; } s.place='乡下'; s.add({fars:4,vit:-2,will:1}); s.flag('dp_escaped'); return '你从后窗翻出去，跑了一夜。天亮时回头看，那栋楼已经空了。'; } },
-      { t:'报上自己的名字，不跑', r:s => { s.die('被深池处理'); return '你报了自己的名字，包括当年那个番号。对面的人把它记了下来。之后没有消息。'; } }
+      { t:'报上自己的名字，不跑', r:s => { s.die('被深池处理', true); return '你报了自己的名字，包括当年那个番号。对面的人把它记了下来。之后没有消息。'; } }
     ]
   },
 { id:'deep_pool_oath', w:5, once:false, cond:s => s.country==='维多利亚' && s.career==='深池' && s.year<=1098 && s.age>=16,

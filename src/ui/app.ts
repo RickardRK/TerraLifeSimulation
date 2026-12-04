@@ -204,7 +204,21 @@ let pendingWhy: string[] = [];
       opts.appendChild(b);
     });
     installMinButton();
+    const selectableCount = rows.filter((row) => row.ok).length;
+    const riskyCount = rows.filter((row) => row.ok && describeChoice(row.c).includes('☠')).length;
+    const auto = $('#choice-auto');
+    auto.disabled = selectableCount === 0;
+    auto.textContent = '自动选择';
+    $('#choice-risk').textContent = riskyCount ? `本页 ${riskyCount} 个选项可能死亡（自动选择不规避）` : '';
     $('#choice').classList.remove('hidden');
+  }
+
+  function autoPick(): void {
+    if (!life || !life.pending) return;
+    const available = pendingList
+      .map((c, i) => ({ i }))
+      .filter(x => pendingOk[x.i]);
+    if (available.length) pick(available[0].i);
   }
 
   function pick(i: number): void {
@@ -283,6 +297,8 @@ let pendingWhy: string[] = [];
     $('#e-rank').textContent = String(e.score);
     $('#e-title').textContent = e.title;
     $('#e-text').textContent = e.text + (life.deathCause && life.deathCause !== '此后的事，史书上还没有写' ? '（死因：' + life.deathCause + '）' : '');
+    $('#e-summary').textContent = e.summary || '';
+    $('#e-summary-wrap').classList.toggle('hidden', !e.summary);
     $('#e-span').textContent = life.birthYear + ' — ' + life.year + '　·　' + life.birthCountry;
     $('#e-age').textContent = life.age + ' 岁';
     $('#e-career').textContent = e.career;
@@ -310,10 +326,11 @@ let pendingWhy: string[] = [];
     const head = `《泰拉一生》${life.name}｜${life.birthCountry}${life.birthCountry !== life.country ? ' → ' + life.country : ''}｜${life.race.n}｜${life.careerName()}\n`;
     const body = life.log.map(x => `[${x.age}岁] ${x.text}`).join('\n');
     const e = makeEnding(life);
-    return head + body + `\n\n—— ${e.title}（评分 ${e.score}，${life.age} 岁）`;
+    return head + body + `\n\n人生总结：${e.summary}\n\n—— ${e.title}（评分 ${e.score}，${life.age} 岁）`;
   }
 
   /* 事件绑定 */
+  $('#choice-auto').onclick = autoPick;
   $('#btn-start').onclick = startLife;
   $('#btn-pause').onclick = () => {
     paused = !paused;

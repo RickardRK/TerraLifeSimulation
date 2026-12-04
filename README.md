@@ -2,6 +2,8 @@
 
 一个《明日方舟》世界观下的文字人生模拟器：随机出生在泰拉，按年长大、择业、经历天灾与战争，最后得到一段被记下来的结局。
 
+**English:** Terra Life Simulation — an Arknights-inspired text life simulator in TypeScript: born on Terra, grow up year by year, choose a career, live through disasters and wars, and leave behind a recorded life.
+
 **在线版：** https://rickardrk.github.io/TerraLifeSimulation/  
 **源码：** https://github.com/RickardRK/TerraLifeSimulation  
 **当前可玩：** 乌萨斯 / 维多利亚 / 谢拉格
@@ -19,6 +21,8 @@
 - 内容审计、重复统计、基线回归
 - 单文件离线版 + 多文件静态站点
 - 手机竖屏 / 横屏自适应，移动端有独立地图入口
+- 结算页自动生成人生总结：出生、职业、真实选择、战役、亲历历史与身后事
+- 选择框提供自动选择按钮；仍显示 ☠ 风险提示，但自动选择不规避死亡选项
 
 ## 玩家操作
 

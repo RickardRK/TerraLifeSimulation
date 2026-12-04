@@ -220,7 +220,7 @@ export const URSUS_EVENTS_BLADE: EventDef[] = [
       cond:s => s.country==='乌萨斯' && s.career==='内卫' && inYears(1102, 1103)(s) && s.age>=20,
       text:s => '新乌萨斯的告示贴到了旧宫门外。旧编号还挂在册子上，册子已经没有人收了。你站在阶前，刀还在手里；这一次，没有命令。',
       choices:[
-        { t:'走进雪原深处', r:s => { s.die('走进雪原深处，没有回来'); return '你把刀留在阶前，往北走。雪很快盖住了脚印。'; } },
+        { t:'走进雪原深处', r:s => { s.die('走进雪原深处，没有回来', true); return '你把刀留在阶前，往北走。雪很快盖住了脚印。'; } },
         { t:'把刀留在阶前，去新军登记', r:s => { s.retireBlade(); s.setCareer('军人',0); s.flag('blade_new_ursus'); s.add({will:3,fame:1}); return '登记的人看了你的旧编号，又看了一眼你的脸。他收下了那把刀。'; } },
       ]
     }

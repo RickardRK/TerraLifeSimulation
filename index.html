@@ -7,6 +7,15 @@
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
 <title>泰拉一生 · Born in Terra</title>
+<meta name="description" content="泰拉一生 · 明日方舟世界观人生模拟器。随机出生在泰拉，按年成长、择业，经历天灾、战争与时代，最后留下一段被记下的人生。Arknights-inspired life simulator." />
+<meta name="robots" content="index,follow" />
+<link rel="canonical" href="https://rickardrk.github.io/TerraLifeSimulation/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="泰拉一生 · Born in Terra" />
+<meta property="og:title" content="泰拉一生 · Born in Terra" />
+<meta property="og:description" content="一个《明日方舟》世界观下的文字人生模拟器：随机出生在泰拉，按年长大、择业，经历天灾与战争。" />
+<meta property="og:url" content="https://rickardrk.github.io/TerraLifeSimulation/" />
+<meta name="twitter:card" content="summary" />
 <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -93,6 +102,10 @@
   <div id="choice" class="hidden">
     <div class="ev" id="choice-text"></div>
     <div class="opts" id="choice-opts"></div>
+    <div class="choice-foot">
+      <button id="choice-auto" type="button">自动选择 · 避开死亡</button>
+      <span id="choice-risk"></span>
+    </div>
   </div>
 
   <footer id="ctrl">
@@ -124,6 +137,10 @@
   <h2 class="etitle" id="e-title">—</h2>
   <p class="espan" id="e-span"></p>
   <p class="etext" id="e-text"></p>
+  <div class="lifesum" id="e-summary-wrap">
+    <div class="lifesum-head">LIFE IN ONE PARAGRAPH // 人生总结</div>
+    <p class="lifesum-text" id="e-summary"></p>
+  </div>
   <div class="egrid">
     <div><span>寿数</span><b id="e-age">—</b></div>
     <div><span>职业</span><b id="e-career">—</b></div>

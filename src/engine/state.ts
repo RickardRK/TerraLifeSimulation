@@ -381,11 +381,11 @@ export function createLife(opts: LifeOptions = {}): State {
         s.settlement = rollSettlement(rng, s.country);
       }
     },
-    die: (cause?: string) => {
+    die: (cause?: string, noSave?: boolean) => {
       if (!s.alive) return;
-      /* 身板硬的人，有一两次能从鬼门关爬回来 */
+      /* 身板硬的人，有一两次能从鬼门关爬回来；明确写死的结局不能救。 */
       const saves = (s as any)._saves || 0;
-      if (saves < 3 && s.stats.vit >= 40 && !/此后的事|阵亡|急病|老死|测试|处决/.test(cause || '') && s.rng() < 0.45) {
+      if (!noSave && saves < 3 && s.stats.vit >= 40 && !/此后的事|阵亡|急病|老死|测试|处决/.test(cause || '') && s.rng() < 0.45) {
         (s as any)._saves = saves + 1;
         s.add({ vit: -6, will: -1 });
         s.logYear('你活下来了，但落下了病根。', 'event');

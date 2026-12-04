@@ -27,7 +27,7 @@ export const KJERAG_PACK: CountryPack = {
   timeline: {
     openness: 0.2,
     neighbors: ['维多利亚','哥伦比亚','卡西米尔','莱塔尼亚'],
-    infoHush: { untilYear: 1100, perYear: 1, text: '山口的商队带来消息：山外又出了些事，商队说得不细。' }
+    infoHush: { untilYear: 1100, perYear: 1, normalPerYear: 2, text: '山口的商队带来消息：山外又出了些事，商队说得不细。' }
   },
   campaignIds: ['kjerag_assembly', 'kjerag_silverlake', 'kjerag_catastrophe'],
   eventAllowed: (e, s) => {

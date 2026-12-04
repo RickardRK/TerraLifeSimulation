@@ -1,4 +1,7 @@
 import type { State, Ending } from '../types';
+import { TIMELINE } from '../data/timeline';
+import { CAMPAIGNS } from '../data/campaigns/index';
+import { EVENTS } from '../data/events/index';
 
 interface EndingRule {
   id: string;
@@ -92,6 +95,178 @@ const BY_CAUSE: Record<string, { title: string; text: string }> = {
 const POSTCANON_CAUSE = '此后的事，史书上还没有写';
 const DEATH_IDS = new Set(['fallen', 'accident', 'death_war', 'death_illness', 'death_clearance', 'death_disaster', 'death_mine', 'death_acute', 'death_unknown', 'abandoned']);
 
+
+/* ── 人生总结：把一局的状态和日志压成一段可读的编年史 ── */
+const SUMMARY_IMPORTANT = /战争|独立|政变|陷落|撤军|登基|被杀|刺杀|王冠|建国|废除|天灾|起义|革命|条约|合并|分裂|元首|皇帝|国王|大典|审判|清算|灾难|围城|封锁|迁移|迁徙/;
+
+function summaryClean(text: string, max = 88): string {
+  let s = String(text || '')
+    .replace(/^[0-9]{3,4}\s*年[：:]\s*/, '')
+    .replace(/^（第[0-9一二三四五六七八九十百]+阶段）\s*/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (s.length > max) s = s.slice(0, max).replace(/[，。；、：\s]+$/, '') + '…';
+  return s;
+}
+
+function summarySentence(text: string): string {
+  const s = summaryClean(text);
+  return s && !/[。！？…]$/.test(s) ? s + '。' : s;
+}
+
+function summaryBirth(s: State): string {
+  const race = s.race && s.race.n ? s.race.n : '';
+  const gender = s.gender === '女' ? '女孩' : '男孩';
+  const who = race + gender;
+  const family = s.family
+    ? (s.family === '山民' ? '山民家庭' : s.family + '家')
+    : (s.estate === '贵族' ? '贵族之家' : s.estate === '贫民' ? '贫苦人家' : '平民之家');
+  const place = s.birthCountry + (s.birthDistrict ? '·' + s.birthDistrict : '');
+  return `${s.name}于泰拉历${s.birthYear}年，在${place}，作为${who}出生于${family}。`;
+}
+
+function summaryCareers(s: State): string {
+  const seq: string[] = [];
+  const add = (v: string) => {
+    const x = String(v || '').trim();
+    if (x && x !== '无业' && x !== '退休' && seq[seq.length - 1] !== x) seq.push(x);
+  };
+  for (const e of s.log) {
+    if (e.kind !== 'milestone') continue;
+    const m = /你转行了：(.+?) → (.+)/.exec(e.text);
+    if (m) { add(m[1]); add(m[2]); }
+  }
+  if (s.has('retired')) add(s.retiredFrom || '');
+  else add(s.career || '');
+  if (!seq.length) {
+    const c = s.careerName();
+    if (c !== '无业' && c !== '退休') add(c);
+  }
+  const list = seq.slice(0, 5);
+  if (!list.length) return '';
+  if (list.length === 1) return `一生以${list[0]}为业。`;
+  return `曾以${list.join('、')}的身份工作。`;
+}
+
+function summaryCampaigns(s: State): string {
+  const ids = new Set<string>();
+  for (const tr of s.trace || []) if (tr.campaign) ids.add(tr.campaign);
+  if (s.campaign) ids.add(s.campaign.id);
+  const names = [...ids].map(id => CAMPAIGNS[id] && CAMPAIGNS[id].name).filter(Boolean) as string[];
+  if (!names.length) return '';
+  const more = names.length > 3 ? '等' : '';
+  return `曾置身于${names.slice(0, 3).join('、')}${more}。`;
+}
+
+function summaryEvents(s: State): string {
+  const all = s.log.filter(e => (e.kind === 'worldSelf' || e.kind === 'world') && e.year > s.birthYear && e.age > 0 && e.year <= s.year && e.text);
+  const own = all.filter(e => e.kind === 'worldSelf' && SUMMARY_IMPORTANT.test(e.text));
+  const other = all.filter(e => e.kind === 'world' && SUMMARY_IMPORTANT.test(e.text));
+  const picks: typeof all = [];
+  if (own.length) picks.push(own[0]);
+  if (picks.length < 2 && other.length) picks.push(other[0]);
+  if (!picks.length && all.length) picks.push(all[0]);
+  picks.sort((a, b) => a.year - b.year || a.month - b.month);
+  return picks
+    .map(e => `泰拉历${e.year}年，${e.age}岁时，${summarySentence(e.text)}`)
+    .join('');
+}
+
+function summaryCause(cause: string): string {
+  if (!cause) return '';
+  if (/寿终|老死/.test(cause)) return '衰老';
+  return cause.replace(/^死于/, '').replace(/^死在/, '').replace(/[。！？]+$/, '');
+}
+
+function summaryDeath(s: State): string {
+  if (s.has('abandoned')) return `故事停在泰拉历${s.year}年，${s.age}岁。`;
+  if (s.deathCause === '此后的事，史书上还没有写') return '';
+  if (!s.alive) {
+    const cause = summaryCause(s.deathCause);
+    return `泰拉历${s.year}年，${s.age}岁时去世。${cause ? '死因是' + cause + '。' : ''}`;
+  }
+  return `故事停在泰拉历${s.year}年，${s.age}岁。`;
+}
+
+function summaryFuture(s: State): string {
+  if (s.alive || s.has('abandoned') || s.deathCause === '此后的事，史书上还没有写') return '';
+  const future: typeof TIMELINE = [];
+  let prev = s.year;
+  for (const t of TIMELINE) {
+    if (t.personal || t.y <= prev || t.y > 1103 || !SUMMARY_IMPORTANT.test(t.t)) continue;
+    future.push(t);
+    prev = t.y;
+    if (future.length >= 2) break;
+  }
+  prev = s.year;
+  return future.map((t, i) => {
+    const gap = t.y - prev;
+    prev = t.y;
+    return `${i === 0 ? '其' : '又过了'}${gap}年后的泰拉历${t.y}年，${summarySentence(t.t)}`;
+  }).join('');
+}
+
+function summaryClause(text: string, max = 36): string {
+  const s = summaryClean(text, max * 2);
+  const parts = s.match(/[^。；]+[。；]?/g) || [s];
+  let out = '';
+  for (const part of parts) {
+    if (out && out.length + part.length > max) break;
+    out += part;
+    if (out.length >= max * 0.75) break;
+  }
+  return summaryClean(out || s, max).replace(/[。；，、]+$/, '');
+}
+
+function summaryTraceContext(t: State['trace'][number], s: State): string {
+  if (t.campaign) {
+    const camp = CAMPAIGNS[t.campaign];
+    if (!camp) return '';
+    const label = /战役|事件|行动$/.test(camp.name) ? camp.name : camp.name + '战役';
+    const m = /^camp_.+_(\d+)$/.exec(t.eventId);
+    const stage = m ? camp.stages[Number(m[1])] : null;
+    const detail = stage ? summaryClause(stage.text, 30) : '';
+    return detail ? `在${label}中，${detail}` : `在${label}中`;
+  }
+  const ev = EVENTS.find(e => e.id === t.eventId);
+  if (!ev) return '';
+  try {
+    const txt = typeof ev.text === 'function' ? ev.text(s) : String(ev.text || '');
+    return summaryClause(txt, 36);
+  } catch {
+    return '';
+  }
+}
+
+function summaryChoices(s: State): string {
+  const traces = (s.trace || []).filter(t => t.choice);
+  if (!traces.length) return '';
+  const picked: typeof traces = [];
+  const seen = new Set<string>();
+  const add = (t: typeof traces[number]) => {
+    const key = t.year + ':' + t.eventId + ':' + t.choice;
+    if (seen.has(key) || picked.length >= 4) return;
+    seen.add(key);
+    picked.push(t);
+  };
+  for (const t of traces) if (t.campaign) { add(t); break; }
+  const PIVOT = /conscript|army_pick|army_rebellion|army_bloodpeak|war_front|ursus_officer|ursus_purge|blade_select|blade_trial|blade_after_empire|blade_rebel_legion|blade_chernobog|blade_1102/;
+  for (const t of traces) if (!t.campaign && PIVOT.test(t.eventId)) add(t);
+  add(traces[traces.length - 1]);
+  picked.sort((a, b) => a.year - b.year || a.month - b.month);
+  const bits = picked.map(t => {
+    const where = summaryTraceContext(t, s);
+    const prefix = `${t.age}岁时，`;
+    return `${prefix}${where ? where + '，' : ''}你选择「${summaryClean(t.choice || '', 26)}」`;
+  });
+  return `一生做过${traces.length}次选择。${bits.join('；')}。`;
+}
+
+function makeLifeSummary(s: State): string {
+  return [summaryBirth(s), summaryCareers(s), summaryChoices(s), summaryCampaigns(s), summaryEvents(s), summaryDeath(s), summaryFuture(s)]
+    .filter(Boolean).join('');
+}
+
 export function makeEnding(s: State): Ending {
   let e: { title: string; text: string } | null = null;
   const deathOnly = !s.alive && s.deathCause !== POSTCANON_CAUSE;
@@ -122,6 +297,7 @@ export function makeEnding(s: State): Ending {
     rankText: '',
     career: s.careerName(),
     age: s.age,
-    year: s.year
+    year: s.year,
+    summary: makeLifeSummary(s)
   };
 }

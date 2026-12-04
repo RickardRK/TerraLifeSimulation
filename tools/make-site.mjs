@@ -23,5 +23,12 @@ const readme = '# 泰拉一生 · 首批测试版（多文件）\n\n' +
   '然后 Settings -> Pages -> Deploy from a branch -> main / root。\n\n' +
   '## Netlify / Cloudflare Pages / Vercel\n\n- 构建命令：留空\n- 输出目录：release\n\n' +
   '## 说明\n\n- index.html 只有几 KB；\n- assets/app.js 是应用与数据；\n- assets/styles.css 独立缓存；\n- 单文件离线版仍保留在仓库根目录的 泰拉一生.html。\n\n构建：' + label + '\n';
+fs.writeFileSync(rel + '/robots.txt', 'User-agent: *\nAllow: /\nSitemap: https://rickardrk.github.io/TerraLifeSimulation/sitemap.xml\n', 'utf8');
+const today = new Date().toISOString().slice(0, 10);
+fs.writeFileSync(rel + '/sitemap.xml',
+  '<?xml version="1.0" encoding="UTF-8"?>\n' +
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  '  <url><loc>https://rickardrk.github.io/TerraLifeSimulation/</loc><lastmod>' + today + '</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>\n' +
+  '</urlset>\n', 'utf8');
 fs.writeFileSync(rel + '/README.md', readme, 'utf8');
 console.log(JSON.stringify({ label, hash, html: fs.statSync(rel + '/index.html').size, js: fs.statSync(rel + '/assets/app.js').size, css: fs.statSync(rel + '/assets/styles.css').size }, null, 2));

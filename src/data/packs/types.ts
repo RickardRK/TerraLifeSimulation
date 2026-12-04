@@ -80,7 +80,7 @@ export interface CountryPack {
     openness: number;
     neighbors?: string[];
     /** 信息封锁期：在该年份之前，外国世界线最多每年播报 perYear 条模糊消息。 */
-    infoHush?: { untilYear: number; perYear: number; text?: string };
+    infoHush?: { untilYear: number; perYear: number; normalPerYear?: number; text?: string };
   };
   /** pack 的事件 id 前缀，用于检查归属 */
   eventPrefix?: string;
