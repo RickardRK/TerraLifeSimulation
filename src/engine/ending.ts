@@ -154,8 +154,9 @@ function summaryCampaigns(s: State): string {
   if (s.campaign) ids.add(s.campaign.id);
   const names = [...ids].map(id => CAMPAIGNS[id] && CAMPAIGNS[id].name).filter(Boolean) as string[];
   if (!names.length) return '';
-  const more = names.length > 3 ? '等' : '';
-  return `曾置身于${names.slice(0, 3).join('、')}${more}。`;
+  /* 战役名是活动标题，直接塞进人生总结很像在报菜名。这里只保留「经历过几场风波」的叙述，
+     具体战役由事件/档案里的行动记录承担。 */
+  return names.length === 1 ? '曾卷入一场被写进史书的风波。' : `曾卷入${names.length}场被写进史书的风波。`;
 }
 
 interface SummaryTimelineItem { year: number; month: number; age: number; text: string; }

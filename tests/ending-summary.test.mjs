@@ -46,3 +46,5 @@ c.trace.push({ eventId: 'camp_kjerag_assembly_0', year: 1097, month: 12, age: 57
 c.trace.push({ eventId: 'conscript', year: 1098, month: 1, age: 58, career: '', place: '', army: '', choice: '去。' });
 const ce = makeEnding(c);
 if (ce.summary && !ce.summary.includes('风雪过境')) problems.push('总结没有优先播报战役');
+if (ce.summary && !ce.summary.includes('曾卷入')) problems.push('战役总结仍是活动名罗列');
+if (ce.summary && ce.summary.includes('曾置身于')) problems.push('战役总结仍在使用活动标题');

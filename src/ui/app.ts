@@ -3,7 +3,8 @@ import { CAREERS } from '../data/careers';
 import { localCareer } from '../data/careerTables';
 import { CAMPAIGNS } from '../data/campaigns/index';
 import {
-  createLife, tick, choose, resolveChoices, choiceList, describeChoice, choiceIdFor, makeEnding, achievementNames
+  createLife, tick, choose, resolveChoices, choiceList, describeChoice, choiceIdFor, makeEnding, achievementNames,
+  makeName, hashSeed, mulberry32
 } from '../engine/index';
 import { SEASONS } from '../data/misc';
 import { VICTORIA_DUCHIES } from '../data/victoria';
@@ -84,6 +85,30 @@ let pendingWhy: string[] = [];
       <div class="track cb-stat"><i class="${p.have >= p.needStat ? 'ready' : ''}" style="width:${statPct}%"></i></div></div>`;
   }
 
+  function relationMiniHtml(): string {
+    if (!life) return '';
+    const all = relationNodes();
+    const nodes = all.slice(0, 4);
+    const esc = (s: unknown): string => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c] as string));
+    const cx = 110, cy = 76, rx = 74, ry = 50;
+    let svg = '<svg viewBox="0 0 220 152" class="rel-mini-lines" aria-hidden="true">';
+    const points = nodes.map((_, i) => {
+      const a = (-90 + i * 360 / Math.max(1, nodes.length)) * Math.PI / 180;
+      return { x: cx + Math.cos(a) * rx, y: cy + Math.sin(a) * ry };
+    });
+    points.forEach(p => { svg += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p.x.toFixed(1) + '" y2="' + p.y.toFixed(1) + '"/>'; });
+    svg += '<circle cx="' + cx + '" cy="' + cy + '" r="3"/>';
+    svg += '</svg>';
+    let h = '<div class="rel-mini"><div class="rel-mini-head"><span>人情网</span><b>' + all.length + ' 个关系</b></div><div class="rel-mini-stage">' + svg;
+    h += '<div class="rel-mini-self" style="left:' + (cx / 2.2) + '%;top:' + (cy / 1.52) + '%">' + esc(life.name.slice(0, 1)) + '</div>';
+    nodes.forEach((n, i) => {
+      const x = points[i].x / 2.2, y = points[i].y / 1.52;
+      h += '<div class="rel-mini-node" style="left:' + x + '%;top:' + y + '%" title="' + esc(n.name + ' · ' + n.role) + '">' + esc(n.avatar) + '<span>' + esc(n.role) + '</span></div>';
+    });
+    h += '</div><button type="button" class="rel-mini-open" data-rel-open>展开人情网</button></div>';
+    return h;
+  }
+
   let lastDelta: Record<string, number> = {};
 
   function renderStats(delta?: Record<string, number>): void {
@@ -100,9 +125,9 @@ let pendingWhy: string[] = [];
         <div class="row"><span>${STAT_LABEL[k]}${tag}</span><b>${shown}</b></div>
         <div class="track"><i style="width:${pct}%"></i></div>
       </div>`;
-    }).join('') + focusHtml();
-    for (const b of $$('#stats [data-focus]')) {
-      b.onclick = () => { if (!life) return; life.focus = (b.dataset.focus as typeof life.focus); renderStats(); };
+    }).join('') + relationMiniHtml();
+    for (const b of $$('#stats [data-rel-open]')) {
+      b.onclick = () => openRelations();
     }
   }
 
@@ -162,6 +187,9 @@ let pendingWhy: string[] = [];
       inf.style.width = life.infection + '%';
       inf.className = life.infection > 60 ? '' : 'ok';
     }
+    const gameEl = $('#game');
+    gameEl.classList.toggle('in-campaign', !!life.campaign);
+    gameEl.classList.toggle('critical', life.infected && life.infection >= 60);
     const key = life.country + '|' + (life.place || '') + '|' + (life.district || '') + '|' + life.year;
     const mapBox = $('#map-svg');
     if (mapBox) {
@@ -256,7 +284,7 @@ let pendingWhy: string[] = [];
         t.className = 'ct';
         t.textContent = c.t;
         const m = doc.createElement('span');
-        m.className = 'cm';
+        m.className = 'cm' + (meta.includes('☠') ? ' cm-dead' : meta.includes('⚠') ? ' cm-warn' : '');
         m.textContent = label;
         b.appendChild(t);
         b.appendChild(m);
@@ -550,7 +578,7 @@ let pendingWhy: string[] = [];
       : '<p class="ds-muted">这一生没有留下被记录的选择。</p>';
     const relLine = rels.length ? rels.map(r => r.name + '（' + r.trust + '）').join('、') : '没有留下能被记下的人';
     const careerLine = seq.slice(0, 4).join(' → ') + (life.army ? ' · ' + life.army : '');
-    const campLine = camps.length ? camps.slice(0, 3).map(id => (CAMPAIGNS[id] && CAMPAIGNS[id].name) || id).join('、') : '未亲历战役';
+    const campLine = camps.length ? '亲历 ' + camps.length + ' 场战役' : '未亲历战役';
     const baseHead = '泰拉历 ' + life.birthYear + ' — ' + life.year + ' ／ ' + life.age + ' 岁';
     const no = String(Math.abs(styleIndex * 7919 + life.birthYear + life.age)).padStart(5, '0');
     let html = '';
@@ -790,10 +818,31 @@ let pendingWhy: string[] = [];
     const out: RelationNode[] = [];
     const kp = (key: string): string | undefined => (life.country === '谢拉格' || life.birthCountry === '谢拉格') ? KJERAG_PORTRAITS[key] : undefined;
     const trust = (base: number) => Math.max(1, Math.min(99, Math.round(base)));
+    const group = (COUNTRIES[life.birthCountry] || { group: 'west' }).group || 'west';
+    const famRng = mulberry32(hashSeed(String(life.seed) + ':family-members'));
+    const fatherName = makeName(famRng, group, '男');
+    let motherName = makeName(famRng, group, '女');
+    const sibGender = famRng() < 0.5 ? '男' : '女';
+    let siblingName = makeName(famRng, group, sibGender);
+    /* 同一家人尽量同姓（西/北/雪原名字是“名·姓”，东国是“姓+名”）。 */
+    const surname = fatherName.includes('·') ? fatherName.split('·')[1] : '';
+    const keepSurname = (n: string) => surname && n.includes('·') ? n.split('·')[0] + '·' + surname : n;
+    motherName = keepSurname(motherName);
+    siblingName = keepSurname(siblingName);
     out.push({
-      id: 'family', name: life.family ? (life.family === '山民' ? '山里的人家' : life.family + '家的人') : '家里人',
-      role: '家人', avatar: '家', trust: trust(58 + life.stats.will / 6), portrait: kp('family'),
-      desc: life.family ? '你从这片姓氏和山门里出来。无论后来走到哪里，别人问起你，总会先问这一句。' : '你出生在这里，也在这里学会第一句话。'
+      id: 'father', name: fatherName, role: '父亲', avatar: '父', portrait: kp('father'),
+      trust: trust(52 + life.stats.will / 7),
+      desc: '他教会你家里第一件活怎么干，也教会你哪些话不该在饭桌上问。'
+    });
+    out.push({
+      id: 'mother', name: motherName, role: '母亲', avatar: '母', portrait: kp('mother'),
+      trust: trust(62 + life.stats.will / 8),
+      desc: '她总能在你开口之前，从你脸上看出你今天有没有吃亏。'
+    });
+    out.push({
+      id: 'sibling', name: siblingName, role: sibGender === '男' ? '兄弟' : '姐妹', avatar: '亲', portrait: kp(sibGender === '男' ? 'brother' : 'sister'),
+      trust: trust(48 + life.stats.will / 9),
+      desc: '小时候你们抢过同一样东西，后来又一起瞒过同一件事。'
     });
     if (life.career) {
       out.push({
@@ -851,7 +900,7 @@ let pendingWhy: string[] = [];
         desc: '你在席上见过他/她。后来你遇到麻烦，第一个想到的名字就是这一位。'
       });
     }
-    return out.slice(0, 7);
+    return out.slice(0, 8);
   }
 
   function showRelationDetail(n: RelationNode): void {
@@ -861,7 +910,8 @@ let pendingWhy: string[] = [];
     if (!b) return;
     const used = !!(life && life.has('rel_used_' + n.id));
     b.disabled = used;
-    b.textContent = used ? '已经找过' : n.trust < 30 ? '去把话说开' : n.id === 'family' ? '回去看看' : n.id === 'mentor' ? '去请教' : n.id === 'comrade' ? '去喝一杯' : '去见他/她';
+    const isFamily = ['father', 'mother', 'sibling'].includes(n.id);
+    b.textContent = used ? '已经找过' : n.trust < 30 ? '去把话说开' : isFamily ? '回去看看' : n.id === 'mentor' ? '去请教' : n.id === 'comrade' ? '去喝一杯' : '去见他/她';
   }
 
   function relationAction(): void {
@@ -874,7 +924,7 @@ let pendingWhy: string[] = [];
     if (n.trust < 30) {
       life.add({ will: 2, fame: -1 });
       line = '你去找了' + n.name + '。话没有说圆，但至少没有再躲。';
-    } else if (n.id === 'family') {
+    } else if (['father', 'mother', 'sibling'].includes(n.id)) {
       life.add({ will: 2, wealth: -1 });
       line = '你回去看了看家里人。屋子还是那样，桌上多了一副碗筷。';
     } else if (n.id === 'mentor') {
@@ -903,19 +953,52 @@ let pendingWhy: string[] = [];
     if (!stage || !lineBox || !box) return;
     box.innerHTML = '';
     lineBox.innerHTML = '';
-    const cx = 500, cy = 310, rx = 260, ry = 205;
-    const points = nodes.map((_, i) => {
-      const a = (-90 + i * 360 / Math.max(1, nodes.length)) * Math.PI / 180;
-      return { x: cx + Math.cos(a) * rx, y: cy + Math.sin(a) * ry };
+    const cx = 500, cy = 310;
+    /* 侦探板式布局：同一个关系簇的角度相近，但半径和角度都按 seed 抖动。
+       家人互在附近，引路人/学生/办事处靠另一侧，战友/对头在下方。 */
+    const CLUSTER: Record<string, number> = {
+      father: 205, mother: 228, sibling: 251,
+      mentor: 32, patron: 48, student: 72, rhodes: 95, traveler: 120,
+      informed: 272, old_reunion: 286, comrade: 306, rival: 332
+    };
+    const layRng = mulberry32(hashSeed(String(life.seed) + ':relation-board'));
+    const points = nodes.map(n => {
+      const base = CLUSTER[n.id] ?? (layRng() * 360);
+      const a = (base + (layRng() * 24 - 12)) * Math.PI / 180;
+      const rad = 185 + layRng() * 95;
+      return { x: cx + Math.cos(a) * rad, y: cy + Math.sin(a) * rad * 0.82 };
     });
+    /* 简单排斥，避免卡片叠成一团。 */
+    for (let it = 0; it < 34; it++) {
+      for (let i = 0; i < points.length; i++) for (let j = i + 1; j < points.length; j++) {
+        let dx = points[j].x - points[i].x, dy = points[j].y - points[i].y;
+        let d = Math.sqrt(dx * dx + dy * dy) || 1;
+        if (d < 142) {
+          const push = (142 - d) / 2;
+          dx /= d; dy /= d;
+          points[i].x -= dx * push; points[i].y -= dy * push;
+          points[j].x += dx * push; points[j].y += dy * push;
+        }
+      }
+      for (const p of points) { p.x = Math.max(90, Math.min(910, p.x)); p.y = Math.max(70, Math.min(550, p.y)); }
+    }
     let lines = '';
-    points.forEach(p => { lines += '<line class="rel-lines-line" x1="' + cx + '" y1="' + cy + '" x2="' + p.x + '" y2="' + p.y + '"/>'; });
+    points.forEach(p => { lines += '<line class="rel-lines-line" x1="' + cx + '" y1="' + cy + '" x2="' + p.x.toFixed(1) + '" y2="' + p.y.toFixed(1) + '"/>'; });
+    const byId = new Map(nodes.map((n, i) => [n.id, points[i]]));
+    const threads: [string, string][] = [['father', 'mother'], ['mother', 'sibling'], ['father', 'sibling'], ['mentor', 'student'], ['mentor', 'rhodes'], ['rhodes', 'traveler'], ['comrade', 'rival'], ['old_reunion', 'comrade']];
+    for (const [a, b] of threads) {
+      const pa = byId.get(a), pb = byId.get(b);
+      if (pa && pb) lines += '<line class="rel-lines-thread" x1="' + pa.x.toFixed(1) + '" y1="' + pa.y.toFixed(1) + '" x2="' + pb.x.toFixed(1) + '" y2="' + pb.y.toFixed(1) + '"/>';
+    }
     lineBox.innerHTML = lines;
-    const nodeHtml = (o: { name: string; role: string; avatar: string; trust?: number; portrait?: string }, x: number, y: number, center = false) => {
+    const nodeHtml = (o: { name: string; role: string; avatar: string; trust?: number; portrait?: string }, x: number, y: number, center = false, tilt = 0) => {
       const el = doc.createElement('div');
       el.className = 'rel-node' + (center ? ' center' : '');
       el.style.left = (x / 10) + '%';
       el.style.top = (y / 6.2) + '%';
+      const tiltValue = (center ? 0 : tilt) + 'deg';
+      if (typeof (el.style as any).setProperty === 'function') (el.style as any).setProperty('--tilt', tiltValue);
+      else (el.style as any)['--tilt'] = tiltValue;
       const av = doc.createElement('div');
       av.className = 'rel-avatar' + (o.portrait ? ' has-img' : '');
       if (o.portrait) {
@@ -942,10 +1025,10 @@ let pendingWhy: string[] = [];
       }
       return el;
     };
-    const center = nodeHtml({ name: life.name, role: life.careerName(), avatar: life.name.slice(0, 1) }, cx, cy, true);
+    const center = nodeHtml({ name: life.name, role: life.careerName(), avatar: life.name.slice(0, 1) }, cx, cy, true, 0);
     box.appendChild(center);
     nodes.forEach((n, i) => {
-      const el = nodeHtml(n, points[i].x, points[i].y);
+      const el = nodeHtml(n, points[i].x, points[i].y, false, (i % 2 ? 1 : -1) * (0.35 + (i % 3) * 0.28));
       el.onclick = () => {
         for (const x of box.querySelectorAll('.rel-node.active')) x.classList.remove('active');
         el.classList.add('active');
