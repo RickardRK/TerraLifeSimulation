@@ -1,0 +1,484 @@
+{
+  "meta": {
+    "id": "royal_tomb",
+    "country": "维多利亚",
+    "place": "伦蒂尼姆",
+    "career": "学生",
+    "army": "",
+    "notes": "直接进入战役的专项样本；不含入口事件。"
+  },
+  "year": 1098,
+  "month": 7,
+  "campaignDone": true,
+  "final": {
+    "alive": true,
+    "career": "学生",
+    "place": "伦蒂尼姆",
+    "ending": "仍在路上",
+    "year": 1098,
+    "month": 7
+  },
+  "picks": [
+    {
+      "id": "camp_royal_tomb_0",
+      "choice": "先问要冒多大风险",
+      "offered": [
+        "跟着去看",
+        "先问要冒多大风险",
+        "留下来望风"
+      ]
+    },
+    {
+      "id": "camp_royal_tomb_1",
+      "choice": "继续往深处走",
+      "offered": [
+        "把名字抄下来",
+        "继续往深处走",
+        "在岔路口做个记号"
+      ]
+    },
+    {
+      "id": "camp_royal_tomb_2",
+      "choice": "把甲胄的情况记下来",
+      "offered": [
+        "绕开它，继续走",
+        "把甲胄的情况记下来",
+        "试着推一下甲胄"
+      ]
+    },
+    {
+      "id": "camp_royal_tomb_3",
+      "choice": "把回去的路记清楚",
+      "offered": [
+        "把剑留给该拿的人",
+        "挡住追来的人",
+        "把回去的路记清楚"
+      ]
+    }
+  ],
+  "log": [
+    {
+      "age": 0,
+      "year": 1073,
+      "season": 0,
+      "month": 1,
+      "text": "1073 年，你出生在维多利亚的威灵顿·无名小镇。西境的龙。维多利亚旧王座的影子。家里寻常人家。",
+      "kind": "birth"
+    },
+    {
+      "age": 0,
+      "year": 1073,
+      "season": 0,
+      "month": 1,
+      "text": "你出生前那几年：雷姆必拓的矿区宣布自己说了算，源石的价钱跟着晃了一下。",
+      "kind": "world"
+    },
+    {
+      "age": 0,
+      "year": 1073,
+      "season": 0,
+      "month": 1,
+      "text": "你出生前那几年：维多利亚大叛乱。国王阿利斯泰尔二世被吊死在王宫花园里，阿斯兰王室出逃，议会当家。",
+      "kind": "world"
+    },
+    {
+      "age": 0,
+      "year": 1073,
+      "season": 0,
+      "month": 1,
+      "text": "你出生前那几年：乌萨斯往东打了一场大仗，输得很惨。",
+      "kind": "world"
+    },
+    {
+      "age": 0,
+      "year": 1073,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1073 年：乌萨斯的军队自己打起来了，打了三年。",
+      "kind": "world"
+    },
+    {
+      "age": 0,
+      "year": 1073,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1073 年：乌萨斯换了个小皇帝，那年他七岁。",
+      "kind": "world"
+    },
+    {
+      "age": 3,
+      "year": 1076,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1076 年：乌萨斯的集团军从九支裁到七支。",
+      "kind": "world"
+    },
+    {
+      "age": 4,
+      "year": 1077,
+      "season": 2,
+      "month": 9,
+      "day": 1,
+      "text": "1077 年：莱塔尼亚的巫王死了。现在掌权的是双子女皇。",
+      "kind": "world"
+    },
+    {
+      "age": 4,
+      "year": 1077,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1077 年：乌萨斯的研究所出了事，人没了一大半，没人说得清。",
+      "kind": "world"
+    },
+    {
+      "age": 7,
+      "year": 1080,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1080 年：东国换了章程，说是要按官厅办事。",
+      "kind": "world"
+    },
+    {
+      "age": 9,
+      "year": 1082,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1082 年：谢拉格的大族出了车祸，两口子都死了。",
+      "kind": "world"
+    },
+    {
+      "age": 10,
+      "year": 1083,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1083 年：哥伦比亚有两个人开了间实验室，叫莱茵生命。听说来头不小。",
+      "kind": "world"
+    },
+    {
+      "age": 11,
+      "year": 1084,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1084 年：雷姆必拓的荒地底下挖出一艘船，比城还大。",
+      "kind": "world"
+    },
+    {
+      "age": 13,
+      "year": 1086,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1086 年：卡兹戴尔又内战了。",
+      "kind": "world"
+    },
+    {
+      "age": 16,
+      "year": 1089,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1089 年：雷姆必拓挖出来的那艘大船，据说修好能开了。",
+      "kind": "world"
+    },
+    {
+      "age": 17,
+      "year": 1090,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1090 年：谢拉格的山口开了，开始跟外面做生意。",
+      "kind": "world"
+    },
+    {
+      "age": 17,
+      "year": 1090,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1090 年：雷姆必拓那艘大船上，据说醒了一个人。",
+      "kind": "world"
+    },
+    {
+      "age": 18,
+      "year": 1091,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1091 年：卡兹戴尔的两派从摩擦变成了战争。",
+      "kind": "world"
+    },
+    {
+      "age": 18,
+      "year": 1091,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1091 年：卡西米尔的特锦赛，冠军是临光家的长女，之后她走了。",
+      "kind": "world"
+    },
+    {
+      "age": 19,
+      "year": 1092,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1092 年：叙拉古有个家族在哥伦比亚断了根，据说是自己人动的手。",
+      "kind": "world"
+    },
+    {
+      "age": 20,
+      "year": 1093,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1093 年：乌萨斯那边，感染者开始自己抱团。",
+      "kind": "world"
+    },
+    {
+      "age": 20,
+      "year": 1093,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1093 年：龙门开了家物流公司，老板是个说唱歌手。",
+      "kind": "world"
+    },
+    {
+      "age": 21,
+      "year": 1094,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1094 年：卡兹戴尔的军事委员会进了伦蒂尼姆，说是来调停。半年后，城防归了他们。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 21,
+      "year": 1094,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1094 年：乌萨斯的整合运动里，有人开始不对劲。",
+      "kind": "world"
+    },
+    {
+      "age": 21,
+      "year": 1094,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1094 年：卡西米尔的冠军是个感染者。往后感染者也能参赛了。",
+      "kind": "world"
+    },
+    {
+      "age": 21,
+      "year": 1094,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1094 年：卡兹戴尔的特蕾西娅死了。之后有一家叫罗德岛的公司冒了出来。",
+      "kind": "world"
+    },
+    {
+      "age": 22,
+      "year": 1095,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1095 年：萨米的雪祀说，终末之日已经来了。哥伦比亚和维多利亚一个字也没回。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 22,
+      "year": 1095,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1095 年：哥伦比亚的莱茵生命出了事：防卫科的塞雷娅走了。",
+      "kind": "world"
+    },
+    {
+      "age": 23,
+      "year": 1096,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1096 年：切尔诺伯格出了事。各国的报纸连登了半个月，然后就再不提了。",
+      "kind": "world"
+    },
+    {
+      "age": 24,
+      "year": 1097,
+      "season": 2,
+      "month": 9,
+      "day": 1,
+      "text": "1097 年：伦蒂尼姆市长被卡兹戴尔军事委员会暗杀。议会向军委会投降，特雷西斯控制了整座城。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 24,
+      "year": 1097,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1097 年：秋天，小丘郡出了事：驻军往塔拉人的街区开了炮。官方的说法是「演习事故」。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 24,
+      "year": 1097,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1097 年：乌萨斯的整合运动散了，残部往南去了。",
+      "kind": "world"
+    },
+    {
+      "age": 24,
+      "year": 1097,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1097 年：谢拉格的雪山大典上出了乱子，之后山口彻底开了。",
+      "kind": "world"
+    },
+    {
+      "age": 24,
+      "year": 1097,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1097 年：卡西米尔的耀骑士回来了，拿了冠军。",
+      "kind": "world"
+    },
+    {
+      "age": 25,
+      "year": 1098,
+      "season": 0,
+      "month": 7,
+      "text": "你在记墙上的名字。记到一半，灯灭了。",
+      "kind": "milestone"
+    },
+    {
+      "age": 25,
+      "year": 1098,
+      "season": 2,
+      "month": 7,
+      "day": 1,
+      "text": "七月，有人进了诸王长眠之所，把国剑「诸王之息」带了出来。底下还站着最后一个蒸汽骑士。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 25,
+      "year": 1098,
+      "season": 0,
+      "month": 7,
+      "text": "阿勒黛把地图摊在桌上：诸王长眠之所，就在伦蒂尼姆下面。",
+      "kind": "event"
+    },
+    {
+      "age": 25,
+      "year": 1098,
+      "season": 0,
+      "month": 7,
+      "text": "▸ 先问要冒多大风险",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1098,
+      "season": 0,
+      "month": 7,
+      "text": "阿勒黛说：下面有的东西，比上面还危险。",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1098,
+      "season": 0,
+      "month": 7,
+      "text": "（第2阶段）地下墓道比想象中深。墙上刻着名字，很多已经磨平了。",
+      "kind": "event"
+    },
+    {
+      "age": 25,
+      "year": 1098,
+      "season": 0,
+      "month": 7,
+      "text": "（第2阶段）▸ 继续往深处走",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1098,
+      "season": 0,
+      "month": 7,
+      "text": "（第2阶段）你们走了很久。前面的灯一直没灭。",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1098,
+      "season": 0,
+      "month": 7,
+      "text": "（第3阶段）蒸汽骑士的甲胄还立在原处。很久没有人穿它了。",
+      "kind": "event"
+    },
+    {
+      "age": 25,
+      "year": 1098,
+      "season": 0,
+      "month": 7,
+      "text": "（第3阶段）▸ 把甲胄的情况记下来",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1098,
+      "season": 0,
+      "month": 7,
+      "text": "（第3阶段）你记下甲胄上的纹章。后来这份记录被抄了很多份。",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1098,
+      "season": 0,
+      "month": 7,
+      "text": "（第4阶段）国剑在石台上。阿勒黛伸手去拿，又把手收了回来。",
+      "kind": "event"
+    },
+    {
+      "age": 25,
+      "year": 1098,
+      "season": 0,
+      "month": 7,
+      "text": "（第4阶段）▸ 把回去的路记清楚",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1098,
+      "season": 0,
+      "month": 7,
+      "text": "你把路记在脑子里。后来有人靠这条路活了下来。",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1098,
+      "season": 0,
+      "month": 7,
+      "text": "战役结束了。",
+      "kind": "milestone"
+    }
+  ]
+}

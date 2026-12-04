@@ -37,4 +37,13 @@ if (problems.length) {
 const nearK = mk('谢拉格', 1098, 12);
 nearK.log = []; nearK.flags.clear(); logWorld(nearK);
 if (!nearK.log.some(e => e.kind === 'world' && e.year === 1098)) problems.push('谢拉格看不到邻国维多利亚的 1098 消息');
+/* 谢拉格信息封锁：1100 前外国消息每年最多一条模糊商队消息，不能逐条播报。 */
+for (const [yy, mm] of [[1097,12],[1098,12],[1099,12]]) {
+  const k = mk('谢拉格', yy, mm);
+  k.log = []; k.flags.clear(); logWorld(k);
+  const ext = k.log.filter(e => e.kind === 'world' && e.year >= 1097 && e.year <= 1099);
+  if (ext.length > 1) problems.push('谢拉格 ' + yy + ' 年外国消息超过 1 条：' + ext.length);
+  if (ext.some(e => /维多利亚|伦蒂尼姆|开斯特|战争/.test(e.text))) problems.push('谢拉格 ' + yy + ' 年仍看到外国精确消息');
+}
+
 console.log('✓ 远方事件/编年史摘要回归通过：别国可行动 / 邻国加权');

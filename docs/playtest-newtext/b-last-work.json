@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "name": "b-last-work",
+    "flags": [
+      "retired",
+      "last_work"
+    ]
+  },
+  "final": {
+    "ending": "做完的那件事",
+    "text": "你把那件事做完了。没有人要求，你只是不想让它半途而废。"
+  }
+}

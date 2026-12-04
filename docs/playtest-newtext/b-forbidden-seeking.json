@@ -1,0 +1,12 @@
+{
+  "meta": {
+    "name": "b-forbidden-seeking",
+    "flags": [
+      "forbidden_seeking"
+    ]
+  },
+  "final": {
+    "ending": "查到底的人",
+    "text": "你查到了没有人想让你查到的地方。最后的记录停在一个没有编号的房间里。"
+  }
+}

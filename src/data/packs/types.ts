@@ -76,7 +76,12 @@ export interface CountryPack {
   careerIds?: string[];
   campaignIds?: string[];
   /** 世界线信息可达性：开放度与仅对邻国加权的邻国表 */
-  timeline?: { openness: number; neighbors?: string[] };
+  timeline?: {
+    openness: number;
+    neighbors?: string[];
+    /** 信息封锁期：在该年份之前，外国世界线最多每年播报 perYear 条模糊消息。 */
+    infoHush?: { untilYear: number; perYear: number; text?: string };
+  };
   /** pack 的事件 id 前缀，用于检查归属 */
   eventPrefix?: string;
   /** 可选：该国特化的事件准入规则（通用事件也会经过） */

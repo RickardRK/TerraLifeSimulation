@@ -24,7 +24,11 @@ export const KJERAG_PACK: CountryPack = {
     ] : []
   },
   careerIds: ['牧民','猎人','工人','商人','修士','信使','卫士','公司职员'],
-  timeline: { openness: 0.2, neighbors: ['维多利亚','哥伦比亚','卡西米尔','莱塔尼亚'] },
+  timeline: {
+    openness: 0.2,
+    neighbors: ['维多利亚','哥伦比亚','卡西米尔','莱塔尼亚'],
+    infoHush: { untilYear: 1100, perYear: 1, text: '山口的商队带来消息：山外又出了些事，商队说得不细。' }
+  },
   campaignIds: ['kjerag_assembly', 'kjerag_silverlake', 'kjerag_catastrophe'],
   eventAllowed: (e, s) => {
     /* 谢拉格没有可移动城市；通用天灾事件一律不刷，本地只保留雪崩。 */

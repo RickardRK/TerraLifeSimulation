@@ -1,0 +1,3843 @@
+{
+  "seed": "auto-r2-维多利亚-1",
+  "country": "维多利亚",
+  "birthYear": 1063,
+  "name": "马库斯·沃德",
+  "gender": "男",
+  "final": {
+    "age": 41,
+    "year": 1104,
+    "alive": false,
+    "country": "乌萨斯",
+    "birthCountry": "维多利亚",
+    "place": "圣骏堡",
+    "district": "",
+    "career": "农人",
+    "careerTier": 0,
+    "race": "沃尔珀",
+    "family": "",
+    "estate": "平民",
+    "deathCause": "此后的事，史书上还没有写",
+    "ending": "荒地上的人"
+  },
+  "trace": [
+    {
+      "eventId": "child_fall",
+      "year": 1070,
+      "month": 5,
+      "age": 7,
+      "career": "",
+      "place": "威灵顿·某座移动城市",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "护住头，顺着滚下去",
+        "死抓着不松手",
+        "喊人"
+      ],
+      "choice": "护住头，顺着滚下去"
+    },
+    {
+      "eventId": "fire",
+      "year": 1075,
+      "month": 11,
+      "age": 12,
+      "career": "",
+      "place": "威灵顿·某座移动城市",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "冲回去拿东西",
+        "先救人"
+      ],
+      "choice": "先救人"
+    },
+    {
+      "eventId": "teen_work",
+      "year": 1076,
+      "month": 3,
+      "age": 13,
+      "career": "",
+      "place": "威灵顿·某座移动城市",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "去厂里当学徒",
+        "去商行当伙计",
+        "去村社当佃农",
+        "去矿上当矿工",
+        "离开这里，去别处找活",
+        "哪也不去，混着"
+      ],
+      "choice": "去村社当佃农"
+    },
+    {
+      "eventId": "daily_lost_child",
+      "year": 1076,
+      "month": 12,
+      "age": 13,
+      "career": "农人",
+      "place": "小丘郡",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "带他挨条街找",
+        "把他送到纠察那儿",
+        "给他买个饼，先走开"
+      ],
+      "choice": "给他买个饼，先走开"
+    },
+    {
+      "eventId": "tag_industry_shift",
+      "year": 1077,
+      "month": 3,
+      "age": 14,
+      "career": "农人",
+      "place": "小丘郡",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "跟着搬",
+        "多问一句这活干什么",
+        "走开"
+      ],
+      "choice": "跟着搬"
+    },
+    {
+      "eventId": "teen_crush",
+      "year": 1077,
+      "month": 5,
+      "age": 14,
+      "career": "农人",
+      "place": "小丘郡",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "第二天去找他",
+        "把扣子收起来",
+        "装作没收到"
+      ],
+      "choice": "第二天去找他"
+    },
+    {
+      "eventId": "market_shark",
+      "year": 1077,
+      "month": 6,
+      "age": 14,
+      "career": "农人",
+      "place": "小丘郡",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "当场戳穿他",
+        "不吭声，走开",
+        "跟着学一手"
+      ],
+      "choice": "当场戳穿他"
+    },
+    {
+      "eventId": "witness_death",
+      "year": 1078,
+      "month": 6,
+      "age": 15,
+      "career": "农人",
+      "place": "小丘郡",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "上去把人拉出来",
+        "转身走开",
+        "去叫人来抬"
+      ],
+      "choice": "转身走开"
+    },
+    {
+      "eventId": "vic_move",
+      "year": 1079,
+      "month": 6,
+      "age": 16,
+      "career": "农人",
+      "place": "小丘郡",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "去伦蒂尼姆",
+        "去港口城",
+        "去卡拉顿的厂里",
+        "去乡下",
+        "留在原地"
+      ],
+      "choice": "去伦蒂尼姆"
+    },
+    {
+      "eventId": "payday_feast",
+      "year": 1079,
+      "month": 10,
+      "age": 16,
+      "career": "农人",
+      "place": "伦蒂尼姆",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "吃顿好的",
+        "存起来",
+        "寄回家里"
+      ],
+      "choice": "吃顿好的"
+    },
+    {
+      "eventId": "friend_death",
+      "year": 1080,
+      "month": 1,
+      "age": 17,
+      "career": "农人",
+      "place": "伦蒂尼姆",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "去送他",
+        "不去。去了也没用。"
+      ],
+      "choice": "不去。去了也没用。"
+    },
+    {
+      "eventId": "career_shift",
+      "year": 1081,
+      "month": 4,
+      "age": 18,
+      "career": "农人",
+      "place": "伦蒂尼姆",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "顶这一班",
+        "不顶，回家睡",
+        "顶半班，剩下叫人"
+      ],
+      "choice": "顶半班，剩下叫人"
+    },
+    {
+      "eventId": "plague",
+      "year": 1081,
+      "month": 12,
+      "age": 18,
+      "career": "农人",
+      "place": "伦蒂尼姆",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "闭门不出",
+        "去帮忙抬人"
+      ],
+      "choice": "闭门不出"
+    },
+    {
+      "eventId": "wrong_letter",
+      "year": 1083,
+      "month": 4,
+      "age": 20,
+      "career": "农人",
+      "place": "伦蒂尼姆",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "拆开看",
+        "原样退回去",
+        "按地址送过去"
+      ],
+      "choice": "原样退回去"
+    },
+    {
+      "eventId": "tag_trade_caravan",
+      "year": 1083,
+      "month": 7,
+      "age": 20,
+      "career": "农人",
+      "place": "伦蒂尼姆",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "去扛货",
+        "帮着记数",
+        "不去"
+      ],
+      "choice": "帮着记数"
+    },
+    {
+      "eventId": "bad_theft",
+      "year": 1083,
+      "month": 11,
+      "age": 20,
+      "career": "农人",
+      "place": "伦蒂尼姆",
+      "settlement": "mobile",
+      "army": ""
+    },
+    {
+      "eventId": "catastrophe",
+      "year": 1084,
+      "month": 2,
+      "age": 21,
+      "career": "农人",
+      "place": "伦蒂尼姆",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "跟着城市转移",
+        "留下来救人"
+      ],
+      "choice": "跟着城市转移"
+    },
+    {
+      "eventId": "wrong_name",
+      "year": 1084,
+      "month": 8,
+      "age": 21,
+      "career": "农人",
+      "place": "伦蒂尼姆",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "要求改回来",
+        "算了，反正一样",
+        "从此用这个错名字"
+      ],
+      "choice": "算了，反正一样"
+    },
+    {
+      "eventId": "good_inheritance",
+      "year": 1084,
+      "month": 10,
+      "age": 21,
+      "career": "农人",
+      "place": "伦蒂尼姆",
+      "settlement": "mobile",
+      "army": ""
+    },
+    {
+      "eventId": "promote",
+      "year": 1085,
+      "month": 3,
+      "age": 22,
+      "career": "农人",
+      "place": "伦蒂尼姆",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "接。",
+        "推掉，说现在还不行"
+      ],
+      "choice": "推掉，说现在还不行"
+    },
+    {
+      "eventId": "daily_bread_queue",
+      "year": 1085,
+      "month": 8,
+      "age": 22,
+      "career": "农人",
+      "place": "伦蒂尼姆",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "把手里那份分他一半",
+        "挤到前面去问还有没有",
+        "转身去别家"
+      ],
+      "choice": "转身去别家"
+    },
+    {
+      "eventId": "old_acquaintance",
+      "year": 1086,
+      "month": 3,
+      "age": 23,
+      "career": "农人",
+      "place": "伦蒂尼姆",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "请他喝一杯",
+        "借他一笔钱",
+        "说认错人了"
+      ],
+      "choice": "说认错人了"
+    },
+    {
+      "eventId": "victoria_move",
+      "year": 1086,
+      "month": 9,
+      "age": 23,
+      "career": "农人",
+      "place": "伦蒂尼姆",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "留在原地，哪儿也不去",
+        "搬到港口城",
+        "搬到开斯特",
+        "干脆出国，去乌萨斯"
+      ],
+      "choice": "搬到开斯特"
+    },
+    {
+      "eventId": "bandit",
+      "year": 1087,
+      "month": 3,
+      "age": 24,
+      "career": "农人",
+      "place": "开斯特",
+      "settlement": "town",
+      "army": "",
+      "choices": [
+        "把钱给他们",
+        "打",
+        "转身就跑"
+      ],
+      "choice": "打"
+    },
+    {
+      "eventId": "vic_harbor_smuggle",
+      "year": 1087,
+      "month": 4,
+      "age": 24,
+      "career": "农人",
+      "place": "开斯特",
+      "settlement": "town",
+      "army": "",
+      "choices": [
+        "接这趟活",
+        "问一句是什么货",
+        "去报告货场管事"
+      ],
+      "choice": "问一句是什么货"
+    },
+    {
+      "eventId": "vic_duke_levy",
+      "year": 1088,
+      "month": 6,
+      "age": 25,
+      "career": "农人",
+      "place": "开斯特",
+      "settlement": "town",
+      "army": "",
+      "choices": [
+        "报名",
+        "交钱免役",
+        "躲到乡下去"
+      ],
+      "choice": "交钱免役"
+    },
+    {
+      "eventId": "love",
+      "year": 1089,
+      "month": 3,
+      "age": 26,
+      "career": "农人",
+      "place": "开斯特",
+      "settlement": "town",
+      "army": "",
+      "choices": [
+        "走下去",
+        "算了，我这样的不适合拖累人"
+      ],
+      "choice": "走下去"
+    },
+    {
+      "eventId": "victoria_tara",
+      "year": 1089,
+      "month": 5,
+      "age": 26,
+      "career": "农人",
+      "place": "开斯特",
+      "settlement": "town",
+      "army": "",
+      "choices": [
+        "跟着唱完",
+        "低头喝完自己的",
+        "去把门关上，让他们唱"
+      ],
+      "choice": "低头喝完自己的"
+    },
+    {
+      "eventId": "payday_feast",
+      "year": 1089,
+      "month": 6,
+      "age": 26,
+      "career": "农人",
+      "place": "开斯特",
+      "settlement": "town",
+      "army": "",
+      "choices": [
+        "吃顿好的",
+        "存起来",
+        "寄回家里"
+      ],
+      "choice": "吃顿好的"
+    },
+    {
+      "eventId": "season_harvest",
+      "year": 1089,
+      "month": 8,
+      "age": 26,
+      "career": "农人",
+      "place": "开斯特",
+      "settlement": "town",
+      "army": "",
+      "choices": [
+        "去干几天",
+        "要全份工钱",
+        "不去，在家歇着"
+      ],
+      "choice": "不去，在家歇着"
+    },
+    {
+      "eventId": "child",
+      "year": 1089,
+      "month": 11,
+      "age": 26,
+      "career": "农人",
+      "place": "开斯特",
+      "settlement": "town",
+      "army": "",
+      "choices": [
+        "给他起个名字",
+        "（什么也不做，等这段过去）"
+      ],
+      "choice": "（什么也不做，等这段过去）"
+    },
+    {
+      "eventId": "bad_debt",
+      "year": 1090,
+      "month": 5,
+      "age": 27,
+      "career": "农人",
+      "place": "开斯特",
+      "settlement": "town",
+      "army": ""
+    },
+    {
+      "eventId": "daily_stray_beast",
+      "year": 1090,
+      "month": 11,
+      "age": 27,
+      "career": "农人",
+      "place": "开斯特",
+      "settlement": "town",
+      "army": "",
+      "choices": [
+        "把它赶走",
+        "扔点吃的过去",
+        "叫上几个人一起处理"
+      ],
+      "choice": "叫上几个人一起处理"
+    },
+    {
+      "eventId": "career_shift",
+      "year": 1091,
+      "month": 9,
+      "age": 28,
+      "career": "农人",
+      "place": "开斯特",
+      "settlement": "town",
+      "army": "",
+      "choices": [
+        "顶这一班",
+        "不顶，回家睡",
+        "顶半班，剩下叫人"
+      ],
+      "choice": "不顶，回家睡"
+    },
+    {
+      "eventId": "season_cold",
+      "year": 1091,
+      "month": 10,
+      "age": 28,
+      "career": "农人",
+      "place": "开斯特",
+      "settlement": "town",
+      "army": "",
+      "choices": [
+        "把柴分一些给邻居",
+        "提前囤柴",
+        "去城里找活干，熬过这几个月"
+      ],
+      "choice": "把柴分一些给邻居"
+    },
+    {
+      "eventId": "tag_trade_caravan",
+      "year": 1092,
+      "month": 8,
+      "age": 29,
+      "career": "农人",
+      "place": "开斯特",
+      "settlement": "town",
+      "army": "",
+      "choices": [
+        "去扛货",
+        "帮着记数",
+        "不去"
+      ],
+      "choice": "帮着记数"
+    },
+    {
+      "eventId": "debt",
+      "year": 1093,
+      "month": 4,
+      "age": 30,
+      "career": "农人",
+      "place": "开斯特",
+      "settlement": "town",
+      "army": "",
+      "choices": [
+        "把能卖的都卖了",
+        "接一件脏活",
+        "跑"
+      ],
+      "choice": "接一件脏活"
+    },
+    {
+      "eventId": "gamble",
+      "year": 1093,
+      "month": 8,
+      "age": 30,
+      "career": "农人",
+      "place": "开斯特",
+      "settlement": "town",
+      "army": "",
+      "choices": [
+        "赌一把",
+        "走开"
+      ],
+      "choice": "走开"
+    },
+    {
+      "eventId": "good_mentor",
+      "year": 1094,
+      "month": 10,
+      "age": 31,
+      "career": "农人",
+      "place": "开斯特",
+      "settlement": "town",
+      "army": ""
+    },
+    {
+      "eventId": "kastrel_ledger",
+      "year": 1095,
+      "month": 1,
+      "age": 32,
+      "career": "农人",
+      "place": "开斯特",
+      "settlement": "town",
+      "army": "",
+      "choices": [
+        "帮他核",
+        "把账本抄一份",
+        "不接这活"
+      ],
+      "choice": "把账本抄一份"
+    },
+    {
+      "eventId": "season_storm",
+      "year": 1096,
+      "month": 5,
+      "age": 33,
+      "career": "农人",
+      "place": "开斯特",
+      "settlement": "town",
+      "army": "",
+      "choices": [
+        "过去帮忙",
+        "先把自家的盆摆好",
+        "带他们去别处躲"
+      ],
+      "choice": "先把自家的盆摆好"
+    },
+    {
+      "eventId": "promote",
+      "year": 1096,
+      "month": 8,
+      "age": 33,
+      "career": "农人",
+      "place": "开斯特",
+      "settlement": "town",
+      "army": "",
+      "choices": [
+        "接。",
+        "推掉，说现在还不行"
+      ],
+      "choice": "推掉，说现在还不行"
+    },
+    {
+      "eventId": "thr_know_high",
+      "year": 1096,
+      "month": 10,
+      "age": 33,
+      "career": "农人",
+      "place": "开斯特",
+      "settlement": "town",
+      "army": "",
+      "choices": [
+        "替人写东西",
+        "去教书",
+        "谁也不帮，自己看自己的"
+      ],
+      "choice": "替人写东西"
+    },
+    {
+      "eventId": "victoria_steamknight",
+      "year": 1096,
+      "month": 12,
+      "age": 33,
+      "career": "农人",
+      "place": "开斯特",
+      "settlement": "town",
+      "army": "",
+      "choices": [
+        "去试",
+        "不去，只在边上看",
+        "问他们，这套甲到底为谁而穿"
+      ],
+      "choice": "问他们，这套甲到底为谁而穿"
+    },
+    {
+      "eventId": "vic_tara_neighbor",
+      "year": 1098,
+      "month": 3,
+      "age": 35,
+      "career": "农人",
+      "place": "开斯特",
+      "settlement": "town",
+      "army": "",
+      "choices": [
+        "把他藏到自家柴房",
+        "装作不认识",
+        "去叫巡警"
+      ],
+      "choice": "去叫巡警"
+    },
+    {
+      "eventId": "payday_feast",
+      "year": 1098,
+      "month": 4,
+      "age": 35,
+      "career": "农人",
+      "place": "开斯特",
+      "settlement": "town",
+      "army": "",
+      "choices": [
+        "吃顿好的",
+        "存起来",
+        "寄回家里"
+      ],
+      "choice": "存起来"
+    },
+    {
+      "eventId": "vic_dinner_news",
+      "year": 1098,
+      "month": 12,
+      "age": 35,
+      "career": "农人",
+      "place": "开斯特",
+      "settlement": "town",
+      "army": "",
+      "choices": [
+        "把演说听完",
+        "回去过日子"
+      ],
+      "choice": "回去过日子"
+    },
+    {
+      "eventId": "betray",
+      "year": 1099,
+      "month": 2,
+      "age": 36,
+      "career": "农人",
+      "place": "开斯特",
+      "settlement": "town",
+      "army": "",
+      "choices": [
+        "去问个明白",
+        "算了，翻篇",
+        "让他付出代价"
+      ],
+      "choice": "算了，翻篇"
+    },
+    {
+      "eventId": "thr_vit_high",
+      "year": 1099,
+      "month": 6,
+      "age": 36,
+      "career": "农人",
+      "place": "开斯特",
+      "settlement": "town",
+      "army": "",
+      "choices": [
+        "教别人怎么干",
+        "自己多接一份活",
+        "推掉，说自己也一般"
+      ],
+      "choice": "教别人怎么干"
+    },
+    {
+      "eventId": "echo_duke_ledger",
+      "year": 1099,
+      "month": 7,
+      "age": 36,
+      "career": "农人",
+      "place": "开斯特",
+      "settlement": "town",
+      "army": "",
+      "choices": [
+        "把记得的说出来",
+        "说不记得"
+      ],
+      "choice": "把记得的说出来"
+    },
+    {
+      "eventId": "informer_returns",
+      "year": 1099,
+      "month": 9,
+      "age": 36,
+      "career": "农人",
+      "place": "开斯特",
+      "settlement": "town",
+      "army": "",
+      "choices": [
+        "说实话：我怕",
+        "不承认",
+        "给她一点钱"
+      ],
+      "choice": "给她一点钱"
+    },
+    {
+      "eventId": "victoria_move",
+      "year": 1100,
+      "month": 4,
+      "age": 37,
+      "career": "农人",
+      "place": "开斯特",
+      "settlement": "town",
+      "army": "",
+      "choices": [
+        "留在原地，哪儿也不去",
+        "搬到卡文迪许",
+        "搬到某座移动城市",
+        "干脆出国，去乌萨斯"
+      ],
+      "choice": "干脆出国，去乌萨斯"
+    },
+    {
+      "eventId": "ursus_death_notice",
+      "year": 1100,
+      "month": 5,
+      "age": 37,
+      "career": "农人",
+      "place": "乌卡边境",
+      "settlement": "wild",
+      "army": "",
+      "choices": [
+        "过去陪她坐一会儿",
+        "把门关上",
+        "去问那个人，怎么死的",
+        "把自家的柴分一半过去"
+      ],
+      "choice": "把门关上"
+    },
+    {
+      "eventId": "ursus_freeholder",
+      "year": 1101,
+      "month": 3,
+      "age": 38,
+      "career": "农人",
+      "place": "乌卡边境",
+      "settlement": "wild",
+      "army": "",
+      "choices": [
+        "卖了，换点盐和铁",
+        "不卖，自己想办法",
+        "跟着城市走"
+      ],
+      "choice": "卖了，换点盐和铁"
+    },
+    {
+      "eventId": "ursus_tavern",
+      "year": 1101,
+      "month": 5,
+      "age": 38,
+      "career": "农人",
+      "place": "乌卡边境",
+      "settlement": "wild",
+      "army": "",
+      "choices": [
+        "站在自由民这边",
+        "谁都不帮，喝酒",
+        "站到那个年轻人那边",
+        "替两边各买一轮酒"
+      ],
+      "choice": "站到那个年轻人那边"
+    },
+    {
+      "eventId": "ursus_ethnic",
+      "year": 1101,
+      "month": 9,
+      "age": 38,
+      "career": "农人",
+      "place": "乌卡边境",
+      "settlement": "wild",
+      "army": "",
+      "choices": [
+        "去办一张更硬的身份证明",
+        "换个街区住",
+        "回他一句",
+        "记住那张脸"
+      ],
+      "choice": "回他一句"
+    },
+    {
+      "eventId": "daily_stray_beast",
+      "year": 1101,
+      "month": 10,
+      "age": 38,
+      "career": "农人",
+      "place": "乌卡边境",
+      "settlement": "wild",
+      "army": "",
+      "choices": [
+        "把它赶走",
+        "扔点吃的过去",
+        "叫上几个人一起处理"
+      ],
+      "choice": "把它赶走"
+    },
+    {
+      "eventId": "ursus_collective",
+      "year": 1102,
+      "month": 1,
+      "age": 39,
+      "career": "农人",
+      "place": "乌卡边境",
+      "settlement": "wild",
+      "army": "",
+      "choices": [
+        "跟着队伍走",
+        "留下来，重新种",
+        "去别的村子讨生活"
+      ],
+      "choice": "去别的村子讨生活"
+    },
+    {
+      "eventId": "ursus_1102_capital",
+      "year": 1102,
+      "month": 2,
+      "age": 39,
+      "career": "农人",
+      "place": "乡下",
+      "settlement": "wild",
+      "army": "",
+      "choices": [
+        "去圣骏堡",
+        "留在原地"
+      ],
+      "choice": "去圣骏堡"
+    },
+    {
+      "eventId": "camp_forward_0",
+      "year": 1102,
+      "month": 3,
+      "age": 39,
+      "career": "农人",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "campaign": "forward",
+      "choices": [
+        "去卡托加，看看还能不能帮上忙",
+        "去第五仓库附近接应",
+        "先送家里人出城"
+      ],
+      "choice": "去卡托加，看看还能不能帮上忙"
+    },
+    {
+      "eventId": "camp_forward_1",
+      "year": 1102,
+      "month": 3,
+      "age": 39,
+      "career": "农人",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "campaign": "forward",
+      "choices": [
+        "帮工人把剩下的东西藏起来",
+        "跟罗德岛的人去安排出城",
+        "去城墙上看联合军到哪了"
+      ],
+      "choice": "跟罗德岛的人去安排出城"
+    },
+    {
+      "eventId": "camp_forward_2",
+      "year": 1102,
+      "month": 3,
+      "age": 39,
+      "career": "农人",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "campaign": "forward",
+      "choices": [
+        "给进城的人带路",
+        "去救被压在街垒下面的人",
+        "留在地窖里等外面安静"
+      ],
+      "choice": "留在地窖里等外面安静"
+    },
+    {
+      "eventId": "camp_forward_3",
+      "year": 1102,
+      "month": 3,
+      "age": 39,
+      "career": "农人",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "campaign": "forward",
+      "choices": [
+        "护着平民往地下走",
+        "跟整合运动一起往城外撤",
+        "去找第五集团军的人"
+      ],
+      "choice": "护着平民往地下走"
+    },
+    {
+      "eventId": "camp_forward_4",
+      "year": 1102,
+      "month": 3,
+      "age": 39,
+      "career": "农人",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "campaign": "forward",
+      "choices": [
+        "去皇宫外救人",
+        "躲进地下室，等火过去",
+        "去广场，看最后是谁在管事"
+      ],
+      "choice": "去广场，看最后是谁在管事"
+    },
+    {
+      "eventId": "camp_forward_5",
+      "year": 1102,
+      "month": 3,
+      "age": 39,
+      "career": "农人",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "campaign": "forward",
+      "choices": [
+        "留在城里，参与重建",
+        "离开圣骏堡，去别处生活",
+        "去找失散的同伴"
+      ],
+      "choice": "留在城里，参与重建"
+    },
+    {
+      "eventId": "student_new_ursus",
+      "year": 1102,
+      "month": 4,
+      "age": 39,
+      "career": "农人",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "去大会门口听",
+        "回厂里干活",
+        "先打听名单上有没有熟人"
+      ],
+      "choice": "回厂里干活"
+    },
+    {
+      "eventId": "ursus_yurodstvo",
+      "year": 1102,
+      "month": 7,
+      "age": 39,
+      "career": "农人",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "听完",
+        "扔两个铜板"
+      ],
+      "choice": "扔两个铜板"
+    },
+    {
+      "eventId": "ursus_inspector",
+      "year": 1102,
+      "month": 8,
+      "age": 39,
+      "career": "农人",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "低头，快步走开",
+        "把隔壁的人藏进地窖",
+        "说一个名字"
+      ],
+      "choice": "把隔壁的人藏进地窖"
+    },
+    {
+      "eventId": "tag_court_case",
+      "year": 1102,
+      "month": 10,
+      "age": 39,
+      "career": "农人",
+      "place": "圣骏堡",
+      "settlement": "mobile",
+      "army": "",
+      "choices": [
+        "挤进去听",
+        "把听到的传给外面的人",
+        "走开"
+      ],
+      "choice": "挤进去听"
+    }
+  ],
+  "log": [
+    {
+      "age": 0,
+      "year": 1063,
+      "season": 0,
+      "month": 1,
+      "text": "1063 年，你出生在维多利亚的威灵顿·某座移动城市。狐。算得比谁都快。家里寻常人家。",
+      "kind": "birth"
+    },
+    {
+      "age": 0,
+      "year": 1063,
+      "season": 0,
+      "month": 1,
+      "text": "你出生前那几年：谢拉格的山里，有人开始提改规矩。",
+      "kind": "world"
+    },
+    {
+      "age": 0,
+      "year": 1063,
+      "season": 0,
+      "month": 1,
+      "text": "你出生前那几年：塔露拉的父亲爱德华·雅特利亚斯带着诸王长眠之所的钥匙出逃，辗转到了龙门。",
+      "kind": "world"
+    },
+    {
+      "age": 1,
+      "year": 1064,
+      "season": 0,
+      "month": 1,
+      "text": "你病了几天，退烧的那天，母亲才吃了第一口饭。（体魄 -1）",
+      "kind": "daily"
+    },
+    {
+      "age": 2,
+      "year": 1065,
+      "season": 0,
+      "month": 1,
+      "text": "母亲把你裹在怀里，火塘里的柴噼啪响。",
+      "kind": "daily"
+    },
+    {
+      "age": 2,
+      "year": 1065,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "炎国的尚蜀遭了天灾，山少了一峰。",
+      "kind": "world"
+    },
+    {
+      "age": 2,
+      "year": 1065,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "谢拉格有个老贵族从维多利亚回来了，带回了工厂和账本。",
+      "kind": "world"
+    },
+    {
+      "age": 3,
+      "year": 1066,
+      "season": 0,
+      "month": 1,
+      "text": "你学会了叫一个称呼，大人们轮流让你再叫一遍。",
+      "kind": "daily"
+    },
+    {
+      "age": 3,
+      "year": 1066,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "维多利亚人把军舰开到天灾云下面轰了一炮，说是为了测数据。学界吵了整年。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 4,
+      "year": 1067,
+      "season": 0,
+      "month": 1,
+      "text": "家里今天多了一口吃的，谁也没说是哪来的。",
+      "kind": "daily"
+    },
+    {
+      "age": 5,
+      "year": 1068,
+      "season": 0,
+      "month": 1,
+      "text": "一起玩的孩子又打了一架，你是围观的那批。（声望 +1）",
+      "kind": "daily"
+    },
+    {
+      "age": 6,
+      "year": 1069,
+      "season": 0,
+      "month": 1,
+      "text": "酒馆里在赌铁公爵会不会表态，赔率一天一变。（财富 -1）",
+      "kind": "daily"
+    },
+    {
+      "age": 7,
+      "year": 1070,
+      "season": 0,
+      "month": 1,
+      "text": "铁卫的人从街上过，脚步整齐，没人说话。",
+      "kind": "daily"
+    },
+    {
+      "age": 7,
+      "year": 1070,
+      "season": 1,
+      "month": 5,
+      "text": "你和别的孩子爬上了草垛。最高的那一层踩下去是空的，你伸手去抓，抓住了一把草。",
+      "kind": "event"
+    },
+    {
+      "age": 7,
+      "year": 1070,
+      "season": 1,
+      "month": 5,
+      "text": "▸ 护住头，顺着滚下去",
+      "kind": "choice"
+    },
+    {
+      "age": 7,
+      "year": 1070,
+      "season": 1,
+      "month": 5,
+      "text": "你滚到地上，膝盖破了，人没事。别的孩子在上面笑得直不起腰。",
+      "kind": "choice"
+    },
+    {
+      "age": 8,
+      "year": 1071,
+      "season": 0,
+      "month": 1,
+      "text": "街角有人在发传单，讲的是工人的权利。",
+      "kind": "daily"
+    },
+    {
+      "age": 9,
+      "year": 1072,
+      "season": 0,
+      "month": 1,
+      "text": "报纸头版还是王位的事，没什么新鲜的。",
+      "kind": "daily"
+    },
+    {
+      "age": 9,
+      "year": 1072,
+      "season": 1,
+      "month": 6,
+      "day": 1,
+      "text": "维多利亚革命。国王阿利斯泰尔被处决，阿斯兰王室出逃，议会当家。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 9,
+      "year": 1072,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "乌萨斯往东打了一场大仗，输得很惨。",
+      "kind": "world"
+    },
+    {
+      "age": 10,
+      "year": 1073,
+      "season": 0,
+      "month": 1,
+      "text": "你蹲在墙根看一队源石虫搬家，看了一下午。（体魄 +1）",
+      "kind": "daily"
+    },
+    {
+      "age": 11,
+      "year": 1074,
+      "season": 0,
+      "month": 1,
+      "text": "工厂的汽笛比教堂的钟还准时。",
+      "kind": "daily"
+    },
+    {
+      "age": 11,
+      "year": 1074,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "乌萨斯的军队自己打起来了，打了三年。",
+      "kind": "world"
+    },
+    {
+      "age": 12,
+      "year": 1075,
+      "season": 0,
+      "month": 1,
+      "text": "雨下个不停，烟囱把天染成灰黄色。",
+      "kind": "daily"
+    },
+    {
+      "age": 12,
+      "year": 1075,
+      "season": 0,
+      "month": 3,
+      "day": 1,
+      "text": "乌萨斯北边的仗打大了，两支集团军从卡西米尔往回赶。",
+      "kind": "world"
+    },
+    {
+      "age": 12,
+      "year": 1075,
+      "season": 3,
+      "month": 11,
+      "text": "半夜起了火。谁喊的第一声没人记得，等所有人跑出来，一排房子已经烧穿了屋顶。",
+      "kind": "event"
+    },
+    {
+      "age": 12,
+      "year": 1075,
+      "season": 3,
+      "month": 11,
+      "text": "▸ 先救人",
+      "kind": "choice"
+    },
+    {
+      "age": 12,
+      "year": 1075,
+      "season": 3,
+      "month": 11,
+      "text": "你把隔壁的老人背了出来。回头时，自己家的屋顶正好塌下去。",
+      "kind": "choice"
+    },
+    {
+      "age": 13,
+      "year": 1076,
+      "season": 0,
+      "month": 1,
+      "text": "这一年没什么值得写的，日子就这么过去了。",
+      "kind": "daily"
+    },
+    {
+      "age": 13,
+      "year": 1076,
+      "season": 0,
+      "month": 3,
+      "text": "你到了该给自己找条路的年纪。镇上能干的活不多，能选的路更少。（有 4 条路，你够不上。）",
+      "kind": "event"
+    },
+    {
+      "age": 13,
+      "year": 1076,
+      "season": 0,
+      "month": 3,
+      "text": "▸ 去村社当佃农",
+      "kind": "choice"
+    },
+    {
+      "age": 13,
+      "year": 1076,
+      "season": 0,
+      "month": 3,
+      "text": "你跟着招工的人去了小丘郡。你入了村社这一行。带你的人只说了一句：先干三年，别问为什么。",
+      "kind": "choice"
+    },
+    {
+      "age": 13,
+      "year": 1076,
+      "season": 0,
+      "month": 3,
+      "text": "换了地方，农人这行的资历得重新攒。",
+      "kind": "milestone"
+    },
+    {
+      "age": 13,
+      "year": 1076,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "乌萨斯的集团军从九支裁到七支。",
+      "kind": "world"
+    },
+    {
+      "age": 13,
+      "year": 1076,
+      "season": 3,
+      "month": 12,
+      "text": "一个孩子在路口站着，不哭，也不动。问他家在哪，他指了指西边，又说不是。",
+      "kind": "event"
+    },
+    {
+      "age": 13,
+      "year": 1076,
+      "season": 3,
+      "month": 12,
+      "text": "▸ 给他买个饼，先走开",
+      "kind": "choice"
+    },
+    {
+      "age": 13,
+      "year": 1076,
+      "season": 3,
+      "month": 12,
+      "text": "你走开十几步，回头看，他还站在原地啃饼。",
+      "kind": "choice"
+    },
+    {
+      "age": 14,
+      "year": 1077,
+      "season": 0,
+      "month": 1,
+      "text": "有人把新打的粮摊在院子里晒。",
+      "kind": "daily"
+    },
+    {
+      "age": 14,
+      "year": 1077,
+      "season": 0,
+      "month": 3,
+      "text": "厂里赶工，临时招人。工头说：不用你会什么，跟着搬就行，别碰机器。",
+      "kind": "event"
+    },
+    {
+      "age": 14,
+      "year": 1077,
+      "season": 0,
+      "month": 3,
+      "text": "▸ 跟着搬",
+      "kind": "choice"
+    },
+    {
+      "age": 14,
+      "year": 1077,
+      "season": 0,
+      "month": 3,
+      "text": "你搬了一夜。机器一直在响。",
+      "kind": "choice"
+    },
+    {
+      "age": 14,
+      "year": 1077,
+      "season": 1,
+      "month": 5,
+      "text": "有人在你回家的路上等你。他没说几句话，只是把一样东西塞给你，然后转身走了。你打开看，是一枚磨得很亮的扣子。",
+      "kind": "event"
+    },
+    {
+      "age": 14,
+      "year": 1077,
+      "season": 1,
+      "month": 5,
+      "text": "▸ 第二天去找他",
+      "kind": "choice"
+    },
+    {
+      "age": 14,
+      "year": 1077,
+      "season": 1,
+      "month": 5,
+      "text": "你去了。他不在。邻居说他家搬走了，前一天夜里走的。",
+      "kind": "choice"
+    },
+    {
+      "age": 14,
+      "year": 1077,
+      "season": 1,
+      "month": 6,
+      "text": "集市上有人围了一圈。中间那个人说，这瓶药能让矿石病「慢下来」，价钱是普通药的三倍。",
+      "kind": "event"
+    },
+    {
+      "age": 14,
+      "year": 1077,
+      "season": 1,
+      "month": 6,
+      "text": "▸ 当场戳穿他",
+      "kind": "choice"
+    },
+    {
+      "age": 14,
+      "year": 1077,
+      "season": 1,
+      "month": 6,
+      "text": "他被说急了，动了手。你们被巡街的人一起拉开。",
+      "kind": "choice"
+    },
+    {
+      "age": 15,
+      "year": 1078,
+      "season": 0,
+      "month": 1,
+      "text": "菜价涨了，你改吃便宜的那一种。",
+      "kind": "daily"
+    },
+    {
+      "age": 15,
+      "year": 1078,
+      "season": 1,
+      "month": 6,
+      "text": "一辆运货的车翻了，压住了路边一个人。他还在动，声音不大。围着的人越来越多，没有人上前。",
+      "kind": "event"
+    },
+    {
+      "age": 15,
+      "year": 1078,
+      "season": 1,
+      "month": 6,
+      "text": "▸ 转身走开",
+      "kind": "choice"
+    },
+    {
+      "age": 15,
+      "year": 1078,
+      "season": 1,
+      "month": 6,
+      "text": "你走了。走出半条街，才发现自己一直在听那点声音还在不在。",
+      "kind": "choice"
+    },
+    {
+      "age": 16,
+      "year": 1079,
+      "season": 0,
+      "month": 1,
+      "text": "你把攒下的钱数了两遍，还是不够。",
+      "kind": "daily"
+    },
+    {
+      "age": 16,
+      "year": 1079,
+      "season": 1,
+      "month": 6,
+      "text": "有几条路摆在面前：首都那边招工，工钱高，住的地方挤；港口城的商行缺人，跟车辛苦；卡拉顿的厂子在扩；也有人说，不如去乡下，种地或是打零工。",
+      "kind": "event"
+    },
+    {
+      "age": 16,
+      "year": 1079,
+      "season": 1,
+      "month": 6,
+      "text": "▸ 去伦蒂尼姆",
+      "kind": "choice"
+    },
+    {
+      "age": 16,
+      "year": 1079,
+      "season": 1,
+      "month": 6,
+      "text": "你搬进了首都的出租屋。房东说这间朝北，便宜；你住进去才知道为什么便宜。",
+      "kind": "choice"
+    },
+    {
+      "age": 16,
+      "year": 1079,
+      "season": 1,
+      "month": 6,
+      "text": "换了地方，农人这行的资历得重新攒。",
+      "kind": "milestone"
+    },
+    {
+      "age": 16,
+      "year": 1079,
+      "season": 3,
+      "month": 10,
+      "text": "发工钱的日子。钱不多，但今天可以自己说了算——是存着，还是吃顿好的。",
+      "kind": "event"
+    },
+    {
+      "age": 16,
+      "year": 1079,
+      "season": 3,
+      "month": 10,
+      "text": "▸ 吃顿好的",
+      "kind": "choice"
+    },
+    {
+      "age": 16,
+      "year": 1079,
+      "season": 3,
+      "month": 10,
+      "text": "你去了街角那家店，点了一份带肉的。吃完走回去的路上，觉得腿脚轻了些。",
+      "kind": "choice"
+    },
+    {
+      "age": 17,
+      "year": 1080,
+      "season": 0,
+      "month": 1,
+      "text": "你认识的人里，有一个死了。消息是别人带来的，说得很快，像是怕自己反悔。",
+      "kind": "event"
+    },
+    {
+      "age": 17,
+      "year": 1080,
+      "season": 0,
+      "month": 1,
+      "text": "▸ 不去。去了也没用。",
+      "kind": "choice"
+    },
+    {
+      "age": 17,
+      "year": 1080,
+      "season": 0,
+      "month": 1,
+      "text": "你那天照常干活。晚上收工，你在门口站了很久。",
+      "kind": "choice"
+    },
+    {
+      "age": 18,
+      "year": 1081,
+      "season": 0,
+      "month": 1,
+      "text": "【成就】见过世面 —— 成年时已不在出生地",
+      "kind": "achv"
+    },
+    {
+      "age": 18,
+      "year": 1081,
+      "season": 0,
+      "month": 1,
+      "text": "有人在茶馆里说上面的事，声音压得很低。",
+      "kind": "daily"
+    },
+    {
+      "age": 18,
+      "year": 1081,
+      "season": 1,
+      "month": 4,
+      "text": "班里有人请假，位置空着。工头问：你顶不顶。顶了就多一份工钱，也少一夜觉。",
+      "kind": "event"
+    },
+    {
+      "age": 18,
+      "year": 1081,
+      "season": 1,
+      "month": 4,
+      "text": "▸ 顶半班，剩下叫人",
+      "kind": "choice"
+    },
+    {
+      "age": 18,
+      "year": 1081,
+      "season": 1,
+      "month": 4,
+      "text": "你顶了半班，又拉了个人来。工头没说什么。",
+      "kind": "choice"
+    },
+    {
+      "age": 18,
+      "year": 1081,
+      "season": 3,
+      "month": 12,
+      "text": "城里开始有人病倒。先是发热，然后是咳血。诊所挂出了拒诊的牌子，街上空了一半。",
+      "kind": "event"
+    },
+    {
+      "age": 18,
+      "year": 1081,
+      "season": 3,
+      "month": 12,
+      "text": "▸ 闭门不出",
+      "kind": "choice"
+    },
+    {
+      "age": 18,
+      "year": 1081,
+      "season": 3,
+      "month": 12,
+      "text": "你们把门窗钉上，靠存粮撑了四十天。出来的时候，隔壁已经换了人家。",
+      "kind": "choice"
+    },
+    {
+      "age": 19,
+      "year": 1082,
+      "season": 0,
+      "month": 1,
+      "text": "今天的告示换了两回，第二回把第一回贴住了。",
+      "kind": "daily"
+    },
+    {
+      "age": 19,
+      "year": 1082,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "谢拉格的大族出了车祸，两口子都死了。",
+      "kind": "world"
+    },
+    {
+      "age": 20,
+      "year": 1083,
+      "season": 0,
+      "month": 1,
+      "text": "认识的人里又走了一个，你没去送。",
+      "kind": "daily"
+    },
+    {
+      "age": 20,
+      "year": 1083,
+      "season": 1,
+      "month": 4,
+      "text": "信差把你的名字念错了一个字，但把信留下了。信封上的地址不是你的，笔迹很用力。",
+      "kind": "event"
+    },
+    {
+      "age": 20,
+      "year": 1083,
+      "season": 1,
+      "month": 4,
+      "text": "▸ 原样退回去",
+      "kind": "choice"
+    },
+    {
+      "age": 20,
+      "year": 1083,
+      "season": 1,
+      "month": 4,
+      "text": "你把信交还信差。他道了谢，说这两天出错的信不止一封。",
+      "kind": "choice"
+    },
+    {
+      "age": 20,
+      "year": 1083,
+      "season": 2,
+      "month": 7,
+      "text": "一支商队在城里歇脚，缺人卸货。管事的人在街口喊：干一天，日结，管一顿饭。",
+      "kind": "event"
+    },
+    {
+      "age": 20,
+      "year": 1083,
+      "season": 2,
+      "month": 7,
+      "text": "▸ 帮着记数",
+      "kind": "choice"
+    },
+    {
+      "age": 20,
+      "year": 1083,
+      "season": 2,
+      "month": 7,
+      "text": "你记数。管事的人看你写得快，多给了一点。",
+      "kind": "choice"
+    },
+    {
+      "age": 20,
+      "year": 1083,
+      "season": 3,
+      "month": 11,
+      "text": "你回到住处，锁被撬了，床板底下的盒子空了。追出去的时候，巷子两头都没有人。（财富 -5，体魄 -2，意志 -1）",
+      "kind": "event"
+    },
+    {
+      "age": 21,
+      "year": 1084,
+      "season": 0,
+      "month": 1,
+      "text": "下了一整个月的雨，屋子里的木头都发了霉。",
+      "kind": "daily"
+    },
+    {
+      "age": 21,
+      "year": 1084,
+      "season": 0,
+      "month": 2,
+      "text": "天灾来了。城里的警报先响，整座城开始调整航向；远处的楼像被从地下顶了一下，成片塌下去。",
+      "kind": "event"
+    },
+    {
+      "age": 21,
+      "year": 1084,
+      "season": 0,
+      "month": 2,
+      "text": "▸ 跟着城市转移",
+      "kind": "choice"
+    },
+    {
+      "age": 21,
+      "year": 1084,
+      "season": 0,
+      "month": 2,
+      "text": "你跟着城市转移。回头看见原来的地面裂开了一条黑缝。",
+      "kind": "choice"
+    },
+    {
+      "age": 21,
+      "year": 1084,
+      "season": 2,
+      "month": 8,
+      "text": "办事的窗口把你的名字写错了一个字。他说没关系，反正念起来一样。",
+      "kind": "event"
+    },
+    {
+      "age": 21,
+      "year": 1084,
+      "season": 2,
+      "month": 8,
+      "text": "▸ 算了，反正一样",
+      "kind": "choice"
+    },
+    {
+      "age": 21,
+      "year": 1084,
+      "season": 2,
+      "month": 8,
+      "text": "你就这么拿着走了。后来这份文书你用了很多年。",
+      "kind": "choice"
+    },
+    {
+      "age": 21,
+      "year": 1084,
+      "season": 3,
+      "month": 10,
+      "text": "一个多年没来往的远亲死了，留下一间旧铺子和一笔现钱。没有人跟你争。（财富 +8，声望 +2）",
+      "kind": "event"
+    },
+    {
+      "age": 22,
+      "year": 1085,
+      "season": 0,
+      "month": 1,
+      "text": "在村社这一行待了6年，你升了一级：佃农 → 自耕农",
+      "kind": "milestone"
+    },
+    {
+      "age": 22,
+      "year": 1085,
+      "season": 0,
+      "month": 1,
+      "text": "货场那边在装车，木板被压得吱呀响。",
+      "kind": "daily"
+    },
+    {
+      "age": 22,
+      "year": 1085,
+      "season": 0,
+      "month": 3,
+      "text": "管你的那个人找你说了一次话。话不长，意思是：往后这块归你管。",
+      "kind": "event"
+    },
+    {
+      "age": 22,
+      "year": 1085,
+      "season": 0,
+      "month": 3,
+      "text": "▸ 推掉，说现在还不行",
+      "kind": "choice"
+    },
+    {
+      "age": 22,
+      "year": 1085,
+      "season": 0,
+      "month": 3,
+      "text": "你把话推了。有人说你不识抬举，也有人说你聪明。",
+      "kind": "choice"
+    },
+    {
+      "age": 22,
+      "year": 1085,
+      "season": 2,
+      "month": 8,
+      "text": "面包房前排了半条街。轮到你前面那个人时，柜台上说今天的份额没了。他站着没动，后面的人开始敲窗户。",
+      "kind": "event"
+    },
+    {
+      "age": 22,
+      "year": 1085,
+      "season": 2,
+      "month": 8,
+      "text": "▸ 转身去别家",
+      "kind": "choice"
+    },
+    {
+      "age": 22,
+      "year": 1085,
+      "season": 2,
+      "month": 8,
+      "text": "你走了三条街，在另一家买到更贵的。",
+      "kind": "choice"
+    },
+    {
+      "age": 23,
+      "year": 1086,
+      "season": 0,
+      "month": 1,
+      "text": "你去理了发，理发师问你要不要刮个脸，你说不用。",
+      "kind": "daily"
+    },
+    {
+      "age": 23,
+      "year": 1086,
+      "season": 0,
+      "month": 3,
+      "text": "街上有人叫住你，说你不记得他了。你想了想，认出来了——那年你们一起排过队。",
+      "kind": "event"
+    },
+    {
+      "age": 23,
+      "year": 1086,
+      "season": 0,
+      "month": 3,
+      "text": "▸ 说认错人了",
+      "kind": "choice"
+    },
+    {
+      "age": 23,
+      "year": 1086,
+      "season": 0,
+      "month": 3,
+      "text": "他看了你一会儿，说对不起，然后走了。",
+      "kind": "choice"
+    },
+    {
+      "age": 23,
+      "year": 1086,
+      "season": 2,
+      "month": 9,
+      "text": "你在伦蒂尼姆住了很久。有人劝你换个地方：这里还能待，但看得见的活越来越少。",
+      "kind": "event"
+    },
+    {
+      "age": 23,
+      "year": 1086,
+      "season": 2,
+      "month": 9,
+      "text": "▸ 搬到开斯特",
+      "kind": "choice"
+    },
+    {
+      "age": 23,
+      "year": 1086,
+      "season": 2,
+      "month": 9,
+      "text": "你搬到了开斯特。新地方的规矩要重新学一遍。",
+      "kind": "choice"
+    },
+    {
+      "age": 23,
+      "year": 1086,
+      "season": 2,
+      "month": 9,
+      "text": "换了地方，农人这行的资历得重新攒，你掉了一档。",
+      "kind": "milestone"
+    },
+    {
+      "age": 24,
+      "year": 1087,
+      "season": 0,
+      "month": 1,
+      "text": "又有一支勘探队没回来，报纸只登了一小块。",
+      "kind": "daily"
+    },
+    {
+      "age": 24,
+      "year": 1087,
+      "season": 0,
+      "month": 3,
+      "text": "路上有人拦住了你。三个人，两把刀，一把是豁口的。要钱，也要你身上的东西。",
+      "kind": "event"
+    },
+    {
+      "age": 24,
+      "year": 1087,
+      "season": 0,
+      "month": 3,
+      "text": "▸ 打",
+      "kind": "choice"
+    },
+    {
+      "age": 24,
+      "year": 1087,
+      "season": 0,
+      "month": 3,
+      "text": "你打断了其中一个人的手腕。另外两个跑了。你捡回了自己的钱。",
+      "kind": "choice"
+    },
+    {
+      "age": 24,
+      "year": 1087,
+      "season": 1,
+      "month": 4,
+      "text": "货场上有人问你：跟一趟车，帮带两个箱子，不上单子。给的钱够干半年。箱子很沉，抬的时候里面有东西在响。",
+      "kind": "event"
+    },
+    {
+      "age": 24,
+      "year": 1087,
+      "season": 1,
+      "month": 4,
+      "text": "▸ 问一句是什么货",
+      "kind": "choice"
+    },
+    {
+      "age": 24,
+      "year": 1087,
+      "season": 1,
+      "month": 4,
+      "text": "对方把箱子收回去，说算了，找别人。",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1088,
+      "season": 0,
+      "month": 1,
+      "text": "一支车队从镇上过，发了几张传单，没人当真。",
+      "kind": "daily"
+    },
+    {
+      "age": 25,
+      "year": 1088,
+      "season": 1,
+      "month": 6,
+      "text": "公爵的征兵官在广场上支了桌子。他说这是义务，也说这是机会——后面那句他说得比较轻。桌上的册子已经写满了两页。",
+      "kind": "event"
+    },
+    {
+      "age": 25,
+      "year": 1088,
+      "season": 1,
+      "month": 6,
+      "text": "▸ 交钱免役",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1088,
+      "season": 1,
+      "month": 6,
+      "text": "你交了钱。征兵官在册子上画了个记号，说这样就行了。",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1089,
+      "season": 0,
+      "month": 1,
+      "text": "开春了，路边的雪化成一摊一摊的黑水。",
+      "kind": "daily"
+    },
+    {
+      "age": 26,
+      "year": 1089,
+      "season": 0,
+      "month": 3,
+      "text": "你遇见了一个人。不是什么惊天动地的场面，就是在某个午后，你们因为同一件小事笑了。",
+      "kind": "event"
+    },
+    {
+      "age": 26,
+      "year": 1089,
+      "season": 0,
+      "month": 3,
+      "text": "▸ 走下去",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1089,
+      "season": 0,
+      "month": 3,
+      "text": "你们在一起了。日子并没有变好，但变得不那么难熬。",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1089,
+      "season": 1,
+      "month": 5,
+      "text": "酒馆里有人唱塔拉的老歌。唱到一半，穿制服的人推门进来，歌就停了。",
+      "kind": "event"
+    },
+    {
+      "age": 26,
+      "year": 1089,
+      "season": 1,
+      "month": 5,
+      "text": "▸ 低头喝完自己的",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1089,
+      "season": 1,
+      "month": 5,
+      "text": "你把杯子喝完了。歌停之后，酒馆安静得能听见炉子响。",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1089,
+      "season": 1,
+      "month": 6,
+      "text": "发工钱的日子。钱不多，但今天可以自己说了算——是存着，还是吃顿好的。",
+      "kind": "event"
+    },
+    {
+      "age": 26,
+      "year": 1089,
+      "season": 1,
+      "month": 6,
+      "text": "▸ 吃顿好的",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1089,
+      "season": 1,
+      "month": 6,
+      "text": "你去了街角那家店，点了一份带肉的。吃完走回去的路上，觉得腿脚轻了些。",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1089,
+      "season": 2,
+      "month": 8,
+      "text": "打场的季节缺人手。有人在地头喊，管饭，给一半工钱。",
+      "kind": "event"
+    },
+    {
+      "age": 26,
+      "year": 1089,
+      "season": 2,
+      "month": 8,
+      "text": "▸ 不去，在家歇着",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1089,
+      "season": 2,
+      "month": 8,
+      "text": "你没去。那几天连着下雨，地里的人都在骂。",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1089,
+      "season": 3,
+      "month": 11,
+      "text": "家里多了一个人。他很小，很吵，抱在怀里的时候你不敢动。",
+      "kind": "event"
+    },
+    {
+      "age": 26,
+      "year": 1089,
+      "season": 3,
+      "month": 11,
+      "text": "▸ （什么也不做，等这段过去）",
+      "kind": "choice"
+    },
+    {
+      "age": 26,
+      "year": 1089,
+      "season": 3,
+      "month": 11,
+      "text": "你什么也没做。日子照样过去了。",
+      "kind": "choice"
+    },
+    {
+      "age": 27,
+      "year": 1090,
+      "season": 0,
+      "month": 1,
+      "text": "【成就】识字 —— 学识 ≥ 60",
+      "kind": "achv"
+    },
+    {
+      "age": 27,
+      "year": 1090,
+      "season": 0,
+      "month": 1,
+      "text": "街角有人在发传单，讲的是工人的权利。",
+      "kind": "daily"
+    },
+    {
+      "age": 27,
+      "year": 1090,
+      "season": 1,
+      "month": 5,
+      "text": "旧借条被翻了出来。来的人不吵，只把家里能搬的东西列了一张单子。（财富 -6，意志 -2）",
+      "kind": "event"
+    },
+    {
+      "age": 27,
+      "year": 1090,
+      "season": 3,
+      "month": 11,
+      "text": "一头牙兽在村边的垃圾堆里翻东西。它瘦得能看见肋骨，看见人也不跑，只是抬起头。",
+      "kind": "event"
+    },
+    {
+      "age": 27,
+      "year": 1090,
+      "season": 3,
+      "month": 11,
+      "text": "▸ 叫上几个人一起处理",
+      "kind": "choice"
+    },
+    {
+      "age": 27,
+      "year": 1090,
+      "season": 3,
+      "month": 11,
+      "text": "你们把它围到墙角。有人动了手，你没看。",
+      "kind": "choice"
+    },
+    {
+      "age": 27,
+      "year": 1090,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "谢拉格的山口开了，开始跟外面做生意。",
+      "kind": "world"
+    },
+    {
+      "age": 28,
+      "year": 1091,
+      "season": 0,
+      "month": 1,
+      "text": "种子涨价了，说是去年的收成不好。（财富 -1）",
+      "kind": "daily"
+    },
+    {
+      "age": 28,
+      "year": 1091,
+      "season": 2,
+      "month": 9,
+      "text": "班里有人请假，位置空着。工头问：你顶不顶。顶了就多一份工钱，也少一夜觉。",
+      "kind": "event"
+    },
+    {
+      "age": 28,
+      "year": 1091,
+      "season": 2,
+      "month": 9,
+      "text": "▸ 不顶，回家睡",
+      "kind": "choice"
+    },
+    {
+      "age": 28,
+      "year": 1091,
+      "season": 2,
+      "month": 9,
+      "text": "你没顶。回去睡了整整一天。",
+      "kind": "choice"
+    },
+    {
+      "age": 28,
+      "year": 1091,
+      "season": 3,
+      "month": 10,
+      "text": "今年冬天比往年冷。柴价翻了一倍，有人开始拆自家的篱笆。",
+      "kind": "event"
+    },
+    {
+      "age": 28,
+      "year": 1091,
+      "season": 3,
+      "month": 10,
+      "text": "▸ 把柴分一些给邻居",
+      "kind": "choice"
+    },
+    {
+      "age": 28,
+      "year": 1091,
+      "season": 3,
+      "month": 10,
+      "text": "你分了三捆出去。那个冬天，你家烧得比往年短，但没有一天彻底断过。",
+      "kind": "choice"
+    },
+    {
+      "age": 28,
+      "year": 1091,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "卡兹戴尔的两派从摩擦变成了战争。",
+      "kind": "world"
+    },
+    {
+      "age": 29,
+      "year": 1092,
+      "season": 0,
+      "month": 1,
+      "text": "在村社这一行待了6年，你升了一级：佃农 → 自耕农",
+      "kind": "milestone"
+    },
+    {
+      "age": 29,
+      "year": 1092,
+      "season": 0,
+      "month": 1,
+      "text": "商会的告示贴在货场墙上，字很小，看的人很多。",
+      "kind": "daily"
+    },
+    {
+      "age": 29,
+      "year": 1092,
+      "season": 2,
+      "month": 8,
+      "text": "一支商队在城里歇脚，缺人卸货。管事的人在街口喊：干一天，日结，管一顿饭。",
+      "kind": "event"
+    },
+    {
+      "age": 29,
+      "year": 1092,
+      "season": 2,
+      "month": 8,
+      "text": "▸ 帮着记数",
+      "kind": "choice"
+    },
+    {
+      "age": 29,
+      "year": 1092,
+      "season": 2,
+      "month": 8,
+      "text": "你记数。管事的人看你写得快，多给了一点。",
+      "kind": "choice"
+    },
+    {
+      "age": 30,
+      "year": 1093,
+      "season": 0,
+      "month": 1,
+      "text": "有传闻说某位大人物死了，第二天又说没死。",
+      "kind": "daily"
+    },
+    {
+      "age": 30,
+      "year": 1093,
+      "season": 1,
+      "month": 4,
+      "text": "债主来了第三趟。他说他也不想这样，但他的上面也有上面。",
+      "kind": "event"
+    },
+    {
+      "age": 30,
+      "year": 1093,
+      "season": 1,
+      "month": 4,
+      "text": "▸ 接一件脏活",
+      "kind": "choice"
+    },
+    {
+      "age": 30,
+      "year": 1093,
+      "season": 1,
+      "month": 4,
+      "text": "钱到手了。那件事你后来从没跟人提过。",
+      "kind": "choice"
+    },
+    {
+      "age": 30,
+      "year": 1093,
+      "season": 2,
+      "month": 8,
+      "text": "牌桌边有人招呼你，说今天手气好，说输了算他的。你知道他在说谎，你还是坐下了。",
+      "kind": "event"
+    },
+    {
+      "age": 30,
+      "year": 1093,
+      "season": 2,
+      "month": 8,
+      "text": "▸ 走开",
+      "kind": "choice"
+    },
+    {
+      "age": 30,
+      "year": 1093,
+      "season": 2,
+      "month": 8,
+      "text": "你走了。身后传来一阵笑，听起来不像在笑你。",
+      "kind": "choice"
+    },
+    {
+      "age": 31,
+      "year": 1094,
+      "season": 0,
+      "month": 1,
+      "text": "有人问你以后打算怎么办，你说再看看。",
+      "kind": "daily"
+    },
+    {
+      "age": 31,
+      "year": 1094,
+      "season": 2,
+      "month": 9,
+      "day": 1,
+      "text": "卡兹戴尔的军事委员会进了伦蒂尼姆，说是来调停。半年后，城防归了他们。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 31,
+      "year": 1094,
+      "season": 3,
+      "month": 10,
+      "text": "一位老先生看了你写的东西，愿意把自己的旧书和笔记留给你。他没有别的要求。（学识 +4，声望 +3）",
+      "kind": "event"
+    },
+    {
+      "age": 32,
+      "year": 1095,
+      "season": 0,
+      "month": 1,
+      "text": "港口城的商行在找人核账。账面上有几笔对不上，掌柜说：不是我们的问题，是路上的人。",
+      "kind": "event"
+    },
+    {
+      "age": 32,
+      "year": 1095,
+      "season": 0,
+      "month": 1,
+      "text": "▸ 把账本抄一份",
+      "kind": "choice"
+    },
+    {
+      "age": 32,
+      "year": 1095,
+      "season": 0,
+      "month": 1,
+      "text": "你把那几页抄了下来，藏在鞋底。",
+      "kind": "choice"
+    },
+    {
+      "age": 32,
+      "year": 1095,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "萨米的雪祀说，终末之日已经来了。哥伦比亚和维多利亚一个字也没回。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 33,
+      "year": 1096,
+      "season": 0,
+      "month": 1,
+      "text": "城外的路又断了，商队绕道，什么都在涨价。（财富 -1）",
+      "kind": "daily"
+    },
+    {
+      "age": 33,
+      "year": 1096,
+      "season": 1,
+      "month": 5,
+      "text": "雨下了三天，屋顶开始漏水。邻居家的孩子跑来敲门，说他家的墙塌了一角。",
+      "kind": "event"
+    },
+    {
+      "age": 33,
+      "year": 1096,
+      "season": 1,
+      "month": 5,
+      "text": "▸ 先把自家的盆摆好",
+      "kind": "choice"
+    },
+    {
+      "age": 33,
+      "year": 1096,
+      "season": 1,
+      "month": 5,
+      "text": "你把所有能接水的东西都摆了出来。隔壁的事，你后来听说他们自己修好了。",
+      "kind": "choice"
+    },
+    {
+      "age": 33,
+      "year": 1096,
+      "season": 2,
+      "month": 8,
+      "text": "管你的那个人找你说了一次话。话不长，意思是：往后这块归你管。",
+      "kind": "event"
+    },
+    {
+      "age": 33,
+      "year": 1096,
+      "season": 2,
+      "month": 8,
+      "text": "▸ 推掉，说现在还不行",
+      "kind": "choice"
+    },
+    {
+      "age": 33,
+      "year": 1096,
+      "season": 2,
+      "month": 8,
+      "text": "你把话推了。有人说你不识抬举，也有人说你聪明。",
+      "kind": "choice"
+    },
+    {
+      "age": 33,
+      "year": 1096,
+      "season": 3,
+      "month": 10,
+      "text": "你读的东西比周围的人多一点，慢慢就有人来问你。先是问字，后来问事。",
+      "kind": "event"
+    },
+    {
+      "age": 33,
+      "year": 1096,
+      "season": 3,
+      "month": 10,
+      "text": "▸ 替人写东西",
+      "kind": "choice"
+    },
+    {
+      "age": 33,
+      "year": 1096,
+      "season": 3,
+      "month": 10,
+      "text": "你替人写信、写状子、写申请。写得多了，字也练出来了。",
+      "kind": "choice"
+    },
+    {
+      "age": 33,
+      "year": 1096,
+      "season": 3,
+      "month": 12,
+      "text": "征集处把几副旧甲胄搬到了广场上。管事的人说：这不是骑士团，是守城队；愿意试的，穿上走一趟。",
+      "kind": "event"
+    },
+    {
+      "age": 33,
+      "year": 1096,
+      "season": 3,
+      "month": 12,
+      "text": "▸ 问他们，这套甲到底为谁而穿",
+      "kind": "choice"
+    },
+    {
+      "age": 33,
+      "year": 1096,
+      "season": 3,
+      "month": 12,
+      "text": "他沉默了一会儿，说：为城里还活着的人。",
+      "kind": "choice"
+    },
+    {
+      "age": 34,
+      "year": 1097,
+      "season": 0,
+      "month": 1,
+      "text": "你收到一封不认识的地址寄来的信，拆开是空的。",
+      "kind": "daily"
+    },
+    {
+      "age": 34,
+      "year": 1097,
+      "season": 2,
+      "month": 9,
+      "day": 1,
+      "text": "秋天，小丘郡出了事：驻军往塔拉人的街区开了炮。官方的说法是「演习事故」。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 34,
+      "year": 1097,
+      "season": 2,
+      "month": 9,
+      "day": 1,
+      "text": "伦蒂尼姆市长被卡兹戴尔军事委员会暗杀。议会向军委会投降，特雷西斯控制了整座城。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 34,
+      "year": 1097,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "谢拉格的雪山大典上出了乱子，之后山口彻底开了。",
+      "kind": "world"
+    },
+    {
+      "age": 35,
+      "year": 1098,
+      "season": 0,
+      "month": 1,
+      "text": "雨下个不停，烟囱把天染成灰黄色。",
+      "kind": "daily"
+    },
+    {
+      "age": 35,
+      "year": 1098,
+      "season": 0,
+      "month": 3,
+      "text": "巷子那头在砸门。被砸的是个塔拉人，平时在货场扛包，说话带口音。砸门的人说：这种人早该搬走。",
+      "kind": "event"
+    },
+    {
+      "age": 35,
+      "year": 1098,
+      "season": 0,
+      "month": 3,
+      "text": "▸ 去叫巡警",
+      "kind": "choice"
+    },
+    {
+      "age": 35,
+      "year": 1098,
+      "season": 0,
+      "month": 3,
+      "text": "巡警来得很快。他们把人带走的时候，巷子里没人说话。",
+      "kind": "choice"
+    },
+    {
+      "age": 35,
+      "year": 1098,
+      "season": 1,
+      "month": 4,
+      "text": "发工钱的日子。钱不多，但今天可以自己说了算——是存着，还是吃顿好的。",
+      "kind": "event"
+    },
+    {
+      "age": 35,
+      "year": 1098,
+      "season": 1,
+      "month": 4,
+      "text": "▸ 存起来",
+      "kind": "choice"
+    },
+    {
+      "age": 35,
+      "year": 1098,
+      "season": 1,
+      "month": 4,
+      "text": "你把钱收进罐子里。晚饭还是老样子。",
+      "kind": "choice"
+    },
+    {
+      "age": 35,
+      "year": 1098,
+      "season": 2,
+      "month": 7,
+      "day": 1,
+      "text": "七月，有人进了诸王长眠之所，把国剑「诸王之息」带了出来。底下还站着最后一个蒸汽骑士。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 35,
+      "year": 1098,
+      "season": 2,
+      "month": 8,
+      "day": 1,
+      "text": "八月，诺伯特区和伦蒂尼姆主城区断开。广播说这是临时措施。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 35,
+      "year": 1098,
+      "season": 2,
+      "month": 8,
+      "day": 1,
+      "text": "八月，温德米尔公爵在前线被萨卡兹王庭斩首。她女儿接手了公爵领，也接手了那支没了主帅的军队。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 35,
+      "year": 1098,
+      "season": 2,
+      "month": 8,
+      "day": 1,
+      "text": "九带人进了伦蒂尼姆，收的不只是感染者。口号换了：受压迫的不只是感染者。同一年，他们劫走了罗德岛手里的塔露拉。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 35,
+      "year": 1098,
+      "season": 2,
+      "month": 9,
+      "day": 1,
+      "text": "九月，威灵顿公爵借着这场战争宣布塔拉独立。别的公爵最后也认了。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 35,
+      "year": 1098,
+      "season": 2,
+      "month": 9,
+      "day": 1,
+      "text": "九月，银石崖一战：开斯特的旗舰被击毁，典范军在前线举起了国剑。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 35,
+      "year": 1098,
+      "season": 3,
+      "month": 10,
+      "day": 0,
+      "text": "十月二日，圣王会西部大堂前的决战结束：食腐者之王死在阵中，最后的蒸汽骑士也牺牲了。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 35,
+      "year": 1098,
+      "season": 3,
+      "month": 10,
+      "day": 1,
+      "text": "萨卡兹大撤军。队伍用骸骨运走伤员、老人和孩子，往西去了。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 35,
+      "year": 1098,
+      "season": 3,
+      "month": 11,
+      "day": 1,
+      "text": "守灵夜之后，纳斯尔纱的消息传出来：爱布拉娜带着死去的人离开了，再没有回来；拉芙希妮被守灵人和市民推举为新的领袖。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 35,
+      "year": 1098,
+      "season": 3,
+      "month": 12,
+      "day": 0,
+      "text": "十二月八日，伦蒂尼姆临时公共卫生行政官梅杰去世，死于矿石病急性发作。同一天，哥伦比亚赤心医疗的埃利西奥抵达伦蒂尼姆。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 35,
+      "year": 1098,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "十二月，西涅塞德大堂的演说：维多利亚将废除君主制。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 35,
+      "year": 1098,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "守灵夜之后，守灵人抬着燃烧的棺椁穿过纳斯尔纱的街道，把火举到每一扇窗前。有人说看见两条红龙同时出现在阶前。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 35,
+      "year": 1098,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "公爵们的军队把伦蒂尼姆围住。城里粮食先涨后断，街上开始按口音打人。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 35,
+      "year": 1098,
+      "season": 3,
+      "month": 12,
+      "day": 15,
+      "text": "十二月十五日，议会通缉「铣痕」。城里的药越来越紧，感染者人数还在涨。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 35,
+      "year": 1098,
+      "season": 3,
+      "month": 12,
+      "day": 21,
+      "text": "十二月二十一日，亚历山德莉娜议长会见了典范军的退役兵，拒绝了他们保留番号的请求；同一天，她在街上打了要求把配给多分给重建街区的停工工人。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 35,
+      "year": 1098,
+      "season": 3,
+      "month": 12,
+      "day": 24,
+      "text": "十二月二十四日，被指偷走王冠的黛安被议会抓到；二十六日，议会判她死刑。格拉斯哥帮回到了诺伯特区。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 35,
+      "year": 1098,
+      "season": 3,
+      "month": 12,
+      "text": "十二月，西涅塞德大堂的演说传遍了全城：维多利亚将废除君主制。王冠据说被人偷走，放在了议长的办公室里。",
+      "kind": "event"
+    },
+    {
+      "age": 35,
+      "year": 1098,
+      "season": 3,
+      "month": 12,
+      "text": "▸ 回去过日子",
+      "kind": "choice"
+    },
+    {
+      "age": 35,
+      "year": 1098,
+      "season": 3,
+      "month": 12,
+      "text": "你回去了。日子比演说长。",
+      "kind": "choice"
+    },
+    {
+      "age": 36,
+      "year": 1099,
+      "season": 0,
+      "month": 1,
+      "text": "今年收成不好，官仓放了一回粮，排了三天队。",
+      "kind": "daily"
+    },
+    {
+      "age": 36,
+      "year": 1099,
+      "season": 0,
+      "month": 2,
+      "text": "你信任的人把你卖了。价钱不高，甚至不够他喝半年酒。",
+      "kind": "event"
+    },
+    {
+      "age": 36,
+      "year": 1099,
+      "season": 0,
+      "month": 2,
+      "text": "▸ 算了，翻篇",
+      "kind": "choice"
+    },
+    {
+      "age": 36,
+      "year": 1099,
+      "season": 0,
+      "month": 2,
+      "text": "你没去找他。有些人不用再见，自然就没了。",
+      "kind": "choice"
+    },
+    {
+      "age": 36,
+      "year": 1099,
+      "season": 1,
+      "month": 6,
+      "text": "这些年你扛过的活、走过的路，慢慢在身上攒成了别的东西。有人开始说：这事得叫上你。",
+      "kind": "event"
+    },
+    {
+      "age": 36,
+      "year": 1099,
+      "season": 1,
+      "month": 6,
+      "text": "▸ 教别人怎么干",
+      "kind": "choice"
+    },
+    {
+      "age": 36,
+      "year": 1099,
+      "season": 1,
+      "month": 6,
+      "text": "你教了几个人。他们学得慢，但学会了就不容易再忘。",
+      "kind": "choice"
+    },
+    {
+      "age": 36,
+      "year": 1099,
+      "season": 2,
+      "month": 7,
+      "text": "你抄过的那几页账，后来成了别人手里的东西。有人来问你是不是还记得。",
+      "kind": "event"
+    },
+    {
+      "age": 36,
+      "year": 1099,
+      "season": 2,
+      "month": 7,
+      "text": "▸ 把记得的说出来",
+      "kind": "choice"
+    },
+    {
+      "age": 36,
+      "year": 1099,
+      "season": 2,
+      "month": 7,
+      "text": "你说完就后悔了。第二天，有人来问得更细。",
+      "kind": "choice"
+    },
+    {
+      "age": 36,
+      "year": 1099,
+      "season": 2,
+      "month": 9,
+      "text": "街上有人拦住你。她没骂，也没动手，只是问你：那天晚上你为什么去报告。",
+      "kind": "event"
+    },
+    {
+      "age": 36,
+      "year": 1099,
+      "season": 2,
+      "month": 9,
+      "text": "▸ 给她一点钱",
+      "kind": "choice"
+    },
+    {
+      "age": 36,
+      "year": 1099,
+      "season": 2,
+      "month": 9,
+      "text": "她把钱打在地上，走了。你蹲下去一张张捡起来。",
+      "kind": "choice"
+    },
+    {
+      "age": 36,
+      "year": 1099,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "伦蒂尼姆开始清理废墟。新议会把办公地设在西涅塞德大堂，感染者药物仍然短缺。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 36,
+      "year": 1099,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "新议会开始讨论感染者登记；药和名册都还没有真正落地。退伍兵抚恤发了第一批，公爵们的军队仍驻在城外。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 36,
+      "year": 1099,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "一本叫《大地巡旅》的书年底出版了。厚得像块砖，写书的人走了二十三年。",
+      "kind": "world"
+    },
+    {
+      "age": 37,
+      "year": 1100,
+      "season": 0,
+      "month": 1,
+      "text": "【成就】过目不忘 —— 学识 ≥ 78",
+      "kind": "achv"
+    },
+    {
+      "age": 37,
+      "year": 1100,
+      "season": 0,
+      "month": 1,
+      "text": "【成就】扛得住 —— 体魄 ≥ 60",
+      "kind": "achv"
+    },
+    {
+      "age": 37,
+      "year": 1100,
+      "season": 0,
+      "month": 1,
+      "text": "菜价涨了，你改吃便宜的那一种。",
+      "kind": "daily"
+    },
+    {
+      "age": 37,
+      "year": 1100,
+      "season": 1,
+      "month": 4,
+      "text": "你在开斯特住了很久。有人劝你换个地方：这里还能待，但看得见的活越来越少。",
+      "kind": "event"
+    },
+    {
+      "age": 37,
+      "year": 1100,
+      "season": 1,
+      "month": 4,
+      "text": "▸ 干脆出国，去乌萨斯",
+      "kind": "choice"
+    },
+    {
+      "age": 37,
+      "year": 1100,
+      "season": 1,
+      "month": 4,
+      "text": "你辗转走了很久，到了乌卡边境。回头的时候，风把来路盖住了。",
+      "kind": "choice"
+    },
+    {
+      "age": 37,
+      "year": 1100,
+      "season": 1,
+      "month": 4,
+      "text": "换了地方，农人这行的资历得重新攒，你掉了一档。",
+      "kind": "milestone"
+    },
+    {
+      "age": 37,
+      "year": 1100,
+      "season": 1,
+      "month": 5,
+      "text": "穿军装的人敲开了隔壁的门，递过去一张纸和一个铁盒。隔壁的女人看了很久，问他：这上面写的是他吗。",
+      "kind": "event"
+    },
+    {
+      "age": 37,
+      "year": 1100,
+      "season": 1,
+      "month": 5,
+      "text": "▸ 把门关上",
+      "kind": "choice"
+    },
+    {
+      "age": 37,
+      "year": 1100,
+      "season": 1,
+      "month": 5,
+      "text": "你关上了门。那天晚上，你听见隔壁有很小的声音。",
+      "kind": "choice"
+    },
+    {
+      "age": 38,
+      "year": 1101,
+      "season": 0,
+      "month": 1,
+      "text": "关卡开了半天又关了，商队堵在路上。",
+      "kind": "daily"
+    },
+    {
+      "age": 38,
+      "year": 1101,
+      "season": 0,
+      "month": 3,
+      "text": "移动城市停在二十里外，收皮子、收粮、收人手。管事把价压到一半，说今年就这个价，卖不卖随你。",
+      "kind": "event"
+    },
+    {
+      "age": 38,
+      "year": 1101,
+      "season": 0,
+      "month": 3,
+      "text": "▸ 卖了，换点盐和铁",
+      "kind": "choice"
+    },
+    {
+      "age": 38,
+      "year": 1101,
+      "season": 0,
+      "month": 3,
+      "text": "你换了盐、铁和一盒火柴。皮子没了，冬天还得再打。",
+      "kind": "choice"
+    },
+    {
+      "age": 38,
+      "year": 1101,
+      "season": 1,
+      "month": 5,
+      "text": "酒馆里三张桌子吵成了一桌：一边是自由民，一边是退伍的兵，一边是个穿得还算体面的年轻人。他们吵的是同一件事——这片地到底该听谁的。",
+      "kind": "event"
+    },
+    {
+      "age": 38,
+      "year": 1101,
+      "season": 1,
+      "month": 5,
+      "text": "▸ 站到那个年轻人那边",
+      "kind": "choice"
+    },
+    {
+      "age": 38,
+      "year": 1101,
+      "season": 1,
+      "month": 5,
+      "text": "他记住了你，第二天让人送来一张名片。",
+      "kind": "choice"
+    },
+    {
+      "age": 38,
+      "year": 1101,
+      "season": 2,
+      "month": 7,
+      "day": 1,
+      "text": "七月，远北矿区戒严。矿脉枯了，消息封得很死，连车都进不去。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 38,
+      "year": 1101,
+      "season": 2,
+      "month": 9,
+      "text": "你的证件上写着「乌萨斯国民」。街上的人不这么叫你，他们叫你「异族」——按他们的说法，乌萨斯是两个词：一个是国民，一个是民族。你只占前一个。",
+      "kind": "event"
+    },
+    {
+      "age": 38,
+      "year": 1101,
+      "season": 2,
+      "month": 9,
+      "text": "▸ 回他一句",
+      "kind": "choice"
+    },
+    {
+      "age": 38,
+      "year": 1101,
+      "season": 2,
+      "month": 9,
+      "text": "你回了一句。对方愣了一下，没接话，走了。",
+      "kind": "choice"
+    },
+    {
+      "age": 38,
+      "year": 1101,
+      "season": 3,
+      "month": 10,
+      "day": 1,
+      "text": "十月，远北的矿工往圣骏堡走，带头的叫雷尔金。路上有几个村子被烧了，没人说是谁点的火。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 38,
+      "year": 1101,
+      "season": 3,
+      "month": 10,
+      "text": "一头牙兽在村边的垃圾堆里翻东西。它瘦得能看见肋骨，看见人也不跑，只是抬起头。",
+      "kind": "event"
+    },
+    {
+      "age": 38,
+      "year": 1101,
+      "season": 3,
+      "month": 10,
+      "text": "▸ 把它赶走",
+      "kind": "choice"
+    },
+    {
+      "age": 38,
+      "year": 1101,
+      "season": 3,
+      "month": 10,
+      "text": "你扔了块石头。它退了两步，又回来，最后还是走了。",
+      "kind": "choice"
+    },
+    {
+      "age": 38,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "谢拉格下了有史以来第一场天灾。",
+      "kind": "world"
+    },
+    {
+      "age": 38,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "乌萨斯在北边新建的城开始接收移民。人们叫它泽尔格勒，说那地方是照着图纸一次盖起来的。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 38,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "第五集团军驻地的东部矿场枯竭，一滴源石也榨不出来，这条消息很快就传开了。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 38,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "day": 24,
+      "text": "十二月二十四日，圣骏堡举行冬季舞会。萨列夫格勒区的学生举牌抗议，与军警起了冲突；皇帝费奥多尔在混乱中失踪，被当作暴动者一同送进卡托加区。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 0,
+      "month": 1,
+      "text": "集团军的人来了农庄，说这里窝藏过队伍。他们把粮仓烧了，把水井填了，把能带走的都带走了。",
+      "kind": "event"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 0,
+      "month": 1,
+      "text": "▸ 去别的村子讨生活",
+      "kind": "choice"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 0,
+      "month": 1,
+      "text": "你走了。路过的人家都收留过你，也都没留你太久。",
+      "kind": "choice"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 0,
+      "month": 1,
+      "text": "换了地方，农人这行的资历得重新攒。",
+      "kind": "milestone"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 0,
+      "month": 1,
+      "day": 1,
+      "text": "一月，泽尔格勒出了事：城被自己的军队轰了一遍。一月二十三日，公民大会通过《冬季资源调配紧急法》，皇帝宣布解散帝国议会。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 0,
+      "month": 1,
+      "day": 1,
+      "text": "卡托加事件：学生推倒伊戈尔大帝的雕像砸开城墙，冲出封锁区。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 0,
+      "month": 1,
+      "day": 1,
+      "text": "卡托加事件的听证会在圣骏堡召开；学生联合大会借机袭击监狱，救出被关押的同伴。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 0,
+      "month": 1,
+      "day": 1,
+      "text": "图林带着北原矿工进了泽尔格勒，在安置房里与整合运动碰上了头。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 0,
+      "month": 2,
+      "day": 1,
+      "text": "二月，圣骏堡的城门从里面打开了。皇女纳斯塔霞进了琥珀宫，皇帝出逃。帝国的名字还挂着，但已经没有人听它的话了。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "二月，圣骏堡那边的消息越来越乱：城里戒严，车队进出，有人说女大公要动手，也有人说皇帝撑不住了。往那边去的人有，往回走的更多。",
+      "kind": "event"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "▸ 去圣骏堡",
+      "kind": "choice"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "厂子停了。你站在门口，看别人也站在门口。",
+      "kind": "milestone"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "你进了城。街上岗哨很多，看人的眼神都不一样。",
+      "kind": "choice"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "换了地方，农人这行的资历得重新攒。",
+      "kind": "milestone"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "（第1阶段）三月，圣骏堡的冬天还没结束。巴别尔大街的老剧院外，学生谢尔戈被特辖局逼上露台，把罢工报纸撒向人群；卡托加区的工人继续停工，第五仓库的物资被工会悄悄转移。城里同时传来贵族府邸被查、特辖局挨家抓人的消息。",
+      "kind": "event"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "（第1阶段）▸ 去卡托加，看看还能不能帮上忙",
+      "kind": "choice"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "（第1阶段）你走到卡托加。墙上的字还没干，门口已经有人在排队领东西。",
+      "kind": "choice"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "（第2阶段）谢尔戈的死让各工会联合罢工。学生联合大会在铁河区秘密开会；特辖局追查卡特琳娜名单上的线人。罗德岛在安排感染者从卡托加出口出城；城外又传来消息：整合运动的残部和第一集团军达成了协议，正往圣骏堡开来。",
+      "kind": "event"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "（第2阶段）▸ 跟罗德岛的人去安排出城",
+      "kind": "choice"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "（第2阶段）你跟着走了两趟水渠。路上的人很多，但没有人大声说话。",
+      "kind": "choice"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "（第3阶段）联合军到了城外。整合运动从东侧城门入城，第一集团军随后从南侧压住城防；特辖局在铁河区和第五仓库设卡，贵族们开始烧信件、转移财产，工厂停了，面包房门口排到街角。",
+      "kind": "event"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "（第3阶段）▸ 留在地窖里等外面安静",
+      "kind": "choice"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "（第3阶段）地窖里挤了上百人。有人数数，数到一半，外面忽然更响了。",
+      "kind": "choice"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "（第4阶段）第一集团军突然调转方向，对刚进城的整合运动动手。协议成了一张废纸；第五集团军和罗德岛在街口顶住，圣骏堡变成一场巷战。学生把谢尔戈的名字印上新的传单，贵族府邸门口挤满讨说法的人。",
+      "kind": "event"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "（第4阶段）▸ 护着平民往地下走",
+      "kind": "choice"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "（第4阶段）你把一群人领进旧仓库。门关上以后，外面的脚步来来回回走了很久。",
+      "kind": "choice"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "（第5阶段）皇宫区起火。费奥多尔、圣愚纳斯塔霞、塔露拉和米拉娜的消息混在一起，没人说得清哪一条是真的；旧贵族的旗和旧帝国的旗一起在火里落了下来。",
+      "kind": "event"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "（第5阶段）▸ 去广场，看最后是谁在管事",
+      "kind": "choice"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "（第5阶段）广场上换了三拨人。最后一拨没有旗，也没有口号，只是开始搬尸体。",
+      "kind": "choice"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "（第6阶段）天亮，大火熄灭。乌萨斯的帝国时代结束，新政府还没有名字；学生准备复课，贵族府邸门口有人在挨个念名字：有人被带走，有人交出了庄园契书；工人开始清理街道。",
+      "kind": "event"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "（第6阶段）▸ 留在城里，参与重建",
+      "kind": "choice"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "你留下来搬石头。第一天结束时，街角清出了一条能走人的路。",
+      "kind": "choice"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 0,
+      "month": 3,
+      "text": "战役结束了。",
+      "kind": "milestone"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 1,
+      "month": 4,
+      "day": 1,
+      "text": "春天，乌萨斯帝国正式解散，改称「新乌萨斯」。感染者第一次被写进法律上的平等条款。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 1,
+      "month": 4,
+      "text": "四月，圣骏堡的告示换了三种写法。有人在大堂门口发传单，说这次要开一场真的公民大会。",
+      "kind": "event"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 1,
+      "month": 4,
+      "text": "▸ 回厂里干活",
+      "kind": "choice"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 1,
+      "month": 4,
+      "text": "你回去干活。告示贴了几天，也就没人再看了。",
+      "kind": "choice"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 2,
+      "month": 7,
+      "text": "广场上有个赤脚的人在讲道，说皇帝会死，说帝国会烂，说这些话的人已经死了。听的人越来越多，军警来得越来越慢。",
+      "kind": "event"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 2,
+      "month": 7,
+      "text": "▸ 扔两个铜板",
+      "kind": "choice"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 2,
+      "month": 7,
+      "text": "铜板落在碗里。他抬头看了你一眼，说：你会记得今天。",
+      "kind": "choice"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 2,
+      "month": 8,
+      "text": "街口停着一辆黑色的车，没熄火。车上的人不下车，也不问话——特辖局来办一件事。整条街的窗户都关上了，连牙兽都不叫。",
+      "kind": "event"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 2,
+      "month": 8,
+      "text": "▸ 把隔壁的人藏进地窖",
+      "kind": "choice"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 2,
+      "month": 8,
+      "text": "车停了一夜，天亮前走了。人还在。",
+      "kind": "choice"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 3,
+      "month": 10,
+      "text": "今天开庭，门口围了人。说是审一个把名单交出去的人，也审一个不肯交的人。",
+      "kind": "event"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 3,
+      "month": 10,
+      "text": "▸ 挤进去听",
+      "kind": "choice"
+    },
+    {
+      "age": 39,
+      "year": 1102,
+      "season": 3,
+      "month": 10,
+      "text": "你听了一上午。判词很长，你只记住一句：依法。",
+      "kind": "choice"
+    },
+    {
+      "age": 40,
+      "year": 1103,
+      "season": 0,
+      "month": 1,
+      "text": "【成就】心硬如铁 —— 意志 ≥ 80",
+      "kind": "achv"
+    },
+    {
+      "age": 40,
+      "year": 1103,
+      "season": 0,
+      "month": 1,
+      "text": "【成就】名声在外 —— 声望 ≥ 35",
+      "kind": "achv"
+    },
+    {
+      "age": 40,
+      "year": 1103,
+      "season": 0,
+      "month": 1,
+      "text": "交易所的源石价格又动了，做这行的人脸色都不太好。",
+      "kind": "daily"
+    },
+    {
+      "age": 41,
+      "year": 1104,
+      "season": 0,
+      "month": 1,
+      "text": "此后的事，史书上还没有写。",
+      "kind": "milestone"
+    }
+  ],
+  "choices": [
+    {
+      "id": "child_fall",
+      "choice": "护住头，顺着滚下去"
+    },
+    {
+      "id": "fire",
+      "choice": "先救人"
+    },
+    {
+      "id": "teen_work",
+      "choice": "去村社当佃农"
+    },
+    {
+      "id": "daily_lost_child",
+      "choice": "给他买个饼，先走开"
+    },
+    {
+      "id": "tag_industry_shift",
+      "choice": "跟着搬"
+    },
+    {
+      "id": "teen_crush",
+      "choice": "第二天去找他"
+    },
+    {
+      "id": "market_shark",
+      "choice": "当场戳穿他"
+    },
+    {
+      "id": "witness_death",
+      "choice": "转身走开"
+    },
+    {
+      "id": "vic_move",
+      "choice": "去伦蒂尼姆"
+    },
+    {
+      "id": "payday_feast",
+      "choice": "吃顿好的"
+    },
+    {
+      "id": "friend_death",
+      "choice": "不去。去了也没用。"
+    },
+    {
+      "id": "career_shift",
+      "choice": "顶半班，剩下叫人"
+    },
+    {
+      "id": "plague",
+      "choice": "闭门不出"
+    },
+    {
+      "id": "wrong_letter",
+      "choice": "原样退回去"
+    },
+    {
+      "id": "tag_trade_caravan",
+      "choice": "帮着记数"
+    },
+    {
+      "id": "catastrophe",
+      "choice": "跟着城市转移"
+    },
+    {
+      "id": "wrong_name",
+      "choice": "算了，反正一样"
+    },
+    {
+      "id": "promote",
+      "choice": "推掉，说现在还不行"
+    },
+    {
+      "id": "daily_bread_queue",
+      "choice": "转身去别家"
+    },
+    {
+      "id": "old_acquaintance",
+      "choice": "说认错人了"
+    },
+    {
+      "id": "victoria_move",
+      "choice": "搬到开斯特"
+    },
+    {
+      "id": "bandit",
+      "choice": "打"
+    },
+    {
+      "id": "vic_harbor_smuggle",
+      "choice": "问一句是什么货"
+    },
+    {
+      "id": "vic_duke_levy",
+      "choice": "交钱免役"
+    },
+    {
+      "id": "love",
+      "choice": "走下去"
+    },
+    {
+      "id": "victoria_tara",
+      "choice": "低头喝完自己的"
+    },
+    {
+      "id": "payday_feast",
+      "choice": "吃顿好的"
+    },
+    {
+      "id": "season_harvest",
+      "choice": "不去，在家歇着"
+    },
+    {
+      "id": "child",
+      "choice": "（什么也不做，等这段过去）"
+    },
+    {
+      "id": "daily_stray_beast",
+      "choice": "叫上几个人一起处理"
+    },
+    {
+      "id": "career_shift",
+      "choice": "不顶，回家睡"
+    },
+    {
+      "id": "season_cold",
+      "choice": "把柴分一些给邻居"
+    },
+    {
+      "id": "tag_trade_caravan",
+      "choice": "帮着记数"
+    },
+    {
+      "id": "debt",
+      "choice": "接一件脏活"
+    },
+    {
+      "id": "gamble",
+      "choice": "走开"
+    },
+    {
+      "id": "kastrel_ledger",
+      "choice": "把账本抄一份"
+    },
+    {
+      "id": "season_storm",
+      "choice": "先把自家的盆摆好"
+    },
+    {
+      "id": "promote",
+      "choice": "推掉，说现在还不行"
+    },
+    {
+      "id": "thr_know_high",
+      "choice": "替人写东西"
+    },
+    {
+      "id": "victoria_steamknight",
+      "choice": "问他们，这套甲到底为谁而穿"
+    },
+    {
+      "id": "vic_tara_neighbor",
+      "choice": "去叫巡警"
+    },
+    {
+      "id": "payday_feast",
+      "choice": "存起来"
+    },
+    {
+      "id": "vic_dinner_news",
+      "choice": "回去过日子"
+    },
+    {
+      "id": "betray",
+      "choice": "算了，翻篇"
+    },
+    {
+      "id": "thr_vit_high",
+      "choice": "教别人怎么干"
+    },
+    {
+      "id": "echo_duke_ledger",
+      "choice": "把记得的说出来"
+    },
+    {
+      "id": "informer_returns",
+      "choice": "给她一点钱"
+    },
+    {
+      "id": "victoria_move",
+      "choice": "干脆出国，去乌萨斯"
+    },
+    {
+      "id": "ursus_death_notice",
+      "choice": "把门关上"
+    },
+    {
+      "id": "ursus_freeholder",
+      "choice": "卖了，换点盐和铁"
+    },
+    {
+      "id": "ursus_tavern",
+      "choice": "站到那个年轻人那边"
+    },
+    {
+      "id": "ursus_ethnic",
+      "choice": "回他一句"
+    },
+    {
+      "id": "daily_stray_beast",
+      "choice": "把它赶走"
+    },
+    {
+      "id": "ursus_collective",
+      "choice": "去别的村子讨生活"
+    },
+    {
+      "id": "ursus_1102_capital",
+      "choice": "去圣骏堡"
+    },
+    {
+      "id": "camp_forward_0",
+      "choice": "去卡托加，看看还能不能帮上忙"
+    },
+    {
+      "id": "camp_forward_1",
+      "choice": "跟罗德岛的人去安排出城"
+    },
+    {
+      "id": "camp_forward_2",
+      "choice": "留在地窖里等外面安静"
+    },
+    {
+      "id": "camp_forward_3",
+      "choice": "护着平民往地下走"
+    },
+    {
+      "id": "camp_forward_4",
+      "choice": "去广场，看最后是谁在管事"
+    },
+    {
+      "id": "camp_forward_5",
+      "choice": "留在城里，参与重建"
+    },
+    {
+      "id": "student_new_ursus",
+      "choice": "回厂里干活"
+    },
+    {
+      "id": "ursus_yurodstvo",
+      "choice": "扔两个铜板"
+    },
+    {
+      "id": "ursus_inspector",
+      "choice": "把隔壁的人藏进地窖"
+    },
+    {
+      "id": "tag_court_case",
+      "choice": "挤进去听"
+    }
+  ]
+}

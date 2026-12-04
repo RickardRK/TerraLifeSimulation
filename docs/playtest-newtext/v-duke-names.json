@@ -1,0 +1,1027 @@
+{
+  "meta": {
+    "name": "v-duke-names",
+    "startYear": 1099,
+    "startMonth": 6,
+    "age": 30,
+    "place": "开斯特",
+    "career": "商人",
+    "flags": [
+      "wl_names"
+    ]
+  },
+  "final": {
+    "country": "维多利亚",
+    "place": "开斯特",
+    "career": "商人",
+    "ending": "史书之外"
+  },
+  "picks": [
+    {
+      "id": "plague",
+      "choice": "闭门不出",
+      "offered": [
+        "闭门不出",
+        "去帮忙抬人"
+      ]
+    },
+    {
+      "id": "echo_duke_ledger",
+      "choice": "把记得的说出来",
+      "offered": [
+        "把记得的说出来",
+        "说不记得"
+      ]
+    },
+    {
+      "id": "vic_after_parliament",
+      "choice": "不站队，只做事",
+      "offered": [
+        "站在议长这边",
+        "不站队，只做事"
+      ]
+    },
+    {
+      "id": "thr_fame_low",
+      "choice": "换个地方住",
+      "offered": [
+        "认了",
+        "当街争一次",
+        "换个地方住"
+      ]
+    },
+    {
+      "id": "kastrel_ledger",
+      "choice": "帮他核",
+      "offered": [
+        "帮他核",
+        "把账本抄一份",
+        "不接这活"
+      ]
+    },
+    {
+      "id": "career_deal",
+      "choice": "不接",
+      "offered": [
+        "接下来",
+        "压价，只接一半",
+        "不接"
+      ]
+    },
+    {
+      "id": "fire",
+      "choice": "冲回去拿东西",
+      "offered": [
+        "冲回去拿东西",
+        "先救人"
+      ]
+    },
+    {
+      "id": "far_ursus_coup",
+      "choice": "不掺和，照常过日子",
+      "offered": [
+        "去边境看看，能不能做点生意",
+        "收留几个逃过来的人",
+        "不掺和，照常过日子"
+      ]
+    },
+    {
+      "id": "vic_tara_neighbor",
+      "choice": "去叫巡警",
+      "offered": [
+        "把他藏到自家柴房",
+        "装作不认识",
+        "去叫巡警"
+      ]
+    }
+  ],
+  "log": [
+    {
+      "age": 0,
+      "year": 1069,
+      "season": 0,
+      "month": 1,
+      "text": "1069 年，你出生在维多利亚的小丘郡。被记住名字的民族，也是被记恨的民族。家里寻常人家。",
+      "kind": "birth"
+    },
+    {
+      "age": 0,
+      "year": 1069,
+      "season": 0,
+      "month": 1,
+      "text": "你出生前那几年：维多利亚人把军舰开到天灾云下面轰了一炮，说是为了测数据。学界吵了整年。",
+      "kind": "world"
+    },
+    {
+      "age": 0,
+      "year": 1069,
+      "season": 0,
+      "month": 1,
+      "text": "你出生前那几年：莱塔尼亚的选帝侯攻打卡兹戴尔，没打下来。",
+      "kind": "world"
+    },
+    {
+      "age": 0,
+      "year": 1069,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1069 年：拉特兰开始往各国派「万国信使」。",
+      "kind": "world"
+    },
+    {
+      "age": 1,
+      "year": 1070,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1070 年：乌萨斯挖出了一口石棺，用整列火车拉进了城。",
+      "kind": "world"
+    },
+    {
+      "age": 2,
+      "year": 1071,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1071 年：雷姆必拓的矿区宣布自己说了算，源石的价钱跟着晃了一下。",
+      "kind": "world"
+    },
+    {
+      "age": 3,
+      "year": 1072,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1072 年：乌萨斯往东打了一场大仗，输得很惨。",
+      "kind": "world"
+    },
+    {
+      "age": 3,
+      "year": 1072,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1072 年：维多利亚大叛乱。国王阿利斯泰尔二世被吊死在王宫花园里，阿斯兰王室出逃，议会当家。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 4,
+      "year": 1073,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1073 年：乌萨斯换了个小皇帝，那年他七岁。",
+      "kind": "world"
+    },
+    {
+      "age": 4,
+      "year": 1073,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1073 年：乌萨斯的军队自己打起来了，打了三年。",
+      "kind": "world"
+    },
+    {
+      "age": 7,
+      "year": 1076,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1076 年：乌萨斯的集团军从九支裁到七支。",
+      "kind": "world"
+    },
+    {
+      "age": 8,
+      "year": 1077,
+      "season": 0,
+      "month": 3,
+      "day": 1,
+      "text": "1077 年：乌萨斯的研究所出了事，人没了一大半，没人说得清。",
+      "kind": "world"
+    },
+    {
+      "age": 8,
+      "year": 1077,
+      "season": 2,
+      "month": 9,
+      "day": 1,
+      "text": "1077 年：莱塔尼亚的巫王死了。现在掌权的是双子女皇。",
+      "kind": "world"
+    },
+    {
+      "age": 11,
+      "year": 1080,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1080 年：东国换了章程，说是要按官厅办事。",
+      "kind": "world"
+    },
+    {
+      "age": 13,
+      "year": 1082,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1082 年：谢拉格的大族出了车祸，两口子都死了。",
+      "kind": "world"
+    },
+    {
+      "age": 14,
+      "year": 1083,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1083 年：哥伦比亚有两个人开了间实验室，叫莱茵生命。听说来头不小。",
+      "kind": "world"
+    },
+    {
+      "age": 15,
+      "year": 1084,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1084 年：雷姆必拓的荒地底下挖出一艘船，比城还大。",
+      "kind": "world"
+    },
+    {
+      "age": 17,
+      "year": 1086,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1086 年：卡兹戴尔又内战了。",
+      "kind": "world"
+    },
+    {
+      "age": 20,
+      "year": 1089,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1089 年：雷姆必拓挖出来的那艘大船，据说修好能开了。",
+      "kind": "world"
+    },
+    {
+      "age": 21,
+      "year": 1090,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1090 年：谢拉格的山口开了，开始跟外面做生意。",
+      "kind": "world"
+    },
+    {
+      "age": 21,
+      "year": 1090,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1090 年：雷姆必拓那艘大船上，据说醒了一个人。",
+      "kind": "world"
+    },
+    {
+      "age": 22,
+      "year": 1091,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1091 年：卡兹戴尔的两派从摩擦变成了战争。",
+      "kind": "world"
+    },
+    {
+      "age": 22,
+      "year": 1091,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1091 年：卡西米尔的特锦赛，冠军是临光家的长女，之后她走了。",
+      "kind": "world"
+    },
+    {
+      "age": 23,
+      "year": 1092,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1092 年：叙拉古有个家族在哥伦比亚断了根，据说是自己人动的手。",
+      "kind": "world"
+    },
+    {
+      "age": 24,
+      "year": 1093,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1093 年：乌萨斯那边，感染者开始自己抱团。",
+      "kind": "world"
+    },
+    {
+      "age": 24,
+      "year": 1093,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1093 年：龙门开了家物流公司，老板是个说唱歌手。",
+      "kind": "world"
+    },
+    {
+      "age": 25,
+      "year": 1094,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1094 年：卡兹戴尔的军事委员会进了伦蒂尼姆，说是来调停。半年后，城防归了他们。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 25,
+      "year": 1094,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1094 年：卡西米尔的冠军是个感染者。往后感染者也能参赛了。",
+      "kind": "world"
+    },
+    {
+      "age": 25,
+      "year": 1094,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1094 年：乌萨斯的整合运动里，有人开始不对劲。",
+      "kind": "world"
+    },
+    {
+      "age": 25,
+      "year": 1094,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1094 年：卡兹戴尔的特蕾西娅死了。之后有一家叫罗德岛的公司冒了出来。",
+      "kind": "world"
+    },
+    {
+      "age": 26,
+      "year": 1095,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1095 年：萨米的雪祀说，终末之日已经来了。哥伦比亚和维多利亚一个字也没回。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 26,
+      "year": 1095,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1095 年：哥伦比亚的莱茵生命出了事：防卫科的塞雷娅走了。",
+      "kind": "world"
+    },
+    {
+      "age": 27,
+      "year": 1096,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1096 年：切尔诺伯格出了事。各国的报纸连登了半个月，然后就再不提了。",
+      "kind": "world"
+    },
+    {
+      "age": 28,
+      "year": 1097,
+      "season": 2,
+      "month": 9,
+      "day": 1,
+      "text": "1097 年：伦蒂尼姆市长被卡兹戴尔军事委员会暗杀。议会向军委会投降，特雷西斯控制了整座城。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 28,
+      "year": 1097,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1097 年：秋天，小丘郡出了事：驻军往塔拉人的街区开了炮。官方的说法是「演习事故」。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 28,
+      "year": 1097,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1097 年：谢拉格的雪山大典上出了乱子，之后山口彻底开了。",
+      "kind": "world"
+    },
+    {
+      "age": 28,
+      "year": 1097,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1097 年：乌萨斯的整合运动散了，残部往南去了。",
+      "kind": "world"
+    },
+    {
+      "age": 28,
+      "year": 1097,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1097 年：乌萨斯在旧切城那边修新城，驻了军。",
+      "kind": "world"
+    },
+    {
+      "age": 29,
+      "year": 1098,
+      "season": 2,
+      "month": 7,
+      "day": 1,
+      "text": "1098 年：七月，有人进了诸王长眠之所，把国剑「诸王之息」带了出来。底下还站着最后一个蒸汽骑士。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 29,
+      "year": 1098,
+      "season": 2,
+      "month": 8,
+      "day": 1,
+      "text": "1098 年：八月，诺伯特区和伦蒂尼姆主城区断开。广播说这是临时措施。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 29,
+      "year": 1098,
+      "season": 2,
+      "month": 8,
+      "day": 1,
+      "text": "1098 年：八月，温德米尔公爵在前线被萨卡兹王庭斩首。她女儿接手了公爵领，也接手了那支没了主帅的军队。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 29,
+      "year": 1098,
+      "season": 2,
+      "month": 8,
+      "day": 1,
+      "text": "1098 年：九带人进了伦蒂尼姆，收的不只是感染者。口号换了：受压迫的不只是感染者。同一年，他们劫走了罗德岛手里的塔露拉。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 29,
+      "year": 1098,
+      "season": 2,
+      "month": 9,
+      "day": 1,
+      "text": "1098 年：九月，威灵顿公爵借着这场战争宣布塔拉独立。别的公爵最后也认了。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 29,
+      "year": 1098,
+      "season": 2,
+      "month": 9,
+      "day": 1,
+      "text": "1098 年：九月，银石崖一战：开斯特的旗舰被击毁，典范军在前线举起了国剑。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 29,
+      "year": 1098,
+      "season": 3,
+      "month": 10,
+      "day": 0,
+      "text": "1098 年：十月二日，圣王会西部大堂前的决战结束：食腐者之王死在阵中，最后的蒸汽骑士也牺牲了。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 29,
+      "year": 1098,
+      "season": 3,
+      "month": 10,
+      "day": 1,
+      "text": "1098 年：萨卡兹大撤军。队伍用骸骨运走伤员、老人和孩子，往西去了。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 29,
+      "year": 1098,
+      "season": 3,
+      "month": 11,
+      "day": 1,
+      "text": "1098 年：守灵夜之后，纳斯尔纱的消息传出来：爱布拉娜带着死去的人离开了，再没有回来；拉芙希妮被守灵人和市民推举为新的领袖。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 29,
+      "year": 1098,
+      "season": 3,
+      "month": 12,
+      "day": 0,
+      "text": "1098 年：十二月八日，伦蒂尼姆临时公共卫生行政官梅杰去世，死于矿石病急性发作。同一天，哥伦比亚赤心医疗的埃利西奥抵达伦蒂尼姆。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 29,
+      "year": 1098,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1098 年：十二月，西涅塞德大堂的演说：维多利亚将废除君主制。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 29,
+      "year": 1098,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1098 年：公爵们的军队把伦蒂尼姆围住。城里粮食先涨后断，街上开始按口音打人。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 29,
+      "year": 1098,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1098 年：罗德岛的人进了伦蒂尼姆。仗打了几个月，城里的萨卡兹旗子最后降了下来。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 29,
+      "year": 1098,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1098 年：守灵夜之后，守灵人抬着燃烧的棺椁穿过纳斯尔纱的街道，把火举到每一扇窗前。有人说看见两条红龙同时出现在阶前。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 29,
+      "year": 1098,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1098 年：伊比利亚的盐风城出了事，海的上岸了。",
+      "kind": "world"
+    },
+    {
+      "age": 29,
+      "year": 1098,
+      "season": 3,
+      "month": 12,
+      "day": 15,
+      "text": "1098 年：十二月十五日，议会通缉「铣痕」。城里的药越来越紧，感染者人数还在涨。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 29,
+      "year": 1098,
+      "season": 3,
+      "month": 12,
+      "day": 21,
+      "text": "1098 年：十二月二十一日，亚历山德莉娜议长会见了典范军的退役兵，拒绝了他们保留番号的请求；同一天，她在街上打了要求把配给多分给重建街区的停工工人。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 29,
+      "year": 1098,
+      "season": 3,
+      "month": 12,
+      "day": 24,
+      "text": "1098 年：十二月二十四日，被指偷走王冠的黛安被议会抓到；二十六日，议会判她死刑。格拉斯哥帮回到了诺伯特区。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 30,
+      "year": 1099,
+      "season": 0,
+      "month": 3,
+      "day": 1,
+      "text": "拉特兰开了万国峰会。教皇在石塔下讲了很久。",
+      "kind": "world"
+    },
+    {
+      "age": 30,
+      "year": 1099,
+      "season": 3,
+      "month": 10,
+      "day": 1,
+      "text": "叙拉古的沃尔西尼出了大事：部长被暗杀。",
+      "kind": "world"
+    },
+    {
+      "age": 30,
+      "year": 1099,
+      "season": 3,
+      "month": 11,
+      "day": 1,
+      "text": "哥伦比亚有人说，他们把天捅了个洞。报纸上写的是实验事故。",
+      "kind": "world"
+    },
+    {
+      "age": 30,
+      "year": 1099,
+      "season": 3,
+      "month": 11,
+      "text": "城里开始有人病倒。先是发热，然后是咳血。诊所挂出了拒诊的牌子，街上空了一半。",
+      "kind": "event"
+    },
+    {
+      "age": 30,
+      "year": 1099,
+      "season": 3,
+      "month": 11,
+      "text": "▸ 闭门不出",
+      "kind": "choice"
+    },
+    {
+      "age": 30,
+      "year": 1099,
+      "season": 3,
+      "month": 11,
+      "text": "你们把门窗钉上，靠存粮撑了四十天。出来的时候，隔壁已经换了人家。",
+      "kind": "choice"
+    },
+    {
+      "age": 30,
+      "year": 1099,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "伦蒂尼姆开始清理废墟。新议会把办公地设在西涅塞德大堂，感染者药物仍然短缺。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 30,
+      "year": 1099,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "新议会开始讨论感染者登记；药和名册都还没有真正落地。退伍兵抚恤发了第一批，公爵们的军队仍驻在城外。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 30,
+      "year": 1099,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "一本叫《大地巡旅》的书年底出版了。厚得像块砖，写书的人走了二十三年。",
+      "kind": "world"
+    },
+    {
+      "age": 30,
+      "year": 1099,
+      "season": 3,
+      "month": 12,
+      "text": "你抄过的那几页账，后来成了别人手里的东西。有人来问你是不是还记得。",
+      "kind": "event"
+    },
+    {
+      "age": 30,
+      "year": 1099,
+      "season": 3,
+      "month": 12,
+      "text": "▸ 把记得的说出来",
+      "kind": "choice"
+    },
+    {
+      "age": 30,
+      "year": 1099,
+      "season": 3,
+      "month": 12,
+      "text": "你说了一部分。问的人点点头，没有说信不信。",
+      "kind": "choice"
+    },
+    {
+      "age": 31,
+      "year": 1100,
+      "season": 0,
+      "month": 1,
+      "text": "种子涨价了，说是去年的收成不好。（财富 -1）",
+      "kind": "daily"
+    },
+    {
+      "age": 31,
+      "year": 1100,
+      "season": 1,
+      "month": 4,
+      "text": "新议会把办公地设在西涅塞德大堂，公爵们的军队还驻在城外。王冠的事、番号的事、感染者的事，一桩桩压在桌上。没有人再提国王了。",
+      "kind": "event"
+    },
+    {
+      "age": 31,
+      "year": 1100,
+      "season": 1,
+      "month": 4,
+      "text": "▸ 不站队，只做事",
+      "kind": "choice"
+    },
+    {
+      "age": 31,
+      "year": 1100,
+      "season": 1,
+      "month": 4,
+      "text": "你把卷宗一份份理好。谁赢谁输，好像都得有人做这件事。",
+      "kind": "choice"
+    },
+    {
+      "age": 31,
+      "year": 1100,
+      "season": 2,
+      "month": 7,
+      "text": "出了事，第一个被想起来的是你。不是因为你干了，是因为没人会替你说话。",
+      "kind": "event"
+    },
+    {
+      "age": 31,
+      "year": 1100,
+      "season": 2,
+      "month": 7,
+      "text": "▸ 换个地方住",
+      "kind": "choice"
+    },
+    {
+      "age": 31,
+      "year": 1100,
+      "season": 2,
+      "month": 7,
+      "text": "你搬走了。新地方没人认识你，也没人替你说话——但至少没人先想到你。",
+      "kind": "choice"
+    },
+    {
+      "age": 31,
+      "year": 1100,
+      "season": 3,
+      "month": 10,
+      "text": "港口城的商行在找人核账。账面上有几笔对不上，掌柜说：不是我们的问题，是路上的人。",
+      "kind": "event"
+    },
+    {
+      "age": 31,
+      "year": 1100,
+      "season": 3,
+      "month": 10,
+      "text": "▸ 帮他核",
+      "kind": "choice"
+    },
+    {
+      "age": 31,
+      "year": 1100,
+      "season": 3,
+      "month": 10,
+      "text": "你核了三天。对不上的那几笔，收货人都是同一个名字。",
+      "kind": "choice"
+    },
+    {
+      "age": 31,
+      "year": 1100,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "谢拉格的耶拉冈德像落成后，山口商路比往年更忙；维多利亚的商队开始定期走这条线。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 31,
+      "year": 1100,
+      "season": 3,
+      "month": 12,
+      "text": "有人上门谈生意：一批货，价钱压得很低，来路不太干净。他等着你点头。",
+      "kind": "event"
+    },
+    {
+      "age": 31,
+      "year": 1100,
+      "season": 3,
+      "month": 12,
+      "text": "▸ 不接",
+      "kind": "choice"
+    },
+    {
+      "age": 31,
+      "year": 1100,
+      "season": 3,
+      "month": 12,
+      "text": "你没接。他走了，走之前说：你会后悔的。",
+      "kind": "choice"
+    },
+    {
+      "age": 32,
+      "year": 1101,
+      "season": 0,
+      "month": 1,
+      "text": "你把坏掉的东西修了修，又能用一年。",
+      "kind": "daily"
+    },
+    {
+      "age": 32,
+      "year": 1101,
+      "season": 2,
+      "month": 7,
+      "day": 1,
+      "text": "乌萨斯的远北矿区戒严了，进不去车。",
+      "kind": "world"
+    },
+    {
+      "age": 32,
+      "year": 1101,
+      "season": 2,
+      "month": 8,
+      "text": "半夜起了火。谁喊的第一声没人记得，等所有人跑出来，一排房子已经烧穿了屋顶。",
+      "kind": "event"
+    },
+    {
+      "age": 32,
+      "year": 1101,
+      "season": 2,
+      "month": 8,
+      "text": "▸ 冲回去拿东西",
+      "kind": "choice"
+    },
+    {
+      "age": 32,
+      "year": 1101,
+      "season": 2,
+      "month": 8,
+      "text": "你只抢出来一床被子。别的都没了。",
+      "kind": "choice"
+    },
+    {
+      "age": 32,
+      "year": 1101,
+      "season": 3,
+      "month": 10,
+      "day": 1,
+      "text": "乌萨斯的矿工成群往圣骏堡走，带头的叫什么没人说得清。",
+      "kind": "world"
+    },
+    {
+      "age": 32,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "谢拉格下了有史以来第一场天灾。",
+      "kind": "world"
+    },
+    {
+      "age": 32,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "圣骏堡的冬季舞会上出了乱子，皇帝不见了。",
+      "kind": "world"
+    },
+    {
+      "age": 32,
+      "year": 1101,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "那阵子，罗德岛那艘大船出了事。有人说船没了，也有人说只是换了个地方停。",
+      "kind": "world"
+    },
+    {
+      "age": 33,
+      "year": 1102,
+      "season": 0,
+      "month": 1,
+      "text": "【成就】识字 —— 学识 ≥ 60",
+      "kind": "achv"
+    },
+    {
+      "age": 33,
+      "year": 1102,
+      "season": 0,
+      "month": 1,
+      "text": "账房换了人，规矩也换了。",
+      "kind": "daily"
+    },
+    {
+      "age": 33,
+      "year": 1102,
+      "season": 0,
+      "month": 1,
+      "day": 1,
+      "text": "乌萨斯那边打起来了，听说连议会都被解散了。",
+      "kind": "world"
+    },
+    {
+      "age": 33,
+      "year": 1102,
+      "season": 0,
+      "month": 1,
+      "day": 1,
+      "text": "圣骏堡那边开起了听证会。",
+      "kind": "world"
+    },
+    {
+      "age": 33,
+      "year": 1102,
+      "season": 0,
+      "month": 2,
+      "day": 1,
+      "text": "乌萨斯的首都陷落了。皇帝跑了，皇女进了宫。",
+      "kind": "world"
+    },
+    {
+      "age": 33,
+      "year": 1102,
+      "season": 1,
+      "month": 4,
+      "day": 1,
+      "text": "乌萨斯帝国没了，改叫「新乌萨斯」。听说那边给感染者平了权。",
+      "kind": "world"
+    },
+    {
+      "age": 33,
+      "year": 1102,
+      "season": 2,
+      "month": 7,
+      "text": "乌萨斯那边换了天。旧皇帝没了，新政府忙着清算旧账；边境上多了哨卡，也多了回不去的人。你这里能听见一些传闻，每个版本都不一样。",
+      "kind": "event"
+    },
+    {
+      "age": 33,
+      "year": 1102,
+      "season": 2,
+      "month": 7,
+      "text": "▸ 不掺和，照常过日子",
+      "kind": "choice"
+    },
+    {
+      "age": 33,
+      "year": 1102,
+      "season": 2,
+      "month": 7,
+      "text": "你没动。乌萨斯的事在报纸上换了几个说法，你的日子还是那些日子。",
+      "kind": "choice"
+    },
+    {
+      "age": 33,
+      "year": 1102,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "雷姆必拓的通讯全断了。",
+      "kind": "world"
+    },
+    {
+      "age": 33,
+      "year": 1102,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "炎国的京城出了大事，具体是什么，传过来的说法都不一样。",
+      "kind": "world"
+    },
+    {
+      "age": 34,
+      "year": 1103,
+      "season": 0,
+      "month": 1,
+      "text": "这一年没什么值得写的，日子就这么过去了。",
+      "kind": "daily"
+    },
+    {
+      "age": 34,
+      "year": 1103,
+      "season": 2,
+      "month": 8,
+      "text": "巷子那头在砸门。被砸的是个塔拉人，平时在货场扛包，说话带口音。砸门的人说：这种人早该搬走。",
+      "kind": "event"
+    },
+    {
+      "age": 34,
+      "year": 1103,
+      "season": 2,
+      "month": 8,
+      "text": "▸ 去叫巡警",
+      "kind": "choice"
+    },
+    {
+      "age": 34,
+      "year": 1103,
+      "season": 2,
+      "month": 8,
+      "text": "巡警来得很快。他们把人带走的时候，巷子里没人说话。",
+      "kind": "choice"
+    },
+    {
+      "age": 35,
+      "year": 1104,
+      "season": 0,
+      "month": 1,
+      "text": "此后的事，史书上还没有写。",
+      "kind": "milestone"
+    }
+  ]
+}

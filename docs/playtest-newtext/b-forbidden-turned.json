@@ -1,0 +1,12 @@
+{
+  "meta": {
+    "name": "b-forbidden-turned",
+    "flags": [
+      "forbidden_turned_in"
+    ]
+  },
+  "final": {
+    "ending": "配合调查",
+    "text": "档案交上去之后，你的名字被写进了另一本册子。那本册子没有编号，也没有归还日期。"
+  }
+}

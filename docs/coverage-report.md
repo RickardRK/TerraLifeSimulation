@@ -1,0 +1,223 @@
+# 覆盖率报告
+
+运行配置：{"profiles":["special","infected","military","student","miner","civil"],"runsPerProfilePerCountry":60,"countries":["乌萨斯","维多利亚"]}
+
+| profile | 事件 | 战役 |
+|---|---:|---:|
+| special | 252 | 18 |
+| infected | 254 | 21 |
+| military | 254 | 22 |
+| student | 247 | 20 |
+| miner | 245 | 19 |
+| civil | 242 | 18 |
+
+总计：事件 **322 / 583**，战役 **27 / 42**。
+
+## 未覆盖战役
+
+（已用目标状态补测：zerograd_mutation, kjerag_assembly, kjerag_silverlake, kjerag_catastrophe, blade_camp, zerograd, tulin_camp, north_mine, peterheim, katorga_wall, capital_coup, royal_tomb, parliament_vote, sarkaz_retreat, ghost_hat, steam_knight, small_hill, karatown）
+
+（无）
+
+## 未覆盖事件（前 200 个）
+
+- catastrophe
+- arc_doctor
+- arc_musician
+- arc_medic_rhodes
+- daily_lei_lesson
+- daily_col_trial
+- daily_she_road
+- thr_will_low
+- retire_last
+- sea
+- smuggle
+- columbia_claim
+- kjerag_herder
+- rusthammer
+- blackflow
+- deep_church
+- higashi_dojo
+- higashi_retainer
+- higashi_ronin
+- higashi_oni
+- higashi_forge
+- reunion_to_victoria
+- reunion_return
+- reunion_talulah
+- reunion_longmen
+- reunion_patriot
+- reunion_black_snake
+- reunion_merged_force
+- reunion_what_you_saw
+- reunion_positions
+- tulin_zerograd
+- tulin_after
+- tulin_aftermath2
+- hilda_search
+- blade_after_empire
+- miner_uprising
+- miner_after_close
+- miner_aftermath
+- miner_blacklist
+- miner_heard
+- ursus_north_mine
+- ursus_infected_enlist
+- ursus_army_fifth
+- chain_ursus_coup
+- soldier_zerograd
+- army_zerograd_1102
+- army_zamoles_1102
+- army_second_noble
+- ursus_saint_enters
+- zerograd_truth
+- ursus_worker_strike
+- new_ursus_settle
+- new_ursus_purge
+- zerograd_reckoning
+- ursus_peterheim_news
+- ursus_hearing_1102
+- ursus_purge_merchant
+- chain_ursus_bureau
+- student_leaflet
+- student_missing
+- student_print
+- student_aftermath2
+- student_dance
+- student_katorga
+- ursus_black_snake
+- inquisition
+- iberia_net
+- iberia_tribunal
+- iberia_sword
+- iberia_shore
+- iberia_novice
+- mercenary_road
+- kazdel_1094
+- kazdel_court
+- babel_recruit
+- kazdel_try_court
+- kazdel_move_out
+- kazdel_purge
+- kazdel_price
+- knight_try
+- arena
+- kazimierz_contract
+- kazimierz_agent
+- kazimierz_slander
+- kazimierz_retire
+- kazimierz_bets
+- kazimierz_sparring
+- kazimierz_fame
+- kazimierz_infected_knight
+- family_war
+- siracusa_cleaner
+- siracusa_code
+- siracusa_standoff
+- siracusa_leave
+- columbia_lab
+- columbia_contract
+- columbia_convoy
+- columbia_insurance
+- columbia_whistle
+- columbia_lab_job
+- columbia_frontier
+- columbia_promotion
+- columbia_landright
+- columbia_press
+- laterano_trial
+- laterano_gun
+- laterano_gunner
+- laterano_try_gun
+- laterano_sweets
+- laterano_will
+- laterano_escort
+- laterano_fallen
+- laterano_council
+- yan_tianshi
+- yan_caravan
+- yan_escort
+- yan_restricted
+- yan_gate
+- yan_yamen
+- season_yan_flood
+- yan_sui_omen
+- bolivar_village
+- bolivar_guerrilla
+- bolivar_junta_draft
+- bolivar_guard
+- bolivar_blackout
+- wellington_deep
+- duke_kastrel_port
+- vic_small_hill
+- vic_karatown
+- vic_small_hill_siege
+- student_royal_tomb
+- vic_ghost_hat
+- student_steamknight
+- vic_parliament_vote
+- vic_wellington_tara_1098
+- tara_nasrsha_rite
+- tara_nasrsha_handover
+- deep_pool_ledger
+- deep_pool_disband
+- vic_selfsave_swear
+- vic_selfsave_doctor
+- vic_selfsave_radio
+- vic_selfsave_after_veterans
+- vic_selfsave_after
+- vic_selfsave_1099
+- court_aftermath
+- court_withdraw
+- reunion_vic_selfsave
+- reunion_vic_split
+- reunion_after_vic
+- vic_after_medicine
+- vic_after_manhunt
+- vic_after_strike
+- vic_after_crown
+- student_after_school
+- student_after_entry
+- student_1099_entry
+- vic_noble_purge
+- waste_caravan
+- waste_scavenge
+- waste_join_caravan
+- waste_old_city
+- waste_water
+- waste_sandstorm
+- waste_find
+- leithanien_exam
+- leithanien_tower
+- leithanien_bastard
+- leithanien_music
+- leithanien_elector
+- leithanien_tower_place
+- chain_leithanien_court
+- chain_leithanien_tower
+- sargon_pasha
+- sargon_rain
+- sargon_sand
+- sargon_chief_tax
+- sargon_levy
+- sargon_oasis
+- season_sargon_storm
+- demon_low
+- sami_letter
+- collapsal_call
+- sami_shaman
+- sami_ursus_raid
+- sami_omen
+- season_sami_polar
+- kjerag_family_childhood
+- kjerag_family_path
+- kjerag_mountain_life
+- kjerag_capital_life
+- kjerag_family_politics
+- kjerag_avalanche
+- kjerag_faith
+- kjerag_newgoods
+- kjerag_stranger
+- karlan_trade
+- kjerag_shrine
+- kjerag_silverash_worker

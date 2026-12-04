@@ -125,18 +125,33 @@ export function logWorld(s: State): void {
   };
   if (s.worldTlYear !== s.year) { s.worldTlYear = s.year; s.worldTlForeign = 0; }
   let foreignLeft = Math.max(0, FOREIGN_PER_YEAR - (s.worldTlForeign || 0));
-  const groups = new Map<string, Due[]>();
-  for (const x of due.filter(x => !x.own && foreignVisible(x))) {
-    const k = String(x.tl.y);
-    (groups.get(k) || groups.set(k, []).get(k)).push(x);
-  }
-  for (const arr of groups.values()) {
-    if (!arr.length || foreignLeft <= 0) continue;
-    arr.sort((a, b) => (near(b) ? 1 : 0) - (near(a) ? 1 : 0) || (important(b) ? 1 : 0) - (important(a) ? 1 : 0) || hash(a) - hash(b));
-    const take = Math.min(FOREIGN_PER_CALL, arr.length, foreignLeft);
-    picked.push(...arr.slice(0, take));
-    foreignLeft -= take;
-    s.worldTlForeign = (s.worldTlForeign || 0) + take;
+  const foreignDue = due.filter(x => !x.own && foreignVisible(x));
+  const hush = pack?.timeline?.infoHush;
+  const hushed = !!hush && s.year < hush.untilYear;
+  if (hushed) {
+    /* 封闭国家只透出一条模糊消息，不逐条播报外国大事。 */
+    if (foreignDue.length && !s.has('info_hush_' + s.year)) {
+      s.flag('info_hush_' + s.year);
+      const d = foreignDue[0];
+      picked.push({
+        ...d,
+        text: (d.tl.y === s.year ? '' : d.tl.y + ' 年：') + (hush!.text || '山外传来一些模糊的消息。')
+      });
+    }
+  } else {
+    const groups = new Map<string, Due[]>();
+    for (const x of foreignDue) {
+      const k = String(x.tl.y);
+      (groups.get(k) || groups.set(k, []).get(k)).push(x);
+    }
+    for (const arr of groups.values()) {
+      if (!arr.length || foreignLeft <= 0) continue;
+      arr.sort((a, b) => (near(b) ? 1 : 0) - (near(a) ? 1 : 0) || (important(b) ? 1 : 0) - (important(a) ? 1 : 0) || hash(a) - hash(b));
+      const take = Math.min(FOREIGN_PER_CALL, arr.length, foreignLeft);
+      picked.push(...arr.slice(0, take));
+      foreignLeft -= take;
+      s.worldTlForeign = (s.worldTlForeign || 0) + take;
+    }
   }
 
   /* 所有到期条目都标记为已读；没被选中的别国消息以后也不再补。 */

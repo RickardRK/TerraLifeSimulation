@@ -370,14 +370,16 @@ let pendingWhy: string[] = [];
     win.setTimeout(() => { btn.textContent = '复制这一生'; }, 1600);
   };
 
-  $('#map-panel').onclick = () => { if (life) $('#btn-map').click(); };
-  $('#btn-map').onclick = () => {
+  const openMap = () => {
     if (!life) return;
     $('#map-overlay').classList.remove('hidden');
     $('#map-overlay-svg').innerHTML = renderMap(life);
     overlayKey = life.country + '|' + (life.place || '') + '|' + (life.district || '');
     $('#map-overlay-place').textContent = life.country + ' · ' + (life.place || '—') + ' · ' + life.year + '.' + (life.month || 1);
   };
+  $('#map-panel').onclick = () => { if (life) $('#btn-map').click(); };
+  $('#btn-map').onclick = openMap;
+  $('#btn-map-mobile').onclick = openMap;
   $('#btn-map-close').onclick = () => $('#map-overlay').classList.add('hidden');
   $('#map-overlay').onclick = (e: MouseEvent) => { if (e.target === $('#map-overlay')) $('#map-overlay').classList.add('hidden'); };
 

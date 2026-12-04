@@ -1,0 +1,405 @@
+{
+  "meta": {
+    "id": "coffin_lab",
+    "country": "乌萨斯",
+    "place": "圣骏堡",
+    "career": "学者",
+    "army": "",
+    "notes": "直接进入战役的专项样本；不含入口事件。"
+  },
+  "year": 1077,
+  "month": 4,
+  "campaignDone": true,
+  "final": {
+    "alive": true,
+    "career": "学者",
+    "place": "圣骏堡",
+    "ending": "仍在路上",
+    "year": 1077,
+    "month": 4
+  },
+  "picks": [
+    {
+      "id": "camp_coffin_lab_0",
+      "choice": "找借口推掉",
+      "offered": [
+        "去报到",
+        "找借口推掉",
+        "先去打听里面在做什么"
+      ]
+    },
+    {
+      "id": "camp_coffin_lab_1",
+      "choice": "偷偷抄一份数据",
+      "offered": [
+        "照着做，不多问",
+        "偷偷抄一份数据",
+        "记住那些名字"
+      ]
+    },
+    {
+      "id": "camp_coffin_lab_2",
+      "choice": "躲进储物间，别出声",
+      "offered": [
+        "冲进去抢出资料",
+        "躲进储物间，别出声",
+        "带里面的人往外跑"
+      ]
+    },
+    {
+      "id": "camp_coffin_lab_3",
+      "choice": "去找当年一起活下来的人",
+      "offered": [
+        "把名字改掉，把事忘掉",
+        "把资料藏好，等以后",
+        "去找当年一起活下来的人"
+      ]
+    }
+  ],
+  "log": [
+    {
+      "age": 0,
+      "year": 1052,
+      "season": 0,
+      "month": 1,
+      "text": "1052 年，你出生在乌萨斯的苔原。熊。冬天冻不死。帝国的名字就是他们的名字。家里勉强糊口。",
+      "kind": "birth"
+    },
+    {
+      "age": 0,
+      "year": 1052,
+      "season": 0,
+      "month": 1,
+      "text": "你出生前那几年：拉特兰把一名患病的女人赶出了城。",
+      "kind": "world"
+    },
+    {
+      "age": 2,
+      "year": 1054,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1054 年：炎国的宫里在谈改革。",
+      "kind": "world"
+    },
+    {
+      "age": 3,
+      "year": 1055,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1055 年：炎国的一所学宫开始向更多人开门。",
+      "kind": "world"
+    },
+    {
+      "age": 4,
+      "year": 1056,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1056 年：哥伦比亚的军队换了一个听命的人。",
+      "kind": "world"
+    },
+    {
+      "age": 6,
+      "year": 1058,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1058 年：有学者说，矿石病和源石工业是一回事的两面。",
+      "kind": "world"
+    },
+    {
+      "age": 6,
+      "year": 1058,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1058 年：一座矿关了，矿区的人散了。",
+      "kind": "world"
+    },
+    {
+      "age": 6,
+      "year": 1058,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1058 年：哥伦比亚在西南边境加派了人。",
+      "kind": "world"
+    },
+    {
+      "age": 7,
+      "year": 1059,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1059 年：一位很有名的演员说不演了。",
+      "kind": "world"
+    },
+    {
+      "age": 8,
+      "year": 1060,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1060 年：萨米那边来了外国的科考队。",
+      "kind": "world"
+    },
+    {
+      "age": 9,
+      "year": 1061,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1061 年：塔露拉的父亲爱德华·雅特利亚斯带着诸王长眠之所的钥匙出逃，辗转到了龙门。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 9,
+      "year": 1061,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1061 年：谢拉格的山里，有人开始提改规矩。",
+      "kind": "world"
+    },
+    {
+      "age": 10,
+      "year": 1062,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1062 年：乌萨斯和卡西米尔打了近百年的仗，总算停了。边境上多了一批没回去的人。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 10,
+      "year": 1062,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1062 年：炎国的宫里出了事：老皇帝死了，新皇帝登基，太师被处死。",
+      "kind": "world"
+    },
+    {
+      "age": 13,
+      "year": 1065,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1065 年：炎国的尚蜀遭了天灾，山少了一峰。",
+      "kind": "world"
+    },
+    {
+      "age": 13,
+      "year": 1065,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1065 年：谢拉格有个老贵族从维多利亚回来了，带回了工厂和账本。",
+      "kind": "world"
+    },
+    {
+      "age": 14,
+      "year": 1066,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1066 年：维多利亚人朝着一团天灾轰了一炮，说是为了测数据。",
+      "kind": "world"
+    },
+    {
+      "age": 16,
+      "year": 1068,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1068 年：莱塔尼亚的选帝侯攻打卡兹戴尔，没打下来。",
+      "kind": "world"
+    },
+    {
+      "age": 17,
+      "year": 1069,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1069 年：拉特兰开始往各国派「万国信使」。",
+      "kind": "world"
+    },
+    {
+      "age": 18,
+      "year": 1070,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1070 年：切尔诺伯格城外挖出了一口石棺，用整列火车拉进了城。请来的科学家名单很长，后来短了。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 19,
+      "year": 1071,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1071 年：雷姆必拓的矿区宣布自己说了算，源石的价钱跟着晃了一下。",
+      "kind": "world"
+    },
+    {
+      "age": 20,
+      "year": 1072,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1072 年：维多利亚的国王被吊死了。王室跑了，议会当家。",
+      "kind": "world"
+    },
+    {
+      "age": 20,
+      "year": 1072,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1072 年：血峰战役。乌萨斯往东打，输得莫名其妙，地也丢了，皇帝一年后郁郁而死。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 21,
+      "year": 1073,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1073 年：先皇死了，新皇七岁。乌萨斯对外扩张的脚步，就这么停了。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 21,
+      "year": 1073,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1073 年：冬天，第六集团军处死省议员，同第三、第四、第八集团军起兵围攻圣骏堡；第五集团军迎面打过去，第二、第七集团军从卡西米尔回援。这一打就是三年，报纸上叫「大叛乱」。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 24,
+      "year": 1076,
+      "season": 3,
+      "month": 12,
+      "day": 1,
+      "text": "1076 年：大叛乱平定。第六、第八集团军被裁撤，九支集团军只剩七支。",
+      "kind": "worldSelf"
+    },
+    {
+      "age": 25,
+      "year": 1077,
+      "season": 0,
+      "month": 4,
+      "text": "你在填表格。填到名字那一栏，你停了很久。",
+      "kind": "milestone"
+    },
+    {
+      "age": 25,
+      "year": 1077,
+      "season": 0,
+      "month": 4,
+      "text": "研究所从各处挑人，条件是「识字、手稳、不问」。你被挑中了，调令上只写了三个字：去报到。",
+      "kind": "event"
+    },
+    {
+      "age": 25,
+      "year": 1077,
+      "season": 0,
+      "month": 4,
+      "text": "▸ 找借口推掉",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1077,
+      "season": 0,
+      "month": 4,
+      "text": "你推掉了。调令收回去的时候，来人看了你很久。",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1077,
+      "season": 0,
+      "month": 4,
+      "text": "（第2阶段）里面的人只谈编号，不谈名字。你被分到一张桌子，桌上放着一沓没有署名的表格。",
+      "kind": "event"
+    },
+    {
+      "age": 25,
+      "year": 1077,
+      "season": 0,
+      "month": 4,
+      "text": "（第2阶段）▸ 偷偷抄一份数据",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1077,
+      "season": 0,
+      "month": 4,
+      "text": "（第2阶段）你把抄好的东西缝进大衣里。",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1077,
+      "season": 0,
+      "month": 4,
+      "text": "（第3阶段）那天夜里，研究所的灯全灭了。等外面的人反应过来，里面已经没了一大半。",
+      "kind": "event"
+    },
+    {
+      "age": 25,
+      "year": 1077,
+      "season": 0,
+      "month": 4,
+      "text": "（第3阶段）▸ 躲进储物间，别出声",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1077,
+      "season": 0,
+      "month": 4,
+      "text": "（第3阶段）你在储物间躲了一夜。外面的人走路很轻。",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1077,
+      "season": 0,
+      "month": 4,
+      "text": "（第4阶段）活下来的人被带走问话，回来之后改了自己的名字。研究所被填平了，上面盖了别的东西。",
+      "kind": "event"
+    },
+    {
+      "age": 25,
+      "year": 1077,
+      "season": 0,
+      "month": 4,
+      "text": "（第4阶段）▸ 去找当年一起活下来的人",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1077,
+      "season": 0,
+      "month": 4,
+      "text": "你找到两个。第三个的名字，已经没人记得。",
+      "kind": "choice"
+    },
+    {
+      "age": 25,
+      "year": 1077,
+      "season": 0,
+      "month": 4,
+      "text": "战役结束了。",
+      "kind": "milestone"
+    }
+  ]
+}

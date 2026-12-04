@@ -1,0 +1,65 @@
+{
+  "generatedAt": "2026-11-28T23:00:39.570Z",
+  "lives": [
+    {
+      "file": "ursus-0.json",
+      "country": "乌萨斯",
+      "seed": "auto-r4-乌萨斯-0",
+      "birthYear": 1044,
+      "age": 26,
+      "career": "商人",
+      "ending": "死于病与伤",
+      "log": 148
+    },
+    {
+      "file": "ursus-1.json",
+      "country": "乌萨斯",
+      "seed": "auto-r4-乌萨斯-1",
+      "birthYear": 1075,
+      "age": 21,
+      "career": "矿工",
+      "ending": "死在天灾里",
+      "log": 111
+    },
+    {
+      "file": "victoria-0.json",
+      "country": "维多利亚",
+      "seed": "auto-r4-维多利亚-0",
+      "birthYear": 1053,
+      "age": 47,
+      "career": "",
+      "ending": "死在天灾里",
+      "log": 322
+    },
+    {
+      "file": "victoria-1.json",
+      "country": "维多利亚",
+      "seed": "auto-r4-维多利亚-1",
+      "birthYear": 1060,
+      "age": 44,
+      "career": "流民",
+      "ending": "史书之外",
+      "log": 316
+    },
+    {
+      "file": "kjerag-0.json",
+      "country": "谢拉格",
+      "seed": "auto-r4-谢拉格-0",
+      "birthYear": 1077,
+      "age": 27,
+      "career": "流民",
+      "ending": "史书之外",
+      "log": 179
+    },
+    {
+      "file": "kjerag-1.json",
+      "country": "谢拉格",
+      "seed": "auto-r4-谢拉格-1",
+      "birthYear": 1073,
+      "age": 31,
+      "career": "干员",
+      "ending": "罗德岛干员",
+      "log": 234
+    }
+  ]
+}
