@@ -670,11 +670,13 @@ let pendingWhy: string[] = [];
     }
   }
 
+  /* 正式上线样式：form / telegram / personnel / field */
+  const ACTIVE_DOSSIER_STYLES = 4;
   const DOSSIER_STYLES = [
     { key: 'form', name: '公民档案' },
     { key: 'telegram', name: '加密电报' },
     { key: 'personnel', name: '人事密档' },
-    { key: 'field', name: '现场笔记' },
+    { key: 'field', name: '地籍图' },
     { key: 'news', name: '战后剪报' },
     { key: 'chronicle', name: '私人编年' },
     { key: 'medical', name: '诊断记录' }
@@ -775,7 +777,7 @@ let pendingWhy: string[] = [];
     const seedStr = String((life as any).seed || '') + '|' + life.birthYear + '|' + life.name;
     let styleHash = 0;
     for (let i = 0; i < seedStr.length; i++) styleHash = (styleHash * 31 + seedStr.charCodeAt(i)) | 0;
-    const styleIndex = (Number.isInteger(forcedStyle) && forcedStyle >= 0 && forcedStyle < DOSSIER_STYLES.length) ? forcedStyle : (Math.abs(styleHash) % 2);
+    const styleIndex = (Number.isInteger(forcedStyle) && forcedStyle >= 0 && forcedStyle < DOSSIER_STYLES.length) ? forcedStyle : (Math.abs(styleHash) % ACTIVE_DOSSIER_STYLES);
     const style = DOSSIER_STYLES[styleIndex];
     const choiceList = (cls: string) => highlights.length
       ? '<ul class="' + cls + '">' + highlights.map(x => '<li><b>' + x.age + ' 岁</b><span>' + esc(x.text) + '</span></li>').join('') + '</ul>'
@@ -825,6 +827,65 @@ let pendingWhy: string[] = [];
     const stampSecondaries = secondaryStamps.slice(0, 3);
     const auditFlags = ['rhodes_join', 'reunion', 'deep_pool'].filter(f => life.has(f)).join(',');
     const achNames = achievementNames(life).slice(0, 6);
+    const profilePts = (['vit','fars','arts','know','will','fame','wealth'] as const).map((k, i) => (18 + i * 52) + ',' + (76 - Math.min(100, Math.max(0, (life.stats as any)[k])) * 0.55)).join(' ');
+    const relSvg = (function () {
+      const ppl = relationNodes();
+      const pts = relationLayoutPoints(ppl);
+      const cx = 500, cy = 310;
+      const byId = new Map(ppl.map((n, i) => [n.id, pts[i]]));
+      let lines = '<g stroke="rgba(190,225,245,.48)" stroke-width="5" stroke-dasharray="12 10">';
+      for (const pt of pts) lines += '<line x1="' + cx + '" y1="' + cy + '" x2="' + pt.x.toFixed(1) + '" y2="' + pt.y.toFixed(1) + '"/>';
+      lines += '</g><g stroke="rgba(210,240,255,.28)" stroke-width="4" stroke-dasharray="4 8">';
+      const threads: [string, string][] = [['father', 'mother'], ['mother', 'sibling'], ['father', 'sibling'], ['mentor', 'student'], ['mentor', 'rhodes'], ['rhodes', 'traveler'], ['comrade', 'rival'], ['old_reunion', 'comrade']];
+      for (const [a, b] of threads) {
+        const pa = byId.get(a), pb = byId.get(b);
+        if (pa && pb) lines += '<line x1="' + pa.x.toFixed(1) + '" y1="' + pa.y.toFixed(1) + '" x2="' + pb.x.toFixed(1) + '" y2="' + pb.y.toFixed(1) + '"/>';
+      }
+      lines += '</g>';
+      const hex = (x: number, y: number, r: number): string => {
+        const pts = [];
+        for (let i = 0; i < 6; i++) { const a = Math.PI / 3 * i - Math.PI / 2; pts.push((x + Math.cos(a) * r).toFixed(1) + ',' + (y + Math.sin(a) * r).toFixed(1)); }
+        return pts.join(' ');
+      };
+      const figure = (x: number, y: number): string =>
+        '<circle cx="' + x.toFixed(1) + '" cy="' + (y - 8).toFixed(1) + '" r="7" fill="none" stroke="#d8eef8" stroke-width="3"/>' +
+        '<path d="M' + (x - 13).toFixed(1) + ' ' + (y + 13).toFixed(1) + ' Q' + x.toFixed(1) + ' ' + (y - 2).toFixed(1) + ' ' + (x + 13).toFixed(1) + ' ' + (y + 13).toFixed(1) + '" fill="none" stroke="#d8eef8" stroke-width="3" stroke-linecap="round"/>';
+      const node = (o: RelationNode, x: number, y: number, center = false) => {
+        const nm = o.name.length > 9 ? o.name.slice(0, 8) + '…' : o.name;
+        const r = center ? 34 : 30;
+        return '<g><polygon points="' + hex(x, y, r) + '" fill="rgba(18,43,68,.94)" stroke="rgba(215,243,255,.85)" stroke-width="4"/>' + figure(x, y) +
+          (center ? '' : '<text x="' + x.toFixed(1) + '" y="' + (y + 58).toFixed(1) + '" fill="#cfe6f2" font-size="20" text-anchor="middle" font-family="Consolas,monospace">' + esc(nm) + '</text>' +
+            '<text x="' + x.toFixed(1) + '" y="' + (y + 82).toFixed(1) + '" fill="#94b7c9" font-size="16" text-anchor="middle" font-family="Consolas,monospace">信任 ' + o.trust + '</text>') + '</g>';
+      };
+      let nodes = node({ id: 'self', name: 'SELF', role: 'SELF', avatar: 'SELF', trust: 99, desc: '' }, cx, cy, true);
+      ppl.forEach((o, i) => nodes += node(o, pts[i].x, pts[i].y));
+      return '<svg class="doc3-relmap" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + lines + nodes + '</svg>';
+    })();
+    const radarSvg = (() => {
+      const keys: [string, keyof typeof life.stats][] = [['VIT','vit'],['FAR','fars'],['ART','arts'],['KNO','know'],['WIL','will'],['FAM','fame']];
+      const cx = 76, cy = 76, R = 52;
+      const pt = (i: number, v: number) => { const a = Math.PI * 2 * i / 6 - Math.PI / 2; const rr = R * Math.min(1, Math.max(0, v) / 100); return [cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]; };
+      const ring = (k: number) => '<polygon points="' + keys.map((_, i) => pt(i, 100 * k).join(',')).join(' ') + '" fill="none" stroke="rgba(190,225,245,.22)" stroke-width="1.2"/>';
+      const axes = keys.map((_, i) => { const [x, y] = pt(i, 100); return '<line x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="rgba(190,225,245,.18)" stroke-width="1"/>'; }).join('');
+      const data = keys.map(([_, k], i) => pt(i, Number((life.stats as any)[k]) || 0).join(',')).join(' ');
+      const labels = keys.map(([l], i) => { const [x, y] = pt(i, 118); return '<text x="' + x.toFixed(1) + '" y="' + (y + 3).toFixed(1) + '" fill="#a9c8d8" font-size="13" text-anchor="middle" font-family="Consolas,monospace">' + l + '</text>'; }).join('');
+      return '<div class="doc3-radar-wrap"><div class="doc3-radar-title">ABILITY / 六维</div><svg class="doc3-radar" viewBox="0 0 152 152" aria-hidden="true">' + ring(1) + ring(.66) + ring(.33) + axes + '<polygon points="' + data + '" fill="rgba(160,220,245,.16)" stroke="rgba(220,246,255,.9)" stroke-width="2"/>' + labels + '</svg></div>';
+    })();
+    const miniMapHtml = renderMap(life, true);
+    const barKeys: [string, keyof typeof life.stats][] = [['体魄','vit'],['远见','fars'],['技艺','arts'],['学识','know'],['意志','will'],['声望','fame'],['财富','wealth']];
+    const barSvg = (() => {
+      const rows = barKeys.map(([label, key], i) => {
+        const raw = Number((life.stats as any)[key]) || 0;
+        const pct = key === 'wealth' ? Math.min(100, Math.abs(raw) * 8) : Math.min(100, Math.max(0, raw));
+        const y = 16 + i * 19;
+        return '<text x="0" y="' + (y + 6) + '" fill="#cfe7f3" font-size="7" font-family="Consolas,monospace">' + label + '</text>' +
+          '<rect x="30" y="' + y + '" width="88" height="7" fill="rgba(200,235,250,.18)"/>' +
+          '<rect x="30" y="' + y + '" width="' + (88 * pct / 100).toFixed(1) + '" height="7" fill="rgba(232,250,255,.9)"/>' +
+          '<text x="144" y="' + (y + 6) + '" fill="#edf9ff" font-size="7" text-anchor="end" font-family="Consolas,monospace">' + (key === 'wealth' ? (raw >= 0 ? '+' : '') + raw : raw) + '</text>';
+      }).join('');
+      return '<svg viewBox="0 0 148 152" aria-hidden="true">' + rows + '</svg>';
+    })();
+    const barsHtml = '<div class="doc3-bars"><div class="doc3-bars-title">ABILITY / 能力值</div>' + barSvg + '</div>';
     let html = '';
     const fieldRow = (k: string, v: string | number): string =>
       '<div class="doc-field"><span>' + esc(k) + '</span><b>' + esc(v) + '</b></div>';
@@ -868,6 +929,10 @@ let pendingWhy: string[] = [];
     return s;
   };
   const shortEvents = highlights.slice(0, 4).map(x => ({ age: x.age, text: briefEvent(x.text) }));
+  const doc3Events = shortEvents.slice(0, 4).map(x => ({ age: x.age, text: x.text.length > 34 ? x.text.slice(0, 32).replace(/[，、；：]$/, '') + '…' : x.text }));
+  const doc3EventListHtml = doc3Events.length
+    ? '<ul class="doc-events-list">' + doc3Events.map(x => '<li><b>' + x.age + ' 岁</b><span>' + esc(x.text) + '</span></li>').join('') + '</ul>'
+    : '<p class="doc-empty">这一生没有留下被记录的选择。</p>';
     if (style.key === 'form') {
       html = '<div class="doc1" data-flags="' + auditFlags + '">' +
         '<svg class="doc1-warp-svg" width="0" height="0" aria-hidden="true"><defs><filter id="sticky-warp" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.09" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.9" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>' +
@@ -963,25 +1028,96 @@ let pendingWhy: string[] = [];
         '<section class="doc7-events"><h4>观察记录 / CLINICAL NOTES</h4>' + eventListHtml + '</section>' + relBlock +
         '<div class="doc7-foot"><span>结论：' + esc(e.title) + '</span><span>STYLE ' + (styleIndex + 1) + ' / 7</span></div></div>';
     } else if (style.key === 'personnel') {
-      html = '<span class="doc3-num-sticker" aria-hidden="true"><small>ARCHIVE</small><b>' + (styleIndex + 1) + '</b></span>' +
-        '<div class="doc3-black-sticker" aria-hidden="true"><b>BS</b><span>AUTHORIZED SIGNATURE</span><i></i><small>BLACKSTEEL // DO NOT COPY</small></div>' +
+      const stampMainHtml = mainStamp
+        ? '<img class="doc3-stamp-main" data-stamp="main:' + mainStampLabel + '" src="' + mainStamp + '" alt="">'
+        : '<span class="doc3-stamp-main doc3-stamp-generic" aria-hidden="true"></span>';
+      const stampSecondaryHtml = '<div class="doc3-stamp-secondary" aria-hidden="true">' +
+        stampSecondaries.map(x => '<img data-stamp="sub:' + ((x as any).label || '') + '" style="--tilt:' + x.tilt + 'deg" src="' + x.src + '" alt="">').join('') + '</div>';
+      html = '<span class="doc3-num-sticker" aria-hidden="true"><b>' + (styleIndex + 1) + '</b><i class="doc3-num-dot"></i></span>' +
+        '<div class="doc3-black-sticker" aria-hidden="true"><b>AUTHORIZED</b><span>SIGNATURE</span><i></i><small>DO NOT COPY // FILE CONTROL</small></div>' +
+        stampMainHtml +
         '<div class="doc3">' +
-        '<div class="doc3-top"><span>BLACKSTEEL // FILE SYSTEM</span><b>CASE ' + no + '</b></div><span class="doc3-index" aria-hidden="true"><em>NO.</em><b>' + (styleIndex + 1) + '</b></span>' +
-        '<div class="doc3-main"><div class="doc3-schematic" aria-hidden="true"><i></i><i></i><i></i><span></span></div>' +
+        '<div class="doc3-top"><span>PERSONNEL FILE // RESTRICTED</span><b>CASE ' + no + '</b></div>' +
+        '<div class="doc3-main"><div class="doc3-schematic">' +
+          '<div class="doc3-bp-head"><b>LOCAL MAP // 地域图</b></div>' +
+          '<div class="doc3-bp-visual"><div class="doc3-map-mini">' + miniMapHtml + '</div>' + barsHtml + '</div>' +
+        '</div>' +
           '<h3 class="doc3-title">PERSONNEL RECORD // ' + esc(e.title) + '</h3>' +
           '<div class="doc3-fields">' + fieldRow('姓名', life.name) + fieldRow('出身', birthPlace + ' / ' + family) + fieldRow('履历', careerLine) + fieldRow('接触', relLine) + fieldRow('战役', campLine) + '</div>' +
           '<div class="doc3-redacted">已涂销 / 未解密 / 不再追查</div>' +
           '<div class="doc3-summary"><h4>档案摘要 / SUMMARY</h4><p>' + esc(e.summary || e.text) + '</p></div>' +
           (achNames.length ? '<div class="doc3-achv">' + achNames.map(n => '<span>' + esc(n) + '</span>').join('') + '</div>' : '') +
-          '<section class="doc3-events"><h4>行动附页</h4>' + eventListHtml + '</section></div>' +
+          '<section class="doc3-events"><h4>行动附页</h4>' + doc3EventListHtml + '</section></div>' + stampSecondaryHtml +
         '<div class="doc3-foot"><span class="doc-barcode"></span><span>' + esc(baseHead) + '</span><span>STYLE ' + (styleIndex + 1) + ' / 7</span></div></div>';
     } else if (style.key === 'field') {
-      html = '<div class="doc4">' +
-        '<div class="doc4-top"><span>FIELD NOTES // 现场笔记</span><b>MAP ' + no + '</b></div>' +
-        '<div class="doc4-map" aria-hidden="true"><span class="doc4-index"><em>NO.</em><b>' + (styleIndex + 1) + '</b></span><i class="doc4-route r1"></i><i class="doc4-route r2"></i><span class="doc4-pin"></span><span class="doc4-red">РЕДАКЦИЯ // CENSORED</span></div>' +
-        '<div class="doc4-body"><h3>' + esc(life.name) + ' · ' + esc(e.title) + '</h3><p class="doc4-meta">' + esc(birthPlace) + ' · ' + esc(careerLine) + '</p>' +
-          '<div class="doc4-cols"><div><h4>行进记录</h4>' + eventListHtml + '</div><aside><h4>标注</h4><p>' + esc(campLine) + '</p><p>' + esc(relLine) + '</p><p>' + esc(deathLine) + '</p></aside></div></div>' +
-        '<div class="doc4-foot"><span class="doc-barcode"></span><span>' + esc(baseHead) + '</span><span>STYLE ' + (styleIndex + 1) + ' / 7</span></div></div>';
+      const cityName = /切尔诺伯格/.test(life.place) ? 'CHERNOBOG' : esc(life.place || life.country);
+      const agency = life.country === '乌萨斯' ? '乌萨斯帝国地籍与制图总局' : (life.country + '国家测绘与地籍局');
+      const agencySub = life.country === '乌萨斯' ? 'ФЕДЕРАЛЬНАЯ СЛУЖБА КАДАСТРА И КАРТОГРАФИИ' : 'TOPOGRAPHIC SURVEY // CADASTRE OFFICE';
+      const cityRng = mulberry32(hashSeed(life.seed + ':style4-city-map'));
+      const citySvg = (() => {
+        const W = 560, H = 620;
+        const n = (a: number, b: number): number => a + cityRng() * (b - a);
+        let out = '<svg class="doc4-citymap" viewBox="0 0 560 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">';
+        out += '<rect width="560" height="620" fill="#e9e4d7"/>';
+        out += '<path d="M -30 438 C 100 380 190 520 300 452 S 470 330 590 386" fill="none" stroke="#c7c0b0" stroke-width="42"/>';
+        out += '<path d="M -30 438 C 100 380 190 520 300 452 S 470 330 590 386" fill="none" stroke="#b7ae9d" stroke-width="2.2" stroke-dasharray="1 5"/>';
+        for (let i = 0; i < 34; i++) {
+          const y = n(12, 608), bend = n(-26, 26);
+          out += '<path d="M-20 ' + y.toFixed(1) + ' C 130 ' + (y + bend).toFixed(1) + ', 380 ' + (y - bend).toFixed(1) + ', 580 ' + (y + bend * .4).toFixed(1) + '" fill="none" stroke="#8d8475" stroke-width="' + (i % 6 === 0 ? 2.4 : .9) + '" opacity="' + (i % 6 === 0 ? .75 : .48) + '"/>';
+        }
+        for (let i = 0; i < 27; i++) {
+          const x = n(10, 550), bend = n(-22, 22);
+          out += '<path d="M' + x.toFixed(1) + ' -20 C ' + (x + bend).toFixed(1) + ' 150, ' + (x - bend).toFixed(1) + ' 450, ' + (x + bend * .3).toFixed(1) + ' 640" fill="none" stroke="#8d8475" stroke-width="' + (i % 5 === 0 ? 2.2 : .8) + '" opacity="' + (i % 5 === 0 ? .68 : .42) + '"/>';
+        }
+        for (let i = 0; i < 74; i++) {
+          const x = n(20, 520), y = n(25, 585), w = n(9, 44), h = n(7, 30);
+          out += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + (i % 5 === 0 ? '#d3cdbd' : '#ded8c9') + '" stroke="#998f7c" stroke-width=".8" opacity=".72" transform="rotate(' + n(-7, 7).toFixed(1) + ' ' + (x + w / 2).toFixed(1) + ' ' + (y + h / 2).toFixed(1) + ')"/>';
+        }
+        out += '<path d="M 40 110 L 150 70 L 245 125 L 230 230 L 105 245 L 42 190 Z" fill="#d7d3c3" stroke="#8f8777" stroke-width="1.2" opacity=".8"/>';
+        out += '<path d="M 355 260 L 460 235 L 512 325 L 470 402 L 375 380 Z" fill="#d2cfbe" stroke="#8f8777" stroke-width="1.2" opacity=".75"/>';
+        out += '<text x="280" y="338" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#6f6758" letter-spacing="3" opacity=".75">CASTRUM</text>';
+        out += '<g stroke="#6c6455" stroke-width="1" opacity=".55"><path d="M 460 78 h 46 M 483 56 v 44"/><path d="M 56 520 l 26 26 M 82 520 l -26 26"/></g>';
+        out += '</svg>';
+        return out;
+      })();
+      const noteRows = doc3Events.slice(0, 4).map(x => '<div><b>' + x.age + ' 岁</b><span>' + esc(x.text) + '</span></div>').join('');
+      html = '<div class="doc4 doc4-layout">' +
+        '<i class="doc4-layer skel-p2 doc4-tatter tA"></i><i class="doc4-layer skel-p3 doc4-tatter tB"></i>' +
+        '<i class="doc4-layer l1 skel-p1"></i><i class="doc4-layer l2 skel-p2"></i><i class="doc4-layer l3 skel-p3"></i>' +
+        '<i class="doc4-burn-overlay" aria-hidden="true"></i>' +
+        '<div class="doc4-layout-inner">' +
+          '<div class="doc4-mapcopy">' +
+            '<div class="doc4-panel">' +
+              '<div class="doc4-panel-top"><b>TERRA ATLAS // WORLD MAP</b><span>FILE // ' + no + '</span></div>' +
+              '<div class="doc4-panel-name"><span>NAME / 姓名</span><b>' + esc(life.name) + '</b><em>' + esc(birthPlace) + '</em></div>' +
+              '<div class="doc4-panel-label">SUMMARY / 摘要</div>' +
+              '<p class="doc4-panel-summary">' + esc((() => { const raw = String(e.summary || e.text || ''); const parts = raw.split(/(?<=[。！？])/).filter(Boolean); return parts.slice(0, 2).join(''); })()) + '</p>' +
+              '<div class="doc4-panel-label">RELATIONS / 关系</div>' +
+              '<p class="doc4-panel-rel">' + esc(relLine) + '</p>' +
+              '<div class="doc4-panel-grid">' +
+                '<div><span>出身</span><b>' + esc(birthPlace) + '</b></div>' +
+                '<div><span>终年</span><b>' + life.year + ' 年</b></div>' +
+                '<div><span>年龄</span><b>' + life.age + ' 岁</b></div>' +
+                '<div><span>职级</span><b>' + (life.careerTier + 1) + ' / 4</b></div>' +
+                '<div><span>战役</span><b>' + camps.length + ' 场</b></div>' +
+                '<div><span>感染</span><b>' + Math.round(life.infection) + '%</b></div>' +
+              '</div>' +
+              '<div class="doc4-panel-label">SURVEY / 勘测记录</div>' +
+              '<div class="doc4-panel-survey">' +
+                highlights.slice(0, 5).map(x => '<div><b>' + x.age + ' 岁</b><span>' + esc(x.text) + '</span></div>').join('') +
+              '</div>' +
+              '<div class="doc4-panel-foot"><span>' + esc(careerLine) + '</span><b>' + life.birthYear + ' — ' + life.year + ' · ' + life.age + ' 岁</b></div>' +
+            '</div>' +
+          '</div>' +
+          stampSecondaries.slice(0, 3).map((x, i) => '<span class="doc4-stamp-sub s' + (i + 1) + '" aria-hidden="true" style="--stamp-src:url(' + x.src + ');--tilt:' + x.tilt + 'deg"></span>').join('') +
+          '<div class="doc4-banner" aria-hidden="true">' +
+            '<span class="doc4-stamp-main" aria-hidden="true" style="--stamp-src:url(' + mainStamp + ')"></span>' +
+            '<i class="doc4-band-stripe s1"></i>' +
+            '<div class="doc4-band-text"><b>TERRA ATLAS</b><b>CADASTRE &amp; CARTOGRAPHY</b></div>' +
+            '<i class="doc4-band-stripe s2"></i>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
     } else {
       html = '<div class="doc6">' +
         '<span class="doc6-index" aria-hidden="true"><em>NO.</em><b>' + (styleIndex + 1) + '</b></span>' +
@@ -1001,6 +1137,18 @@ let pendingWhy: string[] = [];
       '<span class="ds-stamp">ARCHIVE // ' + esc(String(life.birthYear).slice(-2)) + '</span>' +
       '</div>';
     box.innerHTML = '<div class="dossier-sheet ds-' + style.key + '">' + decor + '<div class="ds-style-label">ARCHIVE STYLE // ' + (styleIndex + 1) + ' / 7 · ' + style.name + '</div>' + html + '</div>';
+    // 自查：三套主档案应保持接近 560:780 的画幅，避免内容把某一套撑高
+    setTimeout(() => {
+      const sheetEl = box.querySelector('.dossier-sheet') as HTMLElement | null;
+      if (!sheetEl || typeof sheetEl.getBoundingClientRect !== 'function') return;
+      const r = sheetEl.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const ratio = r.width / r.height;
+      const target = 560 / 780;
+      if (Math.abs(ratio - target) > 0.02) {
+        console.warn('[dossier-proportion]', style.key, 'ratio', ratio.toFixed(3), 'target', target.toFixed(3), 'size', r.width.toFixed(1) + 'x' + r.height.toFixed(1));
+      }
+    }, 0);
   }
 
   function finish(): void {
@@ -1279,15 +1427,21 @@ let pendingWhy: string[] = [];
     const famRng = mulberry32(hashSeed(String(life.seed) + ':family-members'));
     /* 主角与家人同姓；主角名是“名·姓”时直接沿用主角的姓。 */
     const playerSurname = life.name.includes('·') ? life.name.split('·')[1] : '';
-    const keepSurname = (n: string, fallback: string): string => {
-      const surname = playerSurname || fallback;
+    const genderedSurname = (surname: string, gender: string): string => {
+      if (!surname) return surname;
+      if (gender === '男' && /[娃娅]$/.test(surname)) return surname.slice(0, -1) + '夫';
+      if (gender === '女' && /夫$/.test(surname)) return surname.slice(0, -1) + '娃';
+      return surname;
+    };
+    const keepSurname = (n: string, fallback: string, gender: string): string => {
+      const surname = genderedSurname(playerSurname || fallback, gender);
       return surname && n.includes('·') ? n.split('·')[0] + '·' + surname : n;
     };
     const usedFamilyNames = new Set<string>([life.name]);
     const makeFamilyName = (gender: string, fallback: string): string => {
       let n = '';
       for (let guard = 0; guard < 12; guard++) {
-        n = keepSurname(makeName(famRng, group, gender), fallback);
+        n = keepSurname(makeName(famRng, group, gender), fallback, gender);
         if (!usedFamilyNames.has(n)) break;
       }
       usedFamilyNames.add(n);
