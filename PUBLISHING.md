@@ -21,6 +21,8 @@ assets/styles.css
 index.html
 ```
 
+`docs/` 是本地生成目录，已加入 `.gitignore`，上传时不需要带上。
+
 不要删除 `assets/logo-*.png`，它们是源码里的国家标志。
 
 ## 二、上传源码
@@ -32,7 +34,6 @@ src/
 tests/
 tools/
 assets/
-docs/
 .github/
 LICENSE
 LICENSE-CONTENT.md
@@ -52,6 +53,7 @@ styles.css
 不要上传：
 
 ```text
+docs/            # 本地生成的规范/审计/预览，已 gitignore
 corpus/          # 1.2GB 剧情语料，版权和体积都不适合仓库
 release/         # CI 生成
 dist/            # CI 生成

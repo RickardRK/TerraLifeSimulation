@@ -87,16 +87,12 @@ build.mjs      TS → dist
 bundle.mjs     dist → 单文件 HTML
 tools/         构建、审计、文档生成
 tests/         回归测试
-docs/          国家设定、事件规范、审计报告
 .github/       CI / GitHub Pages
 ```
 
-### 加事件前先看
+### 本地文档
 
-- [事件条件写法规范](docs/CONDITION_STYLE.md)
-- [国家事件分片标准](docs/COUNTRY_EVENT_LAYOUT.md)
-- [谢拉格事件规范](docs/countries/谢拉格事件规范.md)
-- [国家大框：乌萨斯](docs/countries/乌萨斯.md) / [维多利亚](docs/countries/维多利亚.md) / [谢拉格](docs/countries/谢拉格.md)
+事件规范、审计报告和预览图由 `tools/` 生成到本地 `docs/`；该目录已加入 `.gitignore`，不随仓库分发。
 
 ## 部署
 
