@@ -238,6 +238,9 @@ export interface State {
   gender: '男' | '女';
   country: string;
   birthCountry: string;
+  /** 曾居留过的国家（出生国在首位） */
+  countryHistory?: string[];
+  lastStampCountry?: string;
   district: string;      // 当前所在大区（部分国家会随迁移清空）
   birthDistrict: string; // 出生地（不变，用于出身分支）
   place: string;         // 当前所在地（会变）
@@ -265,6 +268,8 @@ export interface State {
   settlement: Settlement;
 
   stats: Stats;
+  /** 每 10 年的属性快照，用于人生档案折线图 */
+  statTimeline?: { age: number; stats: Stats }[];
   infection: number;
   infected: boolean;
 

@@ -10,7 +10,7 @@ const DIST = join(ROOT, 'dist');
 
 const ORDER = [
   'util.js',
-  'data/races.js', 'data/careerPools.js', 'data/countries.js', 'data/ursus.js', 'data/kjerag.js', 'data/packs/types.js', 'data/packs/kjerag/index.js', 'data/packs/ursus/index.js', 'data/packs/victoria/index.js', 'data/packs/index.js', 'data/careers.js', 'data/careerTypes.js', 'data/careerTables.js', 'data/packs/ursus/campaigns.js', 'data/packs/victoria/campaigns.js', 'data/packs/victoria/campaigns-tara.js', 'data/packs/kjerag/campaigns.js', 'data/campaigns/index.js', 'data/victoria.js', 'data/cond.js', 'data/cityProfile.js', 'data/perspective.js', 'data/stageExtras.js', 'data/names.js', 'data/misc.js', 'data/migrationEvent.js', 'data/timeline.js', 'data/actors.js', 'data/achievements.js', 'data/armies.js', 'data/mapIcons.js', 'data/map.js', 'data/portraits.js'
+  'data/races.js', 'data/careerPools.js', 'data/countries.js', 'data/ursus.js', 'data/kjerag.js', 'data/packs/types.js', 'data/packs/kjerag/index.js', 'data/packs/ursus/index.js', 'data/packs/victoria/index.js', 'data/packs/index.js', 'data/careers.js', 'data/careerTypes.js', 'data/careerTables.js', 'data/packs/ursus/campaigns.js', 'data/packs/victoria/campaigns.js', 'data/packs/victoria/campaigns-tara.js', 'data/packs/kjerag/campaigns.js', 'data/campaigns/index.js', 'data/victoria.js', 'data/cond.js', 'data/cityProfile.js', 'data/perspective.js', 'data/stageExtras.js', 'data/names.js', 'data/misc.js', 'data/migrationEvent.js', 'data/timeline.js', 'data/actors.js', 'data/achievements.js', 'data/armies.js', 'data/mapIcons.js', 'data/map.js', 'data/portraits.js', 'data/factionLogos.js'
 ];
 
 const eventDir = join(DIST, 'data', 'events');

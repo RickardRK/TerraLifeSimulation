@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Dossier Stamp Compositions</title>
+<style>
+:root{--ink:#203a28;--paper:#f4f1e4}
+*{box-sizing:border-box}html,body{margin:0;background:#080c0e;color:#d9e4dc;font-family:"Segoe UI","Microsoft YaHei",sans-serif}body{padding:38px 36px 44px;background:radial-gradient(ellipse at 50% 0%,rgba(52,92,64,.2),transparent 65%),#080c0e}
+.top{max-width:1540px;margin:0 auto 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:1px solid #24332d;padding-bottom:16px}.kicker{font:10px/1.4 Consolas,monospace;letter-spacing:.2em;color:#708f7b}.top h1{font:26px/1.2 Georgia,serif;font-weight:400;letter-spacing:.06em;margin:5px 0 0;color:#eaf2ea}.top p{margin:0;font-size:11px;line-height:1.7;color:#81978a;text-align:right;max-width:560px}
+.grid{max-width:1540px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{border:1px solid #26362f;background:linear-gradient(180deg,#0d1212,#090d0e);padding:15px;position:relative}.card::after{content:'';position:absolute;left:15px;right:15px;bottom:0;height:1px;background:var(--accent,#4f7c5d);opacity:.7}
+.meta{display:flex;justify-content:space-between;font:9px/1.4 Consolas,monospace;letter-spacing:.08em;color:#819b8b;margin-bottom:10px}.meta b{color:#b9d4c2;font-weight:400}
+.paper{position:relative;height:315px;background-color:#f4f1e4;background-image:url("../assets/textures/paper-fibers.png");background-size:500px 300px;background-blend-mode:multiply;overflow:hidden;box-shadow:0 12px 24px rgba(0,0,0,.35);padding:24px 28px}
+.paper::before{content:'';position:absolute;left:26px;top:28px;width:56%;height:1px;background:rgba(42,65,45,.32);box-shadow:0 12px 0 rgba(42,65,45,.14),0 24px 0 rgba(42,65,45,.11),0 36px 0 rgba(42,65,45,.09),0 48px 0 rgba(42,65,45,.07)}
+
+.stamp{filter:grayscale(1) brightness(.2) contrast(1.65);mix-blend-mode:multiply;pointer-events:none;position:absolute}
+.main{width:152px;height:152px;right:48px;top:26px;opacity:.55;transform:rotate(-7deg)}
+.secondary-row{position:absolute;right:48px;bottom:34px;display:flex;align-items:flex-end;justify-content:flex-end;gap:9px;z-index:3}
+.secondary-row .stamp{position:relative;width:76px;height:76px;opacity:.38;transform:rotate(var(--tilt,0deg))}
+.secondary-row .stamp.small{width:62px;height:62px;opacity:.32}
+.label{position:absolute;left:28px;bottom:16px;font:7px/1.5 Consolas,monospace;letter-spacing:.05em;color:#5f7668;max-width:215px}
+.label-center{position:absolute;right:44px;bottom:16px;font:6px/1.4 Consolas,monospace;letter-spacing:.06em;color:#6b8072;text-align:right}
+.foot{max-width:1540px;margin:22px auto 0;display:flex;justify-content:space-between;font:9px/1.5 Consolas,monospace;color:#60786a;border-top:1px solid #24332d;padding-top:12px}
+</style></head><body>
+<div class="top"><div><div class="kicker">TERRA LIFE // DOSSIER STAMP SYSTEM</div><h1>Main stamp + horizontal secondary row</h1></div><p>Main stamp sits above a single aligned row of smaller secondary stamps. Secondary stamps stay on one baseline with only a slight tilt.</p></div>
+<div class="grid">
+<article class="card" style="--accent:#7fb98a"><div class="meta"><b>01 / FACTION + THREE COUNTRIES</b><span>MAIN 152 · SEC 76 · 62</span></div><div class="paper"><img class="stamp main" src="../assets/logos/prts/Logo_罗德岛.png"><div class="secondary-row"><img class="stamp" style="--tilt:-2deg" src="../assets/logos/prts/Logo_乌萨斯.png"><img class="stamp" style="--tilt:0deg" src="../assets/logos/prts/Logo_维多利亚.png"><img class="stamp small" style="--tilt:2deg" src="../assets/logos/prts/Logo_谢拉格.png"></div><div class="label">RHODES ISLAND / MAIN<br>URSUS · VICTORIA · KJERAG / SECONDARY</div><div class="label-center">MAIN / RHODES</div></div></article>
+<article class="card" style="--accent:#c39a5b"><div class="meta"><b>02 / FACTION + ONE COUNTRY</b><span>MAIN 152 · SEC 76</span></div><div class="paper"><img class="stamp main" src="../assets/logos/prts/Logo_整合运动_透明.png"><div class="secondary-row"><img class="stamp" style="--tilt:-1deg" src="../assets/logos/prts/Logo_乌萨斯.png"></div><div class="label">REUNION / MAIN<br>URSUS / SECONDARY</div><div class="label-center">MAIN / REUNION</div></div></article>
+<article class="card" style="--accent:#6f9fb0"><div class="meta"><b>03 / NO FACTION · TWO COUNTRIES</b><span>MAIN 152 · SEC 76</span></div><div class="paper"><img class="stamp main" src="../assets/logos/prts/Logo_维多利亚.png"><div class="secondary-row"><img class="stamp" style="--tilt:-1deg" src="../assets/logos/prts/Logo_乌萨斯.png"></div><div class="label">VICTORIA / MAIN<br>URSUS / FORMER COUNTRY</div><div class="label-center">MAIN / VICTORIA</div></div></article>
+<article class="card" style="--accent:#8fa67a"><div class="meta"><b>04 / FACTION + TWO COUNTRIES</b><span>MAIN 152 · SEC 76 · 62</span></div><div class="paper"><img class="stamp main" src="../assets/logos/prts/Logo_深池.png"><div class="secondary-row"><img class="stamp" style="--tilt:-2deg" src="../assets/logos/prts/Logo_塔拉.png"><img class="stamp small" style="--tilt:2deg" src="../assets/logos/prts/Logo_维多利亚.png"></div><div class="label">DEEP POOL / MAIN<br>TARA · VICTORIA / SECONDARY</div><div class="label-center">MAIN / DEEP POOL</div></div></article>
+</div>
+<div class="foot"><span>INK STAMP / GRAYSCALE + MULTIPLY / ALIGNED SECONDARY ROW</span><span>MAIN 152PX · OPACITY .55 · SECONDARY 76/62PX · OPACITY .38/.32</span></div>
+</body></html>

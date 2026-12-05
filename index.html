@@ -43,11 +43,11 @@
 
   <div class="form">
     <div class="field">
-      <label>姓名</label>
+      <label for="f-name">姓名</label>
       <input id="f-name" placeholder="留空则随机" maxlength="16" />
     </div>
     <div class="field">
-      <label>性别</label>
+      <label for="f-gender">性别</label>
       <select id="f-gender">
         <option value="">随机</option>
         <option value="男">男</option>
@@ -55,11 +55,11 @@
       </select>
     </div>
     <div class="field">
-      <label>出身地</label>
+      <label for="f-country">出身地</label>
       <select id="f-country"><option value="">随机</option></select>
     </div>
     <div class="field">
-      <label>种子（可选）</label>
+      <label for="f-seed">种子（可选）</label>
       <input id="f-seed" placeholder="相同种子 + 相同选择 = 相同一生" />
     </div>
     <button class="go" id="btn-start">开始这一生</button>
@@ -112,7 +112,7 @@
   <header id="hud">
     <div class="who"><span id="h-name">—</span><span id="h-age">0 岁</span></div>
     <div class="meta">
-      <div>泰拉历 <b id="h-year">—</b></div>
+      <div><span class="h-cal">泰拉历</span> <b id="h-year">—</b></div>
       <div>国家 <b id="h-country">—</b> · 阶层 <b id="h-estate">—</b> · 种族 <b id="h-race">—</b></div>
       <div>职业 <b id="h-career">—</b></div>
       <div class="hbuild">构建 <b id="h-build">__BUILD__</b></div>
@@ -221,6 +221,7 @@
   <div class="font-ctl font-ctl-end"><span>字号</span><button type="button" class="font-btn" data-font-action="-1" title="减小字号">A−</button><button type="button" class="font-btn" data-font-action="1" title="增大字号">A+</button></div>
   <div class="acts">
     <button class="primary" id="btn-again">再来一局</button>
+    <button id="btn-download" title="把人生档案导出为 PNG 图片">下载档案</button>
     <button id="btn-copy">复制这一生</button>
     <button id="btn-copy-replay" title="复制本局的种子与全部选择，可用于复盘。">复制回放 JSON</button>
     <button id="btn-home">回到开始</button>

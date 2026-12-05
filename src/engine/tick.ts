@@ -318,6 +318,15 @@ export function tick(s: State): TickResult {
   if (newYear) {
     s.age++;
     s.year = s.birthYear + s.age;
+    if (!s.countryHistory) s.countryHistory = [s.birthCountry];
+    if (s.lastStampCountry !== s.country) {
+      if (!s.countryHistory.includes(s.country)) s.countryHistory.push(s.country);
+      s.lastStampCountry = s.country;
+    }
+    if ([15, 25, 35, 45, 55].includes(s.age)) {
+      if (!s.statTimeline) s.statTimeline = [];
+      s.statTimeline.push({ age: s.age, stats: { ...s.stats } });
+    }
 
     /* 年号变化后立刻检查消失的城市 */
     getPack(s.country)?.history?.normalizePlace?.(s, 'year');
