@@ -775,7 +775,7 @@ let pendingWhy: string[] = [];
     const seedStr = String((life as any).seed || '') + '|' + life.birthYear + '|' + life.name;
     let styleHash = 0;
     for (let i = 0; i < seedStr.length; i++) styleHash = (styleHash * 31 + seedStr.charCodeAt(i)) | 0;
-    const styleIndex = (Number.isInteger(forcedStyle) && forcedStyle >= 0 && forcedStyle < 2) ? forcedStyle : (Math.abs(styleHash) % 2);
+    const styleIndex = (Number.isInteger(forcedStyle) && forcedStyle >= 0 && forcedStyle < DOSSIER_STYLES.length) ? forcedStyle : (Math.abs(styleHash) % 2);
     const style = DOSSIER_STYLES[styleIndex];
     const choiceList = (cls: string) => highlights.length
       ? '<ul class="' + cls + '">' + highlights.map(x => '<li><b>' + x.age + ' 岁</b><span>' + esc(x.text) + '</span></li>').join('') + '</ul>'
@@ -904,7 +904,7 @@ let pendingWhy: string[] = [];
           '</section>' +
           '<section class="doc1-archive-notes"><h4>ARCHIVE NOTES // TRANSCRIPT COPY</h4><p>This civil record was transferred to the central registry after review. The original file contains four recorded entries; pages two and three are missing.</p><p>No further correspondence was received. The subject affiliation is noted on the attached seal. This copy is issued for internal reference only and must not be reproduced.</p><div class="doc1-notes-meta"><span>STATUS / SEALED</span><span>COPY / 01</span><span>REVIEWED / CENTRAL REGISTRY</span></div></section>' +
           '<div class="doc1-bottom">' + relBlock +
-            '<div class="doc1-foot"><span class="doc-barcode"></span><span>' + esc(baseHead) + '</span><span>STYLE 1 / 7</span></div></div>' +
+            '<div class="doc1-foot"><span class="doc-barcode"></span><span>' + esc(baseHead) + '</span><span>STYLE ' + (styleIndex + 1) + ' / 7</span></div></div>' +
         '</div>' +
         '<span class="doc1-sticky" aria-hidden="true"><b>SEALED</b><small>NO. ' + String(styleIndex + 1).padStart(2, '0') + ' / CIVIL</small></span>' +
       '</div>';
@@ -932,7 +932,7 @@ let pendingWhy: string[] = [];
             '</div>' +
             '<div class="pkg2-summary"><span>内件说明 / CONTENTS</span><p>' + esc(e.summary || e.text) + '</p></div>' +
             '<div class="pkg2-records"><span>附记 / ATTACHED RECORDS</span>' + d2Rec + '</div>' +
-            '<div class="pkg2-label-foot"><span>泰拉历 ' + esc(String(life.birthYear)) + ' — ' + esc(String(life.year)) + '</span><span>STYLE 2 / 7</span></div>' +
+            '<div class="pkg2-label-foot"><span>泰拉历 ' + esc(String(life.birthYear)) + ' — ' + esc(String(life.year)) + '</span><span>STYLE ' + (styleIndex + 1) + ' / 7</span></div>' +
           '</div>' +
           '<div class="pkg2-stamp-wrap"><img class="pkg2-stamp" src="' + FACTION_LOGOS.penguin + '" alt=""></div>' +
         '</div>' +
@@ -951,8 +951,8 @@ let pendingWhy: string[] = [];
       html = '<div class="doc5">' +
         '<div class="doc5-top"><span>THE TERRA DAILY · 号外</span><span>' + esc(baseHead) + '</span></div>' +
         '<h3>' + esc(e.title) + '</h3><p class="doc5-lede">' + esc(life.name) + '，' + esc(life.race.n) + '，' + esc(family) + '。' + esc(e.text) + '</p>' +
-        '<div class="doc5-main">' + docPhoto + '<div class="doc5-cols"><div><h4>一生</h4><p>' + esc(careerLine) + '</p><p>' + esc(campLine) + '</p><p>' + esc(relLine) + '</p><p>死因 / ' + esc(deathLine) + '</p></div><div><h4>要闻</h4>' + eventListHtml + '</div></div></div>' +
-        '<div class="doc5-foot"><span>号外 / ' + esc(e.title) + '</span><span>STYLE 5 / 7</span></div></div>';
+        '<div class="doc5-main"><div class="doc5-cols"><div><h4>一生</h4><p>' + esc(careerLine) + '</p><p>' + esc(birthPlace) + '</p><p>' + esc(relLine) + '</p></div><div><h4>要闻</h4>' + eventListHtml + '</div></div></div>' +
+        '<div class="doc5-foot"><span>死因 / ' + esc(deathLine) + '</span><span>STYLE ' + (styleIndex + 1) + ' / 7</span></div></div>';
     } else if (style.key === 'medical') {
       html = '<div class="doc7">' +
         '<div class="doc7-head"><span>ORIPATHY // CLINICAL RECORD</span><b>诊断记录</b><em>NO.' + no + '</em></div>' +
@@ -961,23 +961,27 @@ let pendingWhy: string[] = [];
           fieldRow('体魄', life.stats.vit) + fieldRow('声望', life.stats.fame) + fieldRow('寿数', life.age) +
         '</div><div class="doc7-note"><span>观察</span>' + esc(e.text) + '</div></div>' +
         '<section class="doc7-events"><h4>观察记录 / CLINICAL NOTES</h4>' + eventListHtml + '</section>' + relBlock +
-        '<div class="doc7-foot"><span>结论：' + esc(e.title) + '</span><span>STYLE 7 / 7</span></div></div>';
+        '<div class="doc7-foot"><span>结论：' + esc(e.title) + '</span><span>STYLE ' + (styleIndex + 1) + ' / 7</span></div></div>';
     } else if (style.key === 'personnel') {
-      html = '<div class="doc3">' +
+      html = '<span class="doc3-num-sticker" aria-hidden="true"><small>ARCHIVE</small><b>' + (styleIndex + 1) + '</b></span>' +
+        '<div class="doc3-black-sticker" aria-hidden="true"><b>BS</b><span>AUTHORIZED SIGNATURE</span><i></i><small>BLACKSTEEL // DO NOT COPY</small></div>' +
+        '<div class="doc3">' +
         '<div class="doc3-top"><span>BLACKSTEEL // FILE SYSTEM</span><b>CASE ' + no + '</b></div><span class="doc3-index" aria-hidden="true"><em>NO.</em><b>' + (styleIndex + 1) + '</b></span>' +
         '<div class="doc3-main"><div class="doc3-schematic" aria-hidden="true"><i></i><i></i><i></i><span></span></div>' +
           '<h3 class="doc3-title">PERSONNEL RECORD // ' + esc(e.title) + '</h3>' +
           '<div class="doc3-fields">' + fieldRow('姓名', life.name) + fieldRow('出身', birthPlace + ' / ' + family) + fieldRow('履历', careerLine) + fieldRow('接触', relLine) + fieldRow('战役', campLine) + '</div>' +
           '<div class="doc3-redacted">已涂销 / 未解密 / 不再追查</div>' +
+          '<div class="doc3-summary"><h4>档案摘要 / SUMMARY</h4><p>' + esc(e.summary || e.text) + '</p></div>' +
+          (achNames.length ? '<div class="doc3-achv">' + achNames.map(n => '<span>' + esc(n) + '</span>').join('') + '</div>' : '') +
           '<section class="doc3-events"><h4>行动附页</h4>' + eventListHtml + '</section></div>' +
-        '<div class="doc3-foot"><span class="doc-barcode"></span><span>' + esc(baseHead) + '</span><span>STYLE 3 / 7</span></div></div>';
+        '<div class="doc3-foot"><span class="doc-barcode"></span><span>' + esc(baseHead) + '</span><span>STYLE ' + (styleIndex + 1) + ' / 7</span></div></div>';
     } else if (style.key === 'field') {
       html = '<div class="doc4">' +
         '<div class="doc4-top"><span>FIELD NOTES // 现场笔记</span><b>MAP ' + no + '</b></div>' +
         '<div class="doc4-map" aria-hidden="true"><span class="doc4-index"><em>NO.</em><b>' + (styleIndex + 1) + '</b></span><i class="doc4-route r1"></i><i class="doc4-route r2"></i><span class="doc4-pin"></span><span class="doc4-red">РЕДАКЦИЯ // CENSORED</span></div>' +
         '<div class="doc4-body"><h3>' + esc(life.name) + ' · ' + esc(e.title) + '</h3><p class="doc4-meta">' + esc(birthPlace) + ' · ' + esc(careerLine) + '</p>' +
           '<div class="doc4-cols"><div><h4>行进记录</h4>' + eventListHtml + '</div><aside><h4>标注</h4><p>' + esc(campLine) + '</p><p>' + esc(relLine) + '</p><p>' + esc(deathLine) + '</p></aside></div></div>' +
-        '<div class="doc4-foot"><span class="doc-barcode"></span><span>' + esc(baseHead) + '</span><span>STYLE 4 / 7</span></div></div>';
+        '<div class="doc4-foot"><span class="doc-barcode"></span><span>' + esc(baseHead) + '</span><span>STYLE ' + (styleIndex + 1) + ' / 7</span></div></div>';
     } else {
       html = '<div class="doc6">' +
         '<span class="doc6-index" aria-hidden="true"><em>NO.</em><b>' + (styleIndex + 1) + '</b></span>' +
@@ -985,7 +989,7 @@ let pendingWhy: string[] = [];
         '<div class="doc6-head"><span>PRIVATE CHRONICLE</span><h3>' + esc(life.name) + '</h3></div>' +
         '<div class="doc6-body">' + docPhoto + '<div class="doc6-fields">' + fieldRow('委托方', '喀兰贸易') + fieldRow('姓名', life.name) + fieldRow('出身', birthPlace + ' / ' + family) + fieldRow('履历', careerLine) + fieldRow('货项', campLine) + '</div><div class="doc6-note">本单为私人编年，签收即视为已阅。</div></div>' +
         '<section class="doc6-events"><h4>附记</h4>' + eventListHtml + '</section>' +
-        '<div class="doc6-seal">已签收</div><div class="doc6-foot"><span>' + esc(baseHead) + '</span><span>STYLE 6 / 7</span></div></div>';
+        '<div class="doc6-seal">已签收</div><div class="doc6-foot"><span>' + esc(baseHead) + '</span><span>STYLE ' + (styleIndex + 1) + ' / 7</span></div></div>';
     }
     const decor = '<div class="ds-collage" aria-hidden="true">' +
       '<i class="ds-paper-back back-one"></i><i class="ds-paper-back back-two"></i>' +

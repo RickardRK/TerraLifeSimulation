@@ -1,5 +1,5 @@
 import type { EventDef } from "../../types";
-import { careerIn } from "../cond";
+import { careerIn, inYears } from "../cond";
 
 export const EVENTS: EventDef[] = [
 
@@ -118,5 +118,113 @@ export const EVENTS: EventDef[] = [
       { t:'在门口听', r:s => { s.add({know:2,will:1}); return '你站在门外，听里面的人为一个词争了半小时。'; } },
       { t:'不凑这个热闹', r:s => { s.add({will:1}); return '你没去。那几天城里很吵，你也照旧过。'; } }
     ]
-  }
+  },
+
+  /* ───────── 日常：钟声与街道 ───────── */
+  {
+    id:'laterano_bell', w:4, once:false, settlement:['mobile','town'],
+    cond:s => s.country==='拉特兰' && s.age>=14,
+    text:s => '晨祷的钟敲过第三下，街上才陆续有人开门。一个送奶工把车停在路边，也跟着低头站了一会儿，然后接着送。',
+    choices:[
+      { t:'跟着站一会儿', r:s => { s.add({will:1,know:1}); return '钟声停下来，你才发现自己刚才什么也没想。'; } },
+      { t:'趁人少去办事', r:s => { s.add({fars:1,wealth:1}); return '你赶在公证所开门前到了。前面已经排了七个人。'; } },
+      { t:'回去再睡一觉', r:s => { s.add({vit:2,will:-1}); return '你睡到日头升高。街上已经热闹起来，像什么都没发生过。'; } }
+    ]
+  },
+
+  /* ───────── 日常：公证所排队 ───────── */
+  {
+    id:'laterano_notary_queue', w:4, once:false, settlement:['mobile','town'],
+    cond:s => s.country==='拉特兰' && s.age>=16,
+    text:s => '公证所门口的队伍拐了弯。一个老人攥着一叠发黄的纸，反复问前面的人：遗嘱上少一个见证人，还算不算数。',
+    choices:[
+      { t:'帮他看一眼', r:s => { s.add({know:2,will:1}); if (s.chance(0.35)) { s.add({fame:2}); return '你指出缺的那一栏。老人连声道谢，公证员多看了你一眼。'; } return '你看了半天，发现自己也说不准。老人把纸收回去，继续排队。'; } },
+      { t:'让他去问公证员', r:s => { s.add({know:1}); return '公证员只说：缺见证人就补。老人问补谁，对方已经叫了下一个号。'; } },
+      { t:'不插手', r:s => { s.add({will:1}); return '你办完自己的事就走了。出门时老人还在队伍里。'; } }
+    ]
+  },
+
+  /* ───────── 日常：没有光环的孩子 ───────── */
+  {
+    id:'laterano_liberi_halo', w:4, once:false, settlement:['mobile','town'],
+    cond:s => s.country==='拉特兰' && s.age>=12,
+    text:s => '邻居家的黎博利孩子趴在窗边看教堂的灯。她问你：如果我也去祷告，光环会掉下来吗。',
+    choices:[
+      { t:'告诉她不会，但不必为此难过', r:s => { s.add({will:2,know:1}); return '她点点头，像是听懂了，又像是没有。第二天她还是在窗边看灯。'; } },
+      { t:'带她去甜品铺', r:s => { s.add({wealth:-1,fame:1,will:1}); return '她吃得满嘴糖霜，暂时忘了光环的事。你也没再提。'; } },
+      { t:'说这是律法决定的', r:s => { s.add({know:2,will:-1}); return '她安静了很久，说：那律法真奇怪。你没有接话。'; } }
+    ]
+  },
+
+  /* ───────── 灾变后：空掉的甜品铺 ───────── */
+  {
+    id:'laterano_empty_shop', w:5, once:true, settlement:['mobile','town'],
+    cond:s => s.country==='拉特兰' && inYears(1102,1104)(s) && s.age>=16,
+    text:s => '那家老甜品铺还开着，但柜台后面只剩老板娘一个人。以前挂在墙上的教宗画像被取下来了，钉子还留在墙上。',
+    choices:[
+      { t:'买一份，坐一会儿', r:s => { s.add({wealth:-1,will:2}); return '她端上来的时候说：现在没人排队了。你吃完了，她也没再说话。'; } },
+      { t:'问她需不需要帮忙', r:s => { s.add({will:2,fame:1}); if (s.chance(0.4)) { s.add({wealth:-1}); return '你帮她搬了一下午的糖袋。她坚持不收钱，塞给你一盒卖不出去的甜点。'; } return '她说不用，你能来坐坐就够了。'; } },
+      { t:'看一眼就走', r:s => { s.add({know:1,will:-1}); return '你走出去很远，才想起自己没买任何东西。'; } }
+    ]
+  },
+
+  /* ───────── 灾变后：同源的梦 ───────── */
+  {
+    id:'laterano_after_dream', w:5, once:true, settlement:['mobile','town'],
+    cond:s => s.country==='拉特兰' && inYears(1101,1104)(s) && s.age>=16,
+    text:s => '半夜有人敲你的门，说他又做了那个梦：梦里所有人都有光环，包括他自己。他问你，梦里的那个拉特兰，和现在这个，哪个才是真的。',
+    choices:[
+      { t:'陪他坐到天亮', r:s => { s.add({will:3,fame:1}); return '他说到后来不说了，只是坐着。天亮时他说：谢谢你没劝我。'; } },
+      { t:'告诉他梦只是梦', r:s => { s.add({know:2,will:-1}); return '他看了你一眼，说：你以前不是这样说话的。然后走了。'; } },
+      { t:'关上门', r:s => { s.add({will:1}); return '门外安静了一会儿，脚步声才慢慢远了。'; } }
+    ]
+  },
+
+  /* ───────── 灾变后：戍卫队巡逻 ───────── */
+  {
+    id:'laterano_guard_patrol', w:5, once:false, settlement:['mobile','town'],
+    cond:s => s.country==='拉特兰' && inYears(1102,1104)(s) && s.age>=18 && careerIn(['卫士','铳骑','公证人','修士'])(s),
+    text:s => '拉特兰戍卫队重新上街巡逻。最近城里失踪和闹事的人多，队长把一张巡查名单递给你，说：先去看看，别一上来就砸门。',
+    choices:[
+      { t:'照名单去问', r:s => { s.add({know:2,fame:1}); if (s.chance(0.25)) { s.add({will:-2}); return '有一户人家把门开了一条缝，说他们不再信教廷了。你登记完，手有点冷。'; } return '你走完名单，没人被带走。队长说：今天算好的。'; } },
+      { t:'把最难的那户划掉', r:s => { s.add({will:3,fame:-1}); if (s.chance(0.3)) { s.add({fame:-2}); return '队长发现了，什么也没说，只把你的名字记在了另一张纸上。'; } return '你划掉了那一户。名单交上去，没人追问。'; } },
+      { t:'先去找公证所确认手续', r:s => { s.add({know:3,fame:1}); return '公证所的人翻了半天，说这份名单确实少了一道手续。巡逻推迟了两天，那两户人家搬走了。'; } }
+    ]
+  },
+
+  /* ───────── 1102 后：无差别共感消失 ───────── */
+  {
+    id:'laterano_empathy_gap', w:5, once:true, settlement:['mobile','town'],
+    cond:s => s.country==='拉特兰' && inYears(1102,1104)(s) && s.age>=16 && s.race.n==='萨科塔',
+    text:s => '你和一个从小认识的朋友坐在同一张长椅上。以前在街上，你不用说话也能感觉到周围人的情绪；现在那种感觉没了。你试着去猜他在想什么，猜不准。',
+    choices:[
+      { t:'直接问他现在是什么感觉', r:s => { s.add({will:2,know:1}); if (s.chance(0.4)) { s.add({fame:1}); return '他说：我不知道。然后他笑了一下，那个笑和以前不太一样。'; } return '他想了很久，说：像隔着一层玻璃。你点点头，因为你也一样。'; } },
+      { t:'假装什么都没变', r:s => { s.add({will:-1,know:1}); return '你们聊了天气、工作、晚饭吃什么。回家之后，你觉得比一个人待着还累。'; } },
+      { t:'告诉他，你也摸不准了', r:s => { s.add({will:3,fame:-1}); return '他沉默了一会儿，说：原来不是只有我这样。你们又坐了很久，这次没那么难受。'; } }
+    ]
+  },
+
+  /* ───────── 1102 后：葬礼 ───────── */
+  {
+    id:'laterano_funeral', w:5, once:true, settlement:['mobile','town'],
+    cond:s => s.country==='拉特兰' && inYears(1102,1104)(s) && s.age>=16,
+    text:s => '安魂殡仪堂的葬礼拖了三天。殡仪堂正在推行火葬改革，逝者却留下话，要大家笑着送她；她的妹妹坚持要一场安静的弥撒。殡仪堂的人夹在中间，问你来不来。',
+    choices:[
+      { t:'按逝者的遗嘱办', r:s => { s.add({will:2,know:1}); return '葬礼上真的有人笑了，也有人中途离席。妹妹坐在最后一排，一直没有走。'; } },
+      { t:'去劝妹妹让步', r:s => { s.add({will:1,fame:1}); if (s.chance(0.35)) { s.add({fame:-1}); return '妹妹问你：你凭什么替她决定怎么被记住。你没答上来。'; } return '妹妹最后同意在弥撒后加一段她姐姐喜欢的曲子。殡仪堂的人松了口气。'; } },
+      { t:'只去鞠躬，不掺和', r:s => { s.add({will:1}); return '你排在队伍里，鞠了躬，听见前面的人在争论葬礼该怎么办。你走出来时，天已经黑了。'; } }
+    ]
+  },
+
+  /* ───────── 1102 后：无人应门 ───────── */
+  {
+    id:'laterano_silent_door', w:4, once:true, settlement:['mobile','town'],
+    cond:s => s.country==='拉特兰' && inYears(1102,1104)(s) && s.age>=16,
+    text:s => '隔壁的门两天没开。牛奶还放在门口，报纸也还在。你记得他以前每天都会出来喂鸽子。',
+    choices:[
+      { t:'敲门，问问情况', r:s => { s.add({will:2,fame:1}); if (s.chance(0.3)) { s.add({will:-2}); return '他开了门，说自己只是忘了。你看见屋里没开灯。你陪他坐了一会儿。'; } return '他开了门，说没事。第二天他又出来喂鸽子了。'; } },
+      { t:'去找他的家人或邻居', roles:['civilian','student','noble','infected','retired'], r:s => { s.add({know:2,will:1}); if (s.chance(0.2)) { s.add({will:-1}); return '他的妹妹来了，在门口站了很久。后来她向你道谢，声音很轻。'; } return '邻居说会去看看。你不知道后来怎么样了。'; } },
+      { t:'不打扰，继续过自己的日子', r:s => { s.add({will:1,know:1}); return '第三天，门开了。他看起来瘦了些，但还活着。你没有问。'; } }
+    ]
+  },
 ];

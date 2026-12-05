@@ -358,14 +358,29 @@ export const EVENTS: EventDef[] = [
   },
 
 {
-    id:'love', w:4, once:true,
+    id:'love', w:4, once:true, climate:['temperate','warm','ocean'],
     cond:s => s.age>=17 && s.age<=40 && !s.has('married'),
-    text:s => {
-      const climate = (COUNTRIES[s.country] || {} as any).climate || 'temperate';
-      const wait = climate === 'cold' ? '雪小一点' : climate === 'hot' ? '日头过去' : climate === 'ocean' ? '雾散' : '雨停';
-      const after = climate === 'cold' ? '雪小下去之后' : climate === 'hot' ? '日头过去之后' : climate === 'ocean' ? '雾散之后' : '雨停之后';
-      return '你在店铺门口等' + wait + '，她也在等。你们因为一句听错的价钱一起笑了；' + after + '，谁也没先走。';
-    },
+    text:s => '你在店铺门口等雨停，她也在等。你们因为一句听错的价钱一起笑了；雨停之后，谁也没先走。',
+    choices:[
+      { t:'走下去', r:s => { if (s.chance(0.75)) { s.flag('married'); s.add({will:3,fame:1}); return '你们在一起了。日子并没有变好，但变得不那么难熬。'; } s.add({will:-2}); return '你们没能走下去，原因后来你自己也说不清。'; } },
+      { t:'算了，我这样的不适合拖累人', r:s => { s.add({will:2,fame:-1}); return '你没有开口。她走的时候回头看了一眼，你正好在看别处。'; } }
+    ]
+  },
+
+  {
+    id:'love_cold', w:4, once:true, climate:['cold'],
+    cond:s => s.age>=17 && s.age<=40 && !s.has('married'),
+    text:s => '你在店铺门口等雪小一点，她也在等。你们因为一句听错的价钱一起笑了；雪小下去之后，谁也没先走。',
+    choices:[
+      { t:'走下去', r:s => { if (s.chance(0.75)) { s.flag('married'); s.add({will:3,fame:1}); return '你们在一起了。日子并没有变好，但变得不那么难熬。'; } s.add({will:-2}); return '你们没能走下去，原因后来你自己也说不清。'; } },
+      { t:'算了，我这样的不适合拖累人', r:s => { s.add({will:2,fame:-1}); return '你没有开口。她走的时候回头看了一眼，你正好在看别处。'; } }
+    ]
+  },
+
+  {
+    id:'love_hot', w:4, once:true, climate:['hot'],
+    cond:s => s.age>=17 && s.age<=40 && !s.has('married'),
+    text:s => '你在店铺门口等日头过去，她也在等。你们因为一句听错的价钱一起笑了；日头过去之后，谁也没先走。',
     choices:[
       { t:'走下去', r:s => { if (s.chance(0.75)) { s.flag('married'); s.add({will:3,fame:1}); return '你们在一起了。日子并没有变好，但变得不那么难熬。'; } s.add({will:-2}); return '你们没能走下去，原因后来你自己也说不清。'; } },
       { t:'算了，我这样的不适合拖累人', r:s => { s.add({will:2,fame:-1}); return '你没有开口。她走的时候回头看了一眼，你正好在看别处。'; } }

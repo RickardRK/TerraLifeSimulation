@@ -63,6 +63,16 @@ export const EVENT_META: Record<string, { countries?: string[]; startsCampaign?:
     "startsCampaign": false,
     "lateOnly": false
   },
+  "love_cold": {
+    "countries": [],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "love_hot": {
+    "countries": [],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
   "child": {
     "countries": [],
     "startsCampaign": false,
@@ -2297,6 +2307,69 @@ export const EVENT_META: Record<string, { countries?: string[]; startsCampaign?:
     "lateOnly": false
   },
   "laterano_council": {
+    "countries": [
+      "拉特兰"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "laterano_bell": {
+    "countries": [
+      "拉特兰"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "laterano_notary_queue": {
+    "countries": [
+      "拉特兰"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "laterano_liberi_halo": {
+    "countries": [
+      "拉特兰"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "laterano_empty_shop": {
+    "countries": [
+      "拉特兰"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "laterano_after_dream": {
+    "countries": [
+      "拉特兰"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "laterano_guard_patrol": {
+    "countries": [
+      "拉特兰"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "laterano_empathy_gap": {
+    "countries": [
+      "拉特兰"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "laterano_funeral": {
+    "countries": [
+      "拉特兰"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "laterano_silent_door": {
     "countries": [
       "拉特兰"
     ],

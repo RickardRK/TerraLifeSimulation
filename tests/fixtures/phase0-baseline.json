@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "events": "313761f3c73f805b",
-  "eventCount": 597,
+  "events": "9697c8d98c9a3596",
+  "eventCount": 608,
   "campaigns": "07d225708ccc6db7",
   "campaignCount": 42,
   "runs": {
@@ -13,22 +13,22 @@
       },
       {
         "seed": "baseline-乌萨斯-1",
-        "h": "ea1e67eccc5ff6ad",
+        "h": "3fc972a4a33dcade",
         "picks": 26
       },
       {
         "seed": "baseline-乌萨斯-2",
-        "h": "3ecbba80f534f203",
+        "h": "0a9a6d1ecbe2ce0e",
         "picks": 29
       },
       {
         "seed": "baseline-乌萨斯-3",
-        "h": "36235d5125324cd1",
+        "h": "24315a774418d090",
         "picks": 78
       },
       {
         "seed": "baseline-乌萨斯-4",
-        "h": "1dc755c21eac7a0c",
+        "h": "298b7d4dfd634317",
         "picks": 66
       },
       {
@@ -38,12 +38,12 @@
       },
       {
         "seed": "baseline-乌萨斯-6",
-        "h": "2cbed1e4cb90e88c",
+        "h": "29d8cb4a35c1932c",
         "picks": 62
       },
       {
         "seed": "baseline-乌萨斯-7",
-        "h": "ef31a318e2add385",
+        "h": "a7e66e615ac6703d",
         "picks": 58
       },
       {
@@ -53,22 +53,22 @@
       },
       {
         "seed": "baseline-乌萨斯-9",
-        "h": "b83b247b2e98bd9c",
+        "h": "758f254f215726b2",
         "picks": 57
       },
       {
         "seed": "baseline-乌萨斯-10",
-        "h": "290670ca69a1151f",
+        "h": "300a96d78af30297",
         "picks": 73
       },
       {
         "seed": "baseline-乌萨斯-11",
-        "h": "a165143310ce8531",
+        "h": "52ff14ee9095e9c5",
         "picks": 55
       },
       {
         "seed": "baseline-乌萨斯-12",
-        "h": "59e36819177dcaea",
+        "h": "aa59a65f4530244d",
         "picks": 62
       },
       {
@@ -78,22 +78,22 @@
       },
       {
         "seed": "baseline-乌萨斯-14",
-        "h": "be6b4d209fe7f61a",
+        "h": "9fad1df45a256a23",
         "picks": 65
       },
       {
         "seed": "baseline-乌萨斯-15",
-        "h": "8de06ceb94d2c7fb",
+        "h": "2e4370758609167d",
         "picks": 57
       },
       {
         "seed": "baseline-乌萨斯-16",
-        "h": "b641dbb4f3fea2c7",
+        "h": "bbf740050d990288",
         "picks": 86
       },
       {
         "seed": "baseline-乌萨斯-17",
-        "h": "c79fd2f5a334ca5a",
+        "h": "a577cc3149257dcb",
         "picks": 57
       },
       {
@@ -103,12 +103,12 @@
       },
       {
         "seed": "baseline-乌萨斯-19",
-        "h": "1c2838817d01db69",
+        "h": "a8319347f502cca6",
         "picks": 42
       },
       {
         "seed": "baseline-乌萨斯-20",
-        "h": "4a2403c4ea4bbef4",
+        "h": "2f5d3d71141c9e01",
         "picks": 73
       },
       {
@@ -118,12 +118,12 @@
       },
       {
         "seed": "baseline-乌萨斯-22",
-        "h": "abe7c417e984833d",
+        "h": "399f4cca9af53b2c",
         "picks": 65
       },
       {
         "seed": "baseline-乌萨斯-23",
-        "h": "b6e83e29ab8213b4",
+        "h": "4362a46d1b93f596",
         "picks": 65
       },
       {
@@ -133,27 +133,27 @@
       },
       {
         "seed": "baseline-乌萨斯-25",
-        "h": "4146db734dde637d",
+        "h": "ae37c57d1b3be46c",
         "picks": 64
       },
       {
         "seed": "baseline-乌萨斯-26",
-        "h": "8481e5d8c77d79a0",
+        "h": "50c007915f280b14",
         "picks": 53
       },
       {
         "seed": "baseline-乌萨斯-27",
-        "h": "609e08d65d676b93",
+        "h": "e1afef586e30b0da",
         "picks": 67
       },
       {
         "seed": "baseline-乌萨斯-28",
-        "h": "a7837b5431232f88",
+        "h": "9ac38fc4442d8162",
         "picks": 73
       },
       {
         "seed": "baseline-乌萨斯-29",
-        "h": "38a89643bcdadaeb",
+        "h": "d8705067daaaf81d",
         "picks": 45
       },
       {
@@ -173,12 +173,12 @@
       },
       {
         "seed": "baseline-乌萨斯-33",
-        "h": "179fc69848f56065",
+        "h": "ebbc505542250514",
         "picks": 81
       },
       {
         "seed": "baseline-乌萨斯-34",
-        "h": "28dc5587ee0f8415",
+        "h": "ab37225ad229f02e",
         "picks": 74
       },
       {
@@ -188,22 +188,22 @@
       },
       {
         "seed": "baseline-乌萨斯-36",
-        "h": "06ef39bb3d8f2ca3",
+        "h": "b4915a797af994e3",
         "picks": 76
       },
       {
         "seed": "baseline-乌萨斯-37",
-        "h": "327812c0a3d01598",
+        "h": "c043030f3bbaf72b",
         "picks": 56
       },
       {
         "seed": "baseline-乌萨斯-38",
-        "h": "8659597ddb6ed562",
+        "h": "49d79442e42a49f8",
         "picks": 61
       },
       {
         "seed": "baseline-乌萨斯-39",
-        "h": "c116fab7fab9da8e",
+        "h": "63cee2eeba9b2f11",
         "picks": 90
       }
     ],
