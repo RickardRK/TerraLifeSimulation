@@ -671,7 +671,7 @@ let pendingWhy: string[] = [];
   }
 
   /* 正式上线样式：form / telegram / personnel / field */
-  const ACTIVE_DOSSIER_STYLES = 4;
+  const ACTIVE_DOSSIER_STYLES = 7;
   const DOSSIER_STYLES = [
     { key: 'form', name: '公民档案' },
     { key: 'telegram', name: '加密电报' },
@@ -929,7 +929,7 @@ let pendingWhy: string[] = [];
     return s;
   };
   const shortEvents = highlights.slice(0, 4).map(x => ({ age: x.age, text: briefEvent(x.text) }));
-  const doc3Events = shortEvents.slice(0, 4).map(x => ({ age: x.age, text: x.text.length > 34 ? x.text.slice(0, 32).replace(/[，、；：]$/, '') + '…' : x.text }));
+  const doc3Events = shortEvents.slice(0, 4).map(x => ({ age: x.age, text: x.text.replace(/…+$/, '') }));
   const doc3EventListHtml = doc3Events.length
     ? '<ul class="doc-events-list">' + doc3Events.map(x => '<li><b>' + x.age + ' 岁</b><span>' + esc(x.text) + '</span></li>').join('') + '</ul>'
     : '<p class="doc-empty">这一生没有留下被记录的选择。</p>';
@@ -1172,28 +1172,50 @@ let pendingWhy: string[] = [];
       const medRaceName = medRace ? String(medRace) : 'UNKNOWN';
       const medInfection = Number.isFinite(Number(life.infection)) ? Math.round(Number(life.infection)) : 0;
       const medSerial = 'MED-' + no;
+      const medMainStampHtml = mainStamp
+        ? '<span class="doc10-seal-main" aria-hidden="true" data-stamp="main:' + mainStampLabel + '" style="--stamp-src:url(\'' + mainStamp + '\')"></span>'
+        : '';
+      const medMockSeals = new URLSearchParams(win.location.search || '').get('mockseals') === '1';
+      let medSealSubs = stampSecondaries.slice(0, 3);
+      if (medMockSeals && medSealSubs.length === 0) {
+        medSealSubs = [
+          { src: FACTION_LOGOS.rhodes, tilt: -3, label: 'mock-rhodes' },
+          { src: FACTION_LOGOS.reunion, tilt: 2, label: 'mock-reunion' },
+          { src: FACTION_LOGOS.deep_pool, tilt: -1, label: 'mock-deep-pool' }
+        ];
+      }
+      const medCardSeals = medSealSubs.length
+        ? '<div class="doc10-card-seals" aria-hidden="true">' + medSealSubs.map((x, i) => '<span class="doc10-seal-sub s' + (i + 1) + '" data-stamp="sub:' + ((x as any).label || '') + '" style="--stamp-src:url(\'' + x.src + '\');--tilt:' + x.tilt + 'deg"></span>').join('') + '</div>'
+        : '';
+      const medAchvHtml = achNames.length
+        ? '<div class="doc10-achv-grid" aria-hidden="true">' + achNames.slice(0, 6).map((n, i) => '<b style="--rot:' + [-5, 3, -2, 4, -4, 2][i % 6] + 'deg">' + esc(n) + '</b>').join('') + '</div>'
+        : '';
       const cardHtml = `
 <div class="doc10-abstract">
   <div class="doc10-ab-head"><b>CLINICAL ABSTRACT</b><span>MEDICAL FORM 07</span></div>
   <table class="doc10-ab-form">
+    <colgroup><col style="width:27%"><col style="width:23%"><col style="width:27%"><col style="width:23%"></colgroup>
     <tbody>
       <tr><th>PATIENT</th><td>${esc(life.name)}</td><th>FILE NO.</th><td>${medSerial}</td></tr>
       <tr><th>RACE</th><td>${esc(medRaceName)}</td><th>AGE</th><td>${life.age} 岁</td></tr>
       <tr><th>ORIGIN</th><td colspan="3">${esc(birthPlace)}</td></tr>
-      <tr><th>STATUS</th><td>${life.alive ? '☑ ACTIVE　□ DECEASED' : '□ ACTIVE　☑ DECEASED'}</td><th>INFECTION</th><td>${medInfection}% / ${life.infected ? '阳性' : '阴性'}</td></tr>
+      <tr><th>STATUS</th><td>${life.alive ? '☑ ACTIVE' : '☑ DECEASED'}</td><th>INFECTION</th><td>${medInfection}% / ${life.infected ? '阳性' : '阴性'}</td></tr>
       <tr><th>FACILITY</th><td colspan="3">${esc(medFacility)}</td></tr>
       <tr><th>EXAMINER</th><td colspan="3">${esc(medAuthority)}</td></tr>
       <tr><th>RECORD</th><td colspan="3" class="doc10-ab-wide">${esc(medRecordType)}</td></tr>
       <tr><th>HISTORY</th><td colspan="3" class="doc10-ab-hist">${esc(medHistory)}</td></tr>
       <tr><th>NOTE</th><td colspan="3" class="doc10-ab-note">${medNote}</td></tr>
+      <tr class="doc10-ab-achv-row"><td colspan="4">${medAchvHtml}</td></tr>
       <tr class="doc10-ab-section"><th>FUNCTIONAL</th><td colspan="3">ASSESSMENT / SCALE 0—100</td></tr>
       ${medStatHtml}
     </tbody>
   </table>
+  ${medCardSeals}
 </div>`;
       html = '<div class="doc10">' +
         '<div class="doc10-stack">' +
           '<div class="doc10-record">' +
+            medMainStampHtml +
             '<div class="doc10-tab" aria-hidden="true"><b>7</b><span>SCALED FILE</span><small>SERIAL NO. ' + no + '</small></div>' +
             '<div class="doc10-head">' +
               '<div class="doc10-title"><small>' + esc(medAuthority) + '</small><b>MEDICAL RECORD</b><em>' + esc(medRecordType) + '</em></div>' +
@@ -1225,6 +1247,7 @@ let pendingWhy: string[] = [];
             '<span class="doc10-scan-tag">THORACIC SCAN / 03</span><span class="doc10-scan-id">' + medSerial + '</span>' +
           '</div>' +
           cardHtml +
+          '<span class="doc10-lilies" aria-hidden="true"></span>' +
           '<div class="doc10-scan-small" aria-hidden="true"><span class="doc10-scan-tag">SPECIMEN / B</span></div>' +
           '<div class="doc10-pandemic doc10-pandemic-overlay"><h4>RESPIRATORY DISEASE / PANDEMIC REPORT</h4><p>Coronavirus disease 2019 (COVID-19) is an infectious disease caused by the SARS-CoV-2 virus. Most infected people develop mild to moderate respiratory illness and recover without special treatment. Older people and those with underlying medical conditions are at higher risk of severe illness. The virus spreads mainly through respiratory droplets and close contact. Vaccination, ventilation, hand hygiene and respiratory etiquette reduce transmission. Clinical assessment includes history, vital signs, oxygen saturation, and laboratory or imaging studies where indicated. Management is supportive, with antiviral and immunomodulatory therapy for patients at risk of severe disease. Surveillance, early isolation and prompt medical review remain essential for limiting transmission and improving outcomes.</p></div>' +
 
@@ -1252,6 +1275,7 @@ let pendingWhy: string[] = [];
           (achNames.length ? '<div class="doc3-achv">' + achNames.map(n => '<span>' + esc(n) + '</span>').join('') + '</div>' : '') +
           '<section class="doc3-events"><h4>行动附页</h4>' + doc3EventListHtml + '</section></div>' + stampSecondaryHtml +
         '<div class="doc3-foot"><span class="doc-barcode"></span><span>' + esc(baseHead) + '</span><span>STYLE ' + (styleIndex + 1) + ' / 7</span></div></div>';
+        html = html.replace(/…/g, '').replace(/\.{3,}/g, '');
     } else if (style.key === 'field') {
       const cityName = /切尔诺伯格/.test(life.place) ? 'CHERNOBOG' : esc(life.place || life.country);
       const agency = life.country === '乌萨斯' ? '乌萨斯帝国地籍与制图总局' : (life.country + '国家测绘与地籍局');
@@ -1524,9 +1548,14 @@ let pendingWhy: string[] = [];
     try {
       await (doc as any).fonts?.ready;
       const rect = sheet.getBoundingClientRect();
+      /* 所有档案统一导出 560×780，外加 30px 透明安全边距，2 倍图固定 1240×1680 */
+      const exportW = 560;
+      const exportH = 780;
       const pad = 30;
+      const canvasW = exportW + pad * 2;
+      const canvasH = exportH + pad * 2;
       /* foreignObject 的媒体查询按 SVG 视口计算；低于 760 会误触发档案的移动端单列布局。 */
-      const viewportWidth = Math.max(900, Math.ceil(rect.width + pad * 2));
+      const viewportWidth = Math.max(900, canvasW);
       let cssText = '';
       for (const sheetCss of Array.from(doc.styleSheets)) {
         try {
@@ -1534,19 +1563,26 @@ let pendingWhy: string[] = [];
         } catch { /* cross-origin stylesheet */ }
       }
       const clone = sheet.cloneNode(true) as HTMLElement;
-      clone.style.margin = '0 auto';
+      clone.style.margin = '0';
       clone.style.transform = 'none';
-      clone.style.width = rect.width + 'px';
-      clone.style.minHeight = rect.height + 'px';
+      clone.style.position = 'absolute';
+      clone.style.left = Math.round((viewportWidth - exportW) / 2) + 'px';
+      clone.style.top = pad + 'px';
+      clone.style.width = exportW + 'px';
+      clone.style.height = exportH + 'px';
+      clone.style.minHeight = exportH + 'px';
+      clone.style.border = 'none';
+      clone.style.outline = 'none';
+      clone.style.boxShadow = 'none';
       const wrap = doc.createElement('div');
       wrap.setAttribute('xmlns', 'http://www.w3.org/1999/xhtml');
-      wrap.setAttribute('style', 'box-sizing:border-box;width:' + viewportWidth + 'px;height:' + (rect.height + pad * 2) + 'px;padding:' + pad + 'px;background:#080b0d;margin:0;');
+      wrap.setAttribute('style', 'box-sizing:border-box;width:' + viewportWidth + 'px;height:' + canvasH + 'px;padding:0;background:transparent;margin:0;position:relative;');
       const styleEl = doc.createElement('style');
       styleEl.textContent = cssText;
       wrap.appendChild(styleEl);
       wrap.appendChild(clone);
       const width = viewportWidth;
-      const height = Math.ceil(rect.height + pad * 2);
+      const height = canvasH;
       const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height + '" viewBox="0 0 ' + width + ' ' + height + '"><foreignObject width="100%" height="100%">' + new XMLSerializer().serializeToString(wrap) + '</foreignObject></svg>';
       /* data URL 而非 blob：Chromium 会把 blob SVG 的 foreignObject 画布标为 tainted */
       const svgUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
@@ -1557,16 +1593,16 @@ let pendingWhy: string[] = [];
         img.src = svgUrl;
       });
       const scale = 2;
-      const sheetX = (viewportWidth - rect.width) / 2;
-      const sx = Math.max(0, sheetX - pad);
-      const sw = Math.min(width - sx, rect.width + pad * 2);
+      const sheetX = (viewportWidth - exportW) / 2;
+      const sx = sheetX - pad;
       const canvas = doc.createElement('canvas');
-      canvas.width = Math.round(sw * scale);
-      canvas.height = Math.round(height * scale);
+      canvas.width = Math.round(canvasW * scale);
+      canvas.height = Math.round(canvasH * scale);
       const ctx = canvas.getContext('2d');
       if (!ctx) throw new Error('canvas unavailable');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.scale(scale, scale);
-      ctx.drawImage(img, sx, 0, sw, height, 0, 0, sw, height);
+      ctx.drawImage(img, sx, 0, canvasW, canvasH, 0, 0, canvasW, canvasH);
       const png = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'));
       if (!png) throw new Error('png export failed');
       const pngUrl = URL.createObjectURL(png);
