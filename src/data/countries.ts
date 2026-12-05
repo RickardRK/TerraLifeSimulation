@@ -141,14 +141,14 @@ export const COUNTRIES: Record<string, Country> =  {
   },
   '拉特兰': {
     climate:'warm',
-    settlements:{mobile:0.5, town:0.5},
+    settlements:{town:1},
 
     races: {"萨科塔":10,"黎博利":4,"菲林":2},
     open: 0.06,
     danger:2, group:'west',
     mods:{ fame:5, arts:4, wealth:3 },
-    careers:['公证人','修士','信使','乐师','工匠'],
-    infectedPolicy:'mixed',
+    careers:['公证人','铳骑','修士','信使','乐师','工匠','卫士'],
+    infectedPolicy:'quarantine',
     desc:'圣城。钟声、铳械、公证所，还有全泰拉最好的甜品。',
     daily:['晨祷的钟敲过，街上才开始有人。','公证所门口排着队，抱着骨灰盒的那位站了很久。','甜品铺子出了新口味，排队的人比公证所还多。','两个萨科塔在街角吵起来，过一会儿就响起了爆炸声。','万国信使的驮兽车停在驿站，车帘一直没拉开。']
   },
