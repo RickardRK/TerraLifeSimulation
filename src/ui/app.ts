@@ -677,8 +677,8 @@ let pendingWhy: string[] = [];
     { key: 'telegram', name: '加密电报' },
     { key: 'personnel', name: '人事密档' },
     { key: 'field', name: '地籍图' },
-    { key: 'news', name: '战后剪报' },
-    { key: 'chronicle', name: '私人编年' },
+    { key: 'criminal', name: '犯罪背景调查' },
+    { key: 'orderform', name: '喀兰贸易订单' },
     { key: 'medical', name: '诊断记录' }
   ] as const;
 
@@ -1001,6 +1001,9 @@ let pendingWhy: string[] = [];
           '</div>' +
           '<div class="pkg2-stamp-wrap"><img class="pkg2-stamp" src="' + FACTION_LOGOS.penguin + '" alt=""></div>' +
         '</div>' +
+        (achNames.length ? '<div class="pkg2-achv" aria-hidden="true"><span>ACHIEVEMENTS / 成就</span><div class="pkg2-achv-row">' +
+          achNames.map((n, i) => '<b style="--rot:' + [-4, 3, -2, 4, -3, 2][i % 6] + 'deg">' + esc(n) + '</b>').join('') +
+        '</div></div>' : '') +
         '<div class="pkg2-barcode-card"><span class="doc-barcode"></span><b>KEEP THE DESTINY</b><i>PENGUIN LOGISTICS</i></div>' +
         '<div class="pkg2-faction-stamps" aria-hidden="true">' +
           (mainStamp ? '<span class="pkg2-faction-main" data-stamp="main:' + mainStampLabel + '" style="--stamp-src:url(\'' + mainStamp + '\')"></span>' : '') +
@@ -1012,21 +1015,221 @@ let pendingWhy: string[] = [];
         '<div class="pkg2-braille braille-b" aria-hidden="true"><div class="br-head">PENGUIN LOGISTICS</div><div class="br-row"><b>NO.56</b><span>TO DR. █</span><i></i></div><div class="br-dots"></div><div class="br-foot">WE DO THE DIRTY WORK. WE KNOW THE SECRETS.</div></div>' +
         '<span class="pkg2-tape tape-a" aria-hidden="true"></span><span class="pkg2-tape tape-b" aria-hidden="true"></span><span class="pkg2-tape tape-c" aria-hidden="true"></span>' +
       '</div>';
-    } else if (style.key === 'news') {
-      html = '<div class="doc5">' +
-        '<div class="doc5-top"><span>THE TERRA DAILY · 号外</span><span>' + esc(baseHead) + '</span></div>' +
-        '<h3>' + esc(e.title) + '</h3><p class="doc5-lede">' + esc(life.name) + '，' + esc(life.race.n) + '，' + esc(family) + '。' + esc(e.text) + '</p>' +
-        '<div class="doc5-main"><div class="doc5-cols"><div><h4>一生</h4><p>' + esc(careerLine) + '</p><p>' + esc(birthPlace) + '</p><p>' + esc(relLine) + '</p></div><div><h4>要闻</h4>' + eventListHtml + '</div></div></div>' +
-        '<div class="doc5-foot"><span>死因 / ' + esc(deathLine) + '</span><span>STYLE ' + (styleIndex + 1) + ' / 7</span></div></div>';
+    } else if (style.key === 'criminal') {
+      const crest = mainStamp
+        ? '<span class="doc8-crest" aria-hidden="true" style="--stamp-src:url(' + mainStamp + ')"></span>'
+        : '<span class="doc8-crest doc8-crest-generic" aria-hidden="true">★</span>';
+      const recordRows = highlights.slice(0, 4).map(x => '<li><b>' + x.age + '</b><span>' + esc(x.text) + '</span></li>').join('');
+      const summaryText = String(e.summary || e.text || '');
+      const COUNTRY_EN: Record<string, string> = {
+        '乌萨斯': 'URSUS', '维多利亚': 'VICTORIA', '谢拉格': 'KJERAG', '莱塔尼亚': 'LEITHANIEN',
+        '叙拉古': 'SIRACUSA', '哥伦比亚': 'COLUMBIA', '玻利瓦尔': 'BOLIVAR', '拉特兰': 'LATERANO',
+        '炎': 'YAN', '东': 'HIGASHI', '萨尔贡': 'SARGON', '萨米': 'SAMI', '卡西米尔': 'KAZIMIERZ',
+        '米诺斯': 'MINOS', '伊比利亚': 'IBERIA', '阿戈尔': 'AEGIR', '雷姆必拓': 'RIM BILLITON',
+        '汐斯塔': 'SIESTA', '塔拉': 'TARA'
+      };
+      const tradeCountry = life.country || life.birthCountry || 'KJERAG';
+      const tradeBrand = (COUNTRY_EN[tradeCountry] || tradeCountry) + ' TRADE CORPORATION';
+      const custodyFacility = /乡|村|野|边/.test(String(life.place || '')) ? 'RURAL DISTRICT' : /城|市|都|镇/.test(String(life.place || '')) ? 'URBAN PRECINCT' : 'UNRECORDED';
+      const caseExcerpt1 = "The mental features discoursed of as the analytical are, in themselves, but little susceptible of analysis.";
+      const caseExcerpt2 = "We may admire the wonderful contrivances by which the mind arrives at its conclusions, but we cannot follow the processes by which they are reached.";
+      const caseExcerpt = caseExcerpt1 + ' ' + caseExcerpt2;
+      const sealSubs5 = stampSecondaries.slice(0, 3);
+      if (new URLSearchParams(win.location.search || '').get('mockseals') === '1') {
+        const mockPool = [
+          { src: COUNTRY_LOGOS['谢拉格'], tilt: -4, label: 'mock' },
+          { src: FACTION_LOGOS.rhodes, tilt: 3, label: 'mock' },
+          { src: FACTION_LOGOS.reunion, tilt: -2, label: 'mock' }
+        ];
+        for (const m of mockPool) {
+          if (sealSubs5.length >= 3) break;
+          if (!sealSubs5.some(x => x.src === m.src)) sealSubs5.push(m);
+        }
+      }
+      const achvRows = Array.from({ length: 6 }, (_, i) => {
+        const n = achNames[i];
+        if (!n) return '<div class="doc8-achv-cell"></div>';
+        const rot = (Math.abs(hashSeed(String(life.seed) + ':achv5:' + n)) % 11) - 5;
+        return '<div class="doc8-achv-cell"><span style="--rot:' + rot + 'deg">' + esc(n) + '</span></div>';
+      }).join('');
+      html = '<div class="doc8">' +
+        '<div class="doc8-paper">' +
+          '<div class="doc8-head">' +
+            crest +
+            '<div class="doc8-title"><b>CRIMINAL BACKGROUND CHECK</b><small>MINISTRY OF INTERNAL AFFAIRS · BUREAU OF RECORDS</small></div>' +
+            '<span class="doc8-file">FILE // ' + no + '</span>' +
+          '</div>' +
+          '<div class="doc8-meta">' +
+            '<span>SUBJECT <b>' + esc(life.name) + '</b></span>' +
+            '<span>ORIGIN <b>' + esc(birthPlace) + '</b></span>' +
+            '<span>RACE <b>' + esc(life.race.n) + '</b></span>' +
+            '<span>STATUS <b>' + (life.alive ? 'ACTIVE' : 'DECEASED') + '</b></span>' +
+            '<span>YEARS <b>' + life.birthYear + ' — ' + life.year + '</b></span>' +
+            '<span>REF. <b>' + no + '</b></span>' +
+          '</div>' +
+          '<div class="doc8-content">' +
+            '<div class="doc8-left">' +
+              '<div class="doc8-surv doc8-surv-main"><div class="doc8-scene"><div class="doc8-silhouette"></div><b>REC</b></div><span>REC 12-24 04:19 · SOURCE UNVERIFIED</span></div>' +
+              '<div class="doc8-photo-note">NO PHOTOGRAPH ON FILE · SILHOUETTE RECONSTRUCTION</div>' +
+              '<div class="doc8-redactions"><i></i><i></i><i></i></div>' +
+            '</div>' +
+            '<div class="doc8-right">' +
+              '<div class="doc8-field"><span>SUBJECT</span><b>' + esc(life.name) + '</b></div>' +
+              '<div class="doc8-field"><span>STATUS</span><b>' + (life.alive ? 'ACTIVE' : 'DECEASED') + ' / ' + life.age + ' 岁</b></div>' +
+              '<div class="doc8-field"><span>OCCUPATION</span><b>' + esc(careerLine) + '</b></div>' +
+              '<div class="doc8-field"><span>RELATIONS</span><b>' + esc(relLine) + '</b></div>' +
+              '<div class="doc8-field"><span>INCIDENT</span><b>' + esc(deathLine) + '</b></div>' +
+              '<h4>SUMMARY</h4><p class="doc8-summary">' + esc(summaryText) + '</p>' +
+              '<h4>RECORD</h4><ul class="doc8-record">' + recordRows + '</ul>' +
+            '</div>' +
+          '</div>' +
+          '<div class="doc8-lower">' +
+            '<div class="doc8-evidence">' +
+              '<h4>EVIDENCE / SEIZED</h4>' +
+              '<div class="doc8-ev-row"><b>01</b><span>PERSONAL FILE</span><i></i></div>' +
+              '<div class="doc8-ev-row"><b>02</b><span>FIELD NOTEBOOK</span><i></i></div>' +
+              '<div class="doc8-ev-row"><b>03</b><span>UNIDENTIFIED PHOTOGRAPH</span><i></i></div>' +
+              '<p class="doc8-memo">CASE NOTE — ' + esc(e.title) + ' / ' + esc(campLine) + '. ' + esc(deathLine) + '</p>' +
+            '</div>' +
+            '<div class="doc8-review">' +
+              '<h4>REVIEW</h4><div class="doc8-sign"><b>RESTRICTED COPY</b></div><span>REVIEWING OFFICER</span>' +
+              '<div class="doc8-achv-box" aria-hidden="true"><div class="doc8-achv-grid">' + achvRows + '</div></div>' +
+                          '</div>' +
+          '</div>' +
+          '<div class="doc8-extra">' +
+            '<div class="doc8-fp-card">' +
+              '<h4>FINGERPRINT CARD</h4>' +
+              '<div class="doc8-fp-sheet"></div>' +
+              '<div class="doc8-fp-labels"><span>THUMB</span><span>INDEX</span><span>MIDDLE</span><span>RING</span><span>LITTLE</span></div>' +
+              '<div class="doc8-fp-meta"><span>CLASSIFICATION</span><b>UNIDENTIFIED</b><span>FILE</span><b>' + no + '</b></div>' +
+              '<div class="doc8-fp-sign"><span>EXAMINER</span><i></i><span>DATE</span><i></i></div>' +
+            '</div>' +
+            '<div class="doc8-case">' +
+              '<h4>CASE NOTES</h4>' +
+              '<p class="doc8-case-p">' + esc(caseExcerpt) + '</p>' +
+              
+              '<div class="doc8-qa strike"><b>Q1</b><span>' + esc(caseExcerpt1) + '</span></div>' +
+              '<div class="doc8-qa strike"><b>Q2</b><span>' + esc(caseExcerpt2) + '</span></div>' +
+              '<h4>CUSTODY / TRANSFER</h4>' +
+              '<div class="doc8-cust"><span>INTAKE</span><b>YEAR ' + life.birthYear + '</b></div>' +
+              '<div class="doc8-cust"><span>FACILITY</span><b>' + custodyFacility + '</b></div>' +
+              '<div class="doc8-cust"><span>DISPOSITION</span><b>' + (life.alive ? 'ACTIVE / FILE OPEN' : 'DECEASED / FILE CLOSED') + '</b></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="doc8-seal-row">' + sealSubs5.map((x, i) => '<span class="doc8-seal-sub s' + (i + 1) + '" aria-hidden="true" style="--stamp-src:url(' + x.src + ');--tilt:' + x.tilt + 'deg"></span>').join('') + '</div>' +
+          '<div class="doc8-foot"><span>CRIMINAL RECORD DIVISION · 5 · RESTRICTED</span><span class="doc8-barcode" aria-hidden="true"></span><span>' + baseHead + '</span></div>' +
+        '</div>' +
+        (mainStamp ? '<span class="doc8-seal-main" aria-hidden="true" style="--stamp-src:url(' + mainStamp + ')"></span>' : '') +
+        '<span class="doc8-verified" aria-hidden="true"></span>' +
+        '<div class="doc8-note" aria-hidden="true"><b>5.</b><span>FILE COPY</span></div>' +
+      '</div>';
+      html = html.replace(/…/g, '').replace(/\.{3,}/g, '');
     } else if (style.key === 'medical') {
-      html = '<div class="doc7">' +
-        '<div class="doc7-head"><span>ORIPATHY // CLINICAL RECORD</span><b>诊断记录</b><em>NO.' + no + '</em></div>' +
-        '<div class="doc7-body"><div class="doc7-evidence" aria-hidden="true"><i></i><i></i></div><div class="doc7-fields">' +
-          fieldRow('姓名', life.name) + fieldRow('出身', birthPlace) + fieldRow('感染度', Math.round(life.infection) + '%') +
-          fieldRow('体魄', life.stats.vit) + fieldRow('声望', life.stats.fame) + fieldRow('寿数', life.age) +
-        '</div><div class="doc7-note"><span>观察</span>' + esc(e.text) + '</div></div>' +
-        '<section class="doc7-events"><h4>观察记录 / CLINICAL NOTES</h4>' + eventListHtml + '</section>' + relBlock +
-        '<div class="doc7-foot"><span>结论：' + esc(e.title) + '</span><span>STYLE ' + (styleIndex + 1) + ' / 7</span></div></div>';
+      const MED_AUTHORITY_EN: Record<string, string> = {
+        '乌萨斯': 'URSUS PUBLIC HEALTH', '维多利亚': 'VICTORIA PUBLIC HEALTH', '谢拉格': 'KJERAG PUBLIC HEALTH',
+        '莱塔尼亚': 'LEITHANIEN PUBLIC HEALTH', '叙拉古': 'SIRACUSA PUBLIC HEALTH', '哥伦比亚': 'COLUMBIA PUBLIC HEALTH',
+        '玻利瓦尔': 'BOLIVAR PUBLIC HEALTH', '拉特兰': 'LATERANO PUBLIC HEALTH', '炎': 'YAN PUBLIC HEALTH',
+        '东': 'HIGASHI PUBLIC HEALTH', '萨尔贡': 'SARGON PUBLIC HEALTH', '萨米': 'SAMI PUBLIC HEALTH',
+        '卡西米尔': 'KAZIMIERZ PUBLIC HEALTH', '米诺斯': 'MINOS PUBLIC HEALTH', '伊比利亚': 'IBERIA PUBLIC HEALTH',
+        '阿戈尔': 'AEGIR PUBLIC HEALTH', '雷姆必拓': 'RIM BILLITON PUBLIC HEALTH', '汐斯塔': 'SIESTA PUBLIC HEALTH',
+        '塔拉': 'TARA PUBLIC HEALTH'
+      };
+      const medCountry = life.country || life.birthCountry || '乌萨斯';
+      const medPlace = String(life.place || '').trim();
+      const medWild = /荒|野|无人区|废墟|废城|雪原|冻原|营地|流亡|路上|边境/.test(medPlace);
+      const medIsRhodes = life.career === '干员' || (mainFaction && mainFaction.key === 'rhodes');
+      let medAuthority = 'UNREGISTERED';
+      let medRecordType = 'UNREGISTERED / FIELD NOTE';
+      let medFacility = '—';
+      if (medIsRhodes) {
+        medAuthority = 'RHODES ISLAND MEDICAL';
+        medRecordType = 'RHODES ISLAND / MEDICAL';
+        medFacility = medPlace || 'RHODES ISLAND';
+      } else if (!medWild && medCountry) {
+        medAuthority = MED_AUTHORITY_EN[medCountry] || (medCountry + ' PUBLIC HEALTH');
+        medRecordType = 'PUBLIC HEALTH / CLINICAL ARCHIVE';
+        medFacility = medCountry + (medPlace ? ' / ' + medPlace : '');
+      }
+      const medEvents = shortEvents.slice(0, 3).map(x => '<li><b>' + x.age + '</b><span>' + esc(x.text) + '</span></li>').join('');
+      const medStats: [string, string, string][] = [['PHYSICAL','体魄','vit'],['PERCEPTION','感知','fars'],['DEXTERITY','操作','arts'],['COGNITION','认知','know'],['PSYCHE','心理','will'],['SOCIAL','社会','fame'],['RESOURCES','资源','wealth']];
+      const medHistory = String(e.summary || e.text || '');
+      const medNoteRaw = String((shortEvents[0] && shortEvents[0].text) || '');
+      const medNote = shortEvents.slice(0, 3).map(x => '<b>' + x.age + '</b>　' + esc(x.text)).join('<br>');
+      const medStatHtml = (() => {
+        const rows: string[] = [];
+        for (let i = 0; i < medStats.length; i += 2) {
+          const pair = medStats.slice(i, i + 2).map(([label, , key]) => {
+            const value = Math.min(100, Math.max(0, Math.round(Number((life.stats as any)[key]) || 0)));
+            return '<th>' + label + '</th><td>' + value + '</td>';
+          });
+          while (pair.length < 2) pair.push('<th></th><td></td>');
+          rows.push('<tr class="doc10-ab-score">' + pair.join('') + '</tr>');
+        }
+        return rows.join('');
+      })();
+      const medSummary = String(e.summary || e.text || '');
+      const medRace = life.race && typeof life.race === 'object' ? (life.race as any).n : life.race;
+      const medRaceName = medRace ? String(medRace) : 'UNKNOWN';
+      const medInfection = Number.isFinite(Number(life.infection)) ? Math.round(Number(life.infection)) : 0;
+      const medSerial = 'MED-' + no;
+      const cardHtml = `
+<div class="doc10-abstract">
+  <div class="doc10-ab-head"><b>CLINICAL ABSTRACT</b><span>MEDICAL FORM 07</span></div>
+  <table class="doc10-ab-form">
+    <tbody>
+      <tr><th>PATIENT</th><td>${esc(life.name)}</td><th>FILE NO.</th><td>${medSerial}</td></tr>
+      <tr><th>RACE</th><td>${esc(medRaceName)}</td><th>AGE</th><td>${life.age} 岁</td></tr>
+      <tr><th>ORIGIN</th><td colspan="3">${esc(birthPlace)}</td></tr>
+      <tr><th>STATUS</th><td>${life.alive ? '☑ ACTIVE　□ DECEASED' : '□ ACTIVE　☑ DECEASED'}</td><th>INFECTION</th><td>${medInfection}% / ${life.infected ? '阳性' : '阴性'}</td></tr>
+      <tr><th>FACILITY</th><td colspan="3">${esc(medFacility)}</td></tr>
+      <tr><th>EXAMINER</th><td colspan="3">${esc(medAuthority)}</td></tr>
+      <tr><th>RECORD</th><td colspan="3" class="doc10-ab-wide">${esc(medRecordType)}</td></tr>
+      <tr><th>HISTORY</th><td colspan="3" class="doc10-ab-hist">${esc(medHistory)}</td></tr>
+      <tr><th>NOTE</th><td colspan="3" class="doc10-ab-note">${medNote}</td></tr>
+      <tr class="doc10-ab-section"><th>FUNCTIONAL</th><td colspan="3">ASSESSMENT / SCALE 0—100</td></tr>
+      ${medStatHtml}
+    </tbody>
+  </table>
+</div>`;
+      html = '<div class="doc10">' +
+        '<div class="doc10-stack">' +
+          '<div class="doc10-record">' +
+            '<div class="doc10-tab" aria-hidden="true"><b>7</b><span>SCALED FILE</span><small>SERIAL NO. ' + no + '</small></div>' +
+            '<div class="doc10-head">' +
+              '<div class="doc10-title"><small>' + esc(medAuthority) + '</small><b>MEDICAL RECORD</b><em>' + esc(medRecordType) + '</em></div>' +
+              '<div class="doc10-file"><span>FILE NO.</span><b>' + medSerial + '</b><small>' + esc(baseHead) + '</small></div>' +
+            '</div>' +
+            '<div class="doc10-rule"></div>' +
+            '<div class="doc10-fields">' +
+              '<div><span>PATIENT</span><b>' + esc(life.name) + '</b></div>' +
+              '<div><span>ORIGIN</span><b>' + esc(birthPlace) + '</b></div>' +
+              '<div><span>RACE</span><b>' + esc(medRaceName) + '</b></div>' +
+              '<div><span>STATUS</span><b>' + (life.alive ? 'ACTIVE / OBSERVATION' : 'DECEASED / CLOSED') + '</b></div>' +
+              '<div><span>INFECTION</span><b>' + medInfection + '% / ' + (life.infected ? 'POSITIVE' : 'NEGATIVE') + '</b></div>' +
+              '<div><span>EXAMINER</span><b>' + esc(medAuthority) + '</b></div>' +
+              '<div><span>FACILITY</span><b>' + esc(medFacility) + '</b></div>' +
+              '<div><span>RECORD TYPE</span><b>' + esc(medRecordType) + '</b></div>' +
+              '<div class="doc10-field-empty"><span>&nbsp;</span><b>&nbsp;</b></div>' +
+            '</div>' +
+            '<div class="doc10-report">' +
+              '<h4>EXAMINATION / 观察</h4><p>' + esc(medSummary) + '</p>' +
+              '<h4>DIAGNOSIS / 结论</h4><p class="doc10-diagnosis">' + esc(e.title) + '</p>' +
+              '<h4>CLINICAL NOTES / 记录</h4><ul>' + medEvents + '</ul>' +
+              relBlock +
+            '</div>' +
+            '<div class="doc10-pandemic"><h4>RESPIRATORY DISEASE / PANDEMIC REPORT</h4><p>Coronavirus disease 2019 (COVID-19) is an infectious disease caused by the SARS-CoV-2 virus. Most infected people develop mild to moderate respiratory illness and recover without special treatment. Older people and those with underlying medical conditions are at higher risk of severe illness. The virus spreads mainly through respiratory droplets and close contact. Vaccination, ventilation, hand hygiene and respiratory etiquette reduce transmission. Clinical assessment includes history, vital signs, oxygen saturation, and laboratory or imaging studies where indicated. Management is supportive, with antiviral and immunomodulatory therapy for patients at risk of severe disease. Surveillance, early isolation and prompt medical review remain essential for limiting transmission and improving outcomes.</p></div>' +
+            '<div class="doc10-foot"><span>' + esc(medAuthority) + ' · MEDICAL RECORD · ' + medSerial + '</span><span class="doc10-barcode" aria-hidden="true"></span><span>STYLE ' + (styleIndex + 1) + ' / 7</span></div>' +
+          '</div>' +
+          '<div class="doc10-scan-main" aria-hidden="true">' +
+            '<div class="doc10-film-label"><span class="doc10-film-tab"><b>7</b></span><div class="doc10-film-meta"><b>MEDICAL FILE</b><small>SERIAL NO. ' + medSerial + '</small><i>' + esc(medAuthority) + '</i></div></div>' +
+            '<span class="doc10-scan-tag">THORACIC SCAN / 03</span><span class="doc10-scan-id">' + medSerial + '</span>' +
+          '</div>' +
+          cardHtml +
+          '<div class="doc10-scan-small" aria-hidden="true"><span class="doc10-scan-tag">SPECIMEN / B</span></div>' +
+          '<div class="doc10-pandemic doc10-pandemic-overlay"><h4>RESPIRATORY DISEASE / PANDEMIC REPORT</h4><p>Coronavirus disease 2019 (COVID-19) is an infectious disease caused by the SARS-CoV-2 virus. Most infected people develop mild to moderate respiratory illness and recover without special treatment. Older people and those with underlying medical conditions are at higher risk of severe illness. The virus spreads mainly through respiratory droplets and close contact. Vaccination, ventilation, hand hygiene and respiratory etiquette reduce transmission. Clinical assessment includes history, vital signs, oxygen saturation, and laboratory or imaging studies where indicated. Management is supportive, with antiviral and immunomodulatory therapy for patients at risk of severe disease. Surveillance, early isolation and prompt medical review remain essential for limiting transmission and improving outcomes.</p></div>' +
+
+        '</div>' +
+      '</div>';
     } else if (style.key === 'personnel') {
       const stampMainHtml = mainStamp
         ? '<img class="doc3-stamp-main" data-stamp="main:' + mainStampLabel + '" src="' + mainStamp + '" alt="">'
@@ -1081,7 +1284,18 @@ let pendingWhy: string[] = [];
         return out;
       })();
       const noteRows = doc3Events.slice(0, 4).map(x => '<div><b>' + x.age + ' 岁</b><span>' + esc(x.text) + '</span></div>').join('');
+      /* 预览用：没有真实副章时，用真实阵营/国家章假装三枚，验证尺寸和位置 */
+      const mockSeals = new URLSearchParams(win.location.search || '').get('mockseals') === '1';
+      const sealSubs = stampSecondaries.slice(0, 3);
+      if (mockSeals && !sealSubs.length) {
+        sealSubs.push(
+          { src: COUNTRY_LOGOS['维多利亚'], tilt: -4, label: 'mock' },
+          { src: COUNTRY_LOGOS['谢拉格'], tilt: 3, label: 'mock' },
+          { src: FACTION_LOGOS.rhodes, tilt: -2, label: 'mock' }
+        );
+      }
       html = '<div class="doc4 doc4-layout">' +
+        '<span class="doc4-index" aria-hidden="true">4</span>' +
         '<i class="doc4-layer skel-p2 doc4-tatter tA"></i><i class="doc4-layer skel-p3 doc4-tatter tB"></i>' +
         '<i class="doc4-layer l1 skel-p1"></i><i class="doc4-layer l2 skel-p2"></i><i class="doc4-layer l3 skel-p3"></i>' +
         '<i class="doc4-burn-overlay" aria-hidden="true"></i>' +
@@ -1109,7 +1323,13 @@ let pendingWhy: string[] = [];
               '<div class="doc4-panel-foot"><span>' + esc(careerLine) + '</span><b>' + life.birthYear + ' — ' + life.year + ' · ' + life.age + ' 岁</b></div>' +
             '</div>' +
           '</div>' +
-          stampSecondaries.slice(0, 3).map((x, i) => '<span class="doc4-stamp-sub s' + (i + 1) + '" aria-hidden="true" style="--stamp-src:url(' + x.src + ');--tilt:' + x.tilt + 'deg"></span>').join('') +
+          sealSubs.slice(0, 3).map((x, i) => '<span class="doc4-stamp-sub s' + (i + 1) + '" aria-hidden="true" style="--stamp-src:url(' + x.src + ');--tilt:' + x.tilt + 'deg"></span>').join('') +
+          (achNames.length ? '<div class="doc4-achv-note" aria-hidden="true">' +
+            '<span>ACHIEVEMENTS / 成就</span>' +
+            '<div class="doc4-achv-grid">' +
+              achNames.map((n, i) => '<b style="--rot:' + [-6, 4, -3, 5, -5, 3][i % 6] + 'deg">' + esc(n) + '</b>').join('') +
+            '</div>' +
+          '</div>' : '') +
           '<div class="doc4-banner" aria-hidden="true">' +
             '<span class="doc4-stamp-main" aria-hidden="true" style="--stamp-src:url(' + mainStamp + ')"></span>' +
             '<i class="doc4-band-stripe s1"></i>' +
@@ -1118,14 +1338,97 @@ let pendingWhy: string[] = [];
           '</div>' +
         '</div>' +
       '</div>';
-    } else {
-      html = '<div class="doc6">' +
-        '<span class="doc6-index" aria-hidden="true"><em>NO.</em><b>' + (styleIndex + 1) + '</b></span>' +
-        '<div class="doc6-top"><span>ORDER FORM // 私人委托</span><b>KJERAG TRADE</b></div>' +
-        '<div class="doc6-head"><span>PRIVATE CHRONICLE</span><h3>' + esc(life.name) + '</h3></div>' +
-        '<div class="doc6-body">' + docPhoto + '<div class="doc6-fields">' + fieldRow('委托方', '喀兰贸易') + fieldRow('姓名', life.name) + fieldRow('出身', birthPlace + ' / ' + family) + fieldRow('履历', careerLine) + fieldRow('货项', campLine) + '</div><div class="doc6-note">本单为私人编年，签收即视为已阅。</div></div>' +
-        '<section class="doc6-events"><h4>附记</h4>' + eventListHtml + '</section>' +
-        '<div class="doc6-seal">已签收</div><div class="doc6-foot"><span>' + esc(baseHead) + '</span><span>STYLE ' + (styleIndex + 1) + ' / 7</span></div></div>';
+    } else if (style.key === 'orderform') {
+      const summaryText = String(e.summary || e.text || '');
+      const COUNTRY_EN: Record<string, string> = {
+        '乌萨斯': 'URSUS', '维多利亚': 'VICTORIA', '谢拉格': 'KJERAG', '莱塔尼亚': 'LEITHANIEN',
+        '叙拉古': 'SIRACUSA', '哥伦比亚': 'COLUMBIA', '玻利瓦尔': 'BOLIVAR', '拉特兰': 'LATERANO',
+        '炎': 'YAN', '东': 'HIGASHI', '萨尔贡': 'SARGON', '萨米': 'SAMI', '卡西米尔': 'KAZIMIERZ',
+        '米诺斯': 'MINOS', '伊比利亚': 'IBERIA', '阿戈尔': 'AEGIR', '雷姆必拓': 'RIM BILLITON',
+        '汐斯塔': 'SIESTA', '塔拉': 'TARA'
+      };
+      const FACTION_EN: Record<string, string> = { rhodes: 'RHODES ISLAND', reunion: 'REUNION', deep_pool: 'DEEP POOL' };
+      const tradeCountry = mainStampLabel && (COUNTRY_EN[mainStampLabel] || FACTION_EN[mainStampLabel])
+        ? mainStampLabel
+        : (life.country || life.birthCountry || 'KJERAG');
+      const tradeBrand = (COUNTRY_EN[tradeCountry] || FACTION_EN[tradeCountry] || tradeCountry) + ' TRADE CORPORATION';
+      const sealSubs6 = stampSecondaries.slice(0, 3);
+      if (new URLSearchParams(win.location.search || '').get('mockseals') === '1') {
+        const mockPool6 = [
+          { src: COUNTRY_LOGOS['谢拉格'], tilt: -4, label: 'mock' },
+          { src: FACTION_LOGOS.rhodes, tilt: 3, label: 'mock' },
+          { src: FACTION_LOGOS.reunion, tilt: -2, label: 'mock' }
+        ];
+        for (const m of mockPool6) {
+          if (sealSubs6.length >= 3) break;
+          if (!sealSubs6.some(x => x.src === m.src)) sealSubs6.push(m as any);
+        }
+      }
+      const achv6 = Array.from({ length: 6 }, (_, i) => {
+        const n = achNames[i];
+        if (!n) return '<span class="doc9-achv-stamp is-empty"></span>';
+        const rot = (Math.abs(hashSeed(String(life.seed) + ':achv6:' + n)) % 9) - 4;
+        return '<span class="doc9-achv-stamp" style="--rot:' + rot + 'deg">' + esc(n) + '</span>';
+      }).join('');
+      const manifestRows = [
+        ['001', 'PERSONAL RECORD', esc(life.name), '1'],
+        ['002', 'CAREER LEDGER', esc(careerLine), '1'],
+        ['003', 'CAMPAIGN MANIFEST', esc(campLine), '1'],
+        ['004', 'UNSPECIFIED CARGO', 'SEALED', '1']
+      ].map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td></tr>').join('');
+      const doc9Events = shortEvents.slice(0, 3).map(x => '<li><b>' + x.age + '</b><span>' + esc(x.text) + '</span></li>').join('');
+      const statDefs: [string, string, string][] = [['VIT','体魄','vit'],['FAR','远见','fars'],['ART','技艺','arts'],['KNO','学识','know'],['WIL','意志','will'],['FAM','声望','fame'],['WEA','财富','wealth']];
+      const statHtml = statDefs.map(([k, l, key]) => '<div class="doc9-inspect-cell"><b>' + k + '</b><span>' + l + '</span><i>' + Math.round(Number((life.stats as any)[key]) || 0) + '</i></div>').join('');
+      html = '<div class="doc9">' +
+        '<div class="doc9-paper">' +
+          '<div class="doc9-head">' +
+            '<span class="doc9-index" aria-hidden="true">6</span>' +
+            '<div class="doc9-title"><small>' + esc(tradeBrand) + '</small><b>ORDER FORM</b><em>PRIVATE COMMISSION · ARCHIVE COPY</em></div>' +
+            '<div class="doc9-order"><span>ORDER NO.</span><b>KTC-' + no + '</b><small>' + esc(baseHead) + '</small></div>' +
+          '</div>' +
+          '<div class="doc9-rule"></div>' +
+          '<div class="doc9-fields">' +
+            '<div><span>CONSIGNEE</span><b>' + esc(life.name) + '</b></div>' +
+            '<div><span>ORIGIN</span><b>' + esc(birthPlace) + '</b></div>' +
+            '<div><span>ROUTE</span><b>' + esc(careerLine) + '</b></div>' +
+            '<div><span>CONTAINER</span><b>KTC-20 / ' + no + '</b></div>' +
+            '<div><span>SEAL</span><b>INTACT / UNVERIFIED</b></div>' +
+            '<div><span>TERMS</span><b>FOB · ARCHIVE</b></div>' +
+            '<div><span>ISSUED</span><b>' + esc(baseHead) + '</b></div>' +
+            '<div><span>STATUS</span><b>' + (life.alive ? 'ACTIVE' : 'DECEASED') + '</b></div>' +
+            '<div><span>INSPECTION</span><b>ARCHIVE / VERIFIED</b></div>' +
+          '</div>' +
+          '<div class="doc9-sheetwrap">' +
+            '<table class="doc9-summary">' +
+              '<tr><th>INSPECTION</th><td><div class="doc9-inspect-inline">' + statHtml + '</div></td></tr>' +
+              '<tr><th>REMARKS</th><td><p>' + esc(summaryText) + '</p></td></tr>' +
+            '</table>' +
+            '<table class="doc9-form">' +
+              '<colgroup><col style="width:28px"><col style="width:126px"><col style="width:150px"><col style="width:28px"><col style="width:54px"></colgroup>' +
+              '<thead><tr><th>#</th><th>DESCRIPTION</th><th>DETAIL</th><th>QTY</th><th>VALUE</th></tr></thead>' +
+              '<tbody>' +
+                '<tr><td>1</td><td>PERSONAL RECORD</td><td>' + esc(life.name) + '</td><td>1</td><td>ARCHIVE</td></tr>' +
+                '<tr><td>2</td><td>CAREER LEDGER</td><td>' + esc(careerLine) + '</td><td>1</td><td>ARCHIVE</td></tr>' +
+                '<tr><td>3</td><td>CAMPAIGN MANIFEST</td><td>' + esc(campLine) + '</td><td>1</td><td>ARCHIVE</td></tr>' +
+                '<tr><td>4</td><td>UNSPECIFIED CARGO</td><td>SEALED</td><td>1</td><td>—</td></tr>' +
+                '<tr><td>5</td><td>DOCUMENT CASE</td><td>ARCHIVE COPY</td><td>1</td><td>—</td></tr>' +
+                '<tr><td>6</td><td>INSPECTION NOTE</td><td>ATTACHED</td><td>1</td><td>—</td></tr>' +
+                '<tr><td>7</td><td>UNLISTED ITEM</td><td>REDACTED</td><td>1</td><td>—</td></tr>' +
+                '<tr><td>8</td><td>HANDLING</td><td>STANDARD</td><td>1</td><td>—</td></tr>' +
+                '<tr class="doc9-form-sum"><th colspan="3">SUBTOTAL / FREIGHT / INSURANCE</th><td colspan="2">ARCHIVE VALUE · PREPAID · INCLUDED</td></tr>' +
+                '<tr class="doc9-form-sum"><th colspan="3">TOTAL DUE</th><td colspan="2">—</td></tr>' +
+              '</tbody>' +
+            '</table>' +
+            '<div class="doc9-photo-wrap"><span class="doc9-tape" aria-hidden="true"></span><div class="doc9-photo" aria-hidden="true"></div><span class="doc9-photo-cap">CONTAINER KTC-20 · DOCUMENTED</span></div>' +
+          '</div>' +
+          '<div class="doc9-terms"><span>TERMS / CONDITIONS</span><p>GOODS CARRIED AT OWNER RISK. THIS ORDER IS AN ARCHIVE COPY AND IS NOT NEGOTIABLE. CONTAINER PHOTOGRAPH ATTACHED FOR IDENTIFICATION ONLY.</p></div>' +
+          '<div class="doc9-substamps" aria-hidden="true">' + sealSubs6.map((x, i) => '<span class="doc9-substamp" style="--stamp-src:url(' + x.src + ');--tilt:' + x.tilt + 'deg"></span>').join('') + '</div>' +
+          '<div class="doc9-achv-strip" aria-hidden="true">' + achv6 + '</div>' +
+          '<div class="doc9-tear"><span>CUSTOMER COPY · TEAR HERE</span><span class="doc9-barcode" aria-hidden="true"></span><span>KTC-' + no + '</span></div>' +
+          '<div class="doc9-foot"><span>' + esc(tradeBrand) + ' · ORDER FORM · ARCHIVE COPY</span><span>STYLE ' + (styleIndex + 1) + ' / 7</span></div>' +
+        '</div>' +
+        (mainStamp ? '<span class="doc9-mainstamp" aria-hidden="true" style="--stamp-src:url(' + mainStamp + ')"></span>' : '') +
+      '</div>'
     }
     const decor = '<div class="ds-collage" aria-hidden="true">' +
       '<i class="ds-paper-back back-one"></i><i class="ds-paper-back back-two"></i>' +
