@@ -1851,3 +1851,20 @@ main#log::-webkit-scrollbar{display:none;width:0;height:0}
 }
 
 @media (max-width:700px){.dossier-sheet.ds-telegram{min-height:0!important;height:auto!important}.dossier-sheet.ds-telegram .pkg2{height:auto!important}}
+
+/* 极窄屏的人情网改为可读列表，避免节点重叠 */
+@media (max-width:380px){
+  #relations-overlay .rel-stage{overflow-y:auto}
+  #relations-overlay .rel-nodes{position:static!important;display:flex!important;flex-direction:column;gap:8px;padding:12px;min-height:0!important}
+  #relations-overlay .rel-node{position:static!important;left:auto!important;top:auto!important;width:auto!important;min-width:0!important;transform:none!important;display:flex;align-items:center;gap:10px;text-align:left;padding:8px 10px}
+  #relations-overlay #rel-lines{display:none!important}
+  #relations-overlay .rel-node .rel-name{text-align:left;overflow-wrap:anywhere}
+  #relations-overlay .rel-foot{flex-direction:column;gap:8px;align-items:stretch}
+}
+
+/* 小窗口：职业路线不透明；地图按宽度铺开 */
+#career-overlay{background:#05090b!important;z-index:1000!important}
+@media (max-width:700px){
+  #map-overlay-svg{display:block!important;overflow:auto!important;padding:6px 0!important}
+  #map-overlay-svg .map-svg{width:100%!important;height:auto!important;max-height:none!important;max-width:100%!important}
+}
