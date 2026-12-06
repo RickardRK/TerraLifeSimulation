@@ -753,7 +753,14 @@ let pendingWhy: string[] = [];
     }
     const highlights: { age: number; text: string }[] = [];
     const addHighlight = (age: number, text: string) => {
-      const clean = text.length > 180 ? text.slice(0, 179) + '…' : text;
+      const clean = (() => {
+        const stripped = text.replace(/[（(]第\d+阶段[）)]/g, '').trim();
+        if (stripped.length <= 180) return stripped;
+        text = stripped;
+        const head = text.slice(0, 180);
+        const m = head.match(/^[\s\S]*[。！？.!?]/);
+        return m && m[0].length >= 50 ? m[0].replace(/[\s]+$/, '') : head;
+      })();
       if (!clean || highlights.some(h => h.age === age && h.text === clean)) return;
       highlights.push({ age, text: clean });
     };
@@ -928,8 +935,16 @@ let pendingWhy: string[] = [];
     s = cut > 0 ? s.slice(0, cut) : s.slice(0, 58).replace(/[，、；：]$/, '') + '…';
     return s;
   };
+  const clipAtSentence = (text: string, max: number, min = 40): string => {
+    if (text.length <= max) return text;
+    const head = text.slice(0, max);
+    const m = head.match(/^[\s\S]*[。！？.!?]/);
+    if (m && m[0].length >= min) return m[0].replace(/[\s]+$/, '');
+    const cut = Math.max(head.lastIndexOf('，'), head.lastIndexOf('、'), head.lastIndexOf('；'));
+    return cut >= min ? head.slice(0, cut) : head;
+  };
   const shortEvents = highlights.slice(0, 4).map(x => ({ age: x.age, text: briefEvent(x.text) }));
-  const doc3Events = shortEvents.slice(0, 4).map(x => ({ age: x.age, text: x.text.replace(/…+$/, '') }));
+  const doc3Events = highlights.slice(0, 4).map(x => ({ age: x.age, text: clipAtSentence(x.text.replace(/…+$/, ''), 150) }));
   const doc3EventListHtml = doc3Events.length
     ? '<ul class="doc-events-list">' + doc3Events.map(x => '<li><b>' + x.age + ' 岁</b><span>' + esc(x.text) + '</span></li>').join('') + '</ul>'
     : '<p class="doc-empty">这一生没有留下被记录的选择。</p>';
@@ -1019,8 +1034,8 @@ let pendingWhy: string[] = [];
       const crest = mainStamp
         ? '<span class="doc8-crest" aria-hidden="true" style="--stamp-src:url(' + mainStamp + ')"></span>'
         : '<span class="doc8-crest doc8-crest-generic" aria-hidden="true">★</span>';
-      const recordRows = highlights.slice(0, 4).map(x => '<li><b>' + x.age + '</b><span>' + esc(x.text) + '</span></li>').join('');
-      const summaryText = String(e.summary || e.text || '');
+      const recordRows = highlights.slice(0, 4).map(x => '<li><b>' + x.age + '</b><span>' + esc(clipAtSentence(x.text, 150)) + '</span></li>').join('');
+      const summaryText = clipAtSentence(String(e.summary || e.text || ''), 220);
       const COUNTRY_EN: Record<string, string> = {
         '乌萨斯': 'URSUS', '维多利亚': 'VICTORIA', '谢拉格': 'KJERAG', '莱塔尼亚': 'LEITHANIEN',
         '叙拉古': 'SIRACUSA', '哥伦比亚': 'COLUMBIA', '玻利瓦尔': 'BOLIVAR', '拉特兰': 'LATERANO',
@@ -1150,11 +1165,11 @@ let pendingWhy: string[] = [];
         medRecordType = 'PUBLIC HEALTH / CLINICAL ARCHIVE';
         medFacility = medCountry + (medPlace ? ' / ' + medPlace : '');
       }
-      const medEvents = shortEvents.slice(0, 3).map(x => '<li><b>' + x.age + '</b><span>' + esc(x.text) + '</span></li>').join('');
+      const medEvents = shortEvents.slice(0, 4).map(x => '<li><b>' + x.age + '</b><span>' + esc(x.text) + '</span></li>').join('');
       const medStats: [string, string, string][] = [['PHYSICAL','体魄','vit'],['PERCEPTION','感知','fars'],['DEXTERITY','操作','arts'],['COGNITION','认知','know'],['PSYCHE','心理','will'],['SOCIAL','社会','fame'],['RESOURCES','资源','wealth']];
-      const medHistory = String(e.summary || e.text || '');
+      const medHistory = clipAtSentence(String(e.summary || e.text || ''), 190);
       const medNoteRaw = String((shortEvents[0] && shortEvents[0].text) || '');
-      const medNote = shortEvents.slice(0, 3).map(x => '<b>' + x.age + '</b>　' + esc(x.text)).join('<br>');
+      const medNote = shortEvents.slice(0, 4).map(x => '<b>' + x.age + '</b>　' + esc(x.text)).join('<br>');
       const medStatHtml = (() => {
         const rows: string[] = [];
         for (let i = 0; i < medStats.length; i += 2) {
@@ -1271,7 +1286,7 @@ let pendingWhy: string[] = [];
           '<h3 class="doc3-title">PERSONNEL RECORD // ' + esc(e.title) + '</h3>' +
           '<div class="doc3-fields">' + fieldRow('姓名', life.name) + fieldRow('出身', birthPlace + ' / ' + family) + fieldRow('履历', careerLine) + fieldRow('接触', relLine) + fieldRow('战役', campLine) + '</div>' +
           '<div class="doc3-redacted">已涂销 / 未解密 / 不再追查</div>' +
-          '<div class="doc3-summary"><h4>档案摘要 / SUMMARY</h4><p>' + esc(e.summary || e.text) + '</p></div>' +
+          '<div class="doc3-summary"><h4>档案摘要 / SUMMARY</h4><p>' + esc(clipAtSentence(String(e.summary || e.text || ''), 180)) + '</p></div>' +
           (achNames.length ? '<div class="doc3-achv">' + achNames.map(n => '<span>' + esc(n) + '</span>').join('') + '</div>' : '') +
           '<section class="doc3-events"><h4>行动附页</h4>' + doc3EventListHtml + '</section></div>' + stampSecondaryHtml +
         '<div class="doc3-foot"><span class="doc-barcode"></span><span>' + esc(baseHead) + '</span><span>STYLE ' + (styleIndex + 1) + ' / 7</span></div></div>';
@@ -1311,7 +1326,8 @@ let pendingWhy: string[] = [];
       /* 预览用：没有真实副章时，用真实阵营/国家章假装三枚，验证尺寸和位置 */
       const mockSeals = new URLSearchParams(win.location.search || '').get('mockseals') === '1';
       const sealSubs = stampSecondaries.slice(0, 3);
-      if (mockSeals && !sealSubs.length) {
+      if (mockSeals) {
+        sealSubs.length = 0;
         sealSubs.push(
           { src: COUNTRY_LOGOS['维多利亚'], tilt: -4, label: 'mock' },
           { src: COUNTRY_LOGOS['谢拉格'], tilt: 3, label: 'mock' },
@@ -1360,7 +1376,10 @@ let pendingWhy: string[] = [];
             '<div class="doc4-band-text"><b>TERRA ATLAS</b><b>CADASTRE &amp; CARTOGRAPHY</b></div>' +
             '<i class="doc4-band-stripe s2"></i>' +
           '</div>' +
+          '<span class="doc4-filmstrip" aria-hidden="true"></span>' +
         '</div>' +
+        '<span class="doc4-bottlecap" aria-hidden="true"></span>' +
+        '<span class="doc4-seeds" aria-hidden="true"></span>' +
       '</div>';
     } else if (style.key === 'orderform') {
       const summaryText = String(e.summary || e.text || '');
@@ -1400,7 +1419,7 @@ let pendingWhy: string[] = [];
         ['003', 'CAMPAIGN MANIFEST', esc(campLine), '1'],
         ['004', 'UNSPECIFIED CARGO', 'SEALED', '1']
       ].map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td></tr>').join('');
-      const doc9Events = shortEvents.slice(0, 3).map(x => '<li><b>' + x.age + '</b><span>' + esc(x.text) + '</span></li>').join('');
+      const doc9Events = shortEvents.slice(0, 4).map(x => '<li><b>' + x.age + '</b><span>' + esc(x.text) + '</span></li>').join('');
       const statDefs: [string, string, string][] = [['VIT','体魄','vit'],['FAR','远见','fars'],['ART','技艺','arts'],['KNO','学识','know'],['WIL','意志','will'],['FAM','声望','fame'],['WEA','财富','wealth']];
       const statHtml = statDefs.map(([k, l, key]) => '<div class="doc9-inspect-cell"><b>' + k + '</b><span>' + l + '</span><i>' + Math.round(Number((life.stats as any)[key]) || 0) + '</i></div>').join('');
       html = '<div class="doc9">' +
@@ -1426,6 +1445,7 @@ let pendingWhy: string[] = [];
             '<table class="doc9-summary">' +
               '<tr><th>INSPECTION</th><td><div class="doc9-inspect-inline">' + statHtml + '</div></td></tr>' +
               '<tr><th>REMARKS</th><td><p>' + esc(summaryText) + '</p></td></tr>' +
+              '<tr><th>EVENT LOG</th><td><ul class="doc9-event-list">' + doc9Events + '</ul></td></tr>' +
             '</table>' +
             '<table class="doc9-form">' +
               '<colgroup><col style="width:28px"><col style="width:126px"><col style="width:150px"><col style="width:28px"><col style="width:54px"></colgroup>' +

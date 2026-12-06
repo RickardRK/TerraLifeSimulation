@@ -49,7 +49,7 @@ const document = {
 
 let tickFn = null;
 const window = {
-  location: { search: '?style=3' },
+  location: { search: '?style=3&mockseals=1' },
   setInterval: (fn) => { tickFn = fn; return 1; },
   clearInterval: () => { tickFn = null; },
   setTimeout: () => 1,
