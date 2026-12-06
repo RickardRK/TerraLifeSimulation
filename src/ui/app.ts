@@ -778,6 +778,8 @@ let pendingWhy: string[] = [];
     const camps = [...new Set((life.trace || []).filter(x => x.campaign).map(x => x.campaign))] as string[];
     const rels = relationNodes().slice(0, 4);
     const deathLine = life.alive ? '记录仍在继续。' : (life.deathCause || '未记录');
+    const historyEnded = !life.alive && life.deathCause === '此后的事，史书上还没有写';
+    const statusShort = life.alive ? 'ACTIVE' : historyEnded ? 'UNRECORDED' : 'DECEASED';
     /* 01/02 随机：按本局 seed 稳定选择，导出/重绘不会换样式；URL ?style=0/1 可临时覆盖 */
     const styleParam = new URLSearchParams(win.location.search || '').get('style');
     const forcedStyle = styleParam === null || styleParam === '' ? NaN : Number(styleParam);
@@ -1078,7 +1080,7 @@ let pendingWhy: string[] = [];
             '<span>SUBJECT <b>' + esc(life.name) + '</b></span>' +
             '<span>ORIGIN <b>' + esc(birthPlace) + '</b></span>' +
             '<span>RACE <b>' + esc(life.race.n) + '</b></span>' +
-            '<span>STATUS <b>' + (life.alive ? 'ACTIVE' : 'DECEASED') + '</b></span>' +
+            '<span>STATUS <b>' + statusShort + '</b></span>' +
             '<span>YEARS <b>' + life.birthYear + ' — ' + life.year + '</b></span>' +
             '<span>REF. <b>' + no + '</b></span>' +
           '</div>' +
@@ -1090,7 +1092,7 @@ let pendingWhy: string[] = [];
             '</div>' +
             '<div class="doc8-right">' +
               '<div class="doc8-field"><span>SUBJECT</span><b>' + esc(life.name) + '</b></div>' +
-              '<div class="doc8-field"><span>STATUS</span><b>' + (life.alive ? 'ACTIVE' : 'DECEASED') + ' / ' + life.age + ' 岁</b></div>' +
+              '<div class="doc8-field"><span>STATUS</span><b>' + (historyEnded ? 'UNRECORDED / POST-1103' : (life.alive ? 'ACTIVE' : 'DECEASED') + ' / ' + life.age + ' 岁') + '</b></div>' +
               '<div class="doc8-field"><span>OCCUPATION</span><b>' + esc(careerLine) + '</b></div>' +
               '<div class="doc8-field"><span>RELATIONS</span><b>' + esc(relLine) + '</b></div>' +
               '<div class="doc8-field"><span>INCIDENT</span><b>' + esc(deathLine) + '</b></div>' +
@@ -1128,7 +1130,7 @@ let pendingWhy: string[] = [];
               '<h4>CUSTODY / TRANSFER</h4>' +
               '<div class="doc8-cust"><span>INTAKE</span><b>YEAR ' + life.birthYear + '</b></div>' +
               '<div class="doc8-cust"><span>FACILITY</span><b>' + custodyFacility + '</b></div>' +
-              '<div class="doc8-cust"><span>DISPOSITION</span><b>' + (life.alive ? 'ACTIVE / FILE OPEN' : 'DECEASED / FILE CLOSED') + '</b></div>' +
+              '<div class="doc8-cust"><span>DISPOSITION</span><b>' + (life.alive ? 'ACTIVE / FILE OPEN' : historyEnded ? 'RECORD ENDED / POST-1103' : 'DECEASED / FILE CLOSED') + '</b></div>' +
             '</div>' +
           '</div>' +
           '<div class="doc8-seal-row">' + sealSubs5.map((x, i) => '<span class="doc8-seal-sub s' + (i + 1) + '" aria-hidden="true" style="--stamp-src:url(' + x.src + ');--tilt:' + x.tilt + 'deg"></span>').join('') + '</div>' +
@@ -1214,7 +1216,7 @@ let pendingWhy: string[] = [];
       <tr><th>PATIENT</th><td>${esc(life.name)}</td><th>FILE NO.</th><td>${medSerial}</td></tr>
       <tr><th>RACE</th><td>${esc(medRaceName)}</td><th>AGE</th><td>${life.age} 岁</td></tr>
       <tr><th>ORIGIN</th><td colspan="3">${esc(birthPlace)}</td></tr>
-      <tr><th>STATUS</th><td>${life.alive ? '☑ ACTIVE' : '☑ DECEASED'}</td><th>INFECTION</th><td>${medInfection}% / ${life.infected ? '阳性' : '阴性'}</td></tr>
+      <tr><th>STATUS</th><td>${life.alive ? '☑ ACTIVE' : historyEnded ? '☑ UNRECORDED' : '☑ DECEASED'}</td><th>INFECTION</th><td>${medInfection}% / ${life.infected ? '阳性' : '阴性'}</td></tr>
       <tr><th>FACILITY</th><td colspan="3">${esc(medFacility)}</td></tr>
       <tr><th>EXAMINER</th><td colspan="3">${esc(medAuthority)}</td></tr>
       <tr><th>RECORD</th><td colspan="3" class="doc10-ab-wide">${esc(medRecordType)}</td></tr>
@@ -1241,7 +1243,7 @@ let pendingWhy: string[] = [];
               '<div><span>PATIENT</span><b>' + esc(life.name) + '</b></div>' +
               '<div><span>ORIGIN</span><b>' + esc(birthPlace) + '</b></div>' +
               '<div><span>RACE</span><b>' + esc(medRaceName) + '</b></div>' +
-              '<div><span>STATUS</span><b>' + (life.alive ? 'ACTIVE / OBSERVATION' : 'DECEASED / CLOSED') + '</b></div>' +
+              '<div><span>STATUS</span><b>' + (life.alive ? 'ACTIVE / OBSERVATION' : historyEnded ? 'UNRECORDED / POST-1103' : 'DECEASED / CLOSED') + '</b></div>' +
               '<div><span>INFECTION</span><b>' + medInfection + '% / ' + (life.infected ? 'POSITIVE' : 'NEGATIVE') + '</b></div>' +
               '<div><span>EXAMINER</span><b>' + esc(medAuthority) + '</b></div>' +
               '<div><span>FACILITY</span><b>' + esc(medFacility) + '</b></div>' +
@@ -1438,7 +1440,7 @@ let pendingWhy: string[] = [];
             '<div><span>SEAL</span><b>INTACT / UNVERIFIED</b></div>' +
             '<div><span>TERMS</span><b>FOB · ARCHIVE</b></div>' +
             '<div><span>ISSUED</span><b>' + esc(baseHead) + '</b></div>' +
-            '<div><span>STATUS</span><b>' + (life.alive ? 'ACTIVE' : 'DECEASED') + '</b></div>' +
+            '<div><span>STATUS</span><b>' + statusShort + '</b></div>' +
             '<div><span>INSPECTION</span><b>ARCHIVE / VERIFIED</b></div>' +
           '</div>' +
           '<div class="doc9-sheetwrap">' +
