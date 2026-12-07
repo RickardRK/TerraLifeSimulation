@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
 import { createLife, tick, choose, resolveChoices } from '../dist/engine/index.js';
 import { EVENTS } from '../dist/data/events/index.js';
+import { CAMPAIGNS } from '../dist/data/campaigns/index.js';
 import { CAREERS } from '../dist/data/careers.js';
 import { LOCAL_CAREERS } from '../dist/data/careerTables.js';
 import { COUNTRIES } from '../dist/data/countries.js';
@@ -30,11 +31,21 @@ for (let i = 0; i < RUNS; i++) {
   }
 }
 
-/* 2) 全库收集：哪些 flag 被设置过 */
+/* 2) 全库收集：哪些 flag 被设置过（事件选项 + 战役 onEnd/阶段选项） */
 const setFlags = new Set();
+const addFlags = (src) => {
+  for (const m of String(src).matchAll(/\.flag\(\s*'([^']+)'\s*\)/g)) setFlags.add(m[1]);
+  for (const m of String(src).matchAll(/\.flags\.add\(\s*'([^']+)'\s*\)/g)) setFlags.add(m[1]);
+};
 for (const e of EVENTS) {
-  if (typeof e.choices !== 'function') {
-    for (const c of e.choices) for (const m of c.r.toString().matchAll(/flag\('([^']+)'\)/g)) setFlags.add(m[1]);
+  if (typeof e.choices === 'function') addFlags(e.choices.toString());
+  else for (const c of (e.choices || [])) if (c.r) addFlags(c.r.toString());
+}
+for (const def of Object.values(CAMPAIGNS)) {
+  if (typeof def.onEnd === 'function') addFlags(def.onEnd.toString());
+  for (const stage of (def.stages || [])) {
+    for (const c of (stage.choices || [])) if (c.r) addFlags(c.r.toString());
+    for (const arr of Object.values(stage.choicesBy || {})) for (const c of arr) if (c.r) addFlags(c.r.toString());
   }
 }
 

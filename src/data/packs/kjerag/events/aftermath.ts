@@ -51,7 +51,7 @@ export const KJ_EVENTS_AFTERMATH: EventDef[] = [
     { t:'下山，去图里卡姆看看', when:s => canWorkAt(s, '图里卡姆'), r:s => { s.flag('transferred'); s.place='图里卡姆'; s.add({fars:2,know:2,wealth:1}); return '你到了图里卡姆。这里的楼比村里高，人也比村里多。'; } },
     { t:'留在山上，继续守圣山', when:s => (['修士','卫士'].includes(s.career) || s.family==='佩尔罗契') && canWorkAt(s, '圣山'), r:s => { s.flag('transferred'); s.place='圣山'; s.district='佩尔罗契领地'; s.add({will:3,fame:1}); return '你留在了山上。风还是那样，钟声比从前多了一次。'; } },
     { t:'回村里，把日子过下去', when:s => canWorkAt(s, '乡下'), r:s => { s.flag('transferred'); s.place='乡下'; s.add({will:2,vit:1}); return '你回了村。雪化得很慢，日子也过得很慢。'; } },
-    { t:'留在原地，哪儿也不去', r:s => { s.flag('transferred'); s.add({will:2}); return '你没有搬。山下的消息一阵一阵传上来，你照旧过自己的日子。'; } }
+    { t:'留在原地，哪儿也不去', when:s => canWorkAt(s, s.place || ''), r:s => { s.flag('transferred'); s.add({will:2}); return '你没有搬。山下的消息一阵一阵传上来，你照旧过自己的日子。'; } }
   ]
 }
 

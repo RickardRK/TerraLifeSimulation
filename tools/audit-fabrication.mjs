@@ -1,13 +1,18 @@
 /* 编造检测：把事件正文切成 4 字片段，看有多少比例在剧情语料里出现过。
    比例过低 = 这段很可能是自己编的，需要人工确认是否「合理」。
    用法：node tools/audit-fabrication.mjs [目标数量] */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { EVENTS } from '../dist/data/events/index.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const raw = readFileSync(join(ROOT, 'corpus', 'text_data.json'), 'utf8');
+const corpusPath = process.env.CORPUS_PATH || join(ROOT, 'corpus', 'text_data.json');
+if (!existsSync(corpusPath)) {
+  console.log('corpus not found: ' + corpusPath + ' (set CORPUS_PATH to enable fabrication audit)');
+  process.exit(0);
+}
+const raw = readFileSync(corpusPath, 'utf8');
 const c = JSON.parse(raw.charCodeAt(0) === 0xFEFF ? raw.slice(1) : raw).zh_CN;
 const text = Object.values(c).join('\n');
 

@@ -218,6 +218,7 @@ aside#stats{
 #stats .cb-block .cb-row b{color:var(--crt-green-soft);font-weight:400}
 #stats .cb-block .track{height:3px;margin-top:4px}
 .stat{margin-bottom:14px}
+.stat .stat-tier{font-style:normal;font-size:9px;color:var(--muted);margin-left:6px;letter-spacing:.04em}
 .stat .row{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);letter-spacing:.12em;margin-bottom:5px}
 .stat .row b{color:var(--paper);font-weight:400;font-size:12px;letter-spacing:0}
 .stat .track{height:4px;background:#192329;border:1px solid #223039;overflow:hidden}

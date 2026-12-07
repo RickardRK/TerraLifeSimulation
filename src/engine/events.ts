@@ -62,14 +62,6 @@ for (const e of EVENTS) {
 }
 /* 哪些事件的选项里会 startCampaign：同一月已经开过战役后，不再给第二条战役入口。 */
 const STARTS_CAMPAIGN = new Map<EventDef, boolean>();
-function eventChoiceSource(ev: EventDef): string {
-  try {
-    if (typeof ev.choices === 'function') return ev.choices.toString();
-    return (ev.choices || []).map(c => {
-      try { return typeof c.r === 'function' ? c.r.toString() : ''; } catch (err) { return ''; }
-    }).join('\n');
-  } catch (err) { return ''; }
-}
 for (const ev of EVENTS) STARTS_CAMPAIGN.set(ev, !!(EVENT_META[ev.id] && EVENT_META[ev.id].startsCampaign));
 function startsCampaign(e: EventDef): boolean {
   return STARTS_CAMPAIGN.get(e) || false;
@@ -410,9 +402,9 @@ export function describeChoice(ch: Choice, s?: State): string {
     const vals = Object.values(seen).flat().map(x => x.v);
     const hasPlus = vals.some(v => v > 0);
     const hasMinus = vals.some(v => v < 0);
-    if (hasPlus && hasMinus) bits.push('有得有失');
-    else if (hasPlus) bits.push('似乎有利');
-    else if (hasMinus) bits.push('似乎有代价');
+    if (hasPlus && hasMinus) bits.push('有得有失（远见不足 30）');
+    else if (hasPlus) bits.push('似乎有利（远见不足 30）');
+    else if (hasMinus) bits.push('似乎有代价（远见不足 30）');
   } else {
     for (const k of Object.keys(seen)) {
       const arr = seen[k];
@@ -433,6 +425,8 @@ export function describeChoice(ch: Choice, s?: State): string {
   const ch1 = /s\.chance\(([0-9.]+)\)/.exec(src);
   if (ch1) bits.push('⚠ ' + Math.round(parseFloat(ch1[1]) * 100) + '% 出岔子');
   if (/\.die\(/.test(src)) bits.push('☠ 可能死');
+  const cost = choiceWealthCost(ch);
+  if (s && cost > 0 && s.stats.wealth < cost && s.stats.wealth + creditOf(s) >= cost) bits.push('可凭声望赊账');
 
   return bits.join(' · ');
 }

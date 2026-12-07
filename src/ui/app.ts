@@ -28,6 +28,12 @@ const STAT_LABEL: Record<string, string> = {
   vit: '体魄', fars: '远见', arts: '源石技艺', know: '学识',
   will: '意志', fame: '声望', wealth: '财富'
 };
+function fameTier(v: number): string {
+  if (v >= 35) return '扬名立万';
+  if (v >= 15) return '声名显赫';
+  if (v >= 5) return '初露锋芒';
+  return '默默无闻';
+}
 
 export function startApp(doc: Document = document, win: Window = window): void {
   initLocale(win.location.search);
@@ -237,7 +243,7 @@ let pendingWhy: string[] = [];
       const d = lastDelta[k] || 0;
       const tag = d === 0 ? '' : (d > 0 ? `<i class="dl up">+${d}</i>` : `<i class="dl down">${d}</i>`);
       return `<div class="stat ${k}${d > 0 ? ' flash-up' : d < 0 ? ' flash-down' : ''}">
-        <div class="row"><span>${STAT_LABEL[k]}${tag}</span><b>${shown}</b></div>
+        <div class="row"><span>${STAT_LABEL[k]}${tag}${k === 'fame' ? `<i class="stat-tier">${fameTier(v)}</i>` : ''}</span><b>${shown}</b></div>
         <div class="track"><i style="width:${pct}%"></i></div>
       </div>`;
     }).join('') + relationMiniHtml();
@@ -413,7 +419,7 @@ let pendingWhy: string[] = [];
       const b = doc.createElement('button');
       if (!row.ok) b.className = 'off';
       if ((row as any).masked) {
-        b.textContent = '你拿不定主意。';
+        b.textContent = '你拿不定主意。（意志不足 25）';
         b.onclick = () => pick(i);
         opts.appendChild(b);
         return;
@@ -1958,7 +1964,7 @@ let pendingWhy: string[] = [];
       const c = localCareer(life.country, k);
       const stages2 = c ? c.stages : (CAREERS[k] ? CAREERS[k].stages : []);
       if (!stages2.length) continue;
-      const gate = c ? ' · 需 ' + (c.gate.stat === 'vit' ? '体魄' : c.gate.stat === 'will' ? '意志' : c.gate.stat === 'know' ? '学识' : c.gate.stat === 'fame' ? '声望' : c.gate.stat === 'wealth' ? '财富' : c.gate.stat) + ' ' + c.gate.min : '';
+      const gate = c ? ' · 需 ' + (STAT_LABEL[c.gate.stat] || c.gate.stat) + ' ' + c.gate.min : '';
       rows.push('<div class="career-transfer"><b>' + stages2[0] + '</b>' + (c && c.local ? ' · ' + c.local : '') + gate + '</div>');
     }
     html += '<div class="career-transfers"><h3>本地可转行当</h3><div class="career-transfer-list">' + (rows.join('') || '<span class="career-empty">没有更多本地行当。</span>') + '</div></div>';
