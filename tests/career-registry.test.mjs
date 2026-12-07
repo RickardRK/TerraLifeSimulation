@@ -15,5 +15,10 @@ for(const c of ['乌萨斯','维多利亚']){
 }
 if(COUNTRY_CAREER_POOLS['乌萨斯'].includes('工匠'))problems.push('乌萨斯工匠未合并');
 if(COUNTRY_CAREER_POOLS['维多利亚'].includes('工匠'))problems.push('维多利亚工匠未合并');
+/* 卡西米尔：4 个核心职业必须与 country / local 对齐。 */
+const kzPool = COUNTRY_CAREER_POOLS['卡西米尔'] || [];
+if (JSON.stringify(kzPool) !== JSON.stringify(COUNTRIES['卡西米尔'].careers)) problems.push('卡西米尔 country careers 未使用职业池');
+for (const id of ['骑士','军人','公司职员','竞技经纪']) if (!kzPool.includes(id)) problems.push('卡西米尔职业池缺少 ' + id);
+for (const local of (LOCAL_CAREERS['卡西米尔'] || [])) if (!kzPool.includes(local.id)) problems.push('卡西米尔本地职业不在国家池：' + local.id);
 if(problems.length){console.log('✗ 职业池注册表');for(const p of problems)console.log(' · '+p);process.exit(1);}
 console.log('✓ 职业池注册表通过：country / local / pack 三方对齐');

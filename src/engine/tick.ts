@@ -7,16 +7,20 @@ import { COUNTRIES } from '../data/countries';
 import { cityDifficulty } from '../data/cityProfile';
 import { getPack, placeOwner } from '../data/packs/index';
 import { dailyLine, flavorEffect, settlementOf } from './state';
-/* 这些行当绑死在地方上：换座城，资历就得重新攒 */
-const SITE_BOUND = ['矿工', '工人', '文官', '农人', '渔民', '研究员', '医者', '教师', '牧民', '猎人', '修士'];
-const FREE_MOVE = ['商人', '工匠', '信使', '镖师', '流民', '拾荒', '佣兵', '匪徒'];
-
-const FLAVOR_CN: Record<string, string> = { vit: '体魄', will: '意志', wealth: '财富', fame: '声望', know: '学识', fars: '远见', arts: '源石技艺' };
 import { pickEvent } from './events';
 import { checkAchievements } from './achievements';
 import type { State, TickResult } from '../types';
 
-function checkDeath(s: State): boolean {
+/* 这些行当绑死在地方上：换座城，资历就得重新攒 */
+const SITE_BOUND = ['矿工', '工人', '文官', '农人', '渔民', '研究员', '医者', '教师', '牧民', '猎人', '修士'];
+const FREE_MOVE = ['商人', '工匠', '信使', '镖师', '流民', '拾荒', '佣兵', '匪徒'];
+
+const FLAVOR_CN                         = { vit: '体魄', will: '意志', wealth: '财富', fame: '声望', know: '学识', fars: '远见', arts: '源石技艺' };
+
+
+                                                  
+
+function checkDeath(s       )          {
   /* 内卫是改造过的：不患矿石病，也不会死于急病/意外这类普通死因；只可能倒在任务里或意志坍缩 */
   const blade = s.career === '内卫';
   if (!blade && s.infection >= 100) { s.die('矿石病走到了最后一步'); return !s.alive; }
@@ -30,8 +34,6 @@ function checkDeath(s: State): boolean {
   if (s.infected) p += 0.004;
   if (s.age > 60) p += (s.age - 60) * 0.002;
   if (s.stats.vit < 15) p += 0.02;
-  if (s.focus === 'health') p *= 0.65;
-  if (s.focus === 'quiet') p *= 0.8;
   if (s.rng() < p) {
     let causes = s.age < 12
       ? ['一场没来由的急病', '一次意外']
@@ -54,8 +56,8 @@ function checkDeath(s: State): boolean {
 
 /* 世界线写入：按条目的年月补写；某月过去了还没写的，下一次调用时补上 */
 /* 世界线正文里的「N月N日」参与同月排序，避免 24 日排在 8 日之前。 */
-const CN_DIGIT: Record<string, number> = { 一:1, 二:2, 三:3, 四:4, 五:5, 六:6, 七:7, 八:8, 九:9, 十:10 };
-function cnNumber(x: string): number {
+const CN_DIGIT                         = { 一:1, 二:2, 三:3, 四:4, 五:5, 六:6, 七:7, 八:8, 九:9, 十:10 };
+function cnNumber(x        )         {
   if (/^\d+$/.test(x)) return Number(x);
   if (x === '十') return 10;
   if (x.startsWith('十')) return 10 + (CN_DIGIT[x[1]] || 0);
@@ -63,16 +65,16 @@ function cnNumber(x: string): number {
   if (x.includes('十')) return (CN_DIGIT[x[0]] || 0) * 10 + (CN_DIGIT[x[2]] || 0);
   return CN_DIGIT[x] || 0;
 }
-function textDay(text: string): number {
+function textDay(text        )         {
   const clean = text.replace(/^\d{4}\s*年：/, '');
   const m = clean.match(/^(?:(?:[一二三四五六七八九十]+|\d+)月)?((?:[一二三四五六七八九十]+|\d+)日)/);
   return m ? cnNumber(m[1]) : 1;
 }
 
-export function logWorld(s: State): void {
-  const done = (i: number, y: number) => s.has('tl' + i + '_' + y);
-  interface Due { i: number; tl: typeof TIMELINE[number]; own: boolean; month: number; day: number; age: number; text: string; }
-  const due: Due[] = [];
+export function logWorld(s       )       {
+  const done = (i        , y        ) => s.has('tl' + i + '_' + y);
+                                                                                                                                
+  const due        = [];
   for (let i = 0; i < TIMELINE.length; i++) {
     const tl = TIMELINE[i];
     if (tl.y > s.year) continue;
@@ -83,6 +85,8 @@ export function logWorld(s: State): void {
     if (tl.personal) continue;
     if (done(i, tl.y)) continue;
     const own = !!(tl.c && tl.c.includes(s.country));
+    /* 战役阶段已经承担本国历史正文；此时再播本国时间线会重复温德米尔/撤军等消息。 */
+    if (s.campaign && own) { s.flags.add('tl' + i + '_' + tl.y); continue; }
     const month = tl.m || (tl.y < s.year ? 12 : (s.month || 1));
     const age = Math.max(0, tl.y - s.birthYear);
     const body = own ? tl.t : (tl.alt || tl.t);
@@ -92,15 +96,15 @@ export function logWorld(s: State): void {
   if (!due.length) return;
 
   /* 重要度：只用于给「别的国家」挑几条，不改变本国视角 */
-  const important = (x: Due) => /战争|独立|政变|陷落|撤军|登基|被杀|刺杀|王冠|建国|废除|天灾|起义|革命|条约|合并|分裂|元首|皇帝|国王/.test(x.tl.t);
-  const hash = (x: Due) => {
+  const important = (x     ) => /战争|独立|政变|陷落|撤军|登基|被杀|刺杀|王冠|建国|废除|天灾|起义|革命|条约|合并|分裂|元首|皇帝|国王/.test(x.tl.t);
+  const hash = (x     ) => {
     let h = 2166136261;
     const src = s.seed + ':' + x.i + ':' + x.tl.y + ':' + x.month;
     for (let i = 0; i < src.length; i++) h = Math.imul(h ^ src.charCodeAt(i), 16777619);
     return h >>> 0;
   };
 
-  const picked: Due[] = [];
+  const picked        = [];
   const own = due.filter(x => x.own);
   picked.push(...own);
   /* 非本国：按国家开放度控制年度上限；邻国事件优先于远方大事。
@@ -111,8 +115,8 @@ export function logWorld(s: State): void {
   const neighbors = pack?.timeline?.neighbors ?? [];
   const FOREIGN_PER_CALL = 3;
   const FOREIGN_PER_YEAR = Math.max(3, Math.min(7, Math.round(3 + infoOpen * 5)));
-  const near = (x: Due) => !!(x.tl.c && x.tl.c.some(c => neighbors.includes(c)));
-  const foreignVisible = (x: Due): boolean => {
+  const near = (x     ) => !!(x.tl.c && x.tl.c.some(c => neighbors.includes(c)));
+  const foreignVisible = (x     )          => {
     const scope = x.tl.scope;
     if (scope === 'local') return false;
     if (scope === 'regional') return near(x);
@@ -127,7 +131,7 @@ export function logWorld(s: State): void {
   const hushed = !!hush && s.year < hush.untilYear;
   if (hushed) {
     /* 封闭国家：重要/邻国消息照常播报几条，其余压成一条模糊商队消息。 */
-    const normalPerYear = Math.max(1, hush!.normalPerYear ?? 1);
+    const normalPerYear = Math.max(1, hush .normalPerYear ?? 1);
     const normal = foreignDue
       .filter(x => near(x) || important(x))
       .sort((a, b) => (near(b) ? 1 : 0) - (near(a) ? 1 : 0) || (important(b) ? 1 : 0) - (important(a) ? 1 : 0) || hash(a) - hash(b))
@@ -141,11 +145,11 @@ export function logWorld(s: State): void {
       const d = rest[0];
       picked.push({
         ...d,
-        text: (d.tl.y === s.year ? '' : d.tl.y + ' 年：') + (hush!.text || '山外传来一些模糊的消息。')
+        text: (d.tl.y === s.year ? '' : d.tl.y + ' 年：') + (hush .text || '山外传来一些模糊的消息。')
       });
     }
   } else {
-    const groups = new Map<string, Due[]>();
+    const groups = new Map               ();
     for (const x of foreignDue) {
       const k = String(x.tl.y);
       (groups.get(k) || groups.set(k, []).get(k)).push(x);
@@ -174,7 +178,7 @@ export function logWorld(s: State): void {
       day: x.day,
       text: x.text,
       kind: x.own ? 'worldSelf' : 'world'
-    } as State['log'][number];
+    }                        ;
     const key = x.tl.y * 12 + x.month;
     let at = s.log.findIndex(y => (y.year * 12 + y.month) > key || ((y.year * 12 + y.month) === key && (y.day || 1) > x.day));
     if (at < 0) at = s.log.length;
@@ -185,8 +189,8 @@ export function logWorld(s: State): void {
 
 /* 战役阶段正文常以「十月」「十二月八日」开头。战役按天推进时，
    如果阶段文本已经跳到后面的月份，日志标签也要跟着跳，不能整场都标开局月。 */
-function stageMonth(text: string): number {
-  const CN: Record<string, number> = { 一:1, 二:2, 三:3, 四:4, 五:5, 六:6, 七:7, 八:8, 九:9, 十:10, 十一:11, 十二:12 };
+function stageMonth(text        )         {
+  const CN                         = { 一:1, 二:2, 三:3, 四:4, 五:5, 六:6, 七:7, 八:8, 九:9, 十:10, 十一:11, 十二:12 };
   let m = text.match(/^(十二|十一|十|九|八|七|六|五|四|三|二|一)月/);
   if (!m) m = text.match(/(十二|十一|十|九|八|七|六|五|四|三|二|一)月/);
   if (m) return CN[m[1]];
@@ -194,9 +198,13 @@ function stageMonth(text: string): number {
   return n ? Number(n[1]) : 0;
 }
 
-export function tick(s: State): TickResult {
+export function tick(s       )             {
   if (!s.alive) return { kind: 'dead' };
   if (s.pending) return { kind: 'pending' };
+
+  /* 地点可能被事件改过；聚落类型必须跟着当前地点走，否则会刷出城市场景 */
+  const settledNow = settlementOf(s);
+  if (settledNow) s.settlement = settledNow;
 
   /* 换了国家，原来的军职和官职就不作数了 */
   if (s.career && s.careerCountry && s.careerCountry !== s.country &&
@@ -229,14 +237,16 @@ export function tick(s: State): TickResult {
   getPack(s.country)?.history?.normalizePlace?.(s, 'early');
 
   /* 换了城市：绑地方的差事要从头做起（调令除外） */
-  if (s.alive && s.career && SITE_BOUND.includes(s.career) && s.prevPlace && s.place !== s.prevPlace) {
+  const packSiteBound = getPack(s.country)?.siteBoundCareers || [];
+  if (s.alive && s.career && (SITE_BOUND.includes(s.career) || packSiteBound.includes(s.career)) && s.prevPlace && s.place !== s.prevPlace) {
     if (s.has('transferred')) {
       s.flags.delete('transferred');
     } else {
       const lost = s.careerTier > 0 ? 1 : 0;
+      const justEntered = s.careerSince >= s.year;
       if (s.careerTier > 0) s.careerTier--;
       s.careerSince = s.year;
-      s.logYear('换了地方，' + s.career + '这行的资历得重新攒' + (lost ? '，你掉了一档。' : '。'), 'milestone');
+      if (!justEntered) s.logYear('换了地方，' + s.career + '这行的资历得重新攒' + (lost ? '，你掉了一档。' : '。'), 'milestone');
     }
   }
   if (s.alive) s.prevPlace = s.place;
@@ -334,7 +344,7 @@ export function tick(s: State): TickResult {
     /* 过了编年史的最后一页：这一生到此为止 */
     if (s.year >= 1104 && !s.flags.has('postcanon')) {
       s.flags.add('postcanon');
-      s.logYear('此后的事，史书上还没有写。', 'milestone');
+      s.logYear('此后的事，史书上还没有写。你没有死，只是编年史到这里为止。', 'milestone');
       s.alive = false;
       s.deathCause = '此后的事，史书上还没有写';
       return { kind: 'death' };
@@ -382,18 +392,6 @@ export function tick(s: State): TickResult {
       s.add({ will: -1 });
     }
 
-    /* 年度重心：15 岁后选定一次，持续影响每年的小结算 */
-    if (s.alive && s.age >= 15 && s.focus) {
-      if (s.focus === 'work') s.add({ wealth: 2, vit: -1 });
-      else if (s.focus === 'health') s.add({ vit: 2, wealth: -1 });
-      else if (s.focus === 'quiet') s.add({ fars: 1, fame: -1 });
-      else if (s.focus === 'craft') {
-        const lc = localCareer(s.country, s.career || '');
-        const st = lc ? lc.stat : ((CAREERS[s.career] || { stat: 'know' }).stat || 'know');
-        s.add({ [st]: 1 });
-      }
-    }
-
     /* 一年一次的身体与处境变化 */
     if (s.age > 40 && s.age % 3 === 0) s.add({ vit: -1 });
     if (s.age > 60 && s.age % 2 === 0) s.add({ vit: -1 });
@@ -417,13 +415,13 @@ export function tick(s: State): TickResult {
         }
       }
       if (burst) {
-        const texts: Record<number, string> = {
+        const texts                         = {
           25: '体检报告上第一次出现「源石结晶沉积」。医生把声音放得很低，让你半年后再来。',
           40: '你咳出一小块带血的结晶。医生看了一眼，把病历翻到背面去写。',
           60: '感染爆发了。你烧了七天，退烧时连指甲都发黑。诊所的人说，能熬过这一关的，不多。'
         };
         s.logYear(texts[burst], 'event');
-        const deathP = (burst >= 60 ? 0.35 : burst >= 40 ? 0.18 : 0.08) * (s.focus === 'health' ? 0.65 : 1);
+        const deathP = burst >= 60 ? 0.35 : burst >= 40 ? 0.18 : 0.08;
         if (s.chance(deathP)) {
           s.die('矿石病急性发作');
           if (!s.alive) return { kind: 'death', cause: s.deathCause };
@@ -431,7 +429,7 @@ export function tick(s: State): TickResult {
         s.add({ vit: burst >= 60 ? -3 : burst >= 40 ? -2 : -1 });
       } else if (s.infection >= 60) {
         /* 撑过 60 不是通关：之后每年都可能急性恶化。 */
-        const p = (0.05 + (s.infection - 60) * 0.003) * (s.focus === 'health' ? 0.65 : 1);
+        const p = 0.05 + (s.infection - 60) * 0.003;
         if (s.chance(p)) {
           s.logYear('这一年感染反复发作，你咳得直不起腰。', 'event');
           s.die('矿石病急性发作');
@@ -453,7 +451,7 @@ export function tick(s: State): TickResult {
 
     /* 在行当里待够年头、本事也够，就自然往上走一格 */
     if (s.career && s.careerTier < 3 && s.age >= 20) {
-      const need = (s.focus === 'craft' ? 5 : 6) * (s.careerTier + 1);
+      const need = 6 * (s.careerTier + 1);
       const years = s.year - s.careerSince;
       const lc = localCareer(s.country, s.career);
       const statOk = !lc || (s.stats[lc.stat] || 0) >= [0, lc.gate.min - 5, lc.gate.min + 10, lc.gate.min + 25][s.careerTier + 1];
@@ -481,11 +479,16 @@ export function tick(s: State): TickResult {
       const upkeep = 1 + (s.careerTier >= 2 ? 1 : 0);
       const net = pay - upkeep;
       if (net !== 0) s.add({ wealth: net });
-      if (s.focus === 'work') s.add({ wealth: Math.max(1, Math.round(pay * 0.5)) });
     } else if (s.stats.wealth > 8) {
       s.add({ wealth: 1 });        // 无业但有钱：利息
     }
     if (s.stats.wealth < 0) s.add({ wealth: 1 });   // 还债
+
+    /* 负债会伤名声：每年最多掉 1 点，不会直接清零 */
+    if (s.stats.wealth < 0 && s.stats.fame > 0) {
+      s.stats.fame = Math.max(0, s.stats.fame - 1);
+      s.logYear('你欠着钱，名字在周围传开了。声望 -1。', 'event');
+    }
 
     /* 成就：数值达标就记一笔（每年结算一次） */
     checkAchievements(s);
@@ -559,7 +562,7 @@ export function tick(s: State): TickResult {
     const fx = flavorEffect(raw);
     const parts = Object.entries(fx).filter(([, v]) => v !== 0).map(([k, v]) => FLAVOR_CN[k] + (v > 0 ? ' +' : ' -') + Math.abs(v));
     if (parts.length) {
-      s.add(Object.fromEntries(Object.entries(fx).filter(([, v]) => v !== 0)) as Record<string, number>);
+      s.add(Object.fromEntries(Object.entries(fx).filter(([, v]) => v !== 0))                          );
       line = raw + '（' + parts.join('、') + '）';
     }
   }

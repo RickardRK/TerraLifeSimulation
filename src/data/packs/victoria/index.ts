@@ -56,6 +56,8 @@ export const VICTORIA_PACK: CountryPack = {
   geography: {
     regions: [{ name: '维多利亚', kind: 'other', places: COUNTRIES['维多利亚'].places || [] }],
     placesAt: () => [...(COUNTRIES['维多利亚'].places || [])],
+    initialSettlement: (place) => (place === '某座移动城市' || place.endsWith('·某座移动城市')) ? 'mobile' : (['乡下','无名村庄'].includes(place) ? 'wild' : 'town'),
+    settlementOf: (place) => (place === '某座移动城市' || place.endsWith('·某座移动城市')) ? 'mobile' : (['乡下','无名村庄'].includes(place) ? 'wild' : 'town'),
     wealthBias: (district) => DUCHY_BIAS[district] || 0,
     isMobile: () => true,
     ownsPlace: (place) => !!place && (place.includes('·') || (COUNTRIES['维多利亚'].places || []).includes(place)),

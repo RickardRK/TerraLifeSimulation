@@ -1,4 +1,5 @@
 import type { EventDef } from "../../types";
+import { MESSENGER_ENABLED } from "../features";
 
 export const EVENTS: EventDef[] = [
 
@@ -15,7 +16,7 @@ export const EVENTS: EventDef[] = [
 
 {
     id:'sami_letter', w:8, once:true, pri:1,
-    cond:s => s.country==='萨米' && s.career==='信使' && s.age>=15,
+    cond:s => MESSENGER_ENABLED && s.country==='萨米' && s.career==='信使' && s.age>=15,
     text:s => '这趟信要送到雪线以北的第三个哨所。排班表上，上一个人的名字被划掉了，没人说是怎么划的。',
     choices:[
       { t:'去', r:s => { s.add({wealth:2,fame:3,will:2}); if (s.chance(0.2)) { s.die('冻死在雪线以北的第三个哨所外'); return '你没有走到。'; } return '你走到了。哨所的人接过信，先给了你一碗热的。'; } },

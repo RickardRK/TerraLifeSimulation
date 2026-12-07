@@ -22,6 +22,8 @@ const files = [
   ...walk(join(DIST, 'data', 'events')),
   ...walk(join(DIST, 'engine')),
   ...walk(join(DIST, 'data', 'campaigns')),
+  ...walk(join(DIST, 'data', 'packs')),
+  ...walk(join(DIST, 'ui')),
   join(DIST, 'data', 'stageExtras.js'),
   join(DIST, 'data', 'achievements.js'),
 ];

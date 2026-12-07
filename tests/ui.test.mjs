@@ -44,17 +44,24 @@ const document = {
   },
   querySelectorAll(sel) { return sel === '[data-speed]' ? speedBtns : []; },
   createElement() { return makeEl(); },
-  addEventListener() {}
+  addEventListener(type, fn) { if (type === 'keydown') keyHandler = fn; }
 };
 
 let tickFn = null;
+const autosaveStore = new Map();
 const window = {
   location: { search: '' },
   setInterval: (fn) => { tickFn = fn; return 1; },
   clearInterval: () => { tickFn = null; },
   setTimeout: () => 1,
-  scrollTo() {}
+  scrollTo() {},
+  localStorage: {
+    getItem: k => autosaveStore.has(k) ? autosaveStore.get(k) : null,
+    setItem: (k, v) => { autosaveStore.set(k, String(v)); },
+    removeItem: k => { autosaveStore.delete(k); }
+  }
 };
+let keyHandler = null;
 
 startApp(document, window);
 
@@ -79,6 +86,7 @@ function runOnce() {
 }
 
 /* 随机人生可能早夭：跑三次，取最好的一次 */
+document.querySelector('#f-seed').value = 'ui-autosave-1';
 document.querySelector('#btn-start').onclick();
 document.querySelector('#btn-birth-confirm').onclick();
 document.querySelector('#btn-career-route').onclick();
@@ -86,6 +94,23 @@ if (!document.querySelector('#career-body').innerHTML) { console.log('职业路�
 document.querySelector('#btn-career-close').onclick();
 if (!document.querySelector('#stats').innerHTML.includes('rel-mini-locked')) { console.log('人情网预览没有年龄锁'); process.exit(1); }
 if (!document.querySelector('#btn-relations').disabled) { console.log('人情网按钮没有年龄锁'); process.exit(1); }
+
+/* 自动存档：一次选择后应写入，且读取得到的 choices 非空。 */
+let firstChoiceGuard = 0;
+while (tickFn && firstChoiceGuard++ < 1600 && document.querySelector('#choice').classList.contains('hidden')) tickFn();
+const firstOpts = document.querySelector('#choice-opts');
+if (!document.querySelector('#choice').classList.contains('hidden') && firstOpts.children.length) firstOpts.children[0].onclick();
+const autosaveRaw = autosaveStore.get('terra-autosave-v1');
+if (!autosaveRaw || !JSON.parse(autosaveRaw).choices?.length) { console.log('自动存档没有写入选择'); process.exit(1); }
+
+/* 地图遮罩打开时计时器不应推进；Esc 应关闭。 */
+document.querySelector('#btn-map').onclick();
+const logsBeforeOverlay = document.querySelector('#log').children.length;
+for (let i = 0; i < 8 && tickFn; i++) tickFn();
+if (document.querySelector('#log').children.length !== logsBeforeOverlay) { console.log('地图遮罩打开时仍在推进时间'); process.exit(1); }
+if (!keyHandler) { console.log('键盘处理器没有注册'); process.exit(1); }
+keyHandler({ code: 'Escape', key: 'Escape', target: { tagName: 'BODY', isContentEditable: false }, preventDefault() {} });
+if (!document.querySelector('#map-overlay').classList.contains('hidden')) { console.log('Esc 没有关闭地图'); process.exit(1); }
 const runs = [];
 for (let i = 0; i < 3; i++) {
   runs.push(runOnce());
@@ -128,4 +153,31 @@ document.querySelector('#import-json').value = JSON.stringify(replayData);
 document.querySelector('#btn-import-run').onclick();
 const importOk = !document.querySelector('#end').classList.contains('hidden') || !document.querySelector('#game').classList.contains('hidden');
 if (!importOk) { console.log('回放导入失败：' + document.querySelector('#import-msg').textContent); process.exit(1); }
+if (!document.querySelector('#seedbox').textContent.includes(replayData.seed)) { console.log('回放导入后 seed 不一致'); process.exit(1); }
 console.log('回放导入通过');
+
+/* v2 回放 + 七套档案：强制 style 后各跑一局，确认每套都能渲染。 */
+for (let si = 0; si < 7; si++) {
+  window.location.search = '?style=' + si;
+  document.querySelector('#btn-again').onclick();
+  document.querySelector('#btn-birth-confirm').onclick();
+  runOnce();
+  const dossier = document.querySelector('#e-dossier').innerHTML;
+  if (!dossier.includes('ARCHIVE STYLE // ' + (si + 1) + ' / 7')) {
+    console.log('档案样式渲染失败：style=' + si);
+    process.exit(1);
+  }
+}
+window.location.search = '';
+console.log('七套档案渲染通过');
+
+/* 档案陈列柜：完成七局后应有记录和样式收集。 */
+document.querySelector('#btn-home').onclick();
+document.querySelector('#btn-archive-open').onclick();
+if (document.querySelector('#archive').classList.contains('hidden')) { console.log('档案陈列柜没有打开'); process.exit(1); }
+const archiveStats = document.querySelector('#archive-stats').innerHTML;
+const archiveList = document.querySelector('#archive-list').innerHTML;
+if (!archiveStats.includes('已归档') || !archiveStats.includes('/ 7') || !archiveList.includes('archive-record')) { console.log('档案陈列柜没有记录'); process.exit(1); }
+document.querySelector('#btn-archive-close').onclick();
+if (!document.querySelector('#archive').classList.contains('hidden')) { console.log('档案陈列柜没有关闭'); process.exit(1); }
+console.log('档案陈列柜通过');

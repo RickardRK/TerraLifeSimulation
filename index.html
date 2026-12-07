@@ -63,6 +63,8 @@
       <input id="f-seed" placeholder="相同种子 + 相同选择 = 相同一生" />
     </div>
     <button class="go" id="btn-start">开始这一生</button>
+    <button class="go secondary hidden" id="btn-continue" type="button">继续上次未完的一生</button>
+    <button class="go secondary" id="btn-archive-open" type="button">档案陈列柜</button>
     <button class="go secondary" id="btn-import-open" type="button">导入回放</button>
   </div>
 
@@ -103,6 +105,19 @@
   <div class="acts">
     <button class="primary" id="btn-import-run">开始复盘</button>
     <button id="btn-import-close">返回开始</button>
+  </div>
+</section>
+
+<!-- 档案陈列柜 -->
+<section id="archive" class="screen console-panel hidden">
+  <div class="console-label">ARCHIVE // COLLECTION</div>
+  <h2>档案陈列柜</h2>
+  <p class="lede">这里保存你走完的每一局。样式仍按本局随机，不会因为读取陈列柜而改变。</p>
+  <div id="archive-stats" class="archive-stats"></div>
+  <div id="archive-list" class="archive-list"></div>
+  <div class="acts">
+    <button class="primary" id="btn-archive-close">返回开始</button>
+    <button id="btn-archive-clear">清空陈列</button>
   </div>
 </section>
 

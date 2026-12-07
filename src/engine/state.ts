@@ -69,13 +69,22 @@ export function pickRace(rng: () => number, country: Country): Race {
   return RACES.find(x => x.n === n) || RACES[Math.floor(rng() * RACES.length)];
 }
 
-export function makeName(rng: () => number, group: string, gender: '男' | '女'): string {
+export function makeName(rng: () => number, group: string, gender: '男' | '女', withPatronymic = false): string {
   const pool = NAME_POOL[group] || NAME_POOL.west;
   const g = gender === '女' ? pool.female : pool.male;
   const given = g[Math.floor(rng() * g.length)];
   const famPool = gender === '女' && pool.familyFemale ? pool.familyFemale : pool.family;
   const fam = famPool[Math.floor(rng() * famPool.length)];
-  return group === 'east' ? fam + given : given + '·' + fam;
+  if (group === 'east') return fam + given;
+  if (withPatronymic && pool.patronymic && pool.male.length) {
+    /* 不额外消耗主 RNG：父称只按姓名做稳定散列，避免改变既有种子的行为流。 */
+    let hseed = 0;
+    for (const ch of given + '·' + fam) hseed = (hseed * 31 + ch.charCodeAt(0)) | 0;
+    const father = pool.male[Math.abs(hseed) % pool.male.length];
+    const forms = pool.patronymic[father];
+    if (forms) return given + '·' + (gender === '女' ? forms[1] : forms[0]) + '·' + fam;
+  }
+  return given + '·' + fam;
 }
 
 function birthText(s: State): string {
@@ -137,7 +146,7 @@ const DEFAULT_PLACES: Record<string, string> = {
   '卡西米尔': '乡下', '维多利亚': '乡下', '拉特兰': '城里', '莱塔尼亚': '乡下',
   '哥伦比亚': '乡下', '伊比利亚': '海边的镇子', '阿戈尔': '海底的城', '东': '乡下',
   '炎': '乡下', '叙拉古': '乡下', '萨尔贡': '沙里的镇子', '萨米': '雪原',
-  '谢拉格': '山口', '卡兹戴尔': '乡下', '雷姆必拓': '矿镇', '玻利瓦尔': '乡下', '荒地': '营地'
+  '谢拉格': '无名村庄', '卡兹戴尔': '乡下', '雷姆必拓': '矿镇', '玻利瓦尔': '乡下', '荒地': '营地'
 };
 
 export function createLife(opts: LifeOptions = {}): State {
@@ -188,7 +197,9 @@ export function createLife(opts: LifeOptions = {}): State {
 
   const stats = {} as Stats;
   const baseKeys: StatKey[] = ['vit', 'fars', 'arts', 'know', 'will'];
-  for (const k of baseKeys) stats[k] = 30 + Math.floor(rng() * 18);
+  for (const k of baseKeys) stats[k] = k === 'will' || k === 'fars'
+    ? 18 + Math.floor(rng() * 15)   // 意志/远见单独更低：年轻人还没被雪境磨硬
+    : 30 + Math.floor(rng() * 18);
   for (const k of Object.keys(race.m) as StatKey[]) {
     if (baseKeys.includes(k)) stats[k] += race.m[k] as number;
   }
@@ -207,7 +218,7 @@ export function createLife(opts: LifeOptions = {}): State {
 
   const s: State = {
     seed, rng, pick, rnd,
-    name: opts.name || makeName(rng, country.group, gender),
+    name: opts.name || makeName(rng, country.group, gender, country.group === 'north' && estate === '贵族'),
     gender,
     country: countryName,
     birthCountry: countryName,
@@ -259,8 +270,6 @@ export function createLife(opts: LifeOptions = {}): State {
       const base = countryDanger(s.country) * cityDifficulty(s.place, s.country);
       const pol = (COUNTRIES[s.country] || {}).infectedPolicy || 'mixed';
       let d = base * policyPressure(pol, s.infected);
-      if (s.focus === 'quiet') d *= 0.8;
-      if (s.focus === 'health') d *= 0.9;
       return d;
     },
     has: (k: string) => s.flags.has(k),
@@ -270,6 +279,8 @@ export function createLife(opts: LifeOptions = {}): State {
         let v = o[k] as number;
         /* 意志涨得太快了：所有正向意志加成按七折算（向下取整，至少 1） */
         if (k === 'will' && v > 1) v = Math.max(1, Math.round(v * 0.7));
+        /* 谢拉格不是文书社会：非公司职员的学识增长减半，避免人人都是读书人 */
+        if (k === 'know' && v > 1 && s.country === '谢拉格' && s.career !== '公司职员') v = Math.max(1, Math.floor(v / 2));
         if (k === 'wealth') s.stats.wealth = clamp(s.stats.wealth + v, -9, 40);
         else s.stats[k] = clamp((s.stats[k] || 0) + v, 0, 99);
       }
@@ -330,9 +341,19 @@ export function createLife(opts: LifeOptions = {}): State {
       }
       /* 还在特殊职业里：普通转职一律无效，必须先 leaveCareer() */
       if (SPECIAL_CAREERS.includes(s.career) && s.career !== key) return;
+      const syncCareerPlace = () => {
+        if (s.country === '谢拉格' && s.place) {
+          const lc: any = localCareer(s.country, s.career);
+          if (lc?.places?.length && !lc.places.includes(s.place)) {
+            s.place = lc.places[0];
+            s.district = '';
+          }
+        }
+      };
       /* 同一行当重复调用：不把等级打回去（否则会出现「升了两次跑单帮」） */
       if (s.career === key) {
         if (tier !== undefined && tier > s.careerTier) s.careerTier = tier;
+        syncCareerPlace();
         return;
       }
       /* 离开军队就不再挂番号：流民不该显示「第七集团军」 */
@@ -353,9 +374,17 @@ export function createLife(opts: LifeOptions = {}): State {
       s.career = key;
       s.careerTier = t;
       s.lastCareerChangeYear = s.year;
+      syncCareerPlace();
       /* 成为内卫：旧感染被压住（tick 不再推进、也不会病死），但不抹掉感染标记——保持「感染不可逆」的存档一致性 */
     },
     setCareerIfEmpty: (key: string, tier?: number) => { if (!s.career) s.setCareer(key, tier); },
+    setCareerTier: (tier: number) => {
+      if (!s.career) return;
+      const t = Math.max(0, Math.min(3, Math.floor(tier)));
+      if (t === s.careerTier) return;
+      s.careerTier = t;
+      s.careerSince = s.year;
+    },
     promote: (force?: boolean) => {
       if (s.careerTier >= 3) return false;
       if (CAREERS[s.career] && CAREERS[s.career].flat) return false;
@@ -410,8 +439,6 @@ export function createLife(opts: LifeOptions = {}): State {
       const skill = s.stats.vit * 0.7 + s.stats.arts * 0.6;
       const cut = Math.min(0.45, Math.max(0, (skill - 45) / 110));
       const mul = s.campaign && s.campaignIntensity ? s.campaignIntensity : 1;
-      if (s.focus === 'health') p *= 0.65;
-      if (s.focus === 'quiet') p *= 0.8;
       return s.rng() < p * (1 - cut) * mul;
     },
 
@@ -467,7 +494,7 @@ export function createLife(opts: LifeOptions = {}): State {
       if (s.has('retired')) return null;
       if (!s.career) return null;
       const lc = localCareer(s.country, s.career);
-      const need = (SPECIAL_CAREERS.includes(s.career) ? 4 : 6) * (s.careerTier + 1) - (s.focus === 'craft' ? 1 : 0);
+      const need = (SPECIAL_CAREERS.includes(s.career) ? 4 : 6) * (s.careerTier + 1);
       const years = Math.max(0, s.year - s.careerSince);
       const statKey = lc ? lc.stat : 'will';
       const needStat = lc ? [0, lc.gate.min - 5, lc.gate.min + 10, lc.gate.min + 25][Math.min(3, s.careerTier + 1)] : 0;
@@ -546,8 +573,14 @@ export function dailyLine(s: State): string {
   const baby = s.age <= 3;
   const child = s.age <= 5;
   if (baby) pool.push(...DAILY_BABY);
-  else if (s.age <= 12) pool.push(...DAILY_YOUNG);
-  else if (s.age <= 50) pool.push(...DAILY_ADULT);
+  else if (s.age <= 12) {
+    const young = s.country === '谢拉格' ? DAILY_YOUNG.filter(d => !/源石虫/.test(d)) : DAILY_YOUNG;
+    pool.push(...young);
+  }
+  else if (s.age <= 50) {
+    const adult = s.country === '谢拉格' ? DAILY_ADULT.filter(d => !/雨|发霉/.test(d)) : DAILY_ADULT;
+    pool.push(...adult);
+  }
   else pool.push(...DAILY_OLD);
   /* 幼儿不该看到「纠察查证件」「矿上念名单」这类事 */
   if (!child) for (const d of (COUNTRIES[s.country] || { daily: [] }).daily) pool.push(d);
@@ -583,7 +616,10 @@ export function dailyLine(s: State): string {
         if (urban.test(pool[i]) && !/村|田|地|雪|风/.test(pool[i])) pool.splice(i, 1);
       }
     }
-    if (s.rng() < 0.45) pool.push(...DAILY_WORLD);
+    if (s.rng() < 0.45) {
+    const world = s.country === '谢拉格' ? DAILY_WORLD.filter(d => !/报纸|官仓|传单|勘探队/.test(d)) : DAILY_WORLD;
+    pool.push(...world);
+  }
   }
 
   let line = pool[Math.floor(s.rng() * pool.length)];

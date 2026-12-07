@@ -1,4 +1,5 @@
 import type { EventDef } from "../../types";
+import { MESSENGER_ENABLED } from "../features";
 
 export const EVENTS: EventDef[] = [
 
@@ -52,7 +53,7 @@ export const EVENTS: EventDef[] = [
   /* ───────── 天灾信使 ───────── */
   {
     id:'rim_catastrophe_scout', w:6, once:true, settlement:['town','wild'], jobs:['矿工','信使','工匠','研究员'],
-    cond:s => s.country==='雷姆必拓' && s.age>=15,
+    cond:s => MESSENGER_ENABLED && s.country==='雷姆必拓' && s.age>=15,
     text:s => '矿队随行的天灾信使要换人。老信使说这活得有人愿意学，学会之前得先跟着跑三年。',
     choices:[
       { t:'跟着学看天', r:s => { s.add({know:4,will:2}); s.setCareer('信使',0); return '你学会了看云底的颜色，也学会了在别人都不信的时候坚持改道。'; } },

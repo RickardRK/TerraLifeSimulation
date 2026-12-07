@@ -60,15 +60,16 @@ export const COUNTRIES: Record<string, Country> =  {
     daily:['雨从早上就没停，街上只有一把伞在走。','咖啡馆里两个人谈了一下午，走的时候握了手。','报纸上已经不屑登记又有哪些死人的消息。','城邦议会在选举，投票站门口的花圈比传单还多。','教堂的钟按时响，一年里只有婚礼和葬礼用得上。']
   },
   '卡西米尔': {
+    places:['卡瓦莱利亚基','茨沃涅克','滴水村','乡下','无名村庄','无名小镇','某座移动城市'],
     climate:'temperate',
     settlements:{mobile:0.3, town:0.6, wild:0.1},
     mobileCity:true,
 
     races: {"库兰塔":10,"埃拉菲亚":3,"札拉克":3,"菲林":2,"佩洛":2},
     open: 0.15,
-    danger:3, group:'west',
+    danger:3, group:'kazimierz',
     mods:{ fars:4, fame:3, wealth:2 },
-    careers:['骑士','竞技经纪','商人','工匠','佣兵'],
+    careers: COUNTRY_CAREER_POOLS['卡西米尔'],
     infectedPolicy:'mixed',
     desc:'骑士竞技之城。掌声是真的，合同也是真的。',
     daily:['竞技场的排水沟里全是血，第二天照样满座。','赞助商在包厢里举杯，解说员在下面喊得喉咙出血。','擦鞋童在卖骑士卡，印得比官方还好看。','一个没落的家徽被摘下来，当作废铁卖。','有不认识的员工醉倒在长凳上。']
@@ -121,7 +122,7 @@ export const COUNTRIES: Record<string, Country> =  {
     open: 0.08,
     danger:4, group:'north',
     mods:{ will:6, vit:3, know:1 },
-    careers:['猎人','牧民','信使','萨满','佣兵'],
+    careers:['猎人','牧民','萨满','佣兵'],
     infectedPolicy:'open',
     desc:'雪原、长夜与邪魔。这里的人不迷信，他们只是知道。',
     daily:['北边的天光亮了一整晚，老人让大家都进屋。','部族里又有人染了病，萨满守着火堆坐了整夜。','雪比往年深，驮兽群往南走了。','树上挂着密文版，是旅人留下的记号，也可能是警告。']
@@ -148,7 +149,7 @@ export const COUNTRIES: Record<string, Country> =  {
     open: 0.06,
     danger:2, group:'west',
     mods:{ fame:5, arts:4, wealth:3 },
-    careers:['公证人','修士','信使','乐师','工匠','卫士'],
+    careers:['公证人','修士','乐师','工匠','卫士'],
     infectedPolicy:'quarantine',
     desc:'圣城。钟声、铳械、公证所，还有全泰拉最好的甜品。',
     daily:['晨祷的钟敲过，街上才开始有人。','公证所门口排着队，抱着骨灰盒的那位站了很久。','甜品铺子出了新口味，排队的人比公证所还多。','两个萨科塔在街角吵起来，过一会儿就响起了爆炸声。','万国信使的驮兽车停在驿站，车帘一直没拉开。']
@@ -214,7 +215,7 @@ export const COUNTRIES: Record<string, Country> =  {
     open: 0.12,
     danger:3, group:'north',
     mods:{ vit:5, wealth:1 },
-    careers:['矿工','公司职员','信使','工匠','商人'],
+    careers:['矿工','公司职员','工匠','商人'],
     infectedPolicy:'mixed',
     desc:'矿业公司的地方。地面上的城市是给股东看的，地下才是给人住的。',
     daily:['矿上的汽笛响了几声，意思是有人没上来。','公司发了新的安全手册，油墨味还没散。','自来水里全是铁锈味，又有人抱怨新发的头盔不合适。','一批外乡人下了矿，脸都还没认熟。']
@@ -227,7 +228,7 @@ export const COUNTRIES: Record<string, Country> =  {
     open: 0.3,
     danger:5, group:'north',
     mods:{ vit:4, will:5, wealth:-3, fame:-2 },
-    careers:['流民','佣兵','拾荒','信使','匪徒'],
+    careers:['流民','佣兵','拾荒','匪徒'],
     infectedPolicy:'open',
     desc:'没有国籍的地方。天灾走哪儿算哪儿，人也一样。',
     daily:['风从早刮到晚，沙子钻进每一个缝。','远处有移动城市的影子，有很多人朝那里去了。','夜里生火要小心，光和烟都会招东西。','一支商队从旁边过，没打招呼。']
@@ -240,9 +241,9 @@ export const COUNTRIES: Record<string, Country> =  {
     open:0.05,
     danger:2, group:'snow',
     mods:{vit:3,will:3,know:2,wealth:-1},
-    careers:['牧民','猎人','工人','商人','修士','信使','卫士','公司职员'],
+    careers:['牧民','猎人','工人','商人','修士','卫士','公司职员'],
     infectedPolicy:'mixed',
     desc:'雪山、图里卡姆与三族共治。希瓦艾什、佩尔罗契、布朗陶各据一方，山民住在雪线以上。',
-    daily:['图里卡姆的火车进站，三家的车队都停在站前。','圣山的钟声从山脚传到牧场，雪把声音压得很低。','山区下来的猎人用雪兔换盐，没人问他们属于哪一家。','蔓珠院的修士从街上过，没人敢挡路。','布朗陶的账房在货栈核货，希瓦艾什的工人从旁边过。']
+    daily:['图里卡姆的火车进站，三家的车队都停在站前。','圣山的钟声从山脚传到牧场，雪把声音压得很低。','山区下来的猎人用牙兽皮子换盐，没人问他们属于哪一家。','蔓珠院的修士从街上过，没人敢挡路。','布朗陶的账房在货栈核货，希瓦艾什的工人从旁边过。']
   }
 };

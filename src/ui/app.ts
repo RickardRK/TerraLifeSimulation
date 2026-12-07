@@ -3,7 +3,7 @@ import { CAREERS } from '../data/careers';
 import { localCareer } from '../data/careerTables';
 import { CAMPAIGNS } from '../data/campaigns/index';
 import {
-  createLife, tick, choose, resolveChoices, describeChoice, choiceIdFor, makeEnding, achievementNames,
+  createLife, tick, choose, resolveChoices, describeChoice, choiceIdFor, choiceWealthCost, creditOf, makeEnding, achievementNames,
   makeName, hashSeed, mulberry32
 } from '../engine/index';
 import { SEASONS } from '../data/misc';
@@ -18,6 +18,10 @@ import { initLocale, t } from '../i18n/index';
 function nixieDigits(n: number | string): string {
   const raw = String(n);
   return '<span class="nixie-stack"><span class="nixie-ghost" aria-hidden="true">' + String.fromCharCode(36).repeat(raw.length) + '</span><span class="nixie-live">' + raw + '</span></span>';
+}
+
+function escHtml(v: unknown): string {
+  return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c] as string));
 }
 
 const STAT_LABEL: Record<string, string> = {
@@ -36,12 +40,16 @@ export function startApp(doc: Document = document, win: Window = window): void {
   let paused = false;
   let finished = false;
   let autoRun = false;
+  let archiveWritten = false;
+  let dossierStyleIndex = 0;
 let rendered = 0;
 let renderedRev = 0;
 let deltaTimer: number | null = null;
   let mapKey = '';
   let overlayKey = '';
   let pendingList: import('../types').Choice[] = [];
+  let pendingSource: import('../types').Choice[] = [];
+  let pendingOrig: number[] = [];
 let pendingOk: boolean[] = [];
 let pendingWhy: string[] = [];
 
@@ -243,29 +251,6 @@ let pendingWhy: string[] = [];
     return p && DUCHY_NAMES.has(p) ? p + '·某座移动城市' : p;
   }
 
-  const FOCUS_OPTIONS = [
-    { key: 'work', label: '攒钱', desc: '工资/经商收益提高；每年财富 +2、体魄 -1' },
-    { key: 'health', label: '保重', desc: '伤病/死亡检定降低；每年体魄 +2、财富 -1' },
-    { key: 'craft', label: '本行', desc: '晋升更快；每年主属性 +1' },
-    { key: 'quiet', label: '低调', desc: '危险事件/检定降低；每年远见 +1、声望 -1' }
-  ] as const;
-
-  function focusHtml(): string {
-    if (!life || life.age < 15) return '';
-    const active = FOCUS_OPTIONS.find(o => o.key === life!.focus);
-    const idx = active ? FOCUS_OPTIONS.indexOf(active) : -1;
-    const deg = idx < 0 ? 0 : idx * 90;
-    let html = '<div class="focus-panel"><div class="focus-head"><span>年度重心</span><b>' + (active ? active.label : '未设定') + '</b></div>';
-    html += '<div class="focus-dial" style="--rot:' + deg + 'deg">';
-    html += '<div class="focus-ring"></div><div class="focus-knob"></div>';
-    FOCUS_OPTIONS.forEach((o, i) => {
-      html += '<button type="button" class="focus-stop f' + i + (o.key === life!.focus ? ' active' : '') + '" data-focus="' + o.key + '" title="' + o.desc + '">' + o.label + '</button>';
-    });
-    html += '<div class="focus-core">' + (active ? active.label : '选择') + '</div></div>';
-    html += '<div class="focus-desc">' + (active ? active.desc : '选一个持续到下一次调整的年度方向') + '</div></div>';
-    return html;
-  }
-
   function renderHeader(): void {
     if (!life) return;
     $('#h-name').textContent = life.name;
@@ -353,12 +338,14 @@ let pendingWhy: string[] = [];
     minInstalled = true;
     const btn = doc.createElement('button');
     btn.id = 'choice-min';
-    btn.textContent = '─';
+    btn.textContent = '收起';
     btn.title = '收起选择框（观察进度）';
+    if (typeof (btn as any).setAttribute === 'function') (btn as any).setAttribute('aria-label', '收起选择框');
     btn.onclick = (ev) => {
       ev.stopPropagation();
       box.classList.toggle('collapsed');
-      btn.textContent = box.classList.contains('collapsed') ? '□' : '─';
+      btn.textContent = box.classList.contains('collapsed') ? '展开' : '收起';
+      if (typeof (btn as any).setAttribute === 'function') (btn as any).setAttribute('aria-label', box.classList.contains('collapsed') ? '展开选择框' : '收起选择框');
     };
     box.appendChild(btn);
   }
@@ -374,14 +361,48 @@ let pendingWhy: string[] = [];
       return;
     }
     /* 只 resolve 一次：选项函数可能洗牌并消耗 RNG；重复 resolve 会让回放错位 */
-    const rows = list.map(c => ({
+    const credit = creditOf(life);
+    const base = list.map(c => ({
       c,
       ok: !c.req || !!c.req(life),
-      why: c.reqText || '你还做不到这件事。'
+      why: c.reqText || '你还做不到这件事。',
+      cost: choiceWealthCost(c)
     }));
+    /* 财富 + 声望信用 >= 代价才能选；若全被卡住，则放行最便宜的一条，避免事件无解。 */
+    const gate = base.map(r => r.ok && r.cost > 0 && life.stats.wealth + credit < r.cost);
+    const rows = base.map((r, i) => {
+      if (!gate[i]) return { c: r.c, ok: r.ok, why: r.why, orig: i };
+      return { c: r.c, ok: false, why: '你拿不出这笔钱。', orig: i };
+    });
+    if (rows.length && !rows.some(r => r.ok)) {
+      const cheapest = base.reduce((best, r, i) => (r.cost < base[best].cost ? i : best), 0);
+      rows[cheapest] = { c: base[cheapest].c, ok: true, why: '', orig: cheapest };
+    }
     /* 可选的排前面，置灰的排后面 */
     rows.sort((a, b) => Number(b.ok) - Number(a.ok));
+    /* 低意志：全局非致命事件里遮住一个可选项的“身份”，但仍然能点。
+       死亡选项和战役入口不遮，避免盲选送死/盲进战役。 */
+    let maskedIdx = -1;
+    if (life.stats.will < 25 && rows.length >= 3) {
+      const maskable = rows.map((row, i) => ({ row, i })).filter(({ row }) => {
+        if (!row.ok) return false;
+        const src = String(row.c.r || '');
+        if (/\.die\(/.test(src)) return false;
+        if (/startCampaign/.test(src)) return false;
+        return true;
+      });
+      if (maskable.length >= 3) {
+        const evKey = (ev as any).id || ((life.campaign as any)?.id || '') + ':' + String((ev as any).text || '');
+        const key = evKey + '|' + life.birthYear + '|' + life.year + '|' + life.month + '|' + life.place + '|' + life.career;
+        let h = 2166136261;
+        for (let i = 0; i < key.length; i++) h = Math.imul(h ^ key.charCodeAt(i), 16777619) >>> 0;
+        maskedIdx = maskable[h % maskable.length].i;
+      }
+    }
+    rows.forEach((row, i) => { (row as any).masked = i === maskedIdx; });
     pendingList = rows.map(r => r.c);
+    pendingOrig = rows.map(r => r.orig);
+    pendingSource = base.map(r => r.c);
     pendingOk = rows.map(r => r.ok);
     pendingWhy = rows.map(r => r.why);
     $('#choice-text').textContent = typeof ev.text === 'function' ? ev.text(life) : String(ev.text);
@@ -391,7 +412,13 @@ let pendingWhy: string[] = [];
       const c = row.c;
       const b = doc.createElement('button');
       if (!row.ok) b.className = 'off';
-      const meta = describeChoice(c);
+      if ((row as any).masked) {
+        b.textContent = '你拿不定主意。';
+        b.onclick = () => pick(i);
+        opts.appendChild(b);
+        return;
+      }
+      const meta = describeChoice(c, life);
       const label = row.ok ? (meta || '') : row.why;
       if (label) {
         const t = doc.createElement('span');
@@ -411,9 +438,12 @@ let pendingWhy: string[] = [];
     installMinButton();
     $('#choice').classList.remove('collapsed');
     const minBtn = $('#choice-min');
-    if (minBtn) minBtn.textContent = '─';
+    if (minBtn) {
+      minBtn.textContent = '收起';
+      if (typeof (minBtn as any).setAttribute === 'function') (minBtn as any).setAttribute('aria-label', '收起选择框');
+    }
     const selectableCount = rows.filter((row) => row.ok).length;
-    const riskyCount = rows.filter((row) => row.ok && describeChoice(row.c).includes('☠')).length;
+    const riskyCount = rows.filter((row) => row.ok && describeChoice(row.c, life).includes('☠')).length;
     updateAutoButton();
     $('#choice-risk').textContent = riskyCount ? `本页 ${riskyCount} 个选项可能死亡（${autoRun ? '全程自动' : '自动选择'}不规避）` : '';
     $('#choice').classList.remove('hidden');
@@ -444,7 +474,7 @@ let pendingWhy: string[] = [];
     if (!pendingOk[i]) return;   // 置灰的选项点了不消耗任何东西
     const before: Record<string, number> = {};
     for (const k of Object.keys(STAT_LABEL)) before[k] = life.stats[k as StatKey];
-    const r = choose(life, i, pendingList);
+    const r = choose(life, pendingOrig[i] ?? i, pendingSource);
     $('#choice').classList.add('hidden');
     const delta: Record<string, number> = {};
     for (const k of Object.keys(STAT_LABEL)) {
@@ -457,12 +487,22 @@ let pendingWhy: string[] = [];
     if (deltaTimer !== null && typeof (win as any).clearTimeout === 'function') (win as any).clearTimeout(deltaTimer);
     deltaTimer = win.setTimeout(() => { lastDelta = {}; deltaTimer = null; if (life) renderStats(); }, 1800);
     if (r && r.dead) finish();
+    else saveAutosave();
+  }
+
+  const overlayIds = ['#import', '#map-overlay', '#career-overlay', '#relations-overlay'];
+  function overlayOpen(id: string): boolean {
+    const el = $(id);
+    return !!el && !el.classList.contains('hidden');
+  }
+  function anyOverlayOpen(): boolean {
+    return overlayIds.some(overlayOpen);
   }
 
   function loop(): void {
     if (!life || finished || paused || life.pending) return;
-    /* 人情网打开期间不推进时间，关闭后再继续 */
-    if (!$('#relations-overlay').classList.contains('hidden')) return;
+    /* 任一全屏遮罩打开期间都不推进时间 */
+    if (anyOverlayOpen()) return;
     const r = tick(life);
     renderNew();
     if (r.kind === 'death' || !life.alive) { finish(); return; }
@@ -550,6 +590,8 @@ let pendingWhy: string[] = [];
   }
 
   function startLife(reroll = false): void {
+    clearAutosave();
+    refreshContinueButton();
     life = makeLifeFromForm(reroll);
     showBirth();
   }
@@ -563,6 +605,7 @@ let pendingWhy: string[] = [];
     mapKey = '';
     overlayKey = '';
     finished = false;
+    archiveWritten = false;
     paused = false;
     autoRun = false;
     updateAutoButton();
@@ -572,6 +615,7 @@ let pendingWhy: string[] = [];
     $('#start').classList.add('hidden');
     $('#birth').classList.add('hidden');
     $('#import').classList.add('hidden');
+    $('#archive').classList.add('hidden');
     $('#end').classList.add('hidden');
     $('#game').classList.remove('hidden');
     $('#btn-pause').textContent = '暂停';
@@ -582,6 +626,7 @@ let pendingWhy: string[] = [];
     renderNew();
     if (!s.alive) { finish(); return; }
     restartTimer();
+    saveAutosave();
   }
 
   function confirmBirth(): void {
@@ -591,7 +636,6 @@ let pendingWhy: string[] = [];
 
   function replayAttempt(data: any, opts: any, doubleResolve = false): State {
     const s = createLife(opts);
-    if (data.focus) s.focus = data.focus;
     let i = 0, guard = 0;
     while (s.alive && i < data.choices.length && guard++ < 14000) {
       const r = tick(s);
@@ -641,11 +685,161 @@ let pendingWhy: string[] = [];
     throw lastError instanceof Error ? lastError : new Error('回放无法重演');
   }
 
+  const AUTOSAVE_KEY = 'terra-autosave-v1';
+  function replaySnapshot(): any | null {
+    if (!life) return null;
+    return {
+      v: 2,
+      seed: life.seed,
+      country: life.birthCountry,
+      currentCountry: life.country,
+      birthYear: life.birthYear,
+      name: life.name,
+      gender: life.gender,
+      create: (life as any).__create,
+      choices: life.trace.filter(t => t.choice).map(t => ({ id: t.eventId, choice: t.choice, choiceId: t.choiceId })),
+      savedAt: Date.now()
+    };
+  }
+  function saveAutosave(): void {
+    if (!life || finished) return;
+    const data = replaySnapshot();
+    if (!data) return;
+    try { win.localStorage?.setItem(AUTOSAVE_KEY, JSON.stringify(data)); } catch (err) { /* 隐私模式忽略 */ }
+  }
+  function readAutosave(): any | null {
+    try {
+      const raw = win.localStorage?.getItem(AUTOSAVE_KEY);
+      if (!raw) return null;
+      const data = JSON.parse(raw);
+      return data && Array.isArray(data.choices) && typeof data.seed === 'string' ? data : null;
+    } catch (err) { return null; }
+  }
+  function clearAutosave(): void {
+    try { win.localStorage?.removeItem(AUTOSAVE_KEY); } catch (err) { /* ignore */ }
+  }
+  function refreshContinueButton(): void {
+    const btn = $('#btn-continue');
+    if (!btn) return;
+    btn.classList.toggle('hidden', !readAutosave());
+  }
+  function continueSaved(): void {
+    const data = readAutosave();
+    if (!data) { refreshContinueButton(); return; }
+    try {
+      const s = replayFromData(data);
+      activateLife(s);
+      if (!s.alive) finish();
+    } catch (err) {
+      clearAutosave();
+      refreshContinueButton();
+      const btn = $('#btn-continue');
+      if (btn) btn.textContent = '存档无法读取';
+    }
+  }
+
+  const ARCHIVE_KEY = 'terra-archive-v1';
+  interface ArchiveRecord {
+    id: string; seed: string; name: string; birthYear: number; endYear: number; age: number;
+    country: string; career: string; ending: string; styleIndex: number; achievements: string[];
+    campaigns: string[]; score: number; date: string; replay: any;
+  }
+  function readArchive(): ArchiveRecord[] {
+    try {
+      const raw = win.localStorage?.getItem(ARCHIVE_KEY);
+      if (!raw) return [];
+      const data = JSON.parse(raw);
+      return Array.isArray(data) ? data.filter(x => x && typeof x.name === 'string' && typeof x.seed === 'string') : [];
+    } catch (err) { return []; }
+  }
+  function writeArchive(records: ArchiveRecord[]): void {
+    try { win.localStorage?.setItem(ARCHIVE_KEY, JSON.stringify(records.slice(0, 40))); } catch (err) { /* ignore */ }
+  }
+  function recordArchive(e: ReturnType<typeof makeEnding>): void {
+    if (!life || archiveWritten) return;
+    const replay = replaySnapshot();
+    if (!replay) return;
+    const id = life.seed + ':' + life.year + ':' + e.title + ':' + life.trace.length;
+    const records = readArchive();
+    if (!records.some(x => x.id === id)) {
+      records.unshift({
+        id,
+        seed: life.seed,
+        name: life.name,
+        birthYear: life.birthYear,
+        endYear: life.year,
+        age: life.age,
+        country: life.country,
+        career: life.careerName(),
+        ending: e.title,
+        styleIndex: dossierStyleIndex,
+        achievements: achievementNames(life),
+        campaigns: [...new Set((life.trace || []).filter(x => x.campaign).map(x => x.campaign as string))],
+        score: e.score,
+        date: new Date().toISOString(),
+        replay
+      });
+      writeArchive(records);
+    }
+    archiveWritten = true;
+  }
+  function renderArchive(): void {
+    const records = readArchive();
+    const stats = $('#archive-stats');
+    const list = $('#archive-list');
+    if (!stats || !list) return;
+    const endings = new Set(records.map(x => x.ending));
+    const careers = new Set(records.map(x => x.career));
+    const campaigns = new Set(records.flatMap(x => x.campaigns || []));
+    const styles = new Set(records.map(x => x.styleIndex));
+    const pips = Array.from({ length: 7 }, (_, i) =>
+      '<span class="archive-pip' + (styles.has(i) ? ' on' : '') + '" title="档案样式 ' + (i + 1) + '">' + (i + 1) + '</span>'
+    ).join('');
+    stats.innerHTML =
+      '<div class="archive-stat"><span>已归档</span><b>' + records.length + '</b><small>局</small></div>' +
+      '<div class="archive-stat"><span>结局</span><b>' + endings.size + '</b><small>种</small></div>' +
+      '<div class="archive-stat"><span>职业</span><b>' + careers.size + '</b><small>/ ' + Object.keys(CAREERS).length + '</small></div>' +
+      '<div class="archive-stat"><span>战役</span><b>' + campaigns.size + '</b><small>/ ' + Object.keys(CAMPAIGNS).length + '</small></div>' +
+      '<div class="archive-stat"><span>档案</span><b>' + styles.size + '</b><small>/ 7</small></div>' +
+      '<div class="archive-stat archive-stat-styles"><span>样式收集</span><div class="archive-pips">' + pips + '</div></div>';
+    if (!records.length) {
+      list.innerHTML = '<p class="archive-empty">还没有归档记录。先玩完一局，陈列柜会记住这一生。</p>';
+      return;
+    }
+    list.innerHTML = records.slice(0, 12).map(r => {
+      const achv = (r.achievements || []).slice(0, 3).join(' · ');
+      return '<div class="archive-record">' +
+        '<div class="archive-record-main"><b>' + escHtml(r.name) + '</b><span>' + r.birthYear + ' — ' + r.endYear + ' · ' + r.age + ' 岁</span></div>' +
+        '<div class="archive-record-tag">' + escHtml(r.ending) + '</div>' +
+        '<div class="archive-record-meta">' + escHtml(r.career) + ' · ' + escHtml(r.country) + ' · STYLE ' + (r.styleIndex + 1) + (achv ? ' · ' + escHtml(achv) : '') + '</div>' +
+        '</div>';
+    }).join('');
+  }
+  function openArchive(): void {
+    $('#start').classList.add('hidden');
+    $('#birth').classList.add('hidden');
+    $('#end').classList.add('hidden');
+    $('#import').classList.add('hidden');
+    $('#archive').classList.remove('hidden');
+    renderArchive();
+  }
+  function closeArchive(): void {
+    $('#archive').classList.add('hidden');
+    $('#start').classList.remove('hidden');
+    refreshContinueButton();
+  }
+  function clearArchive(): void {
+    if (typeof win.confirm === 'function' && !win.confirm('清空档案陈列柜？此操作不可撤销。')) return;
+    try { win.localStorage?.removeItem(ARCHIVE_KEY); } catch (err) { /* ignore */ }
+    renderArchive();
+  }
+
   function openImport(): void {
     $('#start').classList.add('hidden');
     $('#birth').classList.add('hidden');
     $('#end').classList.add('hidden');
     $('#game').classList.add('hidden');
+    $('#archive').classList.add('hidden');
     $('#import').classList.remove('hidden');
     $('#import-msg').textContent = '';
   }
@@ -787,6 +981,7 @@ let pendingWhy: string[] = [];
     let styleHash = 0;
     for (let i = 0; i < seedStr.length; i++) styleHash = (styleHash * 31 + seedStr.charCodeAt(i)) | 0;
     const styleIndex = (Number.isInteger(forcedStyle) && forcedStyle >= 0 && forcedStyle < DOSSIER_STYLES.length) ? forcedStyle : (Math.abs(styleHash) % ACTIVE_DOSSIER_STYLES);
+    dossierStyleIndex = styleIndex;
     const style = DOSSIER_STYLES[styleIndex];
     const choiceList = (cls: string) => highlights.length
       ? '<ul class="' + cls + '">' + highlights.map(x => '<li><b>' + x.age + ' 岁</b><span>' + esc(x.text) + '</span></li>').join('') + '</ul>'
@@ -1503,6 +1698,8 @@ let pendingWhy: string[] = [];
   function finish(): void {
     if (!life) return;
     finished = true;
+    clearAutosave();
+    refreshContinueButton();
     if (timer !== null) win.clearInterval(timer);
     const e = makeEnding(life);
     $('#e-rank').innerHTML = nixieDigits(e.score);
@@ -1539,6 +1736,7 @@ let pendingWhy: string[] = [];
     }
 
     renderDossier(e);
+    recordArchive(e);
 
     const tl = $('#e-tl');
     tl.innerHTML = '';
@@ -1664,6 +1862,10 @@ let pendingWhy: string[] = [];
   /* 事件绑定 */
   $('#choice-auto').onclick = toggleAuto;
   $('#btn-start').onclick = () => startLife();
+  $('#btn-continue').onclick = continueSaved;
+  $('#btn-archive-open').onclick = openArchive;
+  $('#btn-archive-close').onclick = closeArchive;
+  $('#btn-archive-clear').onclick = clearArchive;
   $('#btn-import-open').onclick = openImport;
   $('#btn-import-close').onclick = closeImport;
   $('#btn-import-run').onclick = runImport;
@@ -1696,18 +1898,8 @@ let pendingWhy: string[] = [];
   $('#btn-copy-replay').onclick = async () => {
     const btn = $('#btn-copy-replay');
     if (!life) return;
-    const data = {
-      v: 2,
-      seed: life.seed,
-      country: life.birthCountry,
-      currentCountry: life.country,
-      birthYear: life.birthYear,
-      name: life.name,
-      gender: life.gender,
-      focus: life.focus,
-      create: (life as any).__create,
-      choices: life.trace.filter(t => t.choice).map(t => ({ id: t.eventId, choice: t.choice, choiceId: t.choiceId }))
-    };
+    const data = replaySnapshot();
+    if (!data) return;
     try {
       await navigator.clipboard.writeText(JSON.stringify(data, null, 2));
       btn.textContent = '已复制';
@@ -1756,7 +1948,7 @@ let pendingWhy: string[] = [];
       html += '<div class="career-next"><h3>下一级 · ' + (p.next || '—') + '</h3><div class="career-prog">' +
         '<div><label><span>资历</span><b>' + p.years + ' / ' + p.need + ' 年</b></label><div class="track"><i style="width:' + Math.min(100, p.years / Math.max(1, p.need) * 100) + '%"></i></div></div>' +
         '<div><label><span>' + ({ vit: '体魄', fars: '远见', arts: '源石技艺', know: '学识', will: '意志', fame: '声望', wealth: '财富' } as Record<string, string>)[p.statKey] + '</span><b>' + p.have + ' / ' + p.needStat + '</b></label><div class="track"><i style="width:' + Math.min(100, p.have / Math.max(1, p.needStat) * 100) + '%"></i></div></div></div>' +
-        '<p class="career-note">' + (ready ? '条件已经够了，下一次年结算就会晋升。' : '资历和主属性都到位后，才会自然晋升。') + ' ' + (life.focus === 'craft' ? '「本行」重心让所需资历少 1 年。' : '切到「本行」重心可以少熬 1 年。') + '</p></div>';
+        '<p class="career-note">' + (ready ? '条件已经够了，下一次年结算就会晋升。' : '资历和主属性都到位后，才会自然晋升。') + '</p></div>';
     } else if (career) {
       html += '<div class="career-next"><h3>职业状态</h3><p class="career-note">' + (life.has('retired') ? '已经退休，职业进度停止。' : '已经走到本行顶端，或这是一条没有常规晋升的特殊路线。') + '</p></div>';
     }
@@ -1787,7 +1979,7 @@ let pendingWhy: string[] = [];
     const group = (COUNTRIES[life.birthCountry] || { group: 'west' }).group || 'west';
     const famRng = mulberry32(hashSeed(String(life.seed) + ':family-members'));
     /* 主角与家人同姓；主角名是“名·姓”时直接沿用主角的姓。 */
-    const playerSurname = life.name.includes('·') ? life.name.split('·')[1] : '';
+    const playerSurname = life.name.includes('·') ? (life.name.split('·').pop() || '') : '';
     const genderedSurname = (surname: string, gender: string): string => {
       if (!surname) return surname;
       if (gender === '男' && /[娃娅]$/.test(surname)) return surname.slice(0, -1) + '夫';
@@ -1809,7 +2001,7 @@ let pendingWhy: string[] = [];
       return n;
     };
     const fatherName = makeFamilyName('男', '');
-    const fatherSurname = fatherName.includes('·') ? fatherName.split('·')[1] : '';
+    const fatherSurname = fatherName.includes('·') ? (fatherName.split('·').pop() || '') : '';
     const motherName = makeFamilyName('女', fatherSurname);
     const sibGender = famRng() < 0.5 ? '男' : '女';
     const siblingName = makeFamilyName(sibGender, fatherSurname);
@@ -1923,13 +2115,18 @@ let pendingWhy: string[] = [];
     const b = $('#btn-rel-act') as HTMLButtonElement;
     if (!b) return;
     const used = !!(life && life.has('rel_used_' + n.id));
-    b.disabled = used;
+    const inCampaign = !!(life && (life as any).campaign);
+    b.disabled = used || inCampaign;
     const isFamily = ['father', 'mother', 'sibling'].includes(n.id);
-    b.textContent = used ? '已经找过' : n.trust < 30 ? '去把话说开' : isFamily ? '回去看看' : n.id === 'mentor' ? '去请教' : n.id === 'comrade' ? '去喝一杯' : '去见他/她';
+    b.textContent = inCampaign ? '战时无法离队' : used ? '已经找过' : n.trust < 30 ? '去把话说开' : isFamily ? '回去看看' : n.id === 'mentor' ? '去请教' : n.id === 'comrade' ? '去喝一杯' : '去见他/她';
   }
 
   function relationAction(): void {
     if (!life || !selectedRelation) return;
+    if ((life as any).campaign) {
+      showRelationDetail(selectedRelation);
+      return;
+    }
     const n = selectedRelation;
     const key = 'rel_used_' + n.id;
     if (life.has(key)) return;
@@ -2061,11 +2258,34 @@ let pendingWhy: string[] = [];
   $('#map-overlay').onclick = (e: MouseEvent) => { if (e.target === $('#map-overlay')) $('#map-overlay').classList.add('hidden'); };
 
   doc.addEventListener('keydown', (e: KeyboardEvent) => {
-    if (e.code === 'Escape' && !$('#relations-overlay').classList.contains('hidden')) { $('#relations-overlay').classList.add('hidden'); return; }
-    if (e.code === 'Escape' && !$('#career-overlay').classList.contains('hidden')) { $('#career-overlay').classList.add('hidden'); return; }
-    if (e.code === 'Space' && !$('#game').classList.contains('hidden')) {
+    const target = e.target as HTMLElement | null;
+    const typing = !!target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || !!target.isContentEditable);
+    if (e.code === 'Escape') {
+      if (overlayOpen('#archive')) { closeArchive(); return; }
+      if (overlayOpen('#import')) { closeImport(); return; }
+      if (overlayOpen('#map-overlay')) { $('#map-overlay').classList.add('hidden'); return; }
+      if (overlayOpen('#career-overlay')) { $('#career-overlay').classList.add('hidden'); return; }
+      if (overlayOpen('#relations-overlay')) {
+        $('#relations-overlay').classList.add('hidden');
+        if (life && !finished) restartTimer();
+        return;
+      }
+    }
+    if (e.code === 'Space' && !typing && !anyOverlayOpen() && !$('#game').classList.contains('hidden')) {
       e.preventDefault();
       $('#btn-pause').click();
+      return;
+    }
+    /* 1–9 直接选择当前事件选项 */
+    if (!typing && !anyOverlayOpen() && /^[1-9]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      const panel = $('#choice');
+      if (panel && !panel.classList.contains('hidden')) {
+        const idx = Number(e.key) - 1;
+        if (idx < pendingList.length && pendingOk[idx]) {
+          e.preventDefault();
+          pick(idx);
+        }
+      }
     }
   });
 
@@ -2075,6 +2295,8 @@ let pendingWhy: string[] = [];
   if (qs.get('name')) ($('#f-name') as HTMLInputElement).value = qs.get('name')!;
   if (qs.get('country') && (PLAYABLE_COUNTRIES as readonly string[]).includes(qs.get('country')!)) countrySel.value = qs.get('country')!;
   if (qs.get('gender')) ($('#f-gender') as HTMLSelectElement).value = qs.get('gender')!;
+
+  refreshContinueButton();
 
   if (qs.get('auto')) {
     startLife();

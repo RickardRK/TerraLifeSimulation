@@ -68,6 +68,8 @@ export interface NameGroup {
   familyFemale?: string[];
   male: string[];
   female: string[];
+  /** 父称表：男名 -> [男性父称, 女性父称]。仅用于需要三节姓名的文化。 */
+  patronymic?: Record<string, [string, string]>;
 }
 
 export interface Army {
@@ -106,6 +108,8 @@ export interface Choice {
   t: string;
   /** 执行效果，返回结果文本 */
   r: (s: State) => string;
+  /** 真正的预付费代价（购买/供奉/垫资）。结果里可能掉钱不算 cost。 */
+  cost?: number;
   /** 是否可选（不满足时置灰，而不是隐藏） */
   req?: (s: State) => boolean;
   /** 置灰时给玩家的理由 */
@@ -296,8 +300,6 @@ export interface State {
   log: LogEntry[];
   /** 日志发生中间插入/重排时递增，UI 用来决定是否全量重绘 */
   logRev: number;
-  /** 15 岁后选定一次的年度重心 */
-  focus?: 'work' | 'health' | 'craft' | 'quiet';
   worldTlYear?: number;
   worldTlForeign?: number;
   /** 结构化事件轨迹：用于回放和自动审计，不显示在 UI */
@@ -323,6 +325,8 @@ export interface State {
   cure: (n: number) => void;
   setCareer: (key: string, tier?: number) => void;
   setCareerIfEmpty: (key: string, tier?: number) => void;
+  /** 直接设定职业档位（T3 剧情晋升/降级统一入口，不绕过 careerSince） */
+  setCareerTier: (tier: number) => void;
   promote: (force?: boolean) => boolean;
   exile: () => void;
   /** noSave=true 表示这次死亡不可被「体魄硬朗」的鬼门关检定救回 */

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 const root='src/data/events';
 const problems=[];
-for(const [slug,relDir,names] of [['ursus','src/data/packs/ursus/events',['reunion','tulin','hilda','blade','mine','army','fall','city','infected','misc','student','season','society','ethnic']],['victoria','src/data/packs/victoria/events',['misc','dukes','war','tara','selfsave','court','reunion','after']],['kjerag','src/data/packs/kjerag/events',['identity','life','assembly','after']]]){
+for(const [slug,relDir,names] of [['ursus','src/data/packs/ursus/events',['daily','society','war','work','factions','city','student','aftermath','special']],['victoria','src/data/packs/victoria/events',['daily','politics','war','tara','aftermath']],['kjerag','src/data/packs/kjerag/events',['identity','daily','politics','aftermath','society','factions','faith','milestones']]]){
  const dir=path.join(process.cwd(),relDir);
  if(!fs.existsSync(dir)){problems.push(slug+' 缺少分片目录');continue;}
  const index=path.join(dir,'index.ts');

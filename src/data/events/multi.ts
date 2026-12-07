@@ -103,7 +103,7 @@ export const EVENTS: EventDef[] = [
 
 {
     id:'kjerag_herder', w:8, once:true, pri:1,
-    cond:s => s.country==='萨米' && s.career==='牧民' && s.age>=12,
+    cond:s => s.country==='谢拉格' && s.career==='牧民' && s.age>=12,
     text:s => '雪线又往上退了，牧场比去年多了两片坡。老牧人说这不是好事，可没人听他的。',
     choices:[
       { t:'往高处赶，草更好', r:s => { s.add({wealth:2,vit:-2}); if (s.chance(0.25)) { s.add({vit:-7}); return '一场白毛风。驮兽死了三分之一，你抱着最后一只下了山。'; } return '高处确实草好。这一年驮兽群大了一圈。'; } },

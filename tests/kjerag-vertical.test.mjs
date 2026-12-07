@@ -10,6 +10,14 @@ if(!PLAYABLE_COUNTRIES.includes('谢拉格'))problems.push('谢拉格未开放�
 const s=createLife({country:'谢拉格',seed:'kjerag-vertical',birthYear:1072});
 let seen=0;for(let i=0;i<3000&&s.alive;i++){const r=tick(s);if(r.kind!=='event')continue;const list=resolveChoices(r.ev,s);if(!list.length){s.pending=null;continue;}choose(s,Math.floor(s.rng()*list.length),list);seen++;}
 if(seen<3)problems.push('谢拉格 3000 tick 内事件太少：'+seen);
+const noble=createLife({country:'谢拉格',seed:'kjerag-noble-entry',birthYear:1082});noble.estate='贵族';noble.age=15;noble.year=1097;noble.career='';noble.careerTier=0;noble.place='图里卡姆';noble.settlement='town';
+const teen=EVENTS.find(x=>x.id==='teen_work');const nobleChoices=teen?resolveChoices(teen,noble):[];const nobleText=nobleChoices.map(c=>c.t).join('|');
+if(!nobleText.includes('领民战士')||!nobleText.includes('喀兰贸易')||!nobleText.includes('货栈')||!nobleText.includes('蔓珠院'))problems.push('谢拉格贵族缺少本地职业入口：'+nobleText);
+if(nobleText.includes('进军中序列')||nobleText.includes('去学院读书'))problems.push('谢拉格贵族仍走通用军中/学院分支：'+nobleText);
+const nobleEarly=createLife({country:'谢拉格',seed:'kjerag-noble-entry-early',birthYear:1070});nobleEarly.estate='贵族';nobleEarly.age=15;nobleEarly.year=1085;nobleEarly.career='';nobleEarly.careerTier=0;nobleEarly.place='图里卡姆';nobleEarly.settlement='town';
+const earlyText=(teen?resolveChoices(teen,nobleEarly):[]).map(c=>c.t).join('|');
+if(earlyText.includes('喀兰贸易'))problems.push('1090 前贵族仍能进入喀兰贸易：'+earlyText);
+if(!earlyText.includes('蔓珠院'))problems.push('1090 前贵族缺少蔓珠院入口：'+earlyText);
 const e=EVENTS.find(x=>x.id==='kjerag_assembly_entry');const t=createLife({country:'谢拉格',seed:'kjerag-assembly',birthYear:1072});t.year=1097;t.month=12;t.age=25;t.place='圣山';t.career='牧民';
 if(!e||!e.cond(t))problems.push('圣山大典入口条件不成立');
 else{const list=resolveChoices(e,t);const i=list.findIndex(c=>c.t.includes('去圣山'));if(i<0)problems.push('入口缺少去圣山选项');else{t.pending=e;choose(t,i,list);if(!t.campaign||t.campaign.id!=='kjerag_assembly')problems.push('未进入圣山大典战役：'+(t.campaign&&t.campaign.id));}}

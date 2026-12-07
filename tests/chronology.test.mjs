@@ -1,4 +1,4 @@
-/* 时代逻辑：切城灾难 1096.12；爱国者/黑蛇/龙门分兵在 1097.1 旧城，2 月才迁新城。 */
+/* 时代逻辑：切城灾难 1096.12；龙门分兵 1097.1，爱国者/黑蛇顺延到 2/3 月旧城，2 月新城。 */
 import { EVENTS } from '../dist/data/events/index.js';
 import { placesAt } from '../dist/data/misc.js';
 import { createLife, tick } from '../dist/engine/index.js';
@@ -19,11 +19,11 @@ function mk(year, month, place) {
   x.flags.add('talulah'); x.flags.add('longmen');
   return x;
 }
-for (const id of ['reunion_patriot','reunion_black_snake']) {
+for (const [id, month] of [['reunion_patriot', 2], ['reunion_black_snake', 3]]) {
   const e = EVENTS.find(x => x.id === id);
   if (!e) { problems.push('缺少 ' + id); continue; }
-  if (e.cond(mk(1097, 1, '切尔诺伯格'))) { /* expected */ } else problems.push(id + ' 在 1097.1 旧城触发不了');
-  if (e.cond(mk(1097, 2, '新城'))) problems.push(id + ' 在 1097 新城仍会触发');
+  if (e.cond(mk(1097, month, '切尔诺伯格'))) { /* expected */ } else problems.push(id + ' 在 1097.' + month + ' 旧城触发不了');
+  if (id === 'reunion_black_snake') { if (!e.cond(mk(1097, month, '新城'))) problems.push(id + ' 在 1097.3 新城归一化后触发不了'); } else if (e.cond(mk(1097, month, '新城'))) problems.push(id + ' 在 1097 新城仍会触发');
 }
 {
   const e = EVENTS.find(x => x.id === 'reunion_longmen');
@@ -58,4 +58,4 @@ if (problems.length) {
   for (const p of problems) console.log('  · ' + p);
   process.exit(1);
 }
-console.log('✓ 时代逻辑回归通过：切尔诺伯格 1096.12 灾难 / 爱国者与黑蛇在 1097.1 旧城');
+console.log('✓ 时代逻辑回归通过：切尔诺伯格 1096.12 灾难 / 龙门 1097.1 / 爱国者 1097.2 / 黑蛇 1097.3 旧城');

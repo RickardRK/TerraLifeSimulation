@@ -14,11 +14,6 @@ const ZH: Record<string, string> = {
   'import.open': '导入回放',
   'import.run': '开始复盘',
   'import.close': '返回开始',
-  'focus.title': '年度重心',
-  'focus.work': '拼命攒钱',
-  'focus.health': '保重身体',
-  'focus.craft': '钻研本行',
-  'focus.quiet': '低调求生'
 };
 
 const EN: Record<string, string> = {
@@ -30,11 +25,6 @@ const EN: Record<string, string> = {
   'import.open': 'IMPORT REPLAY',
   'import.run': 'RUN REPLAY',
   'import.close': 'BACK',
-  'focus.title': 'ANNUAL FOCUS',
-  'focus.work': 'EARN',
-  'focus.health': 'HEALTH',
-  'focus.craft': 'CRAFT',
-  'focus.quiet': 'LIE LOW'
 };
 
 const DICTS: Record<Locale, Record<string, string>> = { 'zh-CN': ZH, 'en-US': EN };

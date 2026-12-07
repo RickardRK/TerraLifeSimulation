@@ -7,7 +7,9 @@ export const KJERAG_PACK: CountryPack = {
   playable: true,
   eventPrefix: 'kjerag_',
   identity: {
-    rollBirth: (rng, pick) => rollKjeragIdentity(rng, pick)
+    rollBirth: (rng, pick) => rollKjeragIdentity(rng, pick),
+    /* 谢拉格贵族从家族安排入职时高一级：只给 tier1，不做 T2，避免跳过 T1 的 after 链。 */
+    careerStartTier: (career, estate) => estate === '贵族' && ['牧民','猎人','工人','商人','修士','卫士','公司职员'].includes(career) ? 1 : 0
   },
   geography: {
     regions: KJ_REGIONS.map(r => ({ name: r.name, kind: r.kind, family: r.family, places: r.places, desc: r.desc })),
@@ -16,14 +18,17 @@ export const KJERAG_PACK: CountryPack = {
     placesAt: () => [...new Set([...KJ_REGION_NAMES, ...KJ_ALL_PLACES])],
     migrationPlaces: () => [...KJ_MIGRATION_PLACES],
     initialSettlement: (place) => KJ_PLACE_SETTLEMENT[place] || 'wild',
-    settlementOf: (place) => KJ_PLACE_SETTLEMENT[place],
+    settlementOf: (place) =>
+      KJ_PLACE_SETTLEMENT[place] ||
+      (KJ_REGION_NAMES.includes(place) ? (place === '图里卡姆' ? 'town' : 'wild') : undefined),
     dailyLines: (s) => s.settlement === 'wild' ? [
       '风从雪线那边刮过来，带着碎冰，打在脸上像细针。',
       '雪把路盖住了，没人知道下面踩的是石头还是空洞。',
       '山里的夜长，火堆边的人说话都压得很低。'
     ] : []
   },
-  careerIds: ['牧民','猎人','工人','商人','修士','信使','卫士','公司职员'],
+  careerIds: ['牧民','猎人','工人','商人','修士','卫士','公司职员'],
+  siteBoundCareers: ['商人','公司职员','卫士'],
   timeline: {
     openness: 0.2,
     neighbors: ['维多利亚','哥伦比亚','卡西米尔','莱塔尼亚'],
@@ -35,6 +40,8 @@ export const KJERAG_PACK: CountryPack = {
     if (e.disaster) return false;
     /* 通用职业日常带乌萨斯工头/黑货口吻，谢拉格用本地职业线替换。 */
     if (e.id === 'career_shift' || e.id === 'career_deal') return false;
+    /* 谢拉格没有巡街市井/公开药摊，通用集市骗子不进本地池 */
+    if (e.id === 'market_shark') return false;
     return true;
   }
 };

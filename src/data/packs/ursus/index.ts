@@ -83,7 +83,7 @@ export const URSUS_PACK: CountryPack = {
     },
     initialSettlement: (place) => MOBILE_PLACES.includes(place) ? 'mobile' : (place === '苔原' || !place ? 'wild' : 'town'),
     settlementOf: (place, s?: State) => {
-      if (MOBILE_PLACES.includes(place) || place === '某座移动城市' || s?.settlement === 'mobile') return 'mobile';
+      if (MOBILE_PLACES.includes(place) || place === '某座移动城市') return 'mobile';
       if (['苔原','远北矿区','乌卡边境','乡下','无名村庄'].includes(place)) return 'wild';
       if (!place) return 'wild';
       return 'town';

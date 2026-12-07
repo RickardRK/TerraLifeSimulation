@@ -68,19 +68,28 @@ export const LOCAL_CAREERS: Record<string, LocalCareer[]> = {
     { id:'牧民', local:'牧群', stages:['牧工','牧民','牧长','牧场主'], pay:[1,1,2,4], stat:'will', type:'trade',
       gate:{stat:'will',min:30}, places:['乡下','谷地','矿区','银心湖','弗根山','无名村庄','无名小镇'], note:'牧兽比人更认得山路。' },
     { id:'猎人', local:'猎队', stages:['猎户下手','猎人','老猎人','猎队长'], pay:[1,2,3,5], stat:'fars', type:'trade',
-      gate:{stat:'fars',min:35}, places:['弗根山','圣山','林地','乡下','无名村庄'], note:'圣猎是仪式，也是真的会死人。' },
+      gate:{stat:'fars',min:35}, places:['弗根山','圣山','布朗陶林地','乡下','无名村庄'], note:'圣猎是仪式，也是真的会死人。' },
     { id:'工人', local:'铁路上', stages:['临时工','铁路工','技工','工段长'], pay:[1,2,3,5], stat:'vit', type:'trade',
       gate:{stat:'vit',min:35}, places:['图里卡姆','三号站台','矿区','谷地','科林斯镇'], note:'铁路把谢拉格从雪山里拖出来。' },
     { id:'商人', local:'商队', stages:['驮兽帮工','行商','商人','商队主'], pay:[1,3,5,8], stat:'know', type:'trade',
       gate:{stat:'wealth',min:1}, places:['图里卡姆','三号站台','银心湖','乡下','无名小镇'], note:'驮兽、盐、铁器，还有游客买的东西。' },
     { id:'修士', local:'蔓珠院', stages:['杂役','修士','执事','经师'], pay:[1,1,2,4], stat:'will', type:'trade',
       gate:{stat:'will',min:35}, places:['圣山','蔓珠院'], note:'经书里的答案，和雪山上的不一样。' },
-    { id:'信使', local:'驿使', stages:['跑腿','驿使','老驿使','驿站长'], pay:[1,2,3,5], stat:'fars', type:'trade',
-      gate:{stat:'fars',min:35}, places:['图里卡姆','三号站台','乡下','科林斯镇','无名小镇'], note:'雪一封路，信就比人先到。' },
     { id:'卫士', local:'领民战士', stages:['民兵','卫士','卫队长','山门守将'], pay:[1,2,3,5], stat:'vit', type:'combat',
       gate:{stat:'vit',min:40}, places:['圣山','图里卡姆','谷地','矿区','科林斯镇'], note:'三族的兵，守的是各自的门。' },
     { id:'公司职员', local:'喀兰贸易', stages:['文员','职员','部门主管','经理'], pay:[2,4,6,9], stat:'know', type:'trade',
       gate:{stat:'know',min:40}, places:['图里卡姆','图里卡姆工业区','三号站台'], note:'账本、车皮、矿石，和一份不能问的合同。' }
+  ],
+
+  '卡西米尔': [
+    { id:'骑士', local:'竞技场', stages:['侍从','竞技骑士','名骑士','冠军'], pay:[1,3,5,8], stat:'vit', type:'combat',
+      gate:{stat:'vit',min:45}, places:['卡瓦莱利亚基','茨沃涅克'], note:'掌声、赞助和骨折，一样多。冠军只有一个，剩下的人得找别的活路。' },
+    { id:'军人', local:'征战骑士团', stages:['见习骑士','征战骑士','骑士队长','银枪天马骑士'], pay:[2,3,5,8], stat:'will', type:'combat',
+      gate:{stat:'vit',min:45}, places:['卡瓦莱利亚基'], note:'监正会的军队。加入征战骑士团要暂时放弃贵族身份。' },
+    { id:'公司职员', local:'财团', stages:['文员','赞助专员','部门主管','财团经理'], pay:[2,4,6,9], stat:'know', type:'trade',
+      gate:{stat:'know',min:40}, places:['卡瓦莱利亚基','茨沃涅克'], note:'合同、预算、赞助和一场接一场的会。钱不流汗，签字的人流血。' },
+    { id:'竞技经纪', local:'训练场', stages:['跑腿','经纪人','大经纪人','合伙人'], pay:[1,3,5,8], stat:'know', type:'trade',
+      gate:{stat:'fame',min:4}, places:['卡瓦莱利亚基','茨沃涅克'], note:'你签的不是骑士，是他还能打几年。' }
   ]
 };
 

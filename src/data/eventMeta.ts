@@ -620,7 +620,7 @@ export const EVENT_META: Record<string, { countries?: string[]; startsCampaign?:
   },
   "kjerag_herder": {
     "countries": [
-      "萨米"
+      "谢拉格"
     ],
     "startsCampaign": false,
     "lateOnly": false
@@ -1138,7 +1138,7 @@ export const EVENT_META: Record<string, { countries?: string[]; startsCampaign?:
     "countries": [
       "乌萨斯"
     ],
-    "startsCampaign": false,
+    "startsCampaign": true,
     "lateOnly": false
   },
   "ursus_mine_picket": {
@@ -1495,7 +1495,7 @@ export const EVENT_META: Record<string, { countries?: string[]; startsCampaign?:
     "countries": [
       "乌萨斯"
     ],
-    "startsCampaign": false,
+    "startsCampaign": true,
     "lateOnly": false
   },
   "place_capital_petition": {
@@ -2595,7 +2595,7 @@ export const EVENT_META: Record<string, { countries?: string[]; startsCampaign?:
     "countries": [
       "维多利亚"
     ],
-    "startsCampaign": false,
+    "startsCampaign": true,
     "lateOnly": false
   },
   "vic_revolution_1072": {
@@ -2830,6 +2830,13 @@ export const EVENT_META: Record<string, { countries?: string[]; startsCampaign?:
     "lateOnly": false
   },
   "deep_pool_call": {
+    "countries": [
+      "维多利亚"
+    ],
+    "startsCampaign": true,
+    "lateOnly": false
+  },
+  "deep_pool_call_late": {
     "countries": [
       "维多利亚"
     ],
@@ -3156,7 +3163,7 @@ export const EVENT_META: Record<string, { countries?: string[]; startsCampaign?:
       "维多利亚"
     ],
     "startsCampaign": false,
-    "lateOnly": true
+    "lateOnly": false
   },
   "student_after_entry": {
     "countries": [
@@ -3613,13 +3620,6 @@ export const EVENT_META: Record<string, { countries?: string[]; startsCampaign?:
     "startsCampaign": false,
     "lateOnly": true
   },
-  "kjerag_messenger_route": {
-    "countries": [
-      "谢拉格"
-    ],
-    "startsCampaign": false,
-    "lateOnly": true
-  },
   "kjerag_merchant_ledger": {
     "countries": [
       "谢拉格"
@@ -3632,7 +3632,7 @@ export const EVENT_META: Record<string, { countries?: string[]; startsCampaign?:
       "谢拉格"
     ],
     "startsCampaign": false,
-    "lateOnly": true
+    "lateOnly": false
   },
   "kjerag_worker_shift": {
     "countries": [
@@ -3642,6 +3642,202 @@ export const EVENT_META: Record<string, { countries?: string[]; startsCampaign?:
     "lateOnly": true
   },
   "kjerag_monk_wander": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": true
+  },
+  "kjerag_clerk_tier2": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kjerag_clerk_aftermath": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kjerag_clerk_tier3": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kjerag_clerk_tier3_late": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": true
+  },
+  "kjerag_worker_tier2": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": true
+  },
+  "kjerag_worker_aftermath": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": true
+  },
+  "kjerag_herder_tier2": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": true
+  },
+  "kjerag_herder_aftermath": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": true
+  },
+  "kjerag_hunter_tier2": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": true
+  },
+  "kjerag_hunter_aftermath": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": true
+  },
+  "kjerag_monk_tier2": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": true
+  },
+  "kjerag_monk_aftermath": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": true
+  },
+  "kjerag_guard_tier2": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": true
+  },
+  "kjerag_guard_aftermath": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": true
+  },
+  "kjerag_merchant_tier2": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": true
+  },
+  "kjerag_merchant_aftermath": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": true
+  },
+  "kjerag_worker_tier3": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": true
+  },
+  "kjerag_merchant_tier3": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kjerag_merchant_tier3_late": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": true
+  },
+  "kjerag_herder_tier3": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": true
+  },
+  "kjerag_hunter_tier3": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": true
+  },
+  "kjerag_monk_tier3": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": true
+  },
+  "kjerag_guard_tier3": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kjerag_guard_tier3_late": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": true
+  },
+  "kjerag_guard_snow_ghost": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kjerag_guard_snow_ghost_late": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": true
+  },
+  "kjerag_monk_saint": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": true
+  },
+  "kjerag_gate_check": {
     "countries": [
       "谢拉格"
     ],
@@ -3914,6 +4110,76 @@ export const EVENT_META: Record<string, { countries?: string[]; startsCampaign?:
     "startsCampaign": false,
     "lateOnly": false
   },
+  "kjerag_conflict_grain_1093": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kjerag_conflict_path_1094": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kjerag_conflict_oath_1095": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kjerag_ratatos_fake_death_1101": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kjerag_yala_statue_1100": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kjerag_yala_omen_1102": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kjerag_yala_figure": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kjerag_daily_meal": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": true
+  },
+  "kjerag_daily_dispute": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kjerag_daily_infected": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": true
+  },
   "kjerag_move": {
     "countries": [],
     "startsCampaign": false,
@@ -4087,5 +4353,25 @@ export const EVENT_META: Record<string, { countries?: string[]; startsCampaign?:
     ],
     "startsCampaign": false,
     "lateOnly": true
+  },
+  "courier_run": {
+    "countries": [],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "courier_road": {
+    "countries": [],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "courier_letter": {
+    "countries": [],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "courier_storm": {
+    "countries": [],
+    "startsCampaign": false,
+    "lateOnly": false
   }
 };

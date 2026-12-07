@@ -1,5 +1,6 @@
 import type { EventDef } from "../../types";
 import { careerIn } from "../cond";
+import { MESSENGER_ENABLED } from "../features";
 
 export const EVENTS: EventDef[] = [
 
@@ -115,7 +116,7 @@ export const EVENTS: EventDef[] = [
     cond:s => s.country==='哥伦比亚' && s.age>=18,
     text:s => '报社在招外勤。主编说得很直接：我们不缺会写字的人，缺敢去的人。',
     choices:[
-      { t:'去', r:s => { s.setCareer('信使',0); s.add({know:3,fars:2,fame:2}); if (s.chance(0.3)) { s.add({vit:-4}); return '你去了一趟矿区，回来时相机坏了，稿子写完了。稿子发出来，署的是别人的名字。'; } return '你跑了三个月外勤。写的稿子有一半没登。'; } },
+      { t:'去', when: () => MESSENGER_ENABLED, r:s => { s.setCareer('信使',0); s.add({know:3,fars:2,fame:2}); if (s.chance(0.3)) { s.add({vit:-4}); return '你去了一趟矿区，回来时相机坏了，稿子写完了。稿子发出来，署的是别人的名字。'; } return '你跑了三个月外勤。写的稿子有一半没登。'; } },
       { t:'只在城里写些安全的', r:s => { s.add({know:2,wealth:1}); return '你写的是天气、市政和甜点铺。报纸照登，日子照过。'; } },
       { t:'不去，这行当太短命', r:s => { s.add({will:1}); return '你没去。后来听说，那个位置换了三个人。'; } }
     ]

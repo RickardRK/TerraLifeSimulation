@@ -11,7 +11,7 @@ export const CAREERS: Record<string, Career> =  {
   '匪徒':   { stages:['扒手','混混','匪徒','头目'],                 stat:'fars',  pay:1, desc:'来钱快，去得也快。' },
   '猎人':   { stages:['猎户下手','猎人','老猎人','猎队长'],             stat:'fars',  pay:1, desc:'跟野兽讲道理没用，只能比它快。' },
   '流民':   { stages:['流民','脚夫','跑单帮','老江湖'],           stat:'will', pay:0, desc:'没有地址的人。' },
-  '信使':   { stages:['跑腿','信使','老信使','驿站长'],             stat:'fars',  pay:1, desc:'路就是你的差事，天气说了算。' },
+  '信使':   { stages:['跑腿','信使','老信使','天灾信使'],             stat:'fars',  pay:1, desc:'路就是你的差事，天气说了算。走到最后，得学会看天。' },
   '拾荒':   { stages:['拾荒','老拾荒','废土客','回收商'],           stat:'fars',  pay:1, desc:'别人丢掉的东西养活你。' },
   '渔民':   { stages:['帮工','渔民','老渔','船主'],                 stat:'vit',  pay:1, desc:'出海的人，回来才算数。' },
   '修士':   { stages:['杂役','修士','执事','主教'],                 stat:'will', pay:1, desc:'把疑问交给教义。' },

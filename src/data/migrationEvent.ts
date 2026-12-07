@@ -1,6 +1,7 @@
 import type { EventDef, State } from "../types";
 import { migrationPlacesAt } from "./misc";
 import { KJ_PLACE_SETTLEMENT } from "./kjerag";
+import { localCareer } from './careerTables';
 
 /* 统一迁移事件：国内随机两个目的地 + 留在原地 + 可选跨国。
    所有国家复用同一套文本/选项生成，避免乌萨斯和维多利亚各写一份。 */
@@ -63,8 +64,11 @@ export function makeMigrationEvent(opts: {
       : `你在${opts.country}境内漂着，还没找到能待下去的地方。`,
     choices: s => {
       const all = (opts.destinations ?? migrationPlacesAt(opts.country, s.year))
-        .filter(d => d !== s.place && !(opts.excludeAfter && opts.excludeAfter[d] && s.year >= opts.excludeAfter[d]));
-      const pool = all.length ? all : [opts.placeFallback ?? '乡下'];
+        .filter(d => d !== s.place && !(d === '泽尔格勒' && s.year === 1102 && s.month >= 2) && !(opts.excludeAfter && opts.excludeAfter[d] && s.year >= opts.excludeAfter[d]));
+      /* 谢拉格：搬家后仍要能触发本职业 T1，过滤掉该职业不认的落点。 */
+      const lc: any = s.country === '谢拉格' ? localCareer(s.country, s.career) : null;
+      const valid = lc?.places?.length ? all.filter(d => lc.places.includes(d)) : all;
+      const pool = valid.length ? valid : (s.country === '谢拉格' && lc?.places?.length ? [] : [opts.placeFallback ?? '乡下']);
       const picked: string[] = [];
       /* 可选的优先目的地（例如维多利亚的塔拉城市） */
       for (const d of (opts.priorityDestinations ?? [])) {

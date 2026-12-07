@@ -14,7 +14,7 @@ for(const e of EVENTS){
   const src=typeof e.choices==='function'?e.choices.toString():(e.choices||[]).map(x=>{try{return typeof x.r==='function'?x.r.toString():''}catch{return ''}}).join('\n');
   const starts=/startCampaign\b/.test(src);
   if(!!m.startsCampaign!==starts)problems.push('战役入口陈旧 '+e.id);
-  const late=/1103/.test(c)&&!/1102/.test(c);
+  const late=e.lateOnly===true || (/1103/.test(c)&&!/1102/.test(c));
   if(!!m.lateOnly!==late)problems.push('1103 判断陈旧 '+e.id);
 }
 if(problems.length){console.log('✗ 事件元数据回归');for(const p of problems.slice(0,20))console.log(' · '+p);process.exit(1);}

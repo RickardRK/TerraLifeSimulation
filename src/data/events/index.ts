@@ -5,7 +5,7 @@ import { EVENTS as MOD2 } from "./东";  // 东
 import { EVENTS as MOD3 } from "../packs/ursus/events/index";  // 乌萨斯（拆成 4 片）
 import { EVENTS as MOD4 } from "./伊比利亚";  // 伊比利亚
 import { EVENTS as MOD5 } from "./卡兹戴尔";  // 卡兹戴尔
-import { EVENTS as MOD6 } from "./卡西米尔";  // 卡西米尔
+import { EVENTS as MOD6 } from "./kazimierz/index";  // 卡西米尔（按层级拆分）
 import { EVENTS as MOD7 } from "./叙拉古";  // 叙拉古
 import { EVENTS as MOD8 } from "./哥伦比亚";  // 哥伦比亚
 import { EVENTS as MOD9 } from "./拉特兰";  // 拉特兰
@@ -20,6 +20,7 @@ import { EVENTS as MOD17 } from "../packs/kjerag/events/index";  // 谢拉格（
 import { EVENTS as MOD18 } from "./阿戈尔";  // 阿戈尔
 import { EVENTS as MOD19 } from "./雷姆必拓";  // 雷姆必拓
 import { EVENTS as MOD20 } from "./echoes";  // 阵营选择回声
+import { EVENTS as MOD21 } from "./courier";  // 全球信使职业线
 
 export const EVENTS: EventDef[] = [
   ...MOD0,
@@ -43,4 +44,5 @@ export const EVENTS: EventDef[] = [
   ...MOD18,
   ...MOD19,
   ...MOD20,
+  ...MOD21,
 ];

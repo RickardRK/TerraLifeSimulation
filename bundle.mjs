@@ -10,8 +10,18 @@ const DIST = join(ROOT, 'dist');
 
 const ORDER = [
   'util.js',
-  'data/races.js', 'data/careerPools.js', 'data/countries.js', 'data/ursus.js', 'data/kjerag.js', 'data/packs/types.js', 'data/packs/kjerag/index.js', 'data/packs/ursus/index.js', 'data/packs/victoria/index.js', 'data/packs/index.js', 'data/careers.js', 'data/careerTypes.js', 'data/careerTables.js', 'data/packs/ursus/campaigns.js', 'data/packs/victoria/campaigns.js', 'data/packs/victoria/campaigns-tara.js', 'data/packs/kjerag/campaigns.js', 'data/campaigns/index.js', 'data/victoria.js', 'data/cond.js', 'data/cityProfile.js', 'data/perspective.js', 'data/stageExtras.js', 'data/names.js', 'data/misc.js', 'data/migrationEvent.js', 'data/timeline.js', 'data/actors.js', 'data/achievements.js', 'data/armies.js', 'data/mapIcons.js', 'data/map.js', 'data/portraits.js', 'data/factionLogos.js'
+  'data/features.js', 'data/races.js', 'data/careerPools.js', 'data/countries.js', 'data/ursus.js', 'data/kjerag.js', 'data/packs/types.js', 'data/packs/kjerag/index.js', 'data/packs/ursus/index.js', 'data/packs/victoria/index.js', 'data/packs/index.js', 'data/careers.js', 'data/careerTypes.js', 'data/careerTables.js', '__CAMPAIGN_MODULES__', 'data/campaigns/index.js', 'data/victoria.js', 'data/cond.js', 'data/cityProfile.js', 'data/perspective.js', 'data/stageExtras.js', 'data/names.js', 'data/misc.js', 'data/migrationEvent.js', 'data/timeline.js', 'data/actors.js', 'data/achievements.js', 'data/armies.js', 'data/mapIcons.js', 'data/map.js', 'data/portraits.js', 'data/factionLogos.js'
 ];
+
+/* 战役已按国家拆成目录：先注入各战役定义，再注入 campaigns/index。 */
+const campaignModules = [];
+for (const c of ['ursus', 'victoria', 'kjerag']) {
+  const d = join(DIST, 'data', 'packs', c, 'campaigns');
+  if (!existsSync(d)) continue;
+  for (const f of readdirSync(d).filter(x => x.endsWith('.js') && x !== 'index.js').sort((a, b) => a === 'shared.js' ? -1 : b === 'shared.js' ? 1 : a.localeCompare(b))) campaignModules.push(`data/packs/${c}/campaigns/${f}`);
+  campaignModules.push(`data/packs/${c}/campaigns/index.js`);
+}
+const ORDER_FINAL = ORDER.flatMap(x => x === '__CAMPAIGN_MODULES__' ? campaignModules : [x]);
 
 const eventDir = join(DIST, 'data', 'events');
 import { readdirSync } from 'node:fs';
@@ -38,12 +48,24 @@ for (const d of eventDirs) {
 
 const packRoot = join(DIST, 'data', 'packs');
 if (existsSync(packRoot)) {
+  /* packs/<国家>/events 允许再分子目录（如 careers/clerk/tier1.js）。
+     子目录里的定义必须先于本层 index.js 注入，否则 index 的 import 找不到符号。 */
+  const collectEventDir = (dir, keyPrefix, isRoot = false) => {
+    const entries = readdirSync(dir, { withFileTypes: true });
+    const files = entries.filter(e => e.isFile() && e.name.endsWith('.js')).map(e => e.name).sort();
+    for (const f of files.filter(x => x !== 'index.js')) {
+      eventSources.push({ file: join(dir, f), key: keyPrefix + f, part: true });
+    }
+    const dirs = entries.filter(e => e.isDirectory()).map(e => e.name).sort();
+    for (const sub of dirs) collectEventDir(join(dir, sub), keyPrefix + sub + '/', false);
+    if (files.includes('index.js')) {
+      eventSources.push({ file: join(dir, 'index.js'), key: keyPrefix + 'index.js', part: !isRoot });
+    }
+  };
   for (const d of readdirSync(packRoot, { withFileTypes: true }).filter(x => x.isDirectory()).map(x => x.name).sort()) {
     const evDir = join(packRoot, d, 'events');
     if (!existsSync(evDir)) continue;
-    const files = readdirSync(evDir).filter(f => f.endsWith('.js')).sort();
-    for (const f of files.filter(x => x !== 'index.js')) eventSources.push({ file: join(evDir, f), key: d + '/events/' + f, part: true });
-    if (files.includes('index.js')) eventSources.push({ file: join(evDir, 'index.js'), key: d + '/events/index.js', part: false });
+    collectEventDir(evDir, d + '/events/', true);
   }
 }
 
@@ -74,7 +96,7 @@ function strip(code, isEventModule) {
 
 let parts = ['(function () {', '"use strict";'];
 const evNames = [];
-for (const f of ORDER) parts.push(strip(readFileSync(join(DIST, f), 'utf8'), false));
+for (const f of ORDER_FINAL) parts.push(strip(readFileSync(join(DIST, f), 'utf8'), false));
 
 eventFiles.forEach((f, i) => {
   const name = 'EV' + i;

@@ -50,7 +50,7 @@ export const KJ_EVENTS_IDENTITY: EventDef[] = [
       out.push({ t:'进蔓珠院做修士', r:s => { s.place='蔓珠院'; s.district='佩尔罗契领地'; s.setCareer('修士',0); s.add({will:3,know:1}); return '你换上修士的衣服。经书上的字比雪还冷。'; } });
     } else if (family === '布朗陶') {
       out.push({ t:'去布朗陶货栈管账', r:s => { s.place='布朗陶货栈'; s.district='布朗陶领地'; s.setCareer('商人',0); s.add({know:2,wealth:2}); return '你坐进了货栈的账房。每一车货都有名字。'; } });
-      out.push({ t:'去图里卡姆跑商路', r:s => { s.place='图里卡姆'; s.district='图里卡姆'; s.setCareer('信使',0); s.add({fars:2,wealth:1}); return '你开始在图里卡姆和三族领地之间送东西。'; } });
+      out.push({ t:'去图里卡姆跑商路', r:s => { s.place='图里卡姆'; s.district='图里卡姆'; s.setCareer('商人',0); s.add({fars:2,wealth:1}); return '你开始在图里卡姆和三族领地之间跑货。路很长，账得自己算。'; } });
     } else if (family === '山民') {
       out.push({ t:'上山做猎人', r:s => { s.place='雪线猎村'; s.district='山区'; s.setCareer('猎人',0); s.add({fars:3,vit:2}); return '你上了雪线。阿爸把你的箭数了一遍，没说话。'; } });
       out.push({ t:'下山去图里卡姆做工', r:s => { s.place='图里卡姆'; s.district='图里卡姆'; s.setCareer('工人',0); s.add({vit:2,wealth:1}); return '你下了山。图里卡姆的灯比雪线亮，也比雪线吵。'; } });
@@ -69,7 +69,7 @@ export const KJ_EVENTS_IDENTITY: EventDef[] = [
   text:s => '雪线以上的日子不看三族的历法。冬天来得早，猎物越来越少；山下的人偶尔上来，用盐和铁换毛皮，也问山里有没有那种东西。',
   choices:[
     { t:'做雪猎，守住这条线', r:s => { s.setCareer('猎人',0); s.add({fars:3,vit:2}); return '你成了猎人。雪线以上，三族的名字没有脚印有用。'; } },
-    { t:'给山下人做向导', r:s => { s.setCareer('信使',0); s.add({fars:2,know:2,wealth:1}); return '你带人过雪线。有人去找矿，有人去找圣山，也有人只是来送死。'; } },
+    { t:'给山下人做向导', r:s => { s.setCareer('猎人',0); s.add({fars:2,know:2,wealth:1}); return '你带人过雪线。有人去找矿，有人去找圣山，也有人只是来送死。'; } },
     { t:'搬去图里卡姆', r:s => { s.place='图里卡姆'; s.district='图里卡姆'; s.setCareer('工人',0); s.add({vit:2,wealth:1}); return '你下了山。图里卡姆的灯一直亮到后半夜。'; } }
   ]
 },
@@ -95,9 +95,9 @@ export const KJ_EVENTS_IDENTITY: EventDef[] = [
     return '布朗陶家的账房里，菈塔托丝在算今年关口的货。她问：如果三族真的翻脸，图里卡姆的生意还能做几天？';
   },
   choices:[
-    { t:'站在自家人这边', r:s => { s.flag('kj_family_side'); s.add({fame:2,will:2}); return '你站到了自家人身后。有人拍了拍你的肩，说：记住你姓什么。'; } },
-    { t:'主张退一步，别让三族打起来', r:s => { s.flag('kj_family_peace'); s.add({know:3,will:2,fame:-1}); return '你说了一句退一步。屋子里安静了很久，没有人接话。'; } },
-    { t:'去找圣女的人，听他们怎么说', r:s => { s.flag('kj_family_saint'); s.add({fars:3,know:2}); return '你去了蔓珠院的人那边。他们说的话很轻，但每一句都像在称重量。'; } }
+    { t:'站在自家人这边', r:s => { s.add({fame:2,will:2}); return '你站到了自家人身后。有人拍了拍你的肩，说：记住你姓什么。'; } },
+    { t:'主张退一步，别让三族打起来', req:s => s.stats.fame>=20 || s.stats.know>=30, reqText:'你的名字和学识都不够分量。', r:s => { s.add({know:3,will:2,fame:-1}); return '你说了一句退一步。屋子里安静了很久，没有人接话。'; } },
+    { t:'去找圣女的人，听他们怎么说', r:s => { s.add({fars:3,know:2}); return '你去了蔓珠院的人那边。他们说的话很轻，但每一句都像在称重量。'; } }
   ]
 }
 

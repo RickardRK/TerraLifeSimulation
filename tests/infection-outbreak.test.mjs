@@ -5,7 +5,7 @@ let checked=false;
 for(let i=0;i<300;i++){
   const s=createLife({country:'乌萨斯',seed:'infection-burst-'+i,birthYear:1060});
   s.infected=true; s.infection=24; s.age=40; s.year=1100; s.month=12; s.place='乡下';
-  s.stats.vit=70; s.stats.arts=0; s.focus='health';
+  s.stats.vit=70; s.stats.arts=0;
   tick(s);
   if(!s.has('infection_burst_25'))continue;
   checked=true;

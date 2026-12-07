@@ -151,7 +151,7 @@ const HILDA_EVENTS = new Set(['echo_hilda', 'hilda_convoy', 'hilda_kingdom', 'hi
   'body_breakdown', 'payday_feast', 'witness_death', 'arts_work']);
 
 /* 阵营事件的白名单前缀；特殊职业只刷这些 + 少数个人事件 */
-const FACTION_EVENT = /^(echo_|reunion_|tulin_|tara_|deep_pool|hilda_|miner_|student_|blade_|court_|vic_selfsave|vic_sarkaz|deep_pool_|dead_mire|fire_return|tara_nasrsha|zerograd_joint_|ursus_saint_enters|time_forward|ursus_1102_capital)/;
+const FACTION_EVENT = /^(echo_|reunion_|tulin_|tara_|deep_pool|hilda_|miner_|student_|blade_|court_|vic_selfsave|vic_sarkaz|deep_pool_|dead_mire|fire_return|tara_nasrsha|zerograd_joint_|ursus_saint_enters|time_forward|ursus_1102_capital|ursus_black_snake)/;
 const PERSONAL_OK = new Set(['body_breakdown', 'payday_feast', 'witness_death', 'med_cost',
   'old_body', 'friend_death', 'infected_checkup', 'infected_jobless', 'infected_sweep']);
 
@@ -371,7 +371,17 @@ const STAT_CN: Record<string, string> = {
   will: '意志', fame: '声望', wealth: '财富'
 };
 
-export function describeChoice(ch: Choice): string {
+/* 选项的预付费代价：只认显式 cost，不从结果里的财富增减反推。 */
+export function choiceWealthCost(ch: Choice): number {
+  return ch && typeof ch.cost === 'number' && ch.cost > 0 ? ch.cost : 0;
+}
+
+/* 声望折算信用：20 点声望 ≈ 1 点可透支。 */
+export function creditOf(s: State): number {
+  return Math.max(0, Math.floor((s.stats.fame || 0) / 20));
+}
+
+export function describeChoice(ch: Choice, s?: State): string {
   if (!ch || typeof ch.r !== 'function') return '';
   let src = '';
   try { src = ch.r.toString(); } catch (e) { return ''; }
@@ -395,18 +405,28 @@ export function describeChoice(ch: Choice): string {
   }
 
   const bits: string[] = [];
-  for (const k of Object.keys(seen)) {
-    const arr = seen[k];
-    const vals = [...new Set(arr.map(x => x.v))];
-    const mark = arr.some(x => x.cond) ? '?' : '';
-    if (vals.length === 1) {
-      const v = vals[0];
-      if (v === 0) continue;
-      bits.push(mark + STAT_CN[k] + (v > 0 ? '+' : '') + v);
-    } else {
-      const min = Math.min(...vals), max = Math.max(...vals);
-      if (min === max) { bits.push(mark + STAT_CN[k] + (min > 0 ? '+' : '') + min); continue; }
-      bits.push(mark + STAT_CN[k] + (min >= 0 ? '+' : '') + min + '~' + (max > 0 ? '+' : '') + max);
+  const vague = !!s && s.stats.fars < 30;
+  if (vague) {
+    const vals = Object.values(seen).flat().map(x => x.v);
+    const hasPlus = vals.some(v => v > 0);
+    const hasMinus = vals.some(v => v < 0);
+    if (hasPlus && hasMinus) bits.push('有得有失');
+    else if (hasPlus) bits.push('似乎有利');
+    else if (hasMinus) bits.push('似乎有代价');
+  } else {
+    for (const k of Object.keys(seen)) {
+      const arr = seen[k];
+      const vals = [...new Set(arr.map(x => x.v))];
+      const mark = arr.some(x => x.cond) ? '?' : '';
+      if (vals.length === 1) {
+        const v = vals[0];
+        if (v === 0) continue;
+        bits.push(mark + STAT_CN[k] + (v > 0 ? '+' : '') + v);
+      } else {
+        const min = Math.min(...vals), max = Math.max(...vals);
+        if (min === max) { bits.push(mark + STAT_CN[k] + (min > 0 ? '+' : '') + min); continue; }
+        bits.push(mark + STAT_CN[k] + (min >= 0 ? '+' : '') + min + '~' + (max > 0 ? '+' : '') + max);
+      }
     }
   }
 

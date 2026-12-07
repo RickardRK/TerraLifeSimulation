@@ -3,6 +3,7 @@ import { shuffle } from "../../util";
 import { CAREERS } from "../careers";
 import { COUNTRIES } from "../countries";
 import { LOCAL_CAREERS, localCareer } from "../careerTables";
+import { MESSENGER_ENABLED } from "../features";
 import { careerTypeOf } from "../careerTypes";
 import { placesAt, migrationPlacesAt } from "../misc";
 import { settlementForPlace } from "../migrationEvent";
@@ -185,6 +186,20 @@ export const EVENTS: EventDef[] = [
       const table = LOCAL_CAREERS[s.country];
       const out = [];
       if (s.estate === '贵族') {
+        /* 谢拉格的贵族不走乌萨斯/维多利亚的军中-学院-商铺三选一；
+           三族各有自己的位置：佩尔罗契的护卫、希瓦艾什的贸易、布朗陶的货栈。 */
+        if (s.country === '谢拉格') {
+          const nobleOptions = [
+            { t:'去领民战士里挂个名', r: st => { st.setCareer('卫士', 0); st.add({ vit:2, will:1 }); return '你去了领民战士的营地，挂了个名。佩尔罗契家的老人说，先学会在雪里站住，再谈别的。'; } },
+            { t:'去蔓珠院', r: st => { st.setCareer('修士', 0); st.place='蔓珠院'; st.district='佩尔罗契领地'; st.settlement='wild'; st.add({ will:2, know:1 }); return '你去了蔓珠院。家里没有拦你，只让带路的仆人把行李放在山门外。'; } },
+            { t:'接手家里的货栈', r: st => { st.setCareer('商人', 0); st.add({ wealth:2, know:2 }); return '你接过了家里的货栈。布朗陶家的老人把钥匙交给你，说货从哪来可以问，账从哪来不要问。'; } }
+          ];
+          /* 喀兰贸易在 1090 后才成形；此前不给出这个入口，避免贵族绕过通用时间窗。 */
+          if (s.year >= 1090) {
+            nobleOptions.splice(2, 0, { t:'进喀兰贸易', r: st => { st.setCareer('公司职员', 0); st.place='图里卡姆'; st.district='图里卡姆'; st.settlement='town'; st.add({ know:2, wealth:1 }); return '你进了喀兰贸易。图里卡姆的账本比家里的族谱还厚，你从最下面的一页开始认。'; } });
+          }
+          return nobleOptions;
+        }
         out.push({ t:'进军中序列', roles:['civilian','student','noble','infected','retired'], r: st => { if (st.stats.vit < 40) { st.add({will:1}); return '体检没过。招兵的人说：回去养两年再来。'; } st.setCareer('军人', 0); st.add({ vit:1, will:1 }); return '你进了军中序列，挂了个候补的名。报到那天，连队里没人问你姓什么。'; } });
         out.push({ t:'去学院读书', r: st => { st.setCareer('学者', 0); st.add({ know:3 }); return s.country==='维多利亚' ? '你去了学院，读的是维多利亚史，厚得能压死人。' : s.country==='乌萨斯' ? '你去了学院，读的是帝国史，厚得能压死人。' : '你去了学院，读的是本国史，厚得能压死人。'; } });
         out.push({ t:'接手家里的买卖', r: st => { st.setCareer('商人', 0); st.add({ wealth:2, know:1 }); return '你接过了家里的账本。铺子挂着祖上的名号，生意好坏另说，门面得撑着。'; } });
@@ -235,6 +250,19 @@ export const EVENTS: EventDef[] = [
             st.setCareer(c.id, 0);
             st.add({ will: 1, know: 1 });
             return moved + '你入了' + c.local + '这一行。' + jobEntryLine(c);
+          }
+        });
+      }
+      /* 信使是全球职业：暂缓开放，保留定义与事件，等国家覆盖足够再打开。 */
+      if (MESSENGER_ENABLED) {
+        out.push({
+          t: '去当信使',
+          req: st => st.stats.fars >= 35,
+          reqText: '远见不足（需 35）',
+          r: st => {
+            st.setCareer('信使', 0);
+            st.add({ fars: 2, will: 1 });
+            return '你跟着驿车跑了几趟。路怎么走、天亮前该到哪一站，慢慢都记住了。';
           }
         });
       }
@@ -341,7 +369,7 @@ export const EVENTS: EventDef[] = [
     cond:s => s.age>=14 && s.age<=60,
     text:s => '路上有人拦住了你。三个人亮出两把刀，一把还是豁口的，上面沾着锈斑。他们嚷着要钱，也要你身上的东西。',
     choices:[
-      { t:'把钱给他们', r:s => { s.add({wealth:-2,will:1}); return '你把钱包递过去。他们没打你，这已经算运气好。'; } },
+      { t:'把钱给他们', cost:2, r:s => { s.add({wealth:-2,will:1}); return '你把钱包递过去。他们没打你，这已经算运气好。'; } },
       { t:'找打', r:s => { if (s.stats.vit + s.stats.fars >= 70) { s.add({vit:-2,fame:3,wealth:1}); return '你打断了其中一个人的手腕。另外两个跑了。你捡回了自己的钱。'; } s.add({vit:-7,wealth:-2}); return '你打输了。躺了半个月，钱也没了。'; } },
       { t:'转身就跑', r:s => { s.add({fars:2}); if (s.chance(0.25)) { s.add({vit:-4,wealth:-1}); return '你跑掉了，但背上挨了一刀。'; } return '你跑得比他们想象中快，没人追得上。'; } }
     ]
@@ -519,6 +547,15 @@ export const EVENTS: EventDef[] = [
     text:s => s.estate==='贵族' ? '你已经成年了，却还没接过家里的任何一件事。管事开始用另一种眼神看你。' : '你已经成年了，但没有一行是正经的。房东开始用另一种眼神看你，同龄人有的已经能往家里寄钱了。',
     choices: s => {
       if (s.estate === '贵族') {
+        if (s.country === '谢拉格') {
+          const opts = [
+            { t:'去领民战士里挂个名', r: st => { st.setCareer('卫士', 0); st.add({ vit:2, will:1 }); return '你去了领民战士的营地，挂了个名。佩尔罗契家的老人说，先学会在雪里站住，再谈别的。'; } },
+            { t:'去蔓珠院', r: st => { st.setCareer('修士', 0); st.place='蔓珠院'; st.district='佩尔罗契领地'; st.settlement='wild'; st.add({ will:2, know:1 }); return '你去了蔓珠院。家里没有拦你，只让带路的仆人把行李放在山门外。'; } },
+            { t:'接手家里的货栈', r: st => { st.setCareer('商人', 0); st.add({ wealth:2, know:2 }); return '你接过了家里的货栈。布朗陶家的老人把钥匙交给你，说货从哪来可以问，账从哪来不要问。'; } }
+          ];
+          if (s.year >= 1090) opts.splice(2, 0, { t:'进喀兰贸易', r: st => { st.setCareer('公司职员', 0); st.place='图里卡姆'; st.district='图里卡姆'; st.settlement='town'; st.add({ know:2, wealth:1 }); return '你进了喀兰贸易。图里卡姆的账本比家里的族谱还厚，你从最下面的一页开始认。'; } });
+          return opts;
+        }
         return [
           { t:'进军中序列', roles:['civilian','student','noble','infected','retired'], r: st => { st.setCareer('军人', 0); st.add({ vit:1, will:1 }); return '你进了军中序列，挂了个候补的名。报到那天，连队里没人问你姓什么。'; } },
           { t:'去学院读书', r: st => { st.setCareer('学者', 0); st.add({ know:3 }); return '你去了学院，读的是历史，厚得能压死人。'; } },
@@ -526,7 +563,9 @@ export const EVENTS: EventDef[] = [
         ];
       }
       const pool = shuffle(((COUNTRIES[s.country] || {}).careers || ['工匠', '商人', '矿工'])
-        .filter(k => !CAREERS[k] || !CAREERS[k].rare).slice(), s);
+        .filter(k => !CAREERS[k] || !CAREERS[k].rare)
+        .filter(k => !(k === '公司职员' && s.country === '谢拉格' && s.year < 1090))
+        .slice(), s);
       const out = pool.map(c => ({
         t: '总得干点什么，去当' + c,
         r: st => { st.setCareer(c, 0); st.add({ will: 1 }); return '你去了。' + jobEntryLine({ id: c, local: c, stat: (CAREERS[c] || {}).stat || 'will' }); }
@@ -611,7 +650,7 @@ export const EVENTS: EventDef[] = [
   /* ───────── 通用：天灾的预兆 ───────── */
   {
     id:'catastrophe_sign', disaster:1, w:5, once:true,
-    cond:s => s.age>=14,
+    cond:s => s.age>=14 && s.country!=='谢拉格',
     text:s => '地面开始有规律地颤。老人说是天灾要来，也有人说是远处的矿炸了。',
     choices:[
       { t:'收拾东西就走', r:s => { s.add({fars:2,wealth:-2,will:2}); return '你连夜走了。三天后回来，房子还在，仓库却空了。'; } },
@@ -823,11 +862,13 @@ export const EVENTS: EventDef[] = [
   {
     id:'daily_bread_queue', w:4, once:true, notTags:['farm'],
     cond:s => s.age>=8 && s.age<=70 && ['town','mobile'].includes(s.settlement || 'town'),
-    text:s => '面包房前排了半条街。轮到你时，柜台上只剩最后一份，排在后面的人还没散。你前面那个人回头看了一眼，又转回去。',
-    choices:[
+    text:s => s.country==='谢拉格'
+      ? '粮店门口排了半条街。轮到你时，柜台上只剩最后一袋干粮，排在后面的人还没散。你前面那个人回头看了一眼，又转回去。'
+      : '面包房前排了半条街。轮到你时，柜台上只剩最后一份，排在后面的人还没散。你前面那个人回头看了一眼，又转回去。',
+    choices: s => [
       { t:'把手里那份分他一半', r:s => { s.add({ will:2, fame:1, vit:-1 }); return '他接过去，说了声谢谢，然后掰了一半又塞回给你。'; } },
       { t:'挤到前面去问还有没有', r:s => { s.add({ vit:1, will:1, fame:-1 }); if (s.chance(0.4)) return '伙计从底下摸出两个，塞给你，让你别声张。'; return '伙计说真没了，把窗板放下来。你站了一会儿才走。'; } },
-      { t:'转身去别家', r:s => { s.add({ fars:1, wealth:-1 }); return '你走了三条街，但总算在另一家买到更贵的。'; } }
+      { t: s.country==='谢拉格' ? '转身去货栈门口' : '转身去别家', r:s => { s.add({ fars:1, wealth:-1 }); return s.country==='谢拉格' ? '你走了三条街，总算在货栈门口买到一袋更贵的。' : '你走了三条街，但总算在另一家买到更贵的。'; } }
     ]
   },
 
@@ -862,7 +903,7 @@ export const EVENTS: EventDef[] = [
     text:s => '一头牙兽在村边的垃圾堆里翻东西。它瘦得能看见肋骨，看见人也不跑，只是抬起头。',
     choices:[
       { t:'把它赶走', r:s => { s.add({ vit:1, will:1 }); return '你扔了块石头。它退了两步，又回来，最后还是走了。'; } },
-      { t:'扔点吃的过去', r:s => { s.add({ wealth:-1, will:2 }); return '它吃完，在门口趴了一夜。天亮时候它不见了，但你的门口多了一个精致的源石虫壳。'; } },
+      { t:'扔点吃的过去', r:s => { s.add({ wealth:-1, will:2 }); return s.country==='谢拉格' ? '它吃完，在门口趴了一夜。天亮时候它不见了，但你的门口多了一片被磨亮的牙兽骨。' : '它吃完，在门口趴了一夜。天亮时候它不见了，但你的门口多了一个精致的源石虫壳。'; } },
       { t:'叫上几个人一起处理', r:s => { s.add({ vit:2, fame:1, will:-1 }); return '你们把它围到墙角。有人动了手，你没看。'; } }
     ]
   },
@@ -1053,10 +1094,15 @@ export const EVENTS: EventDef[] = [
   {
     id:'career_transfer', w:5, once:false,
     cond:s => s.career && careerIn(['军人','文官','工人','矿工'])(s) && s.age>=18 && s.age<=52 && inYears(1085, 1103)(s),
-    text:s => '调令下来了：调你去别处。文书上写的是「工作需要」，落款盖着章。家里的事、手上的活，都得放下。',
-    choices:[
-      { t:'服从调令', r:s => {
-          const list = migrationPlacesAt(s.country, s.year).filter(p => p !== s.place);
+    text:s => s.country==='谢拉格'
+      ? '管事的把你叫去：山口那边缺人，让你去顶一阵。没有文书，也没有章，只有一句「家里安排的」。家里的事、手上的活，都得放下。'
+      : '调令下来了：调你去别处。文书上写的是「工作需要」，落款盖着章。家里的事、手上的活，都得放下。',
+    choices: s => [
+      { t: s.country==='谢拉格' ? '收拾东西去顶这一阵' : '服从调令', r:s => {
+          const rawList = migrationPlacesAt(s.country, s.year).filter(p => p !== s.place);
+          const list = s.country === '谢拉格' && s.career === '工人'
+            ? rawList.filter(p => ['图里卡姆','图里卡姆工业区','矿区','谷地','银心湖','三号站台','科林斯镇'].includes(p))
+            : rawList;
           const to = list[Math.floor(s.rng() * list.length)] || s.place;
           if (s.country !== '谢拉格') s.district = '';
           s.place = to;
@@ -1067,7 +1113,7 @@ export const EVENTS: EventDef[] = [
           s.add({ wealth:1, will:2, fars:1 });
           return '你收拾了东西，去了' + to + '。到了才发现，这边的事和那边差不多。';
         } },
-      { t:'找人说说，留下', r:s => { s.add({ wealth:-2, fame:1, will:-1 }); return '你去说了几句好话，递了点东西。调令撤了。'; } },
+      { t:'找人说说，留下', r:s => { s.add({ wealth:-2, fame:1, will:-1 }); return s.country==='谢拉格' ? '你去找管事的说了几句，递了点东西。山口那边换了人，你留下了。' : '你去说了几句好话，递了点东西。调令撤了。'; } },
       { t:'不去了，辞掉这份差事', r:s => { const wasMilitary = s.career === '军人'; const wasClerk = s.career === '文官'; s.leaveCareer(); s.setCareer('流民', 0); s.add({ will:2, wealth:-2 }); return wasMilitary ? '你把差事辞了。走出营门的时候，觉得轻，也空。' : wasClerk ? '你把差事辞了。走出衙门的时候，觉得轻，也空。' : '你把差事辞了。走出工棚的时候，觉得轻，也空。'; } }
     ]
   }
@@ -1173,7 +1219,7 @@ export const EVENTS: EventDef[] = [
   /* ───────── 毕业衔接：学生/学者走向社会 ───────── */
   {
     id:'scholar_graduation', careerEntry:true, w:8, once:true, pri:3,
-    cond:s => careerIn(['学生','学者'])(s) && s.age>=18 && s.age<=28,
+    cond:s => s.country!=='谢拉格' && careerIn(['学生','学者'])(s) && s.age>=18 && s.age<=28,
     text:s => s.career === '学生'
       ? '结业的日子到了。学院没有办典礼，只把一张纸和一枚旧徽章放在桌上。窗外的街上，招工的、招兵的、招学徒的都支着摊子。'
       : '你在学院待了几年，论文、助教、旧书堆到天花板。现在轮到你决定：留下，还是出去。',

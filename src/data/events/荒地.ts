@@ -1,5 +1,6 @@
 import type { EventDef } from "../../types";
 import { careerIn } from "../cond";
+import { MESSENGER_ENABLED } from "../features";
 
 export const EVENTS: EventDef[] = [
 
@@ -33,7 +34,7 @@ export const EVENTS: EventDef[] = [
     cond:s => s.country==='荒地' && s.age>=16 && (!s.career || s.career==='流民') && !s.has('deserter'),
     text:s => '商队在补给点歇脚。领队问谁会看天、谁会修车、谁能半夜不睡。',
     choices:[
-      { t:'说会看天', r:s => { s.setCareer('信使',0); s.add({know:3,will:2}); return '领队让你第二天开始跟队。你第一次知道，天上的云分七种。'; } },
+      { t:'说会看天', when: () => MESSENGER_ENABLED, r:s => { s.setCareer('信使',0); s.add({know:3,will:2}); return '领队让你第二天开始跟队。你第一次知道，天上的云分七种。'; } },
       { t:'说会修车', r:s => { s.setCareer('工匠',0); s.add({fars:2,know:2}); return '你被留在了车队后面那辆破车上。修了三天，它跑起来了。'; } },
       { t:'什么也不说，跟着走', r:s => { s.add({vit:2,will:3,wealth:-1}); return '你跟在队伍最后。没人赶你，也没人给你派活。'; } }
     ]

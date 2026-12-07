@@ -74,6 +74,8 @@ export interface CountryPack {
   identity?: PackIdentityDef;
   geography?: PackGeographyDef;
   careerIds?: string[];
+  /** 该国额外的地方绑定职业：换地点时掉一档，避免职业线随迁移静默哑火 */
+  siteBoundCareers?: string[];
   campaignIds?: string[];
   /** 世界线信息可达性：开放度与仅对邻国加权的邻国表 */
   timeline?: {

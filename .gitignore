@@ -8,3 +8,5 @@ release/
 !index.html
 node_modules/
 .design-audit/
+tmp/
+dead-report.md

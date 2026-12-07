@@ -19,7 +19,7 @@ for (const e of EVENTS) {
   const item = {
     countries: (named.length && !negated) ? named : [],
     startsCampaign: /startCampaign\b/.test(src),
-    lateOnly: /1103/.test(c) && !/1102/.test(c)
+    lateOnly: e.lateOnly === true || (/1103/.test(c) && !/1102/.test(c))
   };
   meta[e.id] = item;
 }

@@ -41,7 +41,12 @@ export const CITY_PROFILES: Record<string, CityProfile> = {
   '卡文迪许': { difficulty: 1.0, tags: ['noble'], mods: { fame: 2 } },
   '坎伯兰': { difficulty: 1.0, tags: ['noble'], mods: { know: 1, fame: 1 } },
   '斯塔福德': { difficulty: 1.1, tags: ['military'], mods: { vit: 1, will: 1 } },
-  '纳斯尔纱': { difficulty: 1.05, tags: ['farm'], mods: { fame: 1 } }
+  '纳斯尔纱': { difficulty: 1.05, tags: ['farm'], mods: { fame: 1 } },
+
+  /* ───────── 卡西米尔 ───────── */
+  '卡瓦莱利亚基': { difficulty: 0.95, tags: ['court', 'trade', 'noble'], mods: { fame: 1, wealth: 1 } },
+  '茨沃涅克': { difficulty: 1.05, tags: ['trade', 'industry'], mods: { know: 1, wealth: 1 } },
+  '滴水村': { difficulty: 1.3, tags: ['frontier', 'farm'], mods: { vit: 1, will: 1 } }
 };
 
 /** 无名地点出生时随机抽的标签（荒地不抽） */
