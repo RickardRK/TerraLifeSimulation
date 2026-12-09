@@ -1,9 +1,9 @@
 /* 职业可达性审计（phase 0）：报告 U/V 死职业；加 --strict 时非零退出。
    用法：node tools/audit-careers.mjs [--strict] [局数] */
-import { CAREERS } from '../dist/data/careers.js';
-import { COUNTRIES } from '../dist/data/countries.js';
-import { COUNTRY_CAREER_POOLS } from '../dist/data/careerPools.js';
-import { LOCAL_CAREERS } from '../dist/data/careerTables.js';
+import { CAREERS } from '../dist/data/career/careers.js';
+import { COUNTRIES } from '../dist/data/core/countries.js';
+import { COUNTRY_CAREER_POOLS } from '../dist/data/career/careerPools.js';
+import { LOCAL_CAREERS } from '../dist/data/career/careerTables.js';
 import { EVENTS } from '../dist/data/events/index.js';
 import { createLife, tick, resolveChoices, choose } from '../dist/engine/index.js';
 const strict=process.argv.includes('--strict');

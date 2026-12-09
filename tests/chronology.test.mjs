@@ -1,6 +1,6 @@
 /* 时代逻辑：切城灾难 1096.12；龙门分兵 1097.1，爱国者/黑蛇顺延到 2/3 月旧城，2 月新城。 */
 import { EVENTS } from '../dist/data/events/index.js';
-import { placesAt } from '../dist/data/misc.js';
+import { placesAt } from '../dist/data/world/misc.js';
 import { createLife, tick } from '../dist/engine/index.js';
 
 const problems = [];

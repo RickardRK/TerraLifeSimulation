@@ -1,5 +1,5 @@
 import type { EventDef } from "../../../../types";
-import { atPlace, careerIn, inYears } from "../../../cond";
+import { atPlace, careerIn, inYears } from "../../../core/cond";
 
 export const KJ_EVENTS_DAILY: EventDef[] = [
 {
@@ -17,7 +17,19 @@ export const KJ_EVENTS_DAILY: EventDef[] = [
 {
     id:'kjerag_faith', w:6, once:true, pri:1,
     cond:s => s.country==='谢拉格' && inYears(1090,1101)(s) && s.age>=14,
-    text:s => '大长老在广场讲经，讲的是「山会记得」。底下年轻人一半在打瞌睡，一半在偷偷看外面。',
+    text:s => {
+      const place = s.place || '';
+      const where = ['圣山', '蔓珠院'].includes(place)
+        ? '在蔓珠院的石阶上'
+        : ['图里卡姆', '科林斯镇', '银心湖', '三号站台'].includes(place)
+          ? '在广场上'
+          : place === '矿区'
+            ? '在矿口的木台上'
+            : ['乡下', '无名村庄', '无名小镇'].includes(place)
+              ? '在村社的老树下'
+              : '在驿站的屋檐下';
+      return '大长老' + where + '讲经，讲的是「山会记得」。底下年轻人一半在打瞌睡，一半在偷偷看外面。';
+    },
     choices:[
       { t:'听完', r:s => { s.add({will:3,fame:1}); return '你从头听到尾。散场时，大长老看了你一眼，点了点头。'; } },
       { t:'走开', r:s => { s.add({fars:1,will:-1}); return '你走了。身后的话还在继续，声音很稳，像什么都没发生。'; } },
@@ -237,7 +249,7 @@ export const KJ_EVENTS_DAILY: EventDef[] = [
     ]
   },
   {
-    id:'kjerag_rebuild_mourning_1102', w:5, once:true, stress:true,
+    id:'kjerag_rebuild_mourning_1102', w:5, once:true,
     cond:s => s.country==='谢拉格' && inYears(1102,1104)(s) && s.age>=16,
     text:s => '有人家还没把死者的名字刻完。刻碑的人说，石头不够，得等下一批从山口进来。',
     choices:[
@@ -249,7 +261,7 @@ export const KJ_EVENTS_DAILY: EventDef[] = [
   {
     id:'kjerag_foreign_aid_1103', w:5, once:true, settlement:['town'],
     cond:s => s.country==='谢拉格' && inYears(1103,1104)(s) && s.age>=16 && atPlace(['图里卡姆','银心湖','三号站台','科林斯镇'])(s),
-    text:s => '莱茵生命的人在湖边搭了观测棚。他们说这是帮忙，也说这是研究。喀兰贸易的人陪着，话说得很客气；他们的人就住在隔壁棚里，夜里也不走。',
+    text:s => s.place==='银心湖' ? '莱茵生命的人在湖边搭了观测棚。他们说这是帮忙，也说这是研究。喀兰贸易的人陪着，话说得很客气；他们的人就住在隔壁棚里，夜里也不走。' : '莱茵生命的人在城外搭了观测棚。他们说这是帮忙，也说这是研究。喀兰贸易的人陪着，话说得很客气；他们的人就住在隔壁棚里，夜里也不走。',
     choices:[
       { t:'去观测棚帮忙', r:s => { s.add({know:3,fame:1}); return '你搬了几天仪器。他们问你的名字，也问你住在哪座山。'; } },
       { t:'问他们天灾还会不会来', r:s => { s.add({know:2,fars:2}); return '他们说：会，但可以提前知道。你把这句话记住了。'; } },
@@ -339,10 +351,10 @@ export const KJ_EVENTS_DAILY: EventDef[] = [
 {
   id:'kjerag_daily_infected', w:5, once:true, settlement:['town','wild'],
   cond:s => s.country==='谢拉格' && s.age>=16 && inYears(1100,1103)(s) && atPlace(['图里卡姆','三号站台','银心湖','科林斯镇'])(s),
-  text:s => '商队带来一个外地人。他挽起袖子卸货时，你看见他胳膊上有一层黑色的结晶。村里人从没见过这种东西，围着他看了很久；他没有解释，只把袖子放下来，继续搬货。',
+  text:s => '商队带来一个外地人。他挽起袖子卸货时，你看见他胳膊上有一层黑色的结晶。周围的人从没见过这种东西，围着他看了很久；他没有解释，只把袖子放下来，继续搬货。',
   choices:[
     { t:'给他倒一碗热茶，问从哪来', r:s => { s.add({know:2,fars:2,fame:1}); return '他接过茶，说了几个你没听过的地名。后来你才知道，那层结晶叫矿石病。'; } },
-    { t:'去问蔓珠院，这人能不能进村', r:s => { s.add({will:2,know:2}); return '蔓珠院的人沉默了一会儿，说：先别让他进殿，也别让他睡在井边。你听懂了后半句的犹豫。'; } },
+    { t:'去问蔓珠院，这人能不能进城', r:s => { s.add({will:2,know:2}); return '蔓珠院的人沉默了一会儿，说：先别让他进殿，也别让他睡在井边。你听懂了后半句的犹豫。'; } },
     { t:'离远一点，先看别人怎么做', r:s => { s.add({will:1,fars:1}); return '你退到人群外。没有人赶他走，也没有人靠近；他卸完货，跟着商队走了。'; } }
   ]
 }

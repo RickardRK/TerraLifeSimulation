@@ -1,5 +1,5 @@
 import type { EventDef } from "../../types";
-import { careerIn, inYears } from "../cond";
+import { careerIn, inYears } from "../core/cond";
 
 export const EVENTS: EventDef[] = [
 

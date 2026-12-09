@@ -1,5 +1,5 @@
 import type { EventDef } from "../../../../types";
-import { atPlace, careerIn, inYears } from "../../../cond";
+import { atPlace, careerIn, inYears } from "../../../core/cond";
 
 /* 谢拉格·identity */
 export const KJ_EVENTS_IDENTITY: EventDef[] = [
@@ -58,7 +58,7 @@ export const KJ_EVENTS_IDENTITY: EventDef[] = [
       out.push({ t:'去图里卡姆找份活', r:s => { s.place='图里卡姆'; s.district='图里卡姆'; s.setCareer('工人',0); s.add({vit:2,wealth:1}); return '你进了城。工头问你会什么，你说什么都能干。'; } });
       out.push({ t:'去山里投猎队', r:s => { s.place='雪线猎村'; s.district='山区'; s.setCareer('猎人',0); s.add({fars:2,vit:1}); return '你跟着猎队进了山。山里的规矩比城里少，也比城里硬。'; } });
     }
-    out.push({ t:'不按家里的安排，自己去闯', r:s => { s.family=''; s.estate='平民'; s.place='图里卡姆'; s.district='图里卡姆'; s.add({will:3,fars:2}); return '你没有接家里的安排。图里卡姆很大，大到可以装作没有姓。'; } });
+    out.push({ t:'不按家里的安排，自己去闯', r:s => { s.renounceFamily('不接受家里的安排，自己出去闯'); s.place='图里卡姆'; s.district='图里卡姆'; s.add({will:3,fars:2}); return '你没有接家里的安排。图里卡姆很大，大到可以装作没有姓。'; } });
     return out;
   }
 },
@@ -76,7 +76,7 @@ export const KJ_EVENTS_IDENTITY: EventDef[] = [
 
 {
   id:'kjerag_capital_life', careerEntry:true, w:7, once:true,
-  cond:s => s.country==='谢拉格' && (!s.career || s.career==='流民') && inYears(1090,1103)(s) && s.age>=16 && (s.district==='图里卡姆' || atPlace(['图里卡姆','图里卡姆工业区','图里卡姆关口'])(s)),
+  cond:s => s.country==='谢拉格' && (!s.career || s.career==='流民') && inYears(1090,1103)(s) && s.age>=16 && atPlace(['图里卡姆','图里卡姆工业区','图里卡姆关口'])(s),
   text:s => '图里卡姆是谢拉格唯一像城市的地方。火车、货栈、喀兰贸易的楼，还有三家各自的铺子，全挤在南侧关口里边。',
   choices:[
     { t:'进喀兰贸易做文员', r:s => { s.setCareer('公司职员',0); s.add({know:2,wealth:2}); return '你进了喀兰贸易。窗外的火车一列接一列。'; } },

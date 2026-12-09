@@ -35,7 +35,7 @@ export const tara_rise: CampaignDef = {
     {
       text: '驻军进了街区，说要搜人。名单上都是塔拉人的名字。有人开始往城外送孩子。',
       choices: [
-        { t: '把名单撕下来', r: s => { s.add({ will: 3, fame: 2 }); if (s.risk(0.25)) { s.die('死在丘郡的墙根下'); return '你刚撕下来，后面就有人喊了一声。'; } return '名单没了，搜的人照样搜。'; } },
+        { t: '把名单撕下来', r: s => { s.add({ will: 3, fame: 2 }); if (s.risk(0.25)) { s.die('死在小丘郡的墙根下'); return '你刚撕下来，后面就有人喊了一声。'; } return '名单没了，搜的人照样搜。'; } },
         { t: '把孩子送出城', r: s => { s.add({ will: 3, fame: 2, vit: -2 }); s.flag('tr_send'); return '你把两个孩子送到城外亲戚家。回来时街上已经空了。'; } },
         { t: '待在家里，别动', r: s => { s.add({ fars: 1, will: -2 }); return '你把门关好。外面响了很久。'; } }
       ]
@@ -60,8 +60,8 @@ export const tara_rise: CampaignDef = {
       text: '独立的消息传开之后，日子没有立刻变。工钱没涨，驻军换了个番号。有人说这只是开始，也有人说这就是全部了。',
       choices: [
         { t: '留下来看看', r: s => { s.add({ will: 2, fame: 1 }); s.flag('tr_stay'); return '你留下了。新政府的告示换了三种写法，你只看懂最后一种：照旧干活。'; } },
-        { t: '回乡下种地', r: s => { s.place = '乡下'; s.add({ fars: 2, vit: 2 }); return '你回了乡下。地还是那块地，租子换了个收的人。'; } },
-        { t: '离开塔拉', r: s => { s.place = '开斯特'; s.add({ fars: 3, wealth: -2 }); return '你走了。走的时候，城门口已经换了岗。'; } }
+        { t: '回乡下种地', r: s => { s.place = '温德米尔·乡下'; s.add({ fars: 2, vit: 2 }); return '你回了乡下。地还是那块地，租子换了个收的人。'; } },
+        { t: '离开塔拉', r: s => { s.place = '港口城'; s.add({ fars: 3, wealth: -2 }); return '你走了。走的时候，城门口已经换了岗。'; } }
       ]
     }
   ]

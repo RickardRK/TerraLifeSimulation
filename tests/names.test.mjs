@@ -1,7 +1,7 @@
 /* 乌萨斯/北地女名：姓氏应使用 -娃/-诺娃 等女性形式，不应直接套男性 -夫。 */
-import { makeName } from '../dist/engine/state.js';
-import { placesAt } from '../dist/data/misc.js';
-import { tagsOf } from '../dist/data/cityProfile.js';
+import { makeName, makeNameInfo, formatNameInfo, makeCustomNameInfo, inferNameInfo, createLife } from '../dist/engine/state.js';
+import { placesAt } from '../dist/data/world/misc.js';
+import { tagsOf } from '../dist/data/world/cityProfile.js';
 
 const problems = [];
 for (let i = 0; i < 500; i++) {
@@ -35,6 +35,19 @@ if (problems.length) {
   for (const p of [...new Set(problems)].slice(0, 10)) console.log('  · ' + p);
   process.exit(1);
 }
+/* 结构化姓名：north 贵族三节、custom 单段、旧名兜底。 */
+const structured = makeNameInfo(() => 0.15, 'north', '女', true);
+if (structured.format !== 'patronymic' || !structured.patronymic || structured.style !== 'north') problems.push('north 贵族 nameInfo 结构错误');
+if (formatNameInfo(structured) !== makeName(() => 0.15, 'north', '女', true)) problems.push('formatNameInfo 与 makeName 输出不一致');
+const customInfo = makeCustomNameInfo('张三', 'north');
+if (customInfo.format !== 'custom' || customInfo.given !== '张三' || customInfo.surname !== '') problems.push('custom nameInfo 结构错误');
+const sampleNoble = makeName(() => 0.15, 'north', '女', true);
+const inferred = inferNameInfo(sampleNoble, 'north');
+if (inferred.format !== 'patronymic' || inferred.surname !== sampleNoble.split('·').pop()) problems.push('旧名兜底 nameInfo 错误');
+const nobleLife = createLife({ country: '乌萨斯', seed: 'noble-11' });
+if (!nobleLife.nameInfo) problems.push('createLife 没有写入 nameInfo');
+else if (formatNameInfo(nobleLife.nameInfo) !== nobleLife.name) problems.push('createLife nameInfo 与展示名不一致');
+
 /* 乌萨斯高阶人物：三节姓名（名·父称·姓）。 */
 const nobleName = makeName(() => 0.15, 'north', '女', true);
 const nobleParts = nobleName.split('·');

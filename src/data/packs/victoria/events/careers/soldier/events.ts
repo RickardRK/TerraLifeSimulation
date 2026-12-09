@@ -1,5 +1,5 @@
 import type { EventDef } from '../../../../../../types';
-import { inYears } from '../../../../../cond';
+import { inYears } from '../../../../../core/cond';
 
 export const VIC_CAREER_SOLDIER: EventDef[] = [
 {
@@ -9,7 +9,7 @@ export const VIC_CAREER_SOLDIER: EventDef[] = [
     choices:[
       { t:'报名', roles:['civilian','student','noble','infected','retired'], r:s => { s.setCareer('军人',0); s.add({vit:3,will:2}); return '你被编进了本地的一个连。发的靴子是旧的，但还能穿。'; } },
       { t:'托人递话，免了这趟', r:s => { s.add({wealth:-3,will:1}); return '你托人递了话。征兵官把你的名字从册子上划掉，说这次就算了。'; } },
-      { t:'躲到乡下去', r:s => { s.place='乡下'; s.lastMoveYear=s.year; s.add({fars:3,vit:-1}); return '你连夜去了乡下。后来征兵官换了几茬，你没有再回去。'; } , when:s => s.place!=='乡下' }
+      { t:'躲到乡下去', r:s => { s.place='温德米尔·乡下'; s.lastMoveYear=s.year; s.add({fars:3,vit:-1}); return '你连夜去了乡下。后来征兵官换了几茬，你没有再回去。'; } , when:s => s.place!=='乡下' }
     ]
   },
 {
@@ -31,7 +31,7 @@ export const VIC_CAREER_SOLDIER: EventDef[] = [
     choices:[
       { t:'按命令守住', r:s => { if (s.has('fought_' + s.year)) return '今年你已经打过一场了。这边的事，你只听说。'; s.startCampaign('small_hill_siege'); s.add({will:2}); return '你把命令传下去。街上已经没什么人了。'; } },
       { t:'先把平民疏散', r:s => { if (s.has('fought_' + s.year)) return '今年你已经打过一场了。这边的事，你只听说。'; s.startCampaign('small_hill_siege'); s.add({fame:1,will:1}); return '你打开仓库和学校，把人往里塞。'; } },
-      { t:'脱了军装，混进人流', roles:['soldier'], r:s => { s.leaveCareer(); s.setCareer('流民',0); s.add({fars:3,will:1}); return '你换了衣服，从后街走了。后来的事，你是听说的。'; } }
+      { t:'脱了军装，混进人流', roles:['soldier'], r:s => { s.leaveToRefugee(); s.add({fars:3,will:1}); return '你换了衣服，从后街走了。后来的事，你是听说的。'; } }
     ]
   }
 ];

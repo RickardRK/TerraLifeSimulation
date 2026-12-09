@@ -43,7 +43,7 @@ export const deep_pool_camp: CampaignDef = {
       choices: [
         { t: '上街', r: s => { s.add({ fame: 3, will: 2 }); s.flag('dp_street'); return '街上全是人。有人哭，有人笑，也有人只是站着。'; } },
         { t: '回去复命', r: s => { s.add({ will: 2, know: 2 }); return '你回去复命。上头说：这只是开始。'; } },
-        { t: '把袖标收起来', r: s => { s.leaveCareer(); s.setCareer('流民', 0); s.add({ fars: 3, will: 1 }); return '你把袖标收进包里。走出很远才敢回头。'; } }
+        { t: '把袖标收起来', r: s => { s.leaveToRefugee(); s.add({ fars: 3, will: 1 }); return '你把袖标收进包里。走出很远才敢回头。'; } }
       ]
     }
   ]

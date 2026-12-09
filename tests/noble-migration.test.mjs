@@ -1,0 +1,14 @@
+import { createLife } from '../dist/engine/index.js';
+const s=createLife({country:'乌萨斯',seed:'noble-mig',birthYear:1070});
+s.estate='贵族';s.family='test';s.familyStatus='retained';s.career='';
+s.migrateTo('维多利亚','伦蒂尼姆','town','test');
+if(s.estate!=='平民')throw new Error('跨国贵族未降平民: '+s.estate);
+if(!s.has('former_noble'))throw new Error('缺少 former_noble');
+s.migrateTo('乌萨斯','圣骏堡','town','test return');
+if(s.estate!=='贵族')throw new Error('回国未恢复贵族: '+s.estate);
+if(s.has('former_noble'))throw new Error('former_noble 未清除');
+const k=createLife({country:'谢拉格',seed:'noble-mig-k',birthYear:1070});
+k.estate='贵族';k.family='希瓦艾什';k.familyStatus='retained';k.career='';
+k.migrateTo('乌萨斯','圣骏堡','town','test');
+if(k.estate!=='平民')throw new Error('K 跨国贵族未降平民');
+console.log('✓ 贵族跨国迁移');

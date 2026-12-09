@@ -4,8 +4,8 @@ import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
 import { createLife, tick, choose, resolveChoices } from '../dist/engine/index.js';
-import { TIMELINE } from '../dist/data/timeline.js';
-import { COUNTRIES } from '../dist/data/countries.js';
+import { TIMELINE } from '../dist/data/core/timeline.js';
+import { COUNTRIES } from '../dist/data/core/countries.js';
 
 const OUT = process.argv[2] || join(dirname(fileURLToPath(import.meta.url)), '..', 'review-packet.md');
 const TARGETS = [

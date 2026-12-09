@@ -1,5 +1,5 @@
 import type { EventDef } from "../../../../types";
-import { atPlace, careerIn, inYears } from "../../../cond";
+import { atPlace, careerIn, inYears } from "../../../core/cond";
 
 export const KJ_EVENTS_SOCIETY: EventDef[] = [
 {
@@ -112,8 +112,8 @@ export const KJ_EVENTS_SOCIETY: EventDef[] = [
 },
 {
   id:'kjerag_mazhu_saint_1098', w:7, once:true, pri:1,
-  cond:s => s.country==='谢拉格' && inYears(1098,1099)(s) && s.age>=18 && atPlace(['蔓珠院','圣山'])(s),
-  text:s => '戴冠之后，蔓珠院管事的长老换了一批。山下来的人越来越多，有人来朝圣，也有人来问山口什么时候再开。圣女身边的人请你帮忙安排一次接见，话说得很客气，像这件事非你不可。',
+  cond:s => s.country==='谢拉格' && s.career==='修士' && s.careerTier>=1 && inYears(1098,1099)(s) && s.age>=18 && atPlace(['蔓珠院','圣山'])(s),
+  text:s => '圣女戴冠之后，蔓珠院管事的长老换了一批。你在经堂当值，山下来的人越来越多，有人来朝圣，也有人来问山口什么时候再开。圣女身边的人请你帮忙安排一次接见，话说得很客气，像这件事非你不可。',
   choices:[
     { t:'按旧礼安排，不让外人进后殿', r:s => { s.add({will:3,know:2,fame:1}); return '你把外人挡在后殿外。有人失望，也有人松了口气。'; } },
     { t:'让山外的人进来，听听他们要说什么', r:s => { s.add({fars:3,know:2,fame:-1}); if (s.chance(0.2)) { s.add({fame:-2}); return '有一个山外人在殿里说了不该说的话。长老把你叫去问了很久。'; } return '他们说了路、货和战争。圣女听完，只让人给他们倒了一杯热茶。'; } },
@@ -148,7 +148,7 @@ export const KJ_EVENTS_SOCIETY: EventDef[] = [
   ]
 },
 {
-  id:'kjerag_mountain_after_1101', w:6, once:true, stress:true,
+  id:'kjerag_mountain_after_1101', w:6, once:true,
   cond:s => s.country==='谢拉格' && s.family==='山民' && inYears(1102,1103)(s) && s.age>=14 &&
             atPlace(['雪线猎村','猎场','山区','无名村庄','乡下'])(s),
   text:s => '雪崩过后，山里的路断了两条。三族的人来修路，蔓珠院的人来立碑；有人说，山里的人总算被记进了册子；也有人说，他们只是来认路，不是来认人。你站在断口边，看见第一块新木桩已经钉下去。',

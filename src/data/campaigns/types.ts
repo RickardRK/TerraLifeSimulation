@@ -1,10 +1,11 @@
 /* 战役数据结构的共享类型：拆成四个分片后放在这里，避免每片重复声明。 */
 import type { CampaignStage } from '../../types';
-import type { Perspective } from '../perspective';
+import type { Perspective } from '../career/perspective';
 
 export interface CampaignDef {
   id: string;
   name: string;
+  intensity?: number;
   year: number;
   month: number;
   stages: CampaignStage[];

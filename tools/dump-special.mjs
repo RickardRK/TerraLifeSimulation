@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { EVENTS } from '../dist/data/events/index.js';
-import { CAREERS } from '../dist/data/careers.js';
+import { CAREERS } from '../dist/data/career/careers.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SPECIAL = ['整合运动', '自救军', '深池', '学生', '内卫', '图林追随者', '起义矿工', '希尔达追随者'];

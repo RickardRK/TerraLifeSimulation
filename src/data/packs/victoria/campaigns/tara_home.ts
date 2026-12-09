@@ -2,7 +2,7 @@ import type { CampaignDef } from '../../../campaigns/types';
 
 export const tara_home: CampaignDef = {
   id: 'tara_home',
-  name: '纳斯尔纱·还火（塔拉线）',
+  name: '纳斯尔纱·还火',
   intensity: 1,
   year: 1098,
   month: 11,

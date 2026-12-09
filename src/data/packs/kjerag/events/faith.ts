@@ -1,5 +1,5 @@
 import type { EventDef } from "../../../../types";
-import { atPlace, inYears } from "../../../cond";
+import { atPlace, inYears } from "../../../core/cond";
 
 /* 耶拉冈德：谢拉格的信仰不是背景板。
    1100 像落成、1101 雪崩之后各写一条普通人的见闻，不直接揭底。 */

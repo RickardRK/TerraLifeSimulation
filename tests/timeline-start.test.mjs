@@ -1,6 +1,6 @@
 /* 编年史起始：1007 年前出生要有说明；1058 年记录不能被年龄门槛藏起来。 */
 import { createLife } from '../dist/engine/index.js';
-import { TIMELINE } from '../dist/data/timeline.js';
+import { TIMELINE } from '../dist/data/core/timeline.js';
 import { logWorld } from '../dist/engine/tick.js';
 
 const problems = [];

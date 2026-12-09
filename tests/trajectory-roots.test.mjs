@@ -1,7 +1,7 @@
 /* 轨迹根因回归：特殊职业转出、战役入口日志同月、兜底职业看门槛。 */
 import { createLife, tick, resolveChoices, choose, makeEnding } from '../dist/engine/index.js';
 import { EVENTS } from '../dist/data/events/index.js';
-import { localCareer } from '../dist/data/careerTables.js';
+import { localCareer } from '../dist/data/career/careerTables.js';
 import { CAMPAIGNS } from '../dist/data/campaigns/index.js';
 
 const problems = [];
@@ -28,7 +28,7 @@ const problems = [];
 {
   const e = EVENTS.find(x => x.id === 'ursus_1101_trouble');
   const s = createLife({ country: '乌萨斯', seed: 'entry-log', birthYear: 1080 });
-  s.year = 1101; s.month = 10; s.age = 21; s.place = '圣骏堡'; s.career = '军人'; s.army = '第七集团军';
+  s.year = 1101; s.month = 10; s.age = 21; s.place = '圣骏堡'; s.career = '工人';
   s.pending = e;
   const list = resolveChoices(e, s);
   const i = list.findIndex(c => c.t.includes('去卡托加'));

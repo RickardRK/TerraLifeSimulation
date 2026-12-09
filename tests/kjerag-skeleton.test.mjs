@@ -1,10 +1,10 @@
 /* 谢拉格数据骨架：国家/地点/职业/人物活跃期，暂不开放为可玩国家。 */
-import { COUNTRIES, PLAYABLE_COUNTRIES } from '../dist/data/countries.js';
-import { CAREERS } from '../dist/data/careers.js';
-import { LOCAL_CAREERS } from '../dist/data/careerTables.js';
-import { placesAt } from '../dist/data/misc.js';
-import { TIMELINE } from '../dist/data/timeline.js';
-import { CANON_PLACES, CANON_PEOPLE, personAlive } from '../dist/data/canon.js';
+import { COUNTRIES, PLAYABLE_COUNTRIES } from '../dist/data/core/countries.js';
+import { CAREERS } from '../dist/data/career/careers.js';
+import { LOCAL_CAREERS } from '../dist/data/career/careerTables.js';
+import { placesAt } from '../dist/data/world/misc.js';
+import { TIMELINE } from '../dist/data/core/timeline.js';
+import { CANON_PLACES, CANON_PEOPLE, personAlive } from '../dist/data/core/canon.js';
 import { createLife } from '../dist/engine/index.js';
 const problems=[];
 const c=COUNTRIES['谢拉格'];

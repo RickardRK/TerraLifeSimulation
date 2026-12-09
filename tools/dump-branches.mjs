@@ -5,10 +5,10 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 import { CAMPAIGNS } from '../dist/data/campaigns/index.js';
-import { CAREERS } from '../dist/data/careers.js';
-import { perspectiveOf } from '../dist/data/perspective.js';
+import { CAREERS } from '../dist/data/career/careers.js';
+import { perspectiveOf } from '../dist/data/career/perspective.js';
 import { EVENTS } from '../dist/data/events/index.js';
-import { STAGE_EXTRAS } from '../dist/data/stageExtras.js';
+import { STAGE_EXTRAS } from '../dist/data/world/stageExtras.js';
 
 const SPECIAL = ['整合运动', '自救军', '深池', '学生', '内卫', '图林追随者', '起义矿工'];
 const PERSP_CN = { combat: '战斗', labor: '体力', mind: '文职', trade: '行商', margin: '边缘' };

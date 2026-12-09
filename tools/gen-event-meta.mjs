@@ -2,7 +2,7 @@
    用法：node tools/gen-event-meta.mjs（先 build）。 */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { EVENTS } from '../dist/data/events/index.js';
-import { COUNTRIES } from '../dist/data/countries.js';
+import { COUNTRIES } from '../dist/data/core/countries.js';
 const names = Object.keys(COUNTRIES);
 const source = (e) => {
   try {
@@ -26,5 +26,5 @@ for (const e of EVENTS) {
 const out = '/* 自动生成：node tools/gen-event-meta.mjs。不要手改。 */\n' +
   'export const EVENT_META: Record<string, { countries?: string[]; startsCampaign?: boolean; lateOnly?: boolean }> = ' +
   JSON.stringify(meta, null, 2) + ';\n';
-writeFileSync('src/data/eventMeta.ts', out);
+writeFileSync('src/data/meta/eventMeta.ts', out);
 console.log('eventMeta', Object.keys(meta).length, 'entries');

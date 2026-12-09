@@ -20,6 +20,13 @@ import { HUNTER_TIER3 } from "./hunter/tier3";
 import { GUARD_TIER1 } from "./guard/tier1";
 import { GUARD_TIER2 } from "./guard/tier2";
 import { GUARD_TIER3 } from "./guard/tier3";
+import { CLERK_EVENTS } from "./clerk/events";
+import { MERCHANT_EVENTS } from "./merchant/events";
+import { MONK_EVENTS } from "./monk/events";
+import { GUARD_EVENTS } from "./guard/events";
+import { WORKER_EVENTS } from "./worker/events";
+import { HERDER_EVENTS } from "./herder/events";
+import { HUNTER_EVENTS } from "./hunter/events";
 import { KJ_EVENTS_CAREER_PLACES } from "./places";
 
 import { CLERK_CHAIN } from './clerk/chain';
@@ -71,7 +78,9 @@ const KJ_CAREER_ORDER = [
   'kjerag_merchant_tier3',
   'kjerag_merchant_tier3_late',
   'kjerag_herder_tier3',
+  'kjerag_herder_late',
   'kjerag_hunter_tier3',
+  'kjerag_hunter_late',
   'kjerag_monk_tier3',
   'kjerag_guard_tier3',
   'kjerag_guard_tier3_late',
@@ -79,6 +88,20 @@ const KJ_CAREER_ORDER = [
   'kjerag_guard_snow_ghost_late',
   'kjerag_monk_saint',
   'kjerag_gate_check',
+  'kjerag_worker_shift_crack',
+  'kjerag_worker_rebuild_wage',
+  'kjerag_herder_lost_flock',
+  'kjerag_herder_boundary_1100',
+  'kjerag_hunter_sealed_trail',
+  'kjerag_hunter_old_road_1102',
+  'kjerag_clerk_cargo_tally',
+  'kjerag_clerk_relief_ledger',
+  'kjerag_merchant_pass_toll',
+  'kjerag_merchant_wool_price_1102',
+  'kjerag_monk_rail_funeral',
+  'kjerag_monk_avalanche_memorial_1102',
+  'kjerag_guard_gate_list',
+  'kjerag_guard_rebuild_watch_1102',
 ];
 
 const KJ_CAREER_ALL = [
@@ -103,6 +126,13 @@ const KJ_CAREER_ALL = [
   ...GUARD_TIER1,
   ...GUARD_TIER2,
   ...GUARD_TIER3,
+  ...WORKER_EVENTS,
+  ...HERDER_EVENTS,
+  ...HUNTER_EVENTS,
+  ...CLERK_EVENTS,
+  ...MERCHANT_EVENTS,
+  ...MONK_EVENTS,
+  ...GUARD_EVENTS,
   ...KJ_EVENTS_CAREER_PLACES
 ];
 

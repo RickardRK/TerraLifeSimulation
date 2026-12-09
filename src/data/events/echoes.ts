@@ -1,5 +1,5 @@
 import type { EventDef } from "../../types";
-import { atPlace, inYears } from "../cond";
+import { atPlace, inYears } from "../core/cond";
 
 /* 阵营/地点选择的回声：C 类 flag 的后续读取。
    每个事件只读取一个或一组 flag，让早先的选择在后来有明确后果。 */
@@ -73,8 +73,8 @@ export const EVENTS: EventDef[] = [
   },
   {
     id:'echo_hilda', w:4, once:true, pri:1,
-    cond:s => s.country==='乌萨斯' && (s.has('hilda_north') || s.has('hilda_stay')) && inYears(1102,1103)(s),
-    text:s => s.has('hilda_north')
+    cond:s => s.country==='乌萨斯' && (s.has('hilda_south') || s.has('hilda_stay')) && inYears(1102,1103)(s),
+    text:s => s.has('hilda_south')
       ? '队伍往北走之后，你在新的落脚点又听见了希尔达的名字。'
       : '你送走队伍之后回到原来的地方。营地空了，火堆还是热的。',
     choices:[

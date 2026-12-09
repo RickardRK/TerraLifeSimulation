@@ -1,6 +1,6 @@
 import type { State } from '../types';
-import { MAP_NODES, MAP_EDGES, MAP_LABELS, MAP_COUNTRY_CENTERS, MAP_OUTLINES, MAP_HEX_CELLS, MAP_DECOR, MAP_DUCHIES, findMapNode, findDuchyForPlace } from '../data/map';
-import { MAP_ICON_URSUS, MAP_ICON_VICTORIA, MAP_ICON_KJERAG } from '../data/mapIcons';
+import { MAP_NODES, MAP_EDGES, MAP_LABELS, MAP_COUNTRY_CENTERS, MAP_OUTLINES, MAP_HEX_CELLS, MAP_DECOR, MAP_DUCHIES, findMapNode, findDuchyForPlace } from '../data/world/map';
+import { MAP_ICON_URSUS, MAP_ICON_VICTORIA, MAP_ICON_KJERAG } from '../data/world/mapIcons';
 
 const esc = (s: string): string => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c] as string));
 const COUNTRY_CLASS: Record<string, string> = { 乌萨斯: 'ursus', 维多利亚: 'victoria', 谢拉格: 'kjerag' };

@@ -16,7 +16,7 @@ export const small_hill_siege: CampaignDef = {
       ]
     },
     {
-      text: '深池先动了手。他们熟悉每一条巷子，你们不熟。通讯断了以后，能听见的只有零星的交火声和喊声。后来是炮击。灰落下来，街上的人开始咳；有人手背上起了不该有的结晶。',
+      text: '上头说深池先动了手。他们熟悉每一条巷子，你们不熟。通讯断了以后，能听见的只有零星的交火声和喊声。后来是炮击。灰落下来，街上的人开始咳；有人手背上起了不该有的结晶。',
       choices: [
         { t: '守住街口', r: s => { s.add({ vit: -3, fame: 3, will: 2 }); s.flag('shp_hold'); if (s.risk(0.3)) { s.die('死在小丘郡的街口'); return '你们守到天黑。最后一个人倒下的时候，街口还在你们手里。'; } return '你们守住了。增援来的时候，街上已经没有活人了。'; } },
         { t: '带人撤向旧塔', r: s => { s.add({ fars: 3, vit: -2 }); s.flag('shp_tower'); return '你们退到旧卸货塔。从塔顶能看见地块外的情况。'; } },
@@ -36,7 +36,7 @@ export const small_hill_siege: CampaignDef = {
       choices: [
         { t: '照文件写报告', r: s => { s.add({ know: 2, wealth: 1, will: -2 }); s.flag('shp_report'); return '你照文件写了。写完把笔放下，坐了很久。'; } },
         { t: '把看见的写下来，另存一份', r: s => { s.add({ will: 3, fame: -1 }); s.flag('shp_truth'); if (s.risk(0.15)) { s.add({ fame: -3 }); return '那份东西被人发现了。你被调去了一个很远的驻地。'; } return '你另存了一份。放在谁也不会去翻的旧档案里。'; } },
-        { t: '申请调离小丘郡', r: s => { s.place = '乡下'; s.add({ fars: 2, will: 1 }); return '调令批下来了。你走的时候，城门口还在查证件。'; } }
+        { t: '申请调离小丘郡', r: s => { s.place = '温德米尔·乡下'; s.add({ fars: 2, will: 1 }); return '调令批下来了。你走的时候，城门口还在查证件。'; } }
       ]
     }
   ]

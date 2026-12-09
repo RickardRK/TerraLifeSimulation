@@ -2,7 +2,7 @@ import type { CampaignDef } from '../../../campaigns/types';
 
 export const coffin_lab: CampaignDef = {
   id: 'coffin_lab',
-  name: '石棺研究所',
+  name: '切尔诺伯格研究所',
   intensity: 3,
   year: 1077,
   month: 4,
@@ -28,13 +28,13 @@ export const coffin_lab: CampaignDef = {
       choices: [
         { t: '冲进去抢出资料', r: s => { s.add({know:4,arts:2,vit:-3}); if (s.risk(0.4)) { s.die('死在石棺事件的那一夜'); return '你冲进去了。里面很黑，也很静。'; } return '你抢出一箱纸。后来那些纸成了你唯一没被收走的东西。'; } },
         { t: '躲进储物间，别出声', roles:['civilian','student','noble','infected','retired'], r: s => { s.add({fars:3,will:2}); return '你在储物间躲了一夜。外面的人走路很轻。'; } },
-        { t: '带里面的人往外跑', r: s => { s.add({will:4,fame:3,vit:-4}); if (s.risk(0.3)) { s.die('死在石棺事件的夜里'); return '你带出来几个人，最后那个没能跟上。'; } return '你带出来五个人。他们都改了名字。'; } },
+        { t: '带里面的人往外跑', r: s => { s.add({will:4,fame:3,vit:-4}); if (s.risk(0.3)) { s.die('死在石棺事件的夜里'); return '你带出来几个人，最后那个没能跟上。'; } return '你带出来几个人。他们后来都改了名字。'; } },
       ]
     },
     {
-      text: '活下来的人被带走问话，回来之后改了自己的名字。研究所被填平了，上面盖了别的东西。',
+      text: '凯尔希带走了少数人；研究所被填平了，上面盖了别的东西。',
       choices: [
-        { t: '把名字改掉，把事忘掉', r: s => { s.add({fars:3,will:2,wealth:-1}); s.leaveCareer(); s.setCareer('流民',0); return '你改了名字。后来再有人问起，你说你没听说过那个研究所。'; } },
+        { t: '把名字改掉，把事忘掉', r: s => { s.add({fars:3,will:2,wealth:-1}); s.leaveToRefugee(); return '你改了名字。后来再有人问起，你说你没听说过那个研究所。'; } },
         { t: '把资料藏好，等以后', r: s => { s.add({know:3,will:3,fame:-1}); return '你把资料藏在地板下面。很多年后，它们还在那里。'; } },
         { t: '去找当年一起活下来的人', r: s => { s.add({fars:3,know:2,will:2}); return '你找到两个。第三个的名字，已经没人记得。'; } },
       ]

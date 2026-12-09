@@ -33,8 +33,8 @@ if (foreignYear.length > 5) problems.push('1098 年外国编年史全年显示 '
   const k = mk('谢拉格', 1097, 12);
   k.log = []; k.flags.clear(); logWorld(k);
   const all = k.log.filter(e => e.kind === 'world');
-  const vague = all.filter(e => /山口的商队|商队说得不细/.test(e.text));
-  const normal = all.filter(e => !/山口的商队|商队说得不细/.test(e.text));
+  const vague = all.filter(e => /山口的商队|商队说得不细|商队从山口|山外来的货|货栈传了|山口的雪化/.test(e.text));
+  const normal = all.filter(e => !/山口的商队|商队说得不细|商队从山口|山外来的货|货栈传了|山口的雪化/.test(e.text));
   if (!vague.length) problems.push('谢拉格 1100 前完全没有模糊商队消息');
   if (!normal.length) problems.push('谢拉格 1100 前没有任何正常外国消息');
 }

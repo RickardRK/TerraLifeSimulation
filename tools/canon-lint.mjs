@@ -4,13 +4,13 @@ import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
 import { EVENTS } from '../dist/data/events/index.js';
-import { TIMELINE } from '../dist/data/timeline.js';
-import { COUNTRIES } from '../dist/data/countries.js';
-import { ARMIES } from '../dist/data/armies.js';
+import { TIMELINE } from '../dist/data/core/timeline.js';
+import { COUNTRIES } from '../dist/data/core/countries.js';
+import { ARMIES } from '../dist/data/core/armies.js';
 import {
   DAILY_YOUNG, DAILY_ADULT, DAILY_OLD, DAILY_WORLD,
   DISTRICTS_DAILY, SEASON_DAILY
-} from '../dist/data/misc.js';
+} from '../dist/data/world/misc.js';
 
 const issues = [];
 const add = (level, id, msg, sample) => issues.push({ level, id, msg, sample });

@@ -1,6 +1,6 @@
 /* 《时间啊，向前！》新增整合运动/图林/集团军三类视角。 */
 import { CAMPAIGNS } from '../dist/data/campaigns/index.js';
-import { campaignPerspective, OPENERS } from '../dist/data/perspective.js';
+import { campaignPerspective, OPENERS } from '../dist/data/career/perspective.js';
 
 const problems = [];
 const c = CAMPAIGNS.forward;

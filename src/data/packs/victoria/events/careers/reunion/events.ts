@@ -1,5 +1,5 @@
 import type { EventDef } from '../../../../../../types';
-import { atPlace, inYears } from '../../../../../cond';
+import { atPlace, inYears } from '../../../../../core/cond';
 
 export const VIC_CAREER_REUNION: EventDef[] = [
 {
@@ -37,8 +37,8 @@ export const VIC_CAREER_REUNION: EventDef[] = [
     cond:s => s.country==='维多利亚' && s.career==='整合运动' && inYears(1099, 1103)(s) && s.age>=16,
     text:s => '仗打完了，整合运动在维多利亚就尴尬起来。城里的人记得橙色袖标，也记得他们在打仗的时候做过什么。有人说该走，有人说该留下来做事。',
     choices:[
-      { t:'留下来，把袖标摘了做事', r:s => { s.leaveCareer(); s.setCareer('流民',0); s.add({will:3,know:2}); return '你把袖标收进包里。城里的事，可以不用袖标去做。'; } },
-      { t:'回乌萨斯', r:s => { s.district=''; s.country='乌萨斯'; s.place='乌卡边境'; s.settlement='wild'; s.add({fars:3,will:2}); return '你上了路。走到边境，风就变了。'; } },
+      { t:'留下来，把袖标摘了做事', r:s => { s.leaveToRefugee(); s.add({will:3,know:2}); return '你把袖标收进包里。城里的事，可以不用袖标去做。'; } },
+      { t:'回乌萨斯', r:s => { s.migrateTo('乌萨斯','乌卡边境','wild','回乌萨斯', 'career'); s.add({fars:3,will:2}); return '你上了路。走到边境，风就变了。'; } },
       { t:'继续跟着队伍', r:s => { s.add({fame:2,will:2}); return '你留了下来。队伍比从前小，理由还是那些理由。'; } },
     ]
   }

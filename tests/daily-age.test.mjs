@@ -1,6 +1,6 @@
 /* 幼儿不读城市标签日常：1 岁不能出现港口账房/征兵类句子。 */
 import { createLife, dailyLine } from '../dist/engine/index.js';
-import { TAG_DAILY } from '../dist/data/misc.js';
+import { TAG_DAILY } from '../dist/data/world/misc.js';
 const trade = TAG_DAILY.trade;
 const s = createLife({ country: '乌萨斯', seed: 'baby-trade', birthYear: 1084 });
 s.age = 1; s.year = 1085; s.month = 1; s.place = '无名小镇'; s.flag('tag_trade');

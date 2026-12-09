@@ -106,7 +106,7 @@ export const londinium_joint: CampaignDef = {
       }
     },
     {
-      text: '八月，前线的消息传回来：温德米尔公爵的旗舰遭到血魔大君和变形者集群的突袭，公爵重伤不治。戴菲恩接任了温德米尔公爵。',
+      text: '八月，前线的消息传回来：温德米尔公爵的旗舰遭到血魔大君和变形者集群的突袭，公爵被血魔大君杀死。戴菲恩成为温德米尔公爵头衔的第一顺位继承人。',
       choices: [
         { t: '听人把消息说完', r: s => { s.add({know:2,will:1}); return '你听完了。说话的人最后说：城里的仗，要变了。'; } },
         { t: '去街上看看', r: s => { s.add({fars:2,will:2}); return '街上很安静。旗子降了一半，又升回去。'; } },
@@ -193,7 +193,7 @@ export const londinium_joint: CampaignDef = {
         court: [
           { t: '守大堂外围', r: s => { s.add({vit:-3,fame:2,will:2}); if (s.risk(0.35)) { s.die('死在大堂外围'); return '你守在外围。缺口合上的时候，你没出来。'; } return '你们守了一阵。回头的时候，后面已经没有旗子了。'; } },
           { t: '带着残部撤出城', when: s => s.race.n === '萨卡兹' || s.career === '王庭军', r: s => { s.startCampaign('sarkaz_retreat'); s.add({will:2,fame:1}); return '你带着还能走的人往城外撤。城里的火光照着队尾。'; } },
-          { t: '摘了徽记混进城', roles:['noble'], r: s => { s.leaveCareer(); s.setCareer('流民',0); s.add({fars:4,will:3}); return '你把徽记扔进河里。城里的风一吹，没人知道你从前跟着谁。'; } },
+          { t: '摘了徽记混进城', roles:['noble'], r: s => { s.leaveToRefugee(); s.add({fars:4,will:3}); return '你把徽记扔进河里。城里的风一吹，没人知道你从前跟着谁。'; } },
         ],
       }
     },
@@ -201,29 +201,29 @@ export const londinium_joint: CampaignDef = {
       text: '十月，战争结束了。萨卡兹的旗子降下来，城头的旗换了新的。城里的人开始清点还剩什么。',
       choices: [
         { t: '留下来看看后面会怎样', r: s => { s.add({will:3,fame:1}); return '你留了下来。城里的告示换了新的写法。'; } },
-        { t: '回乡下', r: s => { s.place='乡下'; s.add({fars:3,will:2}); return '你回了乡下。城里的事，你是从报纸上看的。'; } },
+        { t: '回乡下', r: s => { s.place='温德米尔·乡下'; s.add({fars:3,will:2}); return '你回了乡下。城里的事，你是从报纸上看的。'; } },
         { t: '把名字记下来', r: s => { s.add({know:3,will:2}); return '你记了满满一页。有些名字只记得一半。'; } },
       ],
       choicesBy: {
         duke: [
-          { t: '回领地去', roles:['noble'], r: s => { const duchy = ['温德米尔公爵领','威灵顿公爵领','开斯特公爵领','高多汀公爵领'].includes(s.army) ? s.army.replace('公爵领','') : '温德米尔'; s.place=duchy; s.settlement='town'; s.add({will:3,fame:1}); return '你回了领地。领地上的人在等一个能管事的人。'; } },
+          { t: '回领地去', roles:['noble'], r: s => { const duchy = ['温德米尔公爵领','威灵顿公爵领','开斯特公爵领','高多汀公爵领'].includes(s.army) ? s.army.replace('公爵领','') : '温德米尔'; s.place=duchy + '·某座移动城市'; s.settlement='town'; s.add({will:3,fame:1}); return '你回了领地。领地上的人在等一个能管事的人。'; } },
           { t: '留在城里，等新的命令', r: s => { s.add({will:2,know:2}); return '你留在了城里。新的命令换了签发的名字。'; } },
         ],
         guard: [
           { t: '去城防军新名册上找自己的名字', r: s => { s.add({fame:1,will:2}); return '你的名字在第二页。后来你才知道，那本册子是给活人看的。'; } },
-          { t: '脱下制服，回乡下', r: s => { s.leaveCareer(); s.setCareer('流民',0); s.place='乡下'; s.add({fars:3,will:2}); return '你脱了制服。走回家的时候，街上已经没有人看旗子了。'; } },
+          { t: '脱下制服，回乡下', r: s => { s.leaveToRefugee(); s.place='温德米尔·乡下'; s.add({fars:3,will:2}); return '你脱了制服。走回家的时候，街上已经没有人看旗子了。'; } },
         ],
         selfsave: [
           { t: '留在自救军，继续做事', r: s => { s.add({will:3,fame:2}); return '你留了下来。自救军还在，只是事情换了一种做法。'; } },
-          { t: '回家', r: s => { s.leaveCareer(); s.setCareer('流民',0); s.add({fars:3,will:2}); return '你回了家。家里人问你在外面做了什么，你说没什么。'; } },
+          { t: '回家', r: s => { s.leaveToRefugee(); s.add({fars:3,will:2}); return '你回了家。家里人问你在外面做了什么，你说没什么。'; } },
         ],
         deep: [
           { t: '回塔拉去', r: s => { s.place='小丘郡'; s.flag('dp_return'); s.add({fars:3,will:2}); return '你回了塔拉。小丘郡的墙还没修完；深池的袖标你没有交。'; } },
           { t: '留在伦蒂尼姆', r: s => { s.add({will:2,fars:2}); return '你留在了伦蒂尼姆。城里的口音换了一种。'; } },
         ],
         court: [
-          { t: '跟着王庭撤', r: s => { s.leaveCareer(); s.setCareer('流民',0); s.place='乡下'; s.add({fars:3,will:2}); return '你跟着队伍往边境走。走到一半，队伍就散了。'; } },
-          { t: '留下，把徽记摘了', roles:['noble'], r: s => { s.leaveCareer(); s.setCareer('流民',0); s.place='伦蒂尼姆'; s.add({will:3,know:2}); return '你把徽记扔进河里。城里的风一吹，没人知道你从前跟着谁。'; } },
+          { t: '跟着王庭撤', r: s => { s.leaveToRefugee(); s.place='温德米尔·乡下'; s.add({fars:3,will:2}); return '你跟着队伍往边境走。走到一半，队伍就散了。'; } },
+          { t: '留下，把徽记摘了', roles:['noble'], r: s => { s.leaveToRefugee(); s.place='伦蒂尼姆'; s.add({will:3,know:2}); return '你把徽记扔进河里。城里的风一吹，没人知道你从前跟着谁。'; } },
         ],
       }
     },

@@ -4,11 +4,11 @@ import { EVENTS } from '../dist/data/events/index.js';
 import { createLife } from '../dist/engine/index.js';
 const RULES = [
   { id:'enlist', word:/上了车|编进|参军|入伍|应征|征兵|入伍|入伍|入伍/, need:/setCareer|startCampaign|campaign|army\s*=|place\s*=|flag\(['"](served|deserter)/ },
-  { id:'chernobog-move', word:/去切尔诺伯格|去切城|回切城/, need:/place\s*=|startCampaign|campaign/ },
+  { id:'chernobog-move', word:/去切尔诺伯格|去切城|回切城/, need:/place\s*=|migrateTo\(|startCampaign|campaign/ },
   { id:'enlist-move', word:/上了车|去前线|上前线/, need:/place\s*=|startCampaign|campaign/ },
   { id:'battle-entry', word:/去当兵|参军|入伍|应征/, need:/startCampaign|place\s*=|fought_/ },
   { id:'recruit-career', word:/报名|入伍|参军|应征|去当兵/, need:/setCareer\(['"]军人|army\s*=|startCampaign/ },
-  { id:'border', word:/出国|过境|离开.{0,5}国家/, need:/country\s*=|exile\(/ },
+  { id:'border', word:/出国|过境|离开.{0,5}国家/, need:/country\s*=|exile\(|migrateTo\(/ },
   { id:'career-end', word:/退役|退伍|辞职|退队/, need:/leaveCareer|retire|setCareer/ }
 ];
 function choicesOf(e,s){try{const c=typeof e.choices==='function'?e.choices(s):e.choices;return Array.isArray(c)?c:[];}catch{return[];}}

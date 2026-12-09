@@ -1,5 +1,5 @@
 /* Canon 活跃期最小回归。 */
-import { CANON_PLACES, CANON_PEOPLE, placeFallback, personAlive, spanAllows } from '../dist/data/canon.js';
+import { CANON_PLACES, CANON_PEOPLE, placeFallback, personAlive, spanAllows } from '../dist/data/core/canon.js';
 import { EVENTS } from '../dist/data/events/index.js';
 
 const problems = [];

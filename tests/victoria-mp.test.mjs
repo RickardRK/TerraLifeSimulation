@@ -2,7 +2,7 @@
 import { EVENTS } from '../dist/data/events/index.js';
 import { createLife, resolveChoices, choose } from '../dist/engine/index.js';
 import { CAMPAIGNS } from '../dist/data/campaigns/index.js';
-import { campaignPerspective } from '../dist/data/perspective.js';
+import { campaignPerspective } from '../dist/data/career/perspective.js';
 const problems=[];
 const e=EVENTS.find(x=>x.id==='vic_mp_entry');
 if(!e)problems.push('缺少 vic_mp_entry');

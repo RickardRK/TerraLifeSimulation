@@ -1,4 +1,4 @@
-import { KJ_REGIONS, KJ_ALL_PLACES, KJ_REGION_NAMES, KJ_MIGRATION_PLACES, KJ_PLACE_SETTLEMENT, rollKjeragIdentity } from '../../kjerag';
+import { KJ_REGIONS, KJ_ALL_PLACES, KJ_REGION_NAMES, KJ_MIGRATION_PLACES, KJ_PLACE_SETTLEMENT, rollKjeragIdentity } from '../../world/kjerag';
 import type { CountryPack } from '../types';
 
 export const KJERAG_PACK: CountryPack = {
@@ -32,7 +32,13 @@ export const KJERAG_PACK: CountryPack = {
   timeline: {
     openness: 0.2,
     neighbors: ['维多利亚','哥伦比亚','卡西米尔','莱塔尼亚'],
-    infoHush: { untilYear: 1100, perYear: 1, normalPerYear: 2, text: '山口的商队带来消息：山外又出了些事，商队说得不细。' }
+    infoHush: { untilYear: 1100, perYear: 1, normalPerYear: 2, text: [
+      '山口的商队带来消息：山外又出了些事，商队说得不细。',
+      '商队从山口回来，只说外面在换旗，别的没敢多讲。',
+      '山外来的货迟了半个月。押货的人说，路上在查证件。',
+      '图里卡姆的货栈传了几句山外的话，没人能说全。',
+      '山口的雪化得比往年早。商队说，山外的事也化开了。'
+    ] }
   },
   campaignIds: ['kjerag_assembly', 'kjerag_silverlake', 'kjerag_catastrophe'],
   eventAllowed: (e, s) => {

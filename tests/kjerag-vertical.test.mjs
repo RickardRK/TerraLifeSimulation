@@ -1,10 +1,10 @@
 /* 谢拉格垂直切片：可玩、有事件、能进圣山大典战役。 */
-import { PLAYABLE_COUNTRIES } from '../dist/data/countries.js';
+import { PLAYABLE_COUNTRIES } from '../dist/data/core/countries.js';
 import { EVENTS } from '../dist/data/events/index.js';
 import { CAMPAIGNS } from '../dist/data/campaigns/index.js';
 import { createLife, resolveChoices, choose, tick } from '../dist/engine/index.js';
 import { logWorld } from '../dist/engine/tick.js';
-import { TIMELINE } from '../dist/data/timeline.js';
+import { TIMELINE } from '../dist/data/core/timeline.js';
 const problems=[];
 if(!PLAYABLE_COUNTRIES.includes('谢拉格'))problems.push('谢拉格未开放为可玩国家');
 const s=createLife({country:'谢拉格',seed:'kjerag-vertical',birthYear:1072});

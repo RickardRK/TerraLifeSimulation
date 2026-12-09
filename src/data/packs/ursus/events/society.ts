@@ -1,7 +1,7 @@
 import type { EventDef } from "../../../../types";
-import { atPlace, careerIn, inYears } from "../../../cond";
-import { URSUS_DISTRICTS, placesAt } from "../../../misc";
-import { ARMIES } from "../../../armies";
+import { atPlace, careerIn, inYears } from "../../../core/cond";
+import { URSUS_DISTRICTS, placesAt } from "../../../world/misc";
+import { ARMIES } from "../../../core/armies";
 
 export const URSUS_EVENTS_SOCIETY: EventDef[] = [
 {
@@ -29,7 +29,7 @@ export const URSUS_EVENTS_SOCIETY: EventDef[] = [
 {
       id:'ursus_estate', w:8, once:true, pri:1,
       cond:s => s.country==='乌萨斯' && s.estate==='贵族' && s.year<=1104 && s.age>=18,
-      text:s => '家里来信说今年收成不好，佃户求减租。信里夹了一页账，抄得很整齐——你家的仓库是满的。',
+      text:s => '家里来信说今年收成不好，农户求减租。信里夹了一页账，抄得很整齐——你家的仓库是满的。',
       choices:[
         { t:'减租', r:s => { s.add({fame:5,wealth:-2,will:3}); return '你减了三成。管事说这样下去不行，你说那就先这样。那年冬天，佃户家的孩子没少。'; } },
         { t:'照账收', r:s => { s.add({wealth:3,fame:-2}); return '你按账本收。数字很好看。开春的时候，有两户人家不见了。'; } },
@@ -84,17 +84,27 @@ export const URSUS_EVENTS_SOCIETY: EventDef[] = [
       ]
     },
 {
+      id:'ursus_katorga_after_worker', w:8, once:true, pri:2,
+      cond:s => s.country==='乌萨斯' && s.career==='工人' && s.place==='圣骏堡' && s.year===1102 && s.month<=2 && (s.has('kt_worker_group') || s.has('kt_worker_cart') || s.has('kt_worker_break') || s.has('kt_worker_rear') || s.has('kt_worker_records') || s.has('kt_worker_crane') || s.has('kt_worker_ledger') || s.has('kt_worker_stair') || s.has('kt_worker_list') || s.has('kt_worker_talk') || s.has('kt_worker_union') || s.has('kt_worker_union2')),
+      text:s => '卡托加的事情过去没几天，厂里重新开了门。门口的告示换了新的，工牌要重办；有人问你那天在不在墙外。',
+      choices:[
+        { t:'回厂上班，先保住工位', r:s => { s.flag('kt_worker_return'); s.add({ wealth:2, will:1 }); return '你回了厂。工位还在，工钱扣了三天。'; } },
+        { t:'去工会，把名单交出去', r:s => { s.flag('kt_worker_union_after'); s.add({ fame:3, know:2 }); return '你把名单交给工会。接的人翻了两页，说：这些名字，厂里不会想看到。'; } },
+        { t:'离开圣骏堡，去别处找活', r:s => { s.migrateTo('乌萨斯','乡下','wild','离开圣骏堡'); s.flag('kt_worker_leave'); s.add({ fars:3, will:2 }); return '你上了出城的车。卡托加的墙在回头里越来越小。'; } }
+      ]
+    },
+{
       id:'ursus_worker_strike', w:11, once:true, pri:2,
-      cond:s => s.country==='乌萨斯' && s.age>=16 && careerIn(['工人','矿工','农人'])(s) && !atPlace(['切尔诺伯格','泽尔格勒'])(s) && ((s.year===1101 && s.month>=11) || (s.year===1102 && s.month===1)),
+      cond:s => s.country==='乌萨斯' && s.age>=16 && s.career === '工人' && !atPlace(['切尔诺伯格','泽尔格勒'])(s) && ((s.year===1101 && s.month>=11) || (s.year===1102 && s.month===1)),
       text:s => '厂子停了三天。说是能源要重新分配，可配给站门口的队伍一天比一天长。有人来叫你去卡托加：那边在闹，缺人手。',
       choices:[
         { t:'去卡托加', r:s => { s.place='圣骏堡'; s.add({will:2,fame:1}); s.startCampaign('katorga'); return '你跟着去了。卡托加那边的墙外，已经堆了不少东西。'; } , when:s => s.year===1101 },
         { t:'留在厂里等开工', r:s => { s.add({wealth:1,will:-1}); return '你留下了。第四天，厂子开了半天，又停了。'; } },
-        { t:'去听审会看看', r:s => { s.add({know:3,fame:1}); s.flag('kt_hearing'); return '你挤进旁听席。里面的人在问一个从卡托加出来的女孩，问得很慢。'; } },
+        { t:'去听审会看看', when:s => s.year===1102, r:s => { s.add({know:3,fame:1}); s.flag('kt_hearing'); return '你挤进旁听席。里面的人在问一个从卡托加出来的女孩，问得很慢。'; } },
       ]
     },
 {
-      id:'place_countryside_grain', cities:['乡下'], settlement:['town', 'wild'], w:6, once:false, season:[2],
+      id:'place_countryside_grain', cities: ['乡下'], settlement:['town', 'wild'], w:6, once:false, season:[2],
       cond:s => s.country==='乌萨斯' && careerIn(['农人','牧民','流民','工人'])(s) && s.age>=14,
       text:s => '收粮的车停在村口，秤是官秤。管事的说今年的价就这个价，谁不交就是抗命。',
       choices:[
@@ -138,7 +148,7 @@ export const URSUS_EVENTS_SOCIETY: EventDef[] = [
 
 /* 切尔诺伯格 · 收治区旁 */
     {
-      id:'place_chernobog_ward', cities:['切尔诺伯格'], settlement:['mobile', 'town'], w:6, once:true,
+      id:'place_chernobog_ward', cities: ['切尔诺伯格'], settlement:['mobile', 'town'], w:6, once:true,
       cond:s => s.country==='乌萨斯' && s.place==='切尔诺伯格' && s.year<=1096 && s.age>=15,
       text:s => '收治区的围栏外蹲着几个人，等里面的人把药递出来。哨塔上的灯每三十秒扫一次。',
       choices:[

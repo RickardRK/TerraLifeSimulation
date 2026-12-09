@@ -1,277 +1,351 @@
 {
-  "seed": "auto-replay-vic-r4-9",
+  "seed": "auto-replay-vic-r4-9-2-5-1-11-19-3-4",
   "country": "维多利亚",
   "birthYear": 1068,
   "choices": [
     {
       "id": "child_escort",
+      "choiceId": "child_escort#0",
       "choice": "问一句他怎么了"
     },
     {
-      "id": "child_market",
-      "choice": "站在原地等"
+      "id": "family_loss",
+      "choiceId": "family_loss#0",
+      "choice": "哭一场，然后照常过日子"
     },
     {
       "id": "teen_work",
+      "choiceId": "teen_work#0",
       "choice": "去商行当伙计"
     },
     {
-      "id": "teen_crush",
-      "choice": "第二天去找他"
+      "id": "daily_lost_child",
+      "choiceId": "daily_lost_child#0",
+      "choice": "带他挨条街找"
     },
     {
       "id": "teen_stopped",
+      "choiceId": "teen_stopped#0",
       "choice": "照实说"
     },
     {
       "id": "teen_first_job",
+      "choiceId": "teen_first_job#0",
       "choice": "去干"
     },
     {
-      "id": "fire",
-      "choice": "冲回去拿东西"
-    },
-    {
-      "id": "witness_death",
-      "choice": "上去把人拉出来"
-    },
-    {
-      "id": "career_deal",
-      "choice": "接下来"
-    },
-    {
-      "id": "daily_bread_queue",
-      "choice": "把手里那份分他一半"
-    },
-    {
-      "id": "wrong_name",
-      "choice": "要求改回来"
-    },
-    {
-      "id": "wrong_letter",
-      "choice": "拆开看看"
-    },
-    {
-      "id": "payday_feast",
-      "choice": "吃顿好的"
-    },
-    {
-      "id": "victoria_move",
-      "choice": "留在原地，哪儿也不去"
-    },
-    {
-      "id": "market_shark",
-      "choice": "当场戳穿他"
-    },
-    {
-      "id": "love",
-      "choice": "走下去"
-    },
-    {
-      "id": "vic_duke_levy",
-      "choice": "报名"
-    },
-    {
-      "id": "vic_duke_choice",
-      "choice": "写温德米尔"
-    },
-    {
-      "id": "plague",
-      "choice": "闭门不出"
-    },
-    {
-      "id": "career_drill",
-      "choice": "跟着练到底"
-    },
-    {
-      "id": "promote",
-      "choice": "接。"
-    },
-    {
-      "id": "friend_death",
-      "choice": "去送他"
-    },
-    {
-      "id": "thr_vit_high",
-      "choice": "教别人怎么干"
-    },
-    {
-      "id": "career_transfer",
-      "choice": "服从调令"
-    },
-    {
-      "id": "bandit",
-      "choice": "把钱给他们"
-    },
-    {
-      "id": "victoria_tara",
-      "choice": "跟着唱完"
-    },
-    {
-      "id": "tara_deep_pool",
-      "choice": "去，加入他们"
-    },
-    {
-      "id": "deep_pool_oath",
-      "choice": "放上去"
-    },
-    {
-      "id": "deep_pool_small_hill",
-      "choice": "按计划动手"
-    },
-    {
-      "id": "camp_small_hill_deep_0",
-      "choice": "按计划去接应"
-    },
-    {
-      "id": "camp_small_hill_deep_1",
-      "choice": "在夜里动手"
-    },
-    {
-      "id": "camp_small_hill_deep_2",
-      "choice": "冲回去救人"
-    },
-    {
-      "id": "camp_small_hill_deep_3",
-      "choice": "跟着走"
-    },
-    {
-      "id": "infected_checkup",
-      "choice": "按医嘱吃药"
-    },
-    {
-      "id": "infected_jobless",
-      "choice": "让他把话说清楚"
-    },
-    {
-      "id": "deep_pool_deadmire",
-      "choice": "把手伸过去"
-    },
-    {
-      "id": "deep_pool_call",
-      "choice": "去"
-    },
-    {
-      "id": "vic_joint_1098",
-      "choice": "上街去，看看会发生什么"
-    },
-    {
-      "id": "camp_londinium_joint_0",
-      "choice": "跟着队伍进城"
-    },
-    {
-      "id": "camp_londinium_joint_1",
-      "choice": "趁乱收人"
-    },
-    {
-      "id": "camp_londinium_joint_2",
-      "choice": "趁乱动手"
-    },
-    {
-      "id": "camp_londinium_joint_3",
-      "choice": "把消息带给塔拉人"
-    },
-    {
-      "id": "camp_londinium_joint_4",
-      "choice": "跟着威灵顿的战线走"
-    },
-    {
-      "id": "camp_londinium_joint_5",
-      "choice": "在城门口接应"
-    },
-    {
-      "id": "camp_londinium_joint_6",
-      "choice": "回塔拉去"
-    },
-    {
-      "id": "deep_pool_nasrsha",
-      "choice": "跟着队伍去纳斯尔纱"
-    },
-    {
-      "id": "camp_tara_coup_0",
-      "choice": "跟着送葬的队伍走"
-    },
-    {
-      "id": "camp_tara_coup_1",
-      "choice": "站到队伍前面去"
-    },
-    {
-      "id": "camp_tara_coup_2",
-      "choice": "守在殿外"
-    },
-    {
-      "id": "camp_tara_coup_3",
-      "choice": "留下来，听她说完"
-    },
-    {
-      "id": "infected_sweep",
-      "choice": "从后门走"
-    },
-    {
-      "id": "fire_return_rite",
-      "choice": "等下一场葬礼，跟着送葬队伍走完"
-    },
-    {
-      "id": "tara_after",
-      "choice": "下地干活"
-    },
-    {
-      "id": "thr_fame_high",
-      "choice": "帮人办事"
-    },
-    {
-      "id": "victoria_quarantine",
-      "choice": "自己走进去"
-    },
-    {
-      "id": "tag_farm_harvest",
-      "choice": "下地"
-    },
-    {
-      "id": "daily_lost_child",
-      "choice": "带他挨条街找"
-    },
-    {
-      "id": "daily_stray_beast",
-      "choice": "把它赶走"
-    },
-    {
-      "id": "med_cost",
-      "choice": "付钱"
-    },
-    {
       "id": "season_cold",
+      "choiceId": "season_cold#0",
       "choice": "把柴分一些给邻居"
     },
     {
+      "id": "career_deal",
+      "choiceId": "career_deal#0",
+      "choice": "接下来"
+    },
+    {
+      "id": "tag_trade_caravan",
+      "choiceId": "tag_trade_caravan#0",
+      "choice": "去扛货"
+    },
+    {
+      "id": "friend_death",
+      "choiceId": "friend_death#0",
+      "choice": "去送他"
+    },
+    {
+      "id": "daily_bread_queue",
+      "choiceId": "daily_bread_queue#0",
+      "choice": "把手里那份分他一半"
+    },
+    {
+      "id": "vic_merchant_t1",
+      "choiceId": "vic_merchant_t1#0",
+      "choice": "按货单报，多出的四箱不认"
+    },
+    {
+      "id": "local_foreign_tourists",
+      "choiceId": "local_foreign_tourists#0",
+      "choice": "带他们走一段"
+    },
+    {
+      "id": "vic_merchant_t2",
+      "choiceId": "vic_merchant_t2#0",
+      "choice": "认下新价，把运费摊到货价里"
+    },
+    {
+      "id": "market_shark",
+      "choiceId": "market_shark#0",
+      "choice": "当场戳穿他"
+    },
+    {
+      "id": "plague",
+      "choiceId": "plague#0",
+      "choice": "闭门不出"
+    },
+    {
+      "id": "betray",
+      "choiceId": "betray#0",
+      "choice": "去问个明白"
+    },
+    {
+      "id": "wrong_letter",
+      "choiceId": "wrong_letter#0",
+      "choice": "拆开看看"
+    },
+    {
+      "id": "vic_duke_levy",
+      "choiceId": "vic_duke_levy#0",
+      "choice": "报名"
+    },
+    {
+      "id": "promote",
+      "choiceId": "promote#0",
+      "choice": "接。"
+    },
+    {
+      "id": "vic_soldier_t1",
+      "choiceId": "vic_soldier_t1#0",
+      "choice": "把队列练到闭着眼也不会错"
+    },
+    {
+      "id": "witness_death",
+      "choiceId": "witness_death#0",
+      "choice": "上去把人拉出来"
+    },
+    {
+      "id": "vic_soldier_t2",
+      "choiceId": "vic_soldier_t2#0",
+      "choice": "按命令扣下"
+    },
+    {
+      "id": "victoria_steamknight",
+      "choiceId": "victoria_steamknight#0",
+      "choice": "去试"
+    },
+    {
+      "id": "vic_soldier_t3",
+      "choiceId": "vic_soldier_t3#0",
+      "choice": "按调令进城"
+    },
+    {
+      "id": "thr_vit_high",
+      "choiceId": "thr_vit_high#0",
+      "choice": "教别人怎么干"
+    },
+    {
+      "id": "victoria_tara",
+      "choiceId": "victoria_tara#0",
+      "choice": "跟着唱完"
+    },
+    {
+      "id": "payday_feast",
+      "choiceId": "payday_feast#0",
+      "choice": "吃顿好的"
+    },
+    {
+      "id": "career_transfer",
+      "choiceId": "career_transfer#0",
+      "choice": "服从调令"
+    },
+    {
+      "id": "thr_wealth_high",
+      "choiceId": "thr_wealth_high#0",
+      "choice": "借出去一些"
+    },
+    {
+      "id": "career_drill",
+      "choiceId": "career_drill#0",
+      "choice": "跟着练到底"
+    },
+    {
+      "id": "vic_joint_1098",
+      "choiceId": "vic_joint_1098#0",
+      "choice": "随部队开拔，进城"
+    },
+    {
+      "id": "camp_londinium_joint_0",
+      "choiceId": "camp_londinium_joint_0#0",
+      "choice": "归队守城墙"
+    },
+    {
+      "id": "camp_londinium_joint_1",
+      "choiceId": "camp_londinium_joint_1#0",
+      "choice": "按命令封住路口"
+    },
+    {
+      "id": "camp_londinium_joint_2",
+      "choiceId": "camp_londinium_joint_2#0",
+      "choice": "守炮位"
+    },
+    {
+      "id": "camp_londinium_joint_3",
+      "choiceId": "camp_londinium_joint_3#0",
+      "choice": "收拢城防军旧部"
+    },
+    {
+      "id": "camp_londinium_joint_4",
+      "choiceId": "camp_londinium_joint_4#0",
+      "choice": "守住街口"
+    },
+    {
+      "id": "camp_londinium_joint_5",
+      "choiceId": "camp_londinium_joint_5#0",
+      "choice": "守最后一道街口"
+    },
+    {
+      "id": "camp_londinium_joint_6",
+      "choiceId": "camp_londinium_joint_6#0",
+      "choice": "去城防军新名册上找自己的名字"
+    },
+    {
+      "id": "vic_after_entry",
+      "choiceId": "vic_after_entry#0",
+      "choice": "上街去，看看这座城现在是什么样"
+    },
+    {
+      "id": "camp_londinium_after_0",
+      "choiceId": "camp_londinium_after_0#0",
+      "choice": "随部队留在城外"
+    },
+    {
+      "id": "camp_londinium_after_1",
+      "choiceId": "camp_londinium_after_1#0",
+      "choice": "随部队留在城外"
+    },
+    {
+      "id": "camp_londinium_after_2",
+      "choiceId": "camp_londinium_after_2#0",
+      "choice": "随部队留在城外"
+    },
+    {
+      "id": "camp_londinium_after_3",
+      "choiceId": "camp_londinium_after_3#0",
+      "choice": "随部队留在城外"
+    },
+    {
+      "id": "camp_londinium_after_4",
+      "choiceId": "camp_londinium_after_4#0",
+      "choice": "随部队留在城外"
+    },
+    {
+      "id": "vic_1099_entry",
+      "choiceId": "vic_1099_entry#0",
+      "choice": "上街去，看看这一年会怎么开始"
+    },
+    {
+      "id": "camp_londinium_1099_0",
+      "choiceId": "camp_londinium_1099_0#0",
+      "choice": "去给死的人点一盏灯"
+    },
+    {
+      "id": "camp_londinium_1099_1",
+      "choiceId": "camp_londinium_1099_1#0",
+      "choice": "去问问抚恤的事"
+    },
+    {
+      "id": "camp_londinium_1099_2",
+      "choiceId": "camp_londinium_1099_2#0",
+      "choice": "去工地上带一班人"
+    },
+    {
+      "id": "camp_londinium_1099_3",
+      "choiceId": "camp_londinium_1099_3#0",
+      "choice": "去给死的人再点一盏灯"
+    },
+    {
+      "id": "vic_council_vote",
+      "choiceId": "vic_council_vote#0",
+      "choice": "去旁听"
+    },
+    {
+      "id": "local_foreign_tourists",
+      "choiceId": "local_foreign_tourists#0",
+      "choice": "先按原样过下去"
+    },
+    {
+      "id": "season_harvest",
+      "choiceId": "season_harvest#0",
+      "choice": "去干几天"
+    },
+    {
+      "id": "thr_fame_high",
+      "choiceId": "thr_fame_high#0",
+      "choice": "帮人办事"
+    },
+    {
+      "id": "echo_council",
+      "choiceId": "echo_council#0",
+      "choice": "站在工人这边"
+    },
+    {
+      "id": "vic_after_glasgow",
+      "choiceId": "vic_after_glasgow#0",
+      "choice": "去诺伯特区看看"
+    },
+    {
+      "id": "thr_know_high",
+      "choiceId": "thr_know_high#0",
+      "choice": "替人写东西"
+    },
+    {
+      "id": "vic_mp_entry",
+      "choiceId": "vic_mp_entry#0",
+      "choice": "接受提名，进议会"
+    },
+    {
+      "id": "vic_after_parliament",
+      "choiceId": "vic_after_parliament#0",
+      "choice": "站在议长这边"
+    },
+    {
+      "id": "season_storm",
+      "choiceId": "season_storm#0",
+      "choice": "过去帮忙"
+    },
+    {
+      "id": "vic_parliament",
+      "choiceId": "vic_parliament#0",
+      "choice": "投反对"
+    },
+    {
+      "id": "promote",
+      "choiceId": "promote#0",
+      "choice": "接。"
+    },
+    {
       "id": "far_ursus_coup",
+      "choiceId": "far_ursus_coup#0",
       "choice": "去边境看看，能不能做点生意"
     },
     {
+      "id": "victoria_move",
+      "choiceId": "victoria_move#0",
+      "choice": "留在原地，哪儿也不去"
+    },
+    {
+      "id": "chain_victoria_mp",
+      "choiceId": "chain_victoria_mp#0",
+      "choice": "投给工人"
+    },
+    {
       "id": "vic_tara_neighbor",
+      "choiceId": "vic_tara_neighbor#0",
       "choice": "把他藏到自家柴房"
     },
     {
       "id": "echo_hid_tara",
+      "choiceId": "echo_hid_tara#0",
       "choice": "把门修好"
-    },
-    {
-      "id": "no_career_fallback",
-      "choice": "去流民"
-    },
-    {
-      "id": "old_acquaintance",
-      "choice": "请他喝一杯"
     }
   ],
   "expect": {
     "age": 36,
-    "career": "流民",
+    "career": "议员",
     "camps": [
-      "small_hill_deep",
       "londinium_joint",
-      "tara_coup"
-    ],
-    "ending": "史书之外"
+      "londinium_after",
+      "londinium_1099"
+    ]
   }
 }

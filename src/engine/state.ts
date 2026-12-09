@@ -1,18 +1,20 @@
-import { hashSeed, mulberry32 } from './rng';
+import { hashSeed, mulberry32, makeSeed } from './rng';
 import { clamp } from '../util';
-import { RACES } from '../data/races';
-import { COUNTRIES, PLAYABLE_COUNTRIES } from '../data/countries';
-import { CAREERS } from '../data/careers';
-import { localCareer } from '../data/careerTables';
-import { NAME_POOL } from '../data/names';
-import { WORLD_EGGS, TAG_DAILY } from '../data/misc';
+import { RACES } from '../data/core/races';
+import { COUNTRIES, PLAYABLE_COUNTRIES } from '../data/core/countries';
+import { CAREERS } from '../data/career/careers';
+import { localCareer } from '../data/career/careerTables';
+import { mobilityOf } from '../data/career/careerMobility';
+import { NAME_POOL } from '../data/world/names';
+import { WORLD_EGGS, TAG_DAILY } from '../data/world/misc';
 import { getPack } from '../data/packs/index';
-import { cityDifficulty, policyPressure, tagsOf, birthMods, RANDOM_TAG_POOL, isNamedPlace } from '../data/cityProfile';
-import { OPENERS, campaignPerspective } from '../data/perspective';
+import { nobleCareerPlaceAllowed, KJ_PLACE_REGION } from '../data/world/kjerag';
+import { cityDifficulty, policyPressure, tagsOf, birthMods, RANDOM_TAG_POOL, isNamedPlace } from '../data/world/cityProfile';
+import { OPENERS, campaignPerspective } from '../data/career/perspective';
 import { CAMPAIGNS } from '../data/campaigns/index';
-import { TIMELINE } from '../data/timeline';
-import { WANDERERS, SETTLEMENT_DAILY, DAILY_BABY, DAILY_YOUNG, DAILY_ADULT, DAILY_OLD, DAILY_WORLD, SEASON_DAILY } from '../data/misc';
-import type { State, Race, Country, LifeOptions, StatKey, Stats } from '../types';
+import { TIMELINE } from '../data/core/timeline';
+import { WANDERERS, SETTLEMENT_DAILY, DAILY_BABY, DAILY_YOUNG, DAILY_ADULT, DAILY_OLD, DAILY_WORLD, SEASON_DAILY } from '../data/world/misc';
+import type { State, Race, Country, LifeOptions, StatKey, Stats, NameInfo } from '../types';
 
 /* 按国家的聚落构成抽一个 */
 export function rollSettlement(rng: () => number, country: string): 'mobile' | 'town' | 'wild' {
@@ -69,22 +71,81 @@ export function pickRace(rng: () => number, country: Country): Race {
   return RACES.find(x => x.n === n) || RACES[Math.floor(rng() * RACES.length)];
 }
 
-export function makeName(rng: () => number, group: string, gender: '男' | '女', withPatronymic = false): string {
+export function makeNameInfo(rng: () => number, group: string, gender: '男' | '女', withPatronymic = false): NameInfo {
   const pool = NAME_POOL[group] || NAME_POOL.west;
   const g = gender === '女' ? pool.female : pool.male;
   const given = g[Math.floor(rng() * g.length)];
   const famPool = gender === '女' && pool.familyFemale ? pool.familyFemale : pool.family;
   const fam = famPool[Math.floor(rng() * famPool.length)];
-  if (group === 'east') return fam + given;
+  if (group === 'east') return { format: 'east', style: group, given, surname: fam };
   if (withPatronymic && pool.patronymic && pool.male.length) {
     /* 不额外消耗主 RNG：父称只按姓名做稳定散列，避免改变既有种子的行为流。 */
     let hseed = 0;
     for (const ch of given + '·' + fam) hseed = (hseed * 31 + ch.charCodeAt(0)) | 0;
     const father = pool.male[Math.abs(hseed) % pool.male.length];
     const forms = pool.patronymic[father];
-    if (forms) return given + '·' + (gender === '女' ? forms[1] : forms[0]) + '·' + fam;
+    if (forms) return { format: 'patronymic', style: group, given, patronymic: gender === '女' ? forms[1] : forms[0], surname: fam };
   }
-  return given + '·' + fam;
+  return { format: 'given-family', style: group, given, surname: fam };
+}
+
+export function formatNameInfo(info: NameInfo): string {
+  if (info.format === 'east') return info.surname + info.given;
+  if (info.format === 'patronymic' && info.patronymic) return info.given + '·' + info.patronymic + '·' + info.surname;
+  if (info.surname) return info.given + '·' + info.surname;
+  return info.given;
+}
+
+export function makeName(rng: () => number, group: string, gender: '男' | '女', withPatronymic = false): string {
+  return formatNameInfo(makeNameInfo(rng, group, gender, withPatronymic));
+}
+
+/** 自定义名只做安全切分，不假设中间段是父称。 */
+export function makeCustomNameInfo(name: string, group: string): NameInfo {
+  const parts = name.split('·').map(x => x.trim()).filter(Boolean);
+  if (parts.length >= 3) return { format: 'custom', style: group, given: parts[0], patronymic: parts[1], surname: parts[parts.length - 1] };
+  if (parts.length === 2) return { format: 'custom', style: group, given: parts[0], surname: parts[1] };
+  return { format: 'custom', style: group, given: name, surname: '' };
+}
+
+/** 旧存档/外部摘要没有 nameInfo 时兜底；只识别安全的格式，不强行推断父称。 */
+export function inferNameInfo(name: string, group: string): NameInfo {
+  const parts = name.split('·').map(x => x.trim()).filter(Boolean);
+  if (group === 'north' && parts.length >= 3) return { format: 'patronymic', style: group, given: parts[0], patronymic: parts[1], surname: parts[parts.length - 1] };
+  if (parts.length === 2) return { format: 'given-family', style: group, given: parts[0], surname: parts[1] };
+  return { format: 'custom', style: group, given: name, surname: '' };
+}
+
+/** 统一入口：新存档用 nameInfo，旧存档/外部摘要用 inferNameInfo 兜底。 */
+export function getNameInfo(s: State): NameInfo {
+  return s.nameInfo || inferNameInfo(s.name, s.countryGroup || '');
+}
+
+/* 乌萨斯贵族家属：父亲/母亲/兄弟姐妹都是三节名；兄弟姐妹与玩家共享父称。 */
+export function makeNobleFamilyNameInfos(
+  player: NameInfo,
+  rng: () => number,
+  siblingGender: '男' | '女',
+): { father: NameInfo; mother: NameInfo; sibling: NameInfo } {
+  const pool = NAME_POOL[player.style] || NAME_POOL.west;
+  const pick = <T,>(arr: T[]): T => arr[Math.floor(rng() * arr.length)];
+  const maleSurname = (s: string): string => (/[娃娅]$/.test(s) ? s.slice(0, -1) + '夫' : s);
+  const femaleSurname = (s: string): string => (/夫$/.test(s) ? s.slice(0, -1) + '娃' : s);
+  const given = player.given || (player.surname ? '' : '无名');
+  const surname = player.surname || pick(pool.family);
+  const patEntry = Object.entries(pool.patronymic || {}).find(([, forms]) => forms.includes(player.patronymic || ''));
+  const playerForms = patEntry ? patEntry[1] : ['', ''];
+  const fatherGiven = patEntry ? patEntry[0] : pick(pool.male);
+  const fatherPatGiven = pick(pool.male);
+  const fatherPat = (pool.patronymic?.[fatherPatGiven] || ['·', '·'])[0];
+  const motherPatGiven = pick(pool.male);
+  const motherPat = (pool.patronymic?.[motherPatGiven] || ['·', '·'])[1];
+  const siblingPat = playerForms[siblingGender === '女' ? 1 : 0] || player.patronymic || '';
+  return {
+    father: { format: 'patronymic', style: player.style, given: fatherGiven, patronymic: fatherPat, surname: maleSurname(surname) },
+    mother: { format: 'patronymic', style: player.style, given: pick(pool.female), patronymic: motherPat, surname: femaleSurname(surname) },
+    sibling: { format: 'patronymic', style: player.style, given: pick(pool[siblingGender === '女' ? 'female' : 'male']), patronymic: siblingPat, surname: siblingGender === '女' ? femaleSurname(surname) : maleSurname(surname) },
+  };
 }
 
 function birthText(s: State): string {
@@ -113,7 +174,7 @@ function birthText(s: State): string {
 }
 
 /* 特殊职业：一旦进入，普通转职事件不能覆盖 */
-const SPECIAL_CAREERS = ['整合运动', '图林追随者', '起义矿工', '学生', '内卫', '自救军', '深池', '希尔达追随者', '王庭军'];
+const SPECIAL_CAREERS = ['整合运动', '图林追随者', '起义矿工', '内卫', '自救军', '深池', '希尔达追随者', '王庭军'];
 
 
 /* 日常句的细微影响：按词性给 ±1（很少 ±2），不给就不给 */
@@ -150,8 +211,9 @@ const DEFAULT_PLACES: Record<string, string> = {
 };
 
 export function createLife(opts: LifeOptions = {}): State {
-  const seed = opts.seed || String(Date.now() + Math.random());
+  const seed = opts.seed || makeSeed();
   const rng = mulberry32(hashSeed(seed));
+  const flavorRng = mulberry32(hashSeed(seed + ':flavor'));
 
   const pick = <T>(arr: T[]): T => arr[Math.floor(rng() * arr.length)];
   const rnd = (a: number, b: number): number => a + Math.floor(rng() * (b - a + 1));
@@ -217,8 +279,9 @@ export function createLife(opts: LifeOptions = {}): State {
   }
 
   const s: State = {
-    seed, rng, pick, rnd,
-    name: opts.name || makeName(rng, country.group, gender, country.group === 'north' && estate === '贵族'),
+    seed, rng, flavorRng, pick, rnd,
+    transitions: [],
+    ...(() => { const nameInfo = opts.name ? makeCustomNameInfo(opts.name, country.group) : makeNameInfo(rng, country.group, gender, country.group === 'north' && estate === '贵族'); return { name: opts.name || formatNameInfo(nameInfo), nameInfo }; })(),
     gender,
     country: countryName,
     birthCountry: countryName,
@@ -252,6 +315,7 @@ export function createLife(opts: LifeOptions = {}): State {
     fired: new Set<string>(),
     achievements: [],
     firedAge: {},
+    eventUses: {},
     log: [],
     logRev: 0,
     worldTlYear: 0,
@@ -318,6 +382,26 @@ export function createLife(opts: LifeOptions = {}): State {
       s.careerSince = s.year;
     },
 
+    leaveToRefugee: (reason?: string) => {
+      if (s.career === '内卫') return;
+      const was = s.career;
+      if (!was || was === '流民') { if (!was) s.setCareer('流民', 0); return; }
+      s.leaveCareer();
+      s.setCareer('流民', 0);
+      s.flag('refugee_transition');
+    },
+    enterTravel: (hostCountry, hostPlace, kind, untilYear) => {
+      const homeCountry = s.country; const homePlace = s.place;
+      s.travel = { kind, hostCountry, hostPlace, homeCountry, homePlace, startedYear: s.year, untilYear };
+      s.country = hostCountry; s.place = hostPlace;
+      if (s.familyStatus === 'retained') s.familyStatus = 'suspended';
+    },
+    enterAssignment: (hostCountry, hostPlace, untilYear) => {
+      const homeCountry = s.country; const homePlace = s.place;
+      s.assignment = { kind: 'secondment', hostCountry, hostPlace, homeCountry, homePlace, startedYear: s.year, untilYear };
+      s.country = hostCountry; s.place = hostPlace;
+      if (s.familyStatus === 'retained') s.familyStatus = 'suspended';
+    },
     retireBlade: () => {
       if (s.career !== '内卫') return;
       s.career = '';
@@ -325,6 +409,73 @@ export function createLife(opts: LifeOptions = {}): State {
       s.army = '';
       s.careerSince = s.year;
       s.flags.add('blade_retired');
+    },
+    recordTransition: (kind, from, to, reason) => {
+      if (from === to) return;
+      s.transitions.push({
+        year: s.year, month: s.month, kind, from, to, reason,
+        eventId: (s as any)._currentEventId
+      });
+    },
+    migrateTo: (country, place, settlement, reason, mode = 'private') => {
+      const fromCountry = s.country;
+      const fromPlace = s.place;
+      const crossBorder = country !== fromCountry;
+      if (crossBorder) {
+        s.recordTransition('country', fromCountry, country, reason || '出国');
+      } else if (place !== fromPlace) {
+        s.recordTransition('place', fromPlace, place, reason || '迁徙');
+      }
+      s.country = country;
+      s.place = place;
+      s.district = '';
+      s.settlement = settlement;
+      s.lastMoveYear = s.year;
+      const hist = s.countryHistory || [s.birthCountry];
+      if (hist[hist.length - 1] !== country) s.countryHistory = [...hist, country];
+      /* D5：跨国时家族名分默认暂挂；回到原籍且未放弃/被剥夺时恢复。 */
+      if (crossBorder && s.family && s.familyStatus !== 'renounced' && s.familyStatus !== 'lost') {
+        const originCountry = s.origin?.country || s.birthCountry;
+        if (mode !== 'none' && country === originCountry) s.familyStatus = 'retained';
+        else if (mode !== 'none' && country !== originCountry) s.familyStatus = 'suspended';
+      }
+      /* 贵族跨国：永久迁移降平民；回原籍且名分 retained 时恢复。 */
+      const originCountry2 = s.origin?.country || s.birthCountry;
+      if (mode !== 'none' && crossBorder && country !== originCountry2 && s.estate === '贵族') {
+        s.estate = '平民';
+        s.flag('former_noble');
+      } else if (mode !== 'none' && country === originCountry2 && s.has('former_noble') && s.familyStatus === 'retained') {
+        s.estate = '贵族';
+        s.flags.delete('former_noble');
+      }
+      /* Phase B：私人跨国迁移处理职业。职业迁移/外派/留学由调用方显式绕过。 */
+      if (!crossBorder || !s.career || mode !== 'private') return;
+      const m = mobilityOf(s.career);
+      const targetLocal: any = localCareer(country, s.career);
+      if (m.kind === 'portable' && targetLocal) {
+        s.careerCountry = country;
+        return;
+      }
+      const old = s.career;
+      s.leaveCareer();
+      s.setCareer('流民', 0);
+      s.logYear('你离开了' + fromCountry + '，' + old + '的身份不再作数。', 'milestone');
+    },
+    renounceFamily: (reason) => {
+      const from = s.family || '';
+      if (!from) return;
+      s.family = '';
+      s.estate = '平民';
+      s.familyStatus = 'renounced';
+      s.recordTransition('family', from, '无家族', reason || '主动放弃家族身份');
+    },
+    loseFamily: (reason) => {
+      const from = s.family || '';
+      if (!from) return;
+      s.family = '';
+      s.estate = '平民';
+      s.familyStatus = 'lost';
+      s.recordTransition('family', from, '无家族', reason || '被剥夺家族身份');
     },
     setCareer: (key: string, tier?: number) => {
       /* 退休后不再进入新职业；战争/事件也不能把退休者重新拉回编制 */
@@ -342,13 +493,19 @@ export function createLife(opts: LifeOptions = {}): State {
       /* 还在特殊职业里：普通转职一律无效，必须先 leaveCareer() */
       if (SPECIAL_CAREERS.includes(s.career) && s.career !== key) return;
       const syncCareerPlace = () => {
-        if (s.country === '谢拉格' && s.place) {
-          const lc: any = localCareer(s.country, s.career);
-          if (lc?.places?.length && !lc.places.includes(s.place)) {
-            s.place = lc.places[0];
-            s.district = '';
-          }
-        }
+        if (!s.place) return;
+        const lc: any = localCareer(s.country, s.career);
+        if (!lc?.places?.length) return;
+        const kjeragNoble = s.country === '谢拉格' && s.estate === '贵族';
+        const allowed = kjeragNoble
+          ? lc.places.filter((p: string) => nobleCareerPlaceAllowed(s.family || '', p))
+          : lc.places;
+        if (allowed.includes(s.place)) return;
+        const own = kjeragNoble
+          ? allowed.filter((p: string) => KJ_PLACE_REGION[p] === (s.family || '') + '领地')
+          : [];
+        s.place = own[0] || allowed[0] || lc.places[0];
+        s.district = '';
       };
       /* 同一行当重复调用：不把等级打回去（否则会出现「升了两次跑单帮」） */
       if (s.career === key) {
@@ -361,8 +518,11 @@ export function createLife(opts: LifeOptions = {}): State {
       /* 重新入伍，逃兵的记录就不再挂在身份上（日志里还在） */
       if (key === '军人') s.flags.delete('deserter');
       if (s.career !== key) {
+        const fromCareer = s.career || s.careerLeft || '';
+        s.recordTransition('career', fromCareer || '无业', key, fromCareer ? '转行' : '入行');
         s.careerCountry = s.country;
         const before = s.career || s.careerLeft;
+        if (before && before !== key && key === '流民') s.flag('refugee_transition');
         s.careerSince = s.year;
         if (before && before !== key) s.logYear(`你转行了：${before} → ${key}`, 'milestone');
         s.careerLeft = undefined;
@@ -378,10 +538,19 @@ export function createLife(opts: LifeOptions = {}): State {
       /* 成为内卫：旧感染被压住（tick 不再推进、也不会病死），但不抹掉感染标记——保持「感染不可逆」的存档一致性 */
     },
     setCareerIfEmpty: (key: string, tier?: number) => { if (!s.career) s.setCareer(key, tier); },
+    retireCareer: (reason: string) => {
+      if (!s.career) return;
+      s.retiredFrom = s.career;
+      s.recordTransition('career', s.career, '退休', reason || '退休');
+      s.leaveCareer();
+      s.flag('retired');
+    },
     setCareerTier: (tier: number) => {
       if (!s.career) return;
       const t = Math.max(0, Math.min(3, Math.floor(tier)));
-      if (t === s.careerTier) return;
+      const old = s.careerTier;
+      if (t === old) return;
+      s.recordTransition('rank', s.career + ' T' + (old + 1), s.career + ' T' + (t + 1), t > old ? '晋升' : '降级');
       s.careerTier = t;
       s.careerSince = s.year;
     },
@@ -417,6 +586,15 @@ export function createLife(opts: LifeOptions = {}): State {
         s.place = '乡下';
         s.district = '';
         s.settlement = rollSettlement(rng, s.country);
+      }
+      /* 谢拉格：被赶走后若新的落脚点不在本职业的 T1 地点里，
+         不要把职业名留在身上空转；按流离处理，转成流民。 */
+      if (s.country === '谢拉格' && s.career && !s.has('retired')) {
+        const lc: any = localCareer(s.country, s.career);
+        if (lc?.places?.length && !lc.places.includes(s.place)) {
+          s.leaveCareer();
+          s.setCareer('流民', 0);
+        }
       }
     },
     die: (cause?: string, noSave?: boolean) => {
@@ -524,6 +702,8 @@ export function createLife(opts: LifeOptions = {}): State {
     }
   };
 
+  s.origin = { country: s.birthCountry, family: s.family || '', estate: s.estate };
+  s.familyStatus = s.family ? 'retained' : undefined;
   s.year = s.birthYear;
   const initialSettlement = pack?.geography?.initialSettlement?.(s.place);
   s.settlement = initialSettlement || rollSettlement(rng, s.country);
@@ -558,15 +738,16 @@ export function createLife(opts: LifeOptions = {}): State {
     const text = (t.c && !t.c.includes(s.country)) ? (t.alt || t.t) : t.t;
     s.logYear('你出生前那几年：' + text, 'world');
   }
+  if (estate === '贵族') s.flag('home_tutored');
   return s;
 }
 
 /* 日常句 */
 export function dailyLine(s: State): string {
   /* 彩蛋：年份对得上时，偶尔听到一句和世界大事有关的闲话 */
-  if (s.rng() < 0.02) {
+  if (s.flavorRng() < 0.02) {
     const pool = WORLD_EGGS.filter(e => e.y === s.year && (!e.c || e.c.includes(s.country)));
-    if (pool.length) return pool[Math.floor(s.rng() * pool.length)].t;
+    if (pool.length) return pool[Math.floor(s.flavorRng() * pool.length)].t;
   }
 
   const pool: string[] = [];
@@ -616,17 +797,17 @@ export function dailyLine(s: State): string {
         if (urban.test(pool[i]) && !/村|田|地|雪|风/.test(pool[i])) pool.splice(i, 1);
       }
     }
-    if (s.rng() < 0.45) {
+    if (s.flavorRng() < 0.45) {
     const world = s.country === '谢拉格' ? DAILY_WORLD.filter(d => !/报纸|官仓|传单|勘探队/.test(d)) : DAILY_WORLD;
     pool.push(...world);
   }
   }
 
-  let line = pool[Math.floor(s.rng() * pool.length)];
+  let line = pool[Math.floor(s.flavorRng() * pool.length)];
   s._recent = s._recent || [];
   let guard = 0;
   while (s._recent.includes(line) && guard++ < 20) {
-    line = pool[Math.floor(s.rng() * pool.length)];
+    line = pool[Math.floor(s.flavorRng() * pool.length)];
   }
   s._recent.push(line);
   if (s._recent.length > 16) s._recent.shift();

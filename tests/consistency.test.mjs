@@ -1,12 +1,12 @@
 /* 一致性审计：静态检查 + 200 局运行时抽样
    目的：不让「职业×地区」错配、重复 id、越界关键词混进来 */
 import { EVENTS } from '../dist/data/events/index.js';
-import { CAREERS } from '../dist/data/careers.js';
-import { COUNTRIES } from '../dist/data/countries.js';
-import { RACES } from '../dist/data/races.js';
-import { ARMIES } from '../dist/data/armies.js';
-import { TIMELINE } from '../dist/data/timeline.js';
-import { DAILY_YOUNG, DAILY_ADULT, DAILY_OLD, DAILY_WORLD, DISTRICTS_DAILY, URSUS_DISTRICTS, SEASON_DAILY, SETTLEMENT_DAILY } from '../dist/data/misc.js';
+import { CAREERS } from '../dist/data/career/careers.js';
+import { COUNTRIES } from '../dist/data/core/countries.js';
+import { RACES } from '../dist/data/core/races.js';
+import { ARMIES } from '../dist/data/core/armies.js';
+import { TIMELINE } from '../dist/data/core/timeline.js';
+import { DAILY_YOUNG, DAILY_ADULT, DAILY_OLD, DAILY_WORLD, DISTRICTS_DAILY, URSUS_DISTRICTS, SEASON_DAILY, SETTLEMENT_DAILY } from '../dist/data/world/misc.js';
 import { createLife, tick, choose, resolveChoices } from '../dist/engine/index.js';
 
 const JOBS = Object.keys(CAREERS);

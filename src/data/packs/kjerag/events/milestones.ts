@@ -1,5 +1,5 @@
 import type { EventDef } from "../../../../types";
-import { atPlace, careerIn, inYears } from "../../../cond";
+import { atPlace, careerIn, inYears } from "../../../core/cond";
 
 export const KJ_EVENTS_MILESTONES: EventDef[] = [
 {
@@ -18,7 +18,7 @@ export const KJ_EVENTS_MILESTONES: EventDef[] = [
     cond: s => s.country === '谢拉格' && s.age >= 14,
     text: s => '十二月八日，谢拉格下了千年来第一场天灾。佩尔罗契领地的山脚火车站先断了消息，图里卡姆的钟停在八点；圣山方向的天是黑的，像有人把整座山翻了过来。',
     choices: [
-      { t: '往图里卡姆站台跑', r: s => { s.flag('kj_1101_entry'); s.flag('kj_1101_capital'); s.startCampaign('kjerag_catastrophe'); s.add({ will: 2, vit: 1 }); return '你往站台跑。路上全是人，有人往城外跑，也有人往城里跑。'; } },
+      { t: '往圣山脚下的站台跑', r: s => { s.flag('kj_1101_entry'); s.flag('kj_1101_capital'); s.startCampaign('kjerag_catastrophe'); s.add({ will: 2, vit: 1 }); return '你往站台跑。路上全是人，有人往城外跑，也有人往城里跑。'; } },
       { t: '往圣山跑', r: s => { s.flag('kj_1101_entry'); s.flag('kj_1101_mountain'); s.startCampaign('kjerag_catastrophe'); s.add({ fars: 2, will: 2 }); return '你逆着人流往山上走。雪很静，静得不像刚出过事。'; } },
       { t: '先去救身边的人', r: s => { s.flag('kj_1101_entry'); s.flag('kj_1101_rescue'); s.startCampaign('kjerag_catastrophe'); s.add({ fame: 2, vit: 2 }); return '你把邻居从塌了一半的屋子里拖出来。他问：山怎么了？你答不上来。'; } },
       { t: '找地方躲起来，等雪停', r: s => { s.flag('kj_1101_hide'); s.add({ will: 2, fars: 1 }); return '你躲进地窖。外面响了很久，后来只剩下风声。'; } }
@@ -26,8 +26,8 @@ export const KJ_EVENTS_MILESTONES: EventDef[] = [
   },
   {
     id: 'kjerag_rebuild_1102', w: 8, once: true, pri: 2,
-    cond: s => s.country === '谢拉格' && s.year >= 1102 && s.year <= 1104 && (s.month >= 2 && s.month <= 4) && s.age >= 16 && (s.has('kj_1101_done') || s.has('kj_1101_entry')),
-    text: s => '天灾之后的第一个春天，图里卡姆的站台重新开了。三族的车队、喀兰贸易的货车、从维多利亚和卡西米尔来的商人，都挤在同一条铁轨边。',
+    cond: s => s.country === '谢拉格' && s.year >= 1102 && s.year <= 1104 && (s.month >= 2 && s.month <= 4) && s.age >= 16 && (s.has('kj_1101_done') || s.has('kj_1101_entry') || s.has('kj_1101_hide')),
+    text: s => '天灾之后的第一个春天，圣山脚下的站台重新开了。三族的车队、喀兰贸易的货车、从维多利亚和卡西米尔来的商人，都挤在同一条铁轨边。',
     choices: [
       { t: '去修铁路', r: s => { s.add({ vit: 2, wealth: 1, will: 1 }); return '你抬了一整个春天的枕木。铁轨重新通车那天，站台上没有人讲话。'; } },
       { t: '去蔓珠院听新规矩', r: s => { s.add({ know: 3, will: 2, fame: 1 }); return '恩雅没有讲神迹，只讲重建和开放。老人们听得很安静。'; } },

@@ -1,14 +1,14 @@
 import type { EventDef } from '../../../../../../types';
-import { inYears } from '../../../../../cond';
+import { inYears } from '../../../../../core/cond';
 
 export const URSUS_CAREER_HILDA: EventDef[] = [
 {
       id:'hilda_move', w:8, once:true, pri:2,
       cond:s => s.country==='乌萨斯' && s.career==='希尔达追随者' && s.has('hilda') && inYears(1101, 1103)(s),
-      text:s => '队伍要动身了，往北。有人不愿意走，说要留在这里等家人；也有人怕走出去就再也回不来。希尔达说：不勉强任何一位同胞。',
+      text:s => '队伍要动身了，往南。有人不愿意走，说要留在这里等家人；也有人怕走出去就再也回不来。希尔达说：不勉强任何一位同胞。',
       choices:[
         { t:'去劝不愿走的人', r:s => { s.add({will:3,fame:2}); return '你劝了一夜。有人被你说动，有人把门关上。'; } },
-        { t:'跟着队伍走', r:s => { s.place='乡下'; s.add({fars:2,will:2,vit:-1}); s.flag('hilda_north'); return '你们往北走。越走越冷，路上的人越来越少。'; } },
+        { t:'跟着队伍走', r:s => { s.place='乡下'; s.add({fars:2,will:2,vit:-1}); s.flag('hilda_south'); return '你们往南走。越走越冷，路上的人越来越少。'; } },
         { t:'留下，但送他们一程', r:s => { s.add({fame:2,will:2}); s.flag('hilda_stay'); return '你送他们到山口。回来的时候，脚印已经被雪盖了一半。'; } }
       ]
     },
@@ -37,8 +37,8 @@ export const URSUS_CAREER_HILDA: EventDef[] = [
       cond:s => s.country==='乌萨斯' && s.career==='希尔达追随者' && inYears(1102, 1103)(s), climate:['cold'],
       text:s => '队伍里的人越来越少。有人死在路上，有人自己走了。希尔达问你：你还跟着吗。',
       choices:[
-        { t:'跟着', r:s => { s.add({will:3,fame:1}); s.flag('hilda_north'); return '你说跟着。她点点头，说：那就走吧。'; } },
-        { t:'走，但不再回来', r:s => { s.leaveCareer(); s.setCareer('流民',0); s.place='乡下'; s.add({fars:3,will:-1}); return '你走了。走出很远才回头，看不见队伍，也看不见雪里的路。'; } }
+        { t:'跟着', r:s => { s.add({will:3,fame:1}); s.flag('hilda_south'); return '你说跟着。她点点头，说：那就走吧。'; } },
+        { t:'走，但不再回来', r:s => { s.leaveToRefugee(); s.place='乡下'; s.add({fars:3,will:-1}); return '你走了。走出很远才回头，看不见队伍，也看不见雪里的路。'; } }
       ]
     },
 { id:'hilda_song', w:5, once:false, cond:s => s.country==='乌萨斯' && s.career==='希尔达追随者' && s.age>=16,
@@ -70,13 +70,23 @@ export const URSUS_CAREER_HILDA: EventDef[] = [
         { t:'去把石头搬回来', r:s => { s.add({vit:-1,will:2}); return '你把石头搬回来，放在营地入口。没人问你为什么。'; } }
       ] },
 {
+      id:'hilda_end_1103', w:9, once:true, pri:2,
+      cond: s => s.country==='乌萨斯' && s.career==='希尔达追随者' && s.year===1103 && s.age>=16,
+      text: s => '第三年，队伍已经不剩多少人。希尔达没有再说“天国”这个词；她只是问：到了这里，你还想往哪走。',
+      choices: [
+        { t:'继续跟着她走', r: s => { s.flag('hilda_end_follow'); s.add({will:3, fame:1}); return '你说继续走。她点了点头，没有说要去哪。'; } },
+        { t:'留下来，把剩下的人聚拢', r: s => { s.flag('hilda_end_stay'); s.add({fame:3, will:2, vit:-1}); return '你留了下来。队伍散了，但还有人记得回来找你。'; } },
+        { t:'走自己的路', r: s => { s.leaveToRefugee(); s.flag('hilda_end_left'); s.place='乡下'; s.add({fars:3, will:2}); return '你离开了队伍。走出去很远，才想起自己已经很久没有一个人走过路。'; } }
+      ]
+    },
+{
       id:'hilda_march_1101', w:14, once:true, pri:3, month:8, must:1101,
       cond:s => s.country==='乌萨斯' && s.career==='希尔达追随者' && s.age>=16,
-      text:s => '八月，队伍要动身了。往北。希尔达说：不勉强任何一位同胞。',
+      text:s => '八月，队伍要动身了。往南。希尔达说：不勉强任何一位同胞。',
       choices:[
         { t:'跟着队伍走', r:s => { s.add({will:2,fars:1}); s.startCampaign('hilda_march'); return '你跟着走了。队伍很长，走得很慢。'; } },
         { t:'留下来，送他们一程', r:s => { s.add({fame:2,will:2}); return '你送到山口。回来的时候，脚印已经被雪盖了一半。'; } },
-        { t:'离开队伍，自己找活路', r:s => { s.leaveCareer(); s.setCareer('流民',0); s.add({fars:3,will:2}); return '你离开了队伍。走出很远，还听见他们在唱歌。'; } },
+        { t:'离开队伍，自己找活路', r:s => { s.leaveToRefugee(); s.add({fars:3,will:2}); return '你离开了队伍。走出很远，还听见他们在唱歌。'; } },
       ]
     }
 ];

@@ -1,6 +1,6 @@
 /* 角色过滤：选项 roles 之外的身份看不到该选项。 */
 import { createLife, resolveChoices } from '../dist/engine/index.js';
-import { actorOf } from '../dist/data/actors.js';
+import { actorOf } from '../dist/data/core/actors.js';
 import { EVENTS } from '../dist/data/events/index.js';
 
 const problems = [];

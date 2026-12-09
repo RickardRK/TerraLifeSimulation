@@ -1,7 +1,7 @@
 /* eventMeta 必须覆盖全部事件，且和 cond 的当前语义一致；陈旧时重跑 tools/gen-event-meta.mjs。 */
 import { EVENTS } from '../dist/data/events/index.js';
-import { EVENT_META } from '../dist/data/eventMeta.js';
-import { COUNTRIES } from '../dist/data/countries.js';
+import { EVENT_META } from '../dist/data/meta/eventMeta.js';
+import { COUNTRIES } from '../dist/data/core/countries.js';
 const names=Object.keys(COUNTRIES);const problems=[];
 for(const e of EVENTS){
   const m=EVENT_META[e.id];

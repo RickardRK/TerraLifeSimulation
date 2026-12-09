@@ -1,8 +1,8 @@
 /* 职业池唯一来源：country careers / local table / pack careerIds 必须对齐。 */
-import { CAREERS } from '../dist/data/careers.js';
-import { COUNTRIES } from '../dist/data/countries.js';
-import { COUNTRY_CAREER_POOLS } from '../dist/data/careerPools.js';
-import { LOCAL_CAREERS } from '../dist/data/careerTables.js';
+import { CAREERS } from '../dist/data/career/careers.js';
+import { COUNTRIES } from '../dist/data/core/countries.js';
+import { COUNTRY_CAREER_POOLS } from '../dist/data/career/careerPools.js';
+import { LOCAL_CAREERS } from '../dist/data/career/careerTables.js';
 import { getPack } from '../dist/data/packs/index.js';
 const problems=[];
 for(const c of ['乌萨斯','维多利亚']){

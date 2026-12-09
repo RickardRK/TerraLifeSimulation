@@ -36,7 +36,7 @@ export const small_hill_deep: CampaignDef = {
       choices: [
         { t: '跟着走', r: s => { s.add({will:3,fame:2}); return '你跟着走了。回头的时候，小丘郡还在冒烟。'; } },
         { t: '留下来还有事要做', r: s => { s.add({know:3,fame:2,fars:2}); return '你留了下来。城里有人要你带句话。'; } },
-        { t: '把袖标收起来', r: s => { s.leaveCareer(); s.setCareer('流民',0); s.add({fars:4,will:2}); return '你把袖标收进包里。后来再没戴过。'; } },
+        { t: '把袖标收起来', r: s => { s.leaveToRefugee(); s.add({fars:4,will:2}); return '你把袖标收进包里。后来再没戴过。'; } },
       ]
     },
   ]

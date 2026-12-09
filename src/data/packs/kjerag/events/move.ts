@@ -1,5 +1,5 @@
 import type { EventDef } from "../../../../types";
-import { makeMigrationEvent } from "../../../migrationEvent";
+import { makeMigrationEvent } from "../../../world/migrationEvent";
 
 /* 谢拉格：山口开放后的主动迁居。圣山/蔓珠院不作为目的地。 */
 export const KJ_EVENTS_MOVE: EventDef[] = [

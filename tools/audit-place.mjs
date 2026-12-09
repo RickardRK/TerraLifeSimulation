@@ -1,7 +1,7 @@
 // 事件触发地点审计：检查「正文点名地点」与 cond 的 place/atPlace/country 是否矛盾。
 // 用法：node tools/audit-place.mjs
 import { EVENTS } from '../dist/data/events/index.js';
-import { URSUS_DISTRICTS } from '../dist/data/misc.js';
+import { URSUS_DISTRICTS } from '../dist/data/world/misc.js';
 
 const VIC = ['伦蒂尼姆', '小丘郡', '卡拉顿', '纳斯尔纱', '开斯特', '高多汀', '温德米尔', '威灵顿', '斯塔福德', '坎伯兰', '卡文迪许', '港口城', '诺伯特区'];
 const GENERIC = new Set(['乡下', '无名村庄', '无名小镇', '某座移动城市', '新城', '苔原', '乌卡边境', '远北矿区']);
@@ -43,7 +43,10 @@ function gateOf(cond) {
 }
 function inGate(g, p) {
   if (g.eq.includes(p) || g.at.includes(p)) return true;
-  return g.starts.some(x => p.startsWith(x));
+  if (g.starts.some(x => p.startsWith(x))) return true;
+  /* 新区域模型：温德米尔·某地 覆盖 温德米尔 */
+  const prefixed = [...g.eq, ...g.at].some(x => x.startsWith(p + '·'));
+  return prefixed;
 }
 function countryOf(cond) {
   if (/维多利亚/.test(cond)) return '维多利亚';

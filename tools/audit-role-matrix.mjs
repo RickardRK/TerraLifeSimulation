@@ -2,7 +2,7 @@
    规则：文本明显属于某类角色的选项必须声明 roles；未声明直接失败。 */
 import { EVENTS } from '../dist/data/events/index.js';
 import { createLife, resolveChoices } from '../dist/engine/index.js';
-import { NON_SOLDIER } from '../dist/data/actors.js';
+import { NON_SOLDIER } from '../dist/data/core/actors.js';
 
 const RULES = [
   { name: '入伍/当兵', re: /去当兵|报名参军|参军|入伍|从军|投军|进军中序列|职业军人|去报名|报名$/, roles: NON_SOLDIER },

@@ -1,8 +1,8 @@
 import type { EventDef } from "../../../../types";
-import { atPlace, careerIn } from "../../../cond";
-import { URSUS_DISTRICTS, placesAt } from "../../../misc";
-import { makeMigrationEvent } from "../../../migrationEvent";
-import { ARMIES } from "../../../armies";
+import { atPlace, careerIn } from "../../../core/cond";
+import { URSUS_DISTRICTS, placesAt } from "../../../world/misc";
+import { makeMigrationEvent } from "../../../world/migrationEvent";
+import { ARMIES } from "../../../core/armies";
 
 export const URSUS_EVENTS_DAILY: EventDef[] = [
 makeMigrationEvent({

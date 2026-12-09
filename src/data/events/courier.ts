@@ -1,7 +1,7 @@
 import type { EventDef, State } from "../../types";
-import { migrationPlacesAt } from "../misc";
-import { settlementForPlace } from "../migrationEvent";
-import { MESSENGER_ENABLED } from "../features";
+import { migrationPlacesAt } from "../world/misc";
+import { settlementForPlace } from "../world/migrationEvent";
+import { MESSENGER_ENABLED } from "../core/features";
 
 /* 信使是全球职业：职业特色不是坐班，而是不断换地方、把信送到。
    这里的移动只服务职业事件，不改国家、不改身份。 */

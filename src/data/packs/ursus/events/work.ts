@@ -1,16 +1,16 @@
 import type { EventDef } from "../../../../types";
-import { atPlace, careerIn, inYears } from "../../../cond";
-import { URSUS_DISTRICTS, placesAt } from "../../../misc";
-import { ARMIES } from "../../../armies";
+import { atPlace, careerIn, inYears } from "../../../core/cond";
+import { URSUS_DISTRICTS, placesAt } from "../../../world/misc";
+import { ARMIES } from "../../../core/armies";
 
 export const URSUS_EVENTS_WORK: EventDef[] = [
 {
-      id:'place_farwell_collapse', cities:['远北矿区'], settlement:['town','wild'], w:7, once:true, season:[3,0],
+      id:'place_farwell_collapse', cities: ['远北矿区'], settlement:['town','wild'], w:7, once:true, season:[3,0],
       cond:s => s.country==='乌萨斯' && s.place==='远北矿区' && s.age>=16,
       text:s => '井口那边一声闷响，接着是哨子。有人喊三号巷道塌了，下面还有人。',
       choices:[
         { t:'跟着下去挖', r:s => { s.add({vit:2,will:4,fame:2}); if (s.chance(0.25)) { s.add({vit:-8}); s.expose(5); return '你被抬上来的时候，耳朵里全是嗡嗡声。挖出来三个人，活着两个。'; } return '你们挖了一夜。最后抬上来的人，有一个还在动。'; } },
-        { t:'去叫救护', r:s => { s.add({fars:2,know:2,fame:1}); return '你跑去叫人，来回跑了四趟。救护车到的时候，井口已经围满了人。'; } },
+        { t:'去叫救护', r:s => { s.add({fars:2,know:2,fame:1}); return '你跑去叫人，来回跑了四趟。担架到的时候，井口已经围满了人。'; } },
         { t:'别下去，等专业的人', r:s => { s.add({will:-2,know:1}); return '你站在井口边上。下面有人在喊，声音越来越小。'; } }
       ]
     },
@@ -58,7 +58,7 @@ export const URSUS_EVENTS_WORK: EventDef[] = [
         { t:'去北方，听说那边还在挖', r:s => { s.add({vit:-4,will:3}); s.expose(10); if (s.chance(0.2)) { s.die('死在北方的矿井里，没人把名字带回来'); return '你没能回来。'; } return '你去了北方。那里确实还在挖，挖的是人。'; } },
         { t:'跟着罢工的人走', r:s => {
           if (s.age < 15) { s.add({will:2,fars:1}); return '队伍里有人回头看了你一眼，把你拦下：你还太小，留下。你站在矿口，看他们走远。'; }
-          s.flag('strike'); s.setCareer('起义矿工',0); s.startCampaign('miner_camp'); s.place='远北矿区'; s.add({fame:5,will:4,wealth:-2}); if (s.chance(0.3)) { s.add({vit:-8,fame:-2}); return '第四军把队伍截住了。你活了下来，但那一夜之后，你不太愿意说起。'; } return '你们走了一路，喊了一路。后来上面改了说法，说是「误会」。从那天起，你不再下井。'; } },
+          s.flag('strike'); s.setCareer('起义矿工',0); s.startCampaign('miner_camp'); s.place='远北矿区'; s.add({fame:5,will:4,wealth:-2}); if (s.chance(0.3)) { s.add({vit:-8,fame:-2}); return '第四集团军把队伍截住了。你活了下来，但那一夜之后，你不太愿意说起。'; } return '你们走了一路，喊了一路。后来上面改了说法，说是「误会」。从那天起，你不再下井。'; } },
         { t:'收拾东西，换个地方活', r:s => { s.exile(); s.add({will:3,wealth:-3}); return '你把能卖的都卖了，买了一张往南的车票。矿上的事，从此跟你没关系。'; } }
       ]
     },
@@ -123,7 +123,7 @@ export const URSUS_EVENTS_WORK: EventDef[] = [
     choices:[
       { t:'留下拆设备', r:s => { s.add({wealth:1,vit:-1}); return '你拆了半个月。拆下来的东西装车运走，没人说运去哪。'; } },
       { t:'去别的矿碰运气', r:s => { s.add({fars:2,wealth:-1}); return '你走了三个矿区，两个也封了，一个只要熟练工。'; } },
-      { t:'不干了，另找活路', r:s => { s.leaveCareer(); s.setCareer('流民',0); s.add({fars:3,will:2}); return '你把矿灯交了回去。交的时候，灯还是热的。'; } }
+      { t:'不干了，另找活路', r:s => { s.leaveToRefugee(); s.add({fars:3,will:2}); return '你把矿灯交了回去。交的时候，灯还是热的。'; } }
     ]
   },
 {
@@ -133,7 +133,7 @@ export const URSUS_EVENTS_WORK: EventDef[] = [
     choices:[
       { t:'照实写', r:s => { s.add({will:2,wealth:-1}); return '你写了。交上去之后，工头把你的班次往后调了一格。'; } },
       { t:'说自己一直在矿上', r:s => { s.add({know:2,fars:2}); if (s.chance(0.3)) { s.add({fame:-3,wealth:-2}); return '有人替你作证，也有人当场指出来。最后罚了钱。'; } return '没人追问。那张纸被压在最底下。'; } },
-      { t:'不写，收拾东西走', r:s => { s.leaveCareer(); s.setCareer('流民',0); s.place='乡下'; s.add({fars:3,will:2}); return '你没写。第二天早上，你背着包出了矿区。'; } }
+      { t:'不写，收拾东西走', r:s => { s.leaveToRefugee(); s.place='乡下'; s.add({fars:3,will:2}); return '你没写。第二天早上，你背着包出了矿区。'; } }
     ]
   },
 {

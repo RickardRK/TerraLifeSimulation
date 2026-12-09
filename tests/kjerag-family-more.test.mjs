@@ -39,6 +39,7 @@ for (const id of ids) {
   const [family, year, place] = cases[id];
   const s = createLife({ country: '谢拉格', seed: 'kjerag-family-test-' + id, birthYear: 1070 });
   s.family = family; s.year = year; s.month = 6; s.age = year - 1070; s.place = place; s.district = place;
+  if (id === 'kjerag_mazhu_saint_1098') { s.career = '修士'; s.careerTier = 1; }
   try {
     if (!e.cond(s)) problems.push(id + ' 在目标状态不满足条件');
   } catch (err) { problems.push(id + ' 条件抛错：' + err.message); }

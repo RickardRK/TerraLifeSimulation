@@ -7,10 +7,10 @@ export const CAMPAIGNS_FORWARD: Record<string, CampaignDef> = {
     intensity: 3,
     year: 1102,
     month: 3,
-    perspOf: (career: string, s?: any) => career === '学生' ? 'student' : (s && s.estate === '贵族') ? 'noble' : career === '整合运动' ? 'reunion' : career === '图林追随者' ? 'tulin' : career === '军人' ? 'army' : null,
+    perspOf: (career: string, s?: any) => career === '学生' ? (!s || s.has('student_movement') || s.has('student_council') || s.has('student_organizer') || s.has('student_arrested') ? 'student' : null) : career === '整合运动' ? 'reunion' : career === '图林追随者' ? 'tulin' : (s && s.estate === '贵族') ? 'noble' : career === '军人' ? 'army' : null,
     stages: [
       {
-        text: '三月，圣骏堡的冬天还没结束。巴别尔大街的老剧院外，学生谢尔戈被特辖局逼上露台，把罢工报纸撒向人群；卡托加区的工人继续停工，第五仓库的物资被工会悄悄转移。城里同时传来贵族府邸被查、特辖局挨家抓人的消息。',
+        text: '二月末，圣骏堡的冬天还没结束。巴别尔大街的老剧院外，学生谢尔戈被特辖局逼上露台，随后坠下；他的罢工报纸成了罪证。卡托加区的工人继续停工，第五仓库的物资被工会悄悄转移。城里同时传来贵族府邸被查、特辖局挨家抓人的消息。',
         choices: [
           { t: '去卡托加，看看还能不能帮上忙', r: s => { s.flag('fw_katorga'); s.add({ will: 2, fame: 1 }); return '你走到卡托加。墙上的字还没干，门口已经有人在排队领东西。'; } },
           { t: '去第五仓库附近接应', r: s => { s.flag('fw_warehouse'); s.add({ fars: 2, vit: -1 }); return '仓库外面躺着一排空箱子。有人从后墙翻出来，把一卷名单塞进你手里。'; } },
@@ -18,7 +18,7 @@ export const CAMPAIGNS_FORWARD: Record<string, CampaignDef> = {
         ]
       },
       {
-        text: '谢尔戈的死让各工会联合罢工。学生联合大会在铁河区秘密开会；特辖局追查卡特琳娜名单上的线人。罗德岛在安排感染者从卡托加出口出城；城外又传来消息：整合运动的残部和第一集团军达成了协议，正往圣骏堡开来。',
+        text: '上个月的事还没有过去。谢尔戈的死让各工会联合罢工；学生联合大会在铁河区秘密开会，特辖局追查卡特琳娜名单上的线人。罗德岛已经安排了一批感染者从卡托加出口出城；城外又传来消息：整合运动的残部和第一集团军达成了协议，正往圣骏堡开来。',
         choices: [
           { t: '帮工人把剩下的东西藏起来', r: s => { s.flag('fw_hide'); s.add({ fame: 2, fars: 2 }); return '你把箱子和名单分开藏。第二天来搜的人只找到几只空袋。'; } },
           { t: '跟罗德岛的人去安排出城', r: s => { s.flag('fw_rhodes_route'); s.add({ know: 2, will: 2 }); return '你跟着走了两趟水渠。路上的人很多，但没有人大声说话。'; } },
@@ -68,11 +68,11 @@ const FORWARD_PERSPECTIVE_CHOICES: Array<{ reunion: any[]; tulin: any[]; army: a
       { t: '跟雷德的人去接应仓库', r: s => { s.flag('fw_reunion_rede'); s.add({ fame: 2, will: 2, vit: -1 }); return '雷德的人从后墙翻进去。你留在外面接应，把出来的人一个个带走。'; } }
     ],
     tulin: [
-      { t: '按图林的记号找米拉娜', r: s => { s.flag('fw_tulin_milana'); s.add({ know: 2, fame: 2 }); return '记号留在旧书摊的桌脚。你顺着找到米拉娜时，她正在把一叠名单分成三份。'; } },
+      { t: '按约定的记号找米拉娜', r: s => { s.flag('fw_tulin_milana'); s.add({ know: 2, fame: 2 }); return '记号留在旧书摊的桌脚。你顺着找到米拉娜时，她正在把一叠名单分成三份。'; } },
       { t: '把卡德尔的人带进卡托加出口', r: s => { s.flag('fw_tulin_kadel'); s.add({ fars: 3, will: 2 }); return '你带着他们从水渠进城。卡德尔走在最后，把水面上的脚印一处处抹掉。'; } }
     ],
     army: [
-      { t: '按城防军和卫戍军团的命令封锁仓库', r: s => { s.flag('fw_army_block'); s.add({ fame: 2, will: 1, fame: 0 }); return '你带人封了路口。仓库里面的人没有出来，外面的人也没有进去。'; } },
+      { t: '按城防军和卫戍军团的命令封锁仓库', r: s => { s.flag('fw_army_block'); s.add({ fame: 2, will: 1 }); return '你带人封了路口。仓库里面的人没有出来，外面的人也没有进去。'; } },
       { t: '把调令拿去给第五集团军看', r: s => { s.flag('fw_army_fifth'); s.add({ know: 3, fars: 2 }); return '第五集团军的军官看完调令，只问了一句：这命令是谁签的。'; } }
     ]
   },

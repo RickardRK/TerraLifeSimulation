@@ -1,8 +1,9 @@
+import { PLACE_GROUPS } from '../../../placeGroups';
 import type { EventDef } from "../../../../types";
-import { atPlace, careerIn, inYears } from "../../../cond";
-import { NON_SOLDIER } from "../../../actors";
-import { URSUS_DISTRICTS, placesAt } from "../../../misc";
-import { ARMIES } from "../../../armies";
+import { atPlace, careerIn, inYears } from "../../../core/cond";
+import { NON_SOLDIER } from "../../../core/actors";
+import { URSUS_DISTRICTS, placesAt } from "../../../world/misc";
+import { ARMIES } from "../../../core/armies";
 
 export const URSUS_EVENTS_AFTERMATH: EventDef[] = [
 {
@@ -77,11 +78,11 @@ export const URSUS_EVENTS_AFTERMATH: EventDef[] = [
         { t:'进宫，守住阶前', roles:['soldier'], when:s => s.career==='内卫', r:s => { s.startCampaign('blade_camp'); s.add({will:2}); return '你进了宫。阶前已经站满了人；这一次，命令来得很近。'; } },
         { t:'回营，等集合号', roles:['soldier'], when:s => careerIn(['军人','内卫'])(s), r:s => { s.flag('coup_barracks'); s.add({will:3,fame:2}); return '你回到营里。营门口已经有人站岗，但谁也不说是谁下的命令。'; } },
         { t:'上街看哪边在调兵', roles:['soldier'], when:s => careerIn(['军人','内卫'])(s), r:s => { s.flag('coup_scout'); s.add({know:3,fars:3}); return '你在街角站了一下午。中央军往皇宫去，另一拨人往广场去，谁也不看谁。'; } },
-        { t:'脱下军装，先护住家里人', roles:['soldier'], when:s => s.career === '军人', r:s => { s.leaveCareer(); s.setCareer('流民',0); s.flag('deserter'); s.add({fars:3,will:2,fame:-2}); return '你把军装塞进柜子最底层。出门时，街上已经没人认得出你。'; } }
+        { t:'脱下军装，先护住家里人', roles:['soldier'], when:s => s.career === '军人', r:s => { s.leaveToRefugee(); s.flag('deserter'); s.add({fars:3,will:2,fame:-2}); return '你把军装塞进柜子最底层。出门时，街上已经没人认得出你。'; } }
       ]
     },
 {
-      id:'place_capital_petition', cities:['圣骏堡'], w:6, once:true, settlement:['mobile'],
+      id:'place_capital_petition', cities: PLACE_GROUPS['乌萨斯'].capital, w:6, once:true, settlement:['mobile'],
       cond:s => s.country==='乌萨斯' && s.place==='圣骏堡' && s.age>=18,
       text:s => '官署外的石阶上坐满了人，手里都捏着纸。有人从早上坐到天黑，只为了让里面的人把纸接过去。',
       choices:[
@@ -146,7 +147,7 @@ export const URSUS_EVENTS_AFTERMATH: EventDef[] = [
       cond:s => s.country==='乌萨斯' && s.year===1101 && s.month>=10 && s.age>=15 && (s.birthCountry==='乌萨斯' || s.year - (s.lastMoveYear || 0) >= 3),
       text:s => '这一年事情一桩接一桩：远北戒严，矿工往边境走，卡托加那边封了区。每一个消息后面都跟着一句：缺人。',
       choices:[
-        { t:'去卡托加', when:s => !careerIn(['文官','议员','商人'])(s) && s.estate!=='贵族', r:s => { s.place='圣骏堡'; s.add({will:2,fame:2}); s.startCampaign('katorga'); return '你去了卡托加。街上的人在搬东西，也有人在墙上写字。'; }},
+        { t:'去卡托加', when:s => ['工人','学生'].includes(s.career) && s.estate!=='贵族', r:s => { s.place='圣骏堡'; s.add({will:2,fame:2}); s.startCampaign('katorga'); return '你去了卡托加。街上的人在搬东西，也有人在墙上写字。'; }},
         { t:'留下来', r:s => { s.add({fars:3,will:1}); return '你留下了。消息一条条来，你一条条听。'; } }
       ]
     },
@@ -166,8 +167,8 @@ export const URSUS_EVENTS_AFTERMATH: EventDef[] = [
     cond:s => s.country==='乌萨斯' && s.place==='圣骏堡' && s.has('coup_loyal') && s.year===1102 && s.month>=4 && s.month<=6 && s.age>=18,
     text:s => '新政府的名单贴到了第三批。有人来通知你去「办个手续」，时间定在明天上午。通知的人很客气，走的时候还替你把门带上了。',
     choices:[
-      { t:'按时去', r:s => { s.add({will:2}); s.add({fame:-4,wealth:-3,will:-2}); return '你去了。那间屋子很干净，桌上放着一份写好的东西。签完字，名字被划掉，人被送去北边，编制里再没有你。'; } },
-      { t:'连夜离开圣骏堡', r:s => { s.place='乡下'; s.leaveCareer(); s.setCareer('流民',0); s.add({fars:4,will:3,wealth:-2}); return '你走得很快，只带了一个包。出城的时候，岗哨在打瞌睡。'; } },
+      { t:'按时去', r:s => { s.add({will:2}); s.add({fame:-4,wealth:-3,will:-2}); return '你去了。那间屋子很干净，桌上放着一份写好的东西。签完字，名字被划掉，人被送去北边，名册上再没有你。'; } },
+      { t:'连夜离开圣骏堡', r:s => { s.place='乡下'; s.leaveToRefugee(); s.add({fars:4,will:3,wealth:-2}); return '你走得很快，只带了一个包。出城的时候，岗哨在打瞌睡。'; } },
       { t:'把身份证明烧了，留下', r:s => { s.add({fars:3,know:2,will:1}); if (s.risk(0.35)) { s.add({fame:-3,wealth:-4,vit:-2}); return '你把纸烧了，灰倒进下水道。第三天，有人敲门——你被查出来，送去了北边。'; } s.flag('new_ursus_hidden'); return '你把纸烧了。之后很多年，你都用另一个名字活着。'; } }
     ]
   },
@@ -254,7 +255,7 @@ export const URSUS_EVENTS_AFTERMATH: EventDef[] = [
     choices:[
       { t:'主动交出封地', roles:['noble'], r:s => { s.estate='平民'; s.add({wealth:-5,will:2,fame:-1}); return '你把地契和印信一起交了上去。新政府给你留了一间宅子，没留头衔。'; } },
       { t:'投靠新政府', r:s => { s.add({wealth:-3,fame:2,will:-1}); if (s.risk(0.25)) { s.die('被旧贵族的人当成叛徒'); return '你投了。当天夜里，旧宅的门被人从外面锁上。'; } return '你投了。新政府收下了你的名字，也收下了你家的马厩。'; } },
-      { t:'烧掉地契，带家人走', roles:['civilian','student','noble','infected','retired'], r:s => { s.leaveCareer(); s.setCareer('流民',0); s.estate='平民'; s.place='乡下'; s.add({wealth:-4,fars:3,will:3}); return '你烧了地契。火光里，你父亲留下的那枚印章裂成了两半。'; } },
+      { t:'烧掉地契，带家人走', roles:['civilian','student','noble','infected','retired'], r:s => { s.leaveToRefugee(); s.estate='平民'; s.place='乡下'; s.add({wealth:-4,fars:3,will:3}); return '你烧了地契。火光里，你父亲留下的那枚印章裂成了两半。'; } },
       { t:'留在宅子里，等他们来', r:s => { s.add({will:3,fame:1}); if (s.risk(0.5)) { s.die('在旧宅里被清算'); return '他们来的时候没有敲门。你坐在客厅里，听见楼上有人开始搬东西。'; } return '他们来了，又走了。宅子空了一半，你还在。'; } }
     ]
   },
@@ -275,7 +276,7 @@ export const URSUS_EVENTS_AFTERMATH: EventDef[] = [
       cond:s => s.country==='乌萨斯' && s.place==='圣骏堡' && careerIn(['工人','矿工','农人','流民','拾荒'])(s) && s.age>=14,
       text:s => '十二月，舞会照办。卡托加区那边封了路，说是为了「安全」。厂里有人低声说：这次封的不是路，是人。',
       choices:[
-        { t:'去卡托加看看', r:s => { s.add({will:2,fars:1}); s.place='圣骏堡'; s.startCampaign('katorga_wall'); return '你往卡托加走。越走人越多，没人说话。'; } },
+        { t:'去卡托加看看', r:s => { s.add({will:2,fars:1}); s.place='圣骏堡'; s.startCampaign('katorga'); return '你往卡托加走。越走人越多，没人说话。'; } },
         { t:'留在厂里等消息', r:s => { s.add({wealth:1,know:1}); return '你留下了。消息一条比一条坏。'; } },
         { t:'回家，把门关好', r:s => { s.add({will:1,fars:2}); return '你把门关好。外面响了一夜。'; } },
       ]
@@ -285,10 +286,10 @@ export const URSUS_EVENTS_AFTERMATH: EventDef[] = [
     cond:s => s.country==='乌萨斯' && inYears(1102, 1103)(s) && s.month>=4 && s.age>=20 && careerIn(['文官','议员'])(s),
     text:s => '清查旧档案的人在你签过字的文件里发现了一页不该留的东西。第二天，你的办公桌被挪到了走廊尽头。',
     choices:[
-      { t:'把档案交出去', r:s => { s.leaveCareer(); s.setCareer('流民',0); s.add({know:2,will:1}); return '你把档案交了。他们让你回家等通知，通知一直没有来。'; } },
+      { t:'把档案交出去', r:s => { s.leaveToRefugee(); s.add({know:2,will:1}); return '你把档案交了。他们让你回家等通知，通知一直没有来。'; } },
       { t:'改掉自己的签字', r:s => { s.add({know:3,fars:2,will:-1}); if (s.risk(0.35)) { s.die('在档案室被灭口'); return '你改到第三页的时候，档案室的门从外面关上了。'; } return '你改完了。那页纸后来被装进了另一本卷宗，没人再翻到。'; } },
       { t:'揭发同僚，换自己', r:s => { s.add({fame:-3,will:-2,wealth:1}); if (s.risk(0.3)) { s.add({fame:-2}); return '你揭发了三个人。清查组收下了名单，也收下了你的档案。'; } return '你揭发了三个人。他们被带走了，你换了一间朝南的办公室。'; } },
-      { t:'递辞呈，离开首都', r:s => { s.leaveCareer(); s.setCareer('流民',0); s.place='乡下'; s.add({fars:3,will:2}); return '你递了辞呈。没有人挽留，也没有人问你为什么。'; } }
+      { t:'递辞呈，离开首都', r:s => { s.leaveToRefugee(); s.place='乡下'; s.add({fars:3,will:2}); return '你递了辞呈。没有人挽留，也没有人问你为什么。'; } }
     ]
   }
 ];

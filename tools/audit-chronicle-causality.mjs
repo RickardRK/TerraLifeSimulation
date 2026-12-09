@@ -1,6 +1,6 @@
 /* 编年史因果审计：事件正文引用编年史时，不应早于编年史条目的写入月份。 */
 import fs from 'node:fs';
-const tl=fs.readFileSync('src/data/timeline.ts','utf8').replace(/\r\n/g,'\n');
+const tl=fs.readFileSync('src/data/core/timeline.ts','utf8').replace(/\r\n/g,'\n');
 const entries=[];
 for(const m of tl.matchAll(/\{\s*y:\s*(\d{4})(?:,\s*m:\s*(\d+))?,\s*t:\s*'([^']+)'/g))entries.push({y:+m[1],m:m[2]?+m[2]:12,t:m[3]});
 function grams(s){s=s.replace(/[，。！？、；：「」『』（）()0-9A-Za-z]/g,'');const g=new Set();for(let i=0;i<s.length-1;i++)g.add(s.slice(i,i+2));return g;}

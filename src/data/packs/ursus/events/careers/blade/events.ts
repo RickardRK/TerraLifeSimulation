@@ -1,5 +1,11 @@
+import { PLACE_GROUPS } from '../../../../../placeGroups';
 import type { EventDef } from '../../../../../../types';
-import { inYears } from '../../../../../cond';
+import { inYears } from '../../../../../core/cond';
+import { stablePick } from '../../../../../../util';
+
+function bladeText(s: any, id: string, lines: string[]): string {
+  return stablePick(lines, s.seed + '|' + id + '|' + s.year + '|' + s.month + '|' + (s.eventUses?.[id] || 0));
+}
 
 export const URSUS_CAREER_BLADE: EventDef[] = [
 {
@@ -15,8 +21,21 @@ export const URSUS_CAREER_BLADE: EventDef[] = [
 {
       id:'blade_patrol', w:8, once:false,
       cond:s => s.country==='乌萨斯' && s.place==='圣骏堡' && s.career==='内卫' && s.age>=18,
-      text:s => '巡夜。宫墙下有人跪着，双手托着一个布包，说要呈给陛下。布包是热的。面甲里只有你自己的呼吸声。',
-      cities:['圣骏堡'],
+      text:s => {
+        if (s.year >= 1102) return bladeText(s, 'blade_patrol_late', [
+          '巡夜。宫墙上的旗换了，规矩没有换。你照旧在拐角停下，听墙里的动静——虽然里面已经没人了。',
+          '巡夜。雪盖住了旧车辙。你想，也许过不了多久，这道宫墙就不需要刀了。'
+        ]);
+        if (s.stats.will >= 70) return bladeText(s, 'blade_patrol_highwill', [
+          '巡夜。宫墙下没有人。你走完第三圈，才发现自己一直在数砖缝——和上一个夜班数的是同一条。',
+          '巡夜。换班的人来晚了一刻。你们谁也没提，只把位置让开。你的呼吸很稳。'
+        ]);
+        return bladeText(s, 'blade_patrol_normal', [
+          '巡夜。宫墙下有人跪着，双手托着一个布包，说要呈给陛下。布包是热的。面甲里只有你自己的呼吸声。',
+          '巡夜。宫墙下的雪被踩实了，脚印一层压一层。你不知道哪些是自己的。'
+        ]);
+      },
+      cities: PLACE_GROUPS['乌萨斯'].capital,
       choices:[
         { t:'打开看', r:s => { s.add({know:3,will:2}); s.expose(6); if (s.risk(0.2)) { s.add({vit:-4}); return '布里是一块还在发热的源石。你封好铅盒；手没有抖。'; } return '是一块还在发热的源石。你把它封进铅盒，编了号。'; } },
         { t:'连人带物押走', r:s => { s.add({will:3,fame:2}); return '你把人押进值房。他一路没喊，只问：陛下还好吗。你没有回答。'; } },
@@ -38,20 +57,28 @@ export const URSUS_CAREER_BLADE: EventDef[] = [
       cond:s => s.country==='乌萨斯' && s.career==='内卫' && s.age>=18,
       text:s => '面甲里出现一段不属于你的声音。它报出你的编号，报出你处理过的人，报出你睡前会想起的一小块地方。你按住手——不是害怕，是校准。',
       choices:[
-        { t:'咬住舌头，撑住', r:s => { s.add({will:3,vit:-2}); return '你把自己压回去。嘴里有血。声音退到面甲后面，像一段没删干净的旧记录。'; } },
+        { t:'不听', r:s => { s.add({will:3,vit:-2}); return '声音退到面甲后面，像一段没删干净的旧记录。'; } },
         { t:'跟它说话', r:s => { s.add({know:3,will:-3}); return '你回答了它。它安静了一会儿，然后换了一种说法。你知道它还会回来。'; } },
         { t:'去找同僚，把事说出去', r:s => { s.add({will:2,fame:-1,fars:2}); return '同僚听完，把面甲转向别处。你注意到他的手指也在敲同一种节奏。'; } }
       ]
     },
 { id:'blade_ledger', w:5, once:false, cond:s => s.country==='乌萨斯' && s.career==='内卫' && s.age>=18,
-      text:s => '值房的册子没有名字，只有编号和处理记录。今天轮到你往上写。笔尖落在纸上，声音很轻。',
+      text:s => bladeText(s, 'blade_ledger', [
+        '值房的册子没有名字，只有编号和处理记录。你写完，把册子合上。面甲里没有声音，只有你自己的呼吸。',
+        '你又翻到同一页。上一班的字迹和你的很像，连收笔的停顿都一样。',
+        '册子换了一本，编号接着上一本。你写到一半，忽然想起自己第一次拿笔时写的那个数字。'
+      ]),
       choices:[
         { t:'照实写', r:s => { s.add({will:2,know:2}); return '你照实写完。合上册子，手停在封皮上。'; } },
         { t:'少写两笔', r:s => { s.add({will:-2,fars:2}); s.flag('blade_omitted'); return '你省掉一行。册子不会说话，但会记住。'; } },
         { t:'把册子翻回去看', r:s => { s.add({know:3,will:-1}); return '你往前翻。有些编号被划掉了，划得很平。'; } }
       ] },
 { id:'blade_drill', w:5, once:false, cond:s => s.country==='乌萨斯' && s.career==='内卫' && s.age>=18,
-      text:s => '操练场只有两把刀。对面那把和你一样，不说话，不列军衔。指令：打到一方倒下。',
+      text:s => bladeText(s, 'blade_drill', [
+        '操练场只有两把刀。对面那把和你一样，不说话，不列军衔。指令：打到一方倒下。你知道这不是操练，是校准。',
+        '操练场上下着细雪。你们已经打过很多次，连对方先抬哪只脚都记得。',
+        '今天没有指令。你们站了一会儿，谁也没有先拔刀；最后一起转身走了。'
+      ]),
       choices:[
         { t:'认真打', r:s => { s.add({vit:2,will:2}); if (s.risk(0.15)) { s.add({vit:-3}); return '你赢了，外壳上多了一道痕。'; } return '你赢了。对方站起来，点了下头——和你的动作一模一样。'; } },
         { t:'留手', r:s => { s.add({fars:2,will:1}); return '你留了手。对方也留了。你们互相看了一眼，像在照镜子。'; } },
@@ -95,17 +122,17 @@ export const URSUS_CAREER_BLADE: EventDef[] = [
 {
       id:'blade_chernobog', w:16, once:true, pri:4, month:12, must:1096,
       cond:s => s.country==='乌萨斯' && s.career==='内卫' && s.year===1096 && s.age>=18,
-      text:s => '十二月，南边传来消息：一座城市的天没亮。命令只有一行：保住档案，别让任何一页落到整合运动手里。',
+      text:s => '十二月，南边传来消息：一座城市的天没亮。命令只有一行：找到第三集团军留在档案库里的东西，别让它落到整合运动手里。这支小队进城，没有皇帝的许可。',
       choices:[
-        { t:'进城，先找档案库', r:s => { s.place='切尔诺伯格'; s.flag('blade_chernobog'); s.add({know:3,will:2}); if (s.risk(0.3)) { s.add({vit:-6}); return '档案库烧了一半。你把剩下的塞进箱子，箱子很沉。'; } return '档案库还没有被翻过。你把关键几页抽出来，剩下的按规程烧了。'; } },
-        { t:'守住动力区，等人来', r:s => { s.place='切尔诺伯格'; s.flag('blade_chernobog_hold'); s.add({fame:3,will:4,vit:-3}); if (s.risk(0.35)) { s.die('死在切尔诺伯格的动力区'); return '动力区的灯一盏盏灭下去。你没有退。'; } return '你守到第三天。来的是清场队，不是敌人。'; } },
-        { t:'绕开主路，先把编号名册送出去', r:s => { s.place='乡下'; s.flag('blade_chernobog_list'); s.add({fars:4,will:2}); return '你没有进城。名册送到了城外的临时安置点，薄薄几页，比一座城重。'; } }
+        { t:'进城，先找第三集团军的档案库', r:s => { s.place='切尔诺伯格'; s.flag('blade_chernobog'); s.add({know:3,will:2}); if (s.risk(0.3)) { s.add({vit:-6}); return '档案库烧了一半。你把剩下的塞进箱子，箱子很沉。'; } return '档案库还没有被翻过。你把能指向第三集团军的那几页抽出来，剩下的按规程烧了。'; } },
+        { t:'守住档案库外围，等第三集团军的人来', r:s => { s.place='切尔诺伯格'; s.flag('blade_chernobog_hold'); s.add({fame:3,will:4,vit:-3}); if (s.risk(0.35)) { s.die('死在切尔诺伯格的动力区'); return '动力区的灯一盏盏灭下去。你没有退。'; } return '你守到第三天。来的是清场队，不是第三集团军的人；档案库的门始终没有开。'; } },
+        { t:'绕开主路，把名册送到宫里的联络人手里', r:s => { s.place='乡下'; s.flag('blade_chernobog_list'); s.add({fars:4,will:2}); return '你没有进城。名册送到了城外的临时安置点；接的人只问了一句：第三集团军知道吗。'; } }
       ]
     },
 {
       id:'blade_talulah', w:9, once:true, pri:2,
-      cond:s => s.country==='乌萨斯' && s.career==='内卫' && inYears(1096, 1098)(s) && s.age>=20,
-      text:s => '任务：一个红龙。地点在移动城市的旧工业区，目标身边有人，也有雾。命令写着「活口优先」，后面又补了一句：「若不可控，处理」。',
+      cond:s => s.country==='乌萨斯' && s.career==='内卫' && inYears(1096, 1097)(s) && s.age>=20,
+      text:s => '任务：评估一个红龙。地点在移动城市的旧工业区，目标身边有人，也有雾。命令写着：「确认她是否仍受控制；若不可控，处理」。',
       choices:[
         { t:'按命令推进，先清外围', r:s => { s.flag('blade_talulah'); s.add({fame:3,will:3}); if (s.risk(0.4)) { s.add({vit:-8}); return '外围清完了。雾里那个影子比报告里高。你没有追进去。'; } return '你推进到旧厂房。目标已经不在那里，只留下一段烧焦的墙。'; } },
         { t:'不追她，先把名单上的人带走', r:s => { s.add({know:3,will:2,fame:-1}); return '你带走了三个名字。塔露拉的消息后来从别的渠道传回来。'; } },
@@ -115,7 +142,7 @@ export const URSUS_CAREER_BLADE: EventDef[] = [
 {
       id:'blade_patriot', w:9, once:true, pri:2,
       cond:s => s.country==='乌萨斯' && s.career==='内卫' && inYears(1097, 1098)(s) && s.age>=20,
-      text:s => '目标是一个温迪戈，整合运动的指挥官。前线报告说他一个人挡住了一条街。给你的命令是：不必带回尸体，只要确认他停下。',
+      text:s => '目标是一个温迪戈——博卓卡斯替，前乌萨斯大尉、曾为先皇麾下，现在整合运动的指挥官。前线报告说他一个人挡住了一条街。给你的命令是：确认他的立场；若他仍自认是乌萨斯的武器，带回这句话；若他站在对面，记录他的回答。',
       choices:[
         { t:'调重弩，按死角推', r:s => { s.flag('blade_patriot'); s.add({fame:4,will:3,vit:-3}); if (s.risk(0.45)) { s.die('死在爱国者的长兵器下'); return '你们推到最后一道街口。他还在那里。'; } return '他停下来了。你们没有靠近去确认。'; } },
         { t:'让普通连队先上，自己观察', roles:['soldier'], r:s => { s.add({know:2,fars:3,fame:-2}); return '连队上去了。你记下了他每一次抬手。后来那些记录被收走。'; } },
@@ -143,12 +170,23 @@ export const URSUS_CAREER_BLADE: EventDef[] = [
       ]
     },
 {
+      id:'blade_tenure', w:9, once:true, pri:2,
+      cond: s => s.country==='乌萨斯' && s.place==='圣骏堡' && s.career==='内卫' && s.age>=26 && s.year - (s.careerSince || s.year) >= 8,
+      cities: PLACE_GROUPS['乌萨斯'].capital,
+      text: s => '你在这身甲里待了八年。新来的刀已经不会在你面前摘面甲；你也不记得自己上一次摘是什么时候。宫墙还是那道宫墙，换班的钟还是那口钟。',
+      choices: [
+        { t:'继续照规矩值下去', r: s => { s.flag('blade_tenure_continue'); s.add({will:3, fame:1}); return '你继续值下去。钟响了，你换班；钟再响，你回来。'; } },
+        { t:'把面甲摘下来一次', r: s => { s.flag('blade_tenure_face'); s.add({will:2, fars:2}); return '你把面甲摘下来。风比记忆里冷；没有人看见，除了你自己。'; } },
+        { t:'试着递上离开的申请', r: s => { s.flag('blade_tenure_asked_leave'); s.add({will:-2, fars:2, fame:-1}); return '申请递上去，没有回音。第二天，值房的册子上你的编号还在，班也照排。内卫没有「离开」这一项。'; } }
+      ]
+    },
+{
       id:'blade_after_empire', w:16, once:true, pri:4, month:4,
       cond:s => s.country==='乌萨斯' && s.career==='内卫' && inYears(1102, 1103)(s) && s.age>=20,
       text:s => '新乌萨斯的告示贴到了旧宫门外。旧编号还挂在册子上，册子已经没有人收了。你站在阶前，刀还在手里；这一次，没有命令。',
       choices:[
         { t:'走进雪原深处', r:s => { s.die('走进雪原深处，没有回来', true); return '你把刀留在阶前，往北走。雪很快盖住了脚印。'; } },
-        { t:'把刀留在阶前，去新军登记', r:s => { s.retireBlade(); s.setCareer('军人',0); s.flag('blade_new_ursus'); s.add({will:3,fame:1}); return '登记的人看了你的旧编号，又看了一眼你的脸。他收下了那把刀。'; } },
+        { t:'把刀留在阶前，去新军登记', r:s => { s.flag('blade_new_ursus_attempt'); s.die('新军没有收下一把旧刀。几天后，你被发现在营房外，面甲没有摘。'); return '登记的人看了你的旧编号，又看了一眼你的面甲，让你先回去等消息。晚上你摸了摸脸上的铁皮，它已经和皮肉长在了一起。'; } },
       ]
     }
 ];

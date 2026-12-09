@@ -36,7 +36,7 @@ export const steam_knight: CampaignDef = {
       choices: [
         { t: '留在城里，看看后面会怎样', r: s => { s.add({will:3,fame:2}); return '你留了下来。城里的告示换了新的写法。'; } },
         { t: '回部队复命', roles:['soldier'], r: s => { s.add({wealth:2,fame:1,will:2}); return '你回去复命。册子上的名字，有人被圈了起来。'; } },
-        { t: '离开伦蒂尼姆', r: s => { s.place='乡下'; s.add({fars:3,will:2}); return '你走了。走出很远，还能看见城头的烟。'; } },
+        { t: '离开伦蒂尼姆', r: s => { s.place='温德米尔·乡下'; s.add({fars:3,will:2}); return '你走了。走出很远，还能看见城头的烟。'; } },
       ]
     },
   ]

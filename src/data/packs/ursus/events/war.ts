@@ -1,7 +1,7 @@
 import type { EventDef } from "../../../../types";
-import { atPlace, careerIn, inYears } from "../../../cond";
-import { URSUS_DISTRICTS, placesAt } from "../../../misc";
-import { ARMIES } from "../../../armies";
+import { atPlace, careerIn, inYears } from "../../../core/cond";
+import { URSUS_DISTRICTS, placesAt } from "../../../world/misc";
+import { ARMIES } from "../../../core/armies";
 
 export const URSUS_EVENTS_WAR: EventDef[] = [
 {
@@ -12,7 +12,7 @@ export const URSUS_EVENTS_WAR: EventDef[] = [
         : '第六集团军反了，围攻圣骏堡。城外的路被封了，粮价一天三跳，街上的人都在打听哪边能赢。你只知道，今年的税照收。',
       choices: s => s.career === '军人' ? [
         { t:'守南门', r:st => { st.add({vit:-3,will:3,fame:3}); if (st.chance(0.25)) { st.die('死在大叛乱中的圣骏堡南门'); return '你没有守到最后。'; } return '你守住了。战后清点，你们连只剩一半人。'; } },
-        { t:'夜里带人走', r:st => { st.add({fars:3,will:2,fame:-5}); st.flag('deserter'); st.setCareer('流民',0); return '你带着七个人往北走。军籍上你们从此是「失踪」。'; } },
+        { t:'夜里带人走', r:st => { st.add({fars:3,will:2,fame:-5}); st.flag('deserter'); st.leaveToRefugee(); return '你带着七个人往北走。军籍上你们从此是「失踪」。'; } },
         { t:'跟着第六集团军干', r:st => { st.add({fame:2,will:-2,vit:-2}); if (st.chance(0.35)) { st.die('作为叛军的一员，被清算在城墙下'); return '叛乱被镇压，你没有走脱。'; } return '你赌了一把。叛乱最后被镇压，你活了下来，从此学会了不赌。'; } },
         { t:'装病，留在后方修工事', r:st => { st.add({will:2,vit:-1,fame:-1}); return '你留在了后方，每天搬石头、修墙、听前线的炮声。部队回来的时候，少了很多人。'; } }
       ] : [
@@ -101,9 +101,9 @@ export const URSUS_EVENTS_WAR: EventDef[] = [
       cond:s => s.country==='乌萨斯' && s.infected && s.year<=1102 && s.age>=18 && careerIn(['军人','术师'])(s),
       text:s => '部队做了一次例行筛查。名单贴在连部门口，你的名字在最后一页，后面画了个圈。',
       choices:[
-        { t:'连夜走', r:s => { s.exile(); s.add({will:3,fame:-2,wealth:-2}); s.leaveCareer(); s.setCareer('流民',0); s.flag('deserter'); return '你把军装脱下来叠好，放在床板上，然后走了。哨兵看见了你，但没喊。'; } },
-        { t:'去找长官', r:s => { s.add({will:1}); if (s.chance(0.4)) { s.add({vit:-6,wealth:-2}); s.setCareer('矿工',0); return '他听完，写了一张条子。你被除名，送去了矿上的劳役队。'; } s.setCareer('流民',0); return '他叹了口气，把名单压了三天。三天后名单还是交上去了，但他替你改成了「退伍」。'; } },
-        { t:'主动交还装备', r:s => { s.setCareer('流民',0); s.add({will:3,wealth:-2,fame:1}); return '你把械交到军械库，签了字。走出营门的时候，没人看你一眼。'; } }
+        { t:'连夜走', r:s => { s.exile(); s.add({will:3,fame:-2,wealth:-2}); s.leaveToRefugee(); s.flag('deserter'); return '你把军装脱下来叠好，放在床板上，然后走了。哨兵看见了你，但没喊。'; } },
+        { t:'去找长官', r:s => { s.add({will:1}); if (s.chance(0.4)) { s.add({vit:-6,wealth:-2}); s.setCareer('矿工',0); return '他听完，写了一张条子。你被除名，送去了矿上的劳役队。'; } s.leaveToRefugee(); return '他叹了口气，把名单压了三天。三天后名单还是交上去了，但他替你改成了「退伍」。'; } },
+        { t:'主动交还装备', r:s => { s.leaveToRefugee(); s.add({will:3,wealth:-2,fame:1}); return '你把械交到军械库，签了字。走出营门的时候，没人看你一眼。'; } }
       ]
     }
 ];

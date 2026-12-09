@@ -36,7 +36,7 @@ export const hilda_march: CampaignDef = {
       choices: [
         { t: '留下来，重新开始', r: s => { s.add({will:4,fame:2,wealth:-1}); return '你们找了块地方。第一年种的东西，收成不好，但活下来了。'; } },
         { t: '继续跟着希尔达走', r: s => { s.add({will:3,fame:3}); s.flag('followed_hilda'); return '你继续跟着。前面的路还长，没有人问有多长。'; } },
-        { t: '分开，自己找活路', r: s => { s.leaveCareer(); s.setCareer('流民',0); s.add({fars:3,will:2}); return '你和他们分开走了。走出很远，还能听见他们在唱歌。'; } },
+        { t: '分开，自己找活路', r: s => { s.leaveToRefugee(); s.add({fars:3,will:2}); return '你和他们分开走了。走出很远，还能听见他们在唱歌。'; } },
       ]
     },
   ]

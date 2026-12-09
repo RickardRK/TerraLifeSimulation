@@ -1,5 +1,5 @@
 import type { State, Ending } from '../types';
-import { TIMELINE } from '../data/timeline';
+import { TIMELINE } from '../data/core/timeline';
 import { CAMPAIGNS } from '../data/campaigns/index';
 import { EVENTS } from '../data/events/index';
 
@@ -13,7 +13,7 @@ interface EndingRule {
 const ENDINGS: EndingRule[] = [
   { id: 'abandoned', test: s => s.has('abandoned'), title: '合上的后半生', text: '你把后半生合上了。后面的路没有人替你走，也没有人替你记。' },
   /* 禁档：只在活着时读取，死亡时不压过阵亡/意外 */
-  { id: 'death_war', test: s => !s.alive && /阵亡|战死|牺牲|死在|倒在|没回来|断后|推进里/.test(s.deathCause), title: '阵亡', text: '你死在战场上。名单上你的名字后面画了一个圈，后来那个圈也被雨水泡花了。' },
+  { id: 'death_war', test: s => !s.alive && /阵亡|战死|牺牲|没回来|断后|推进里/.test(s.deathCause), title: '阵亡', text: '你死在战场上。名单上你的名字后面画了一个圈，后来那个圈也被雨水泡花了。' },
   { id: 'death_clearance', test: s => !s.alive && /清算|处理|处决|叛军|俘虏|判死/.test(s.deathCause), title: '被清算的人', text: '你被从名单上划掉了。没有人来解释为什么，也没有人来收走你的名字。' },
   { id: 'death_acute', test: s => !s.alive && /急病/.test(s.deathCause), title: '一场急病', text: '病来得没有道理。最后几天，你听见的声音越来越远。' },
   { id: 'death_illness', test: s => !s.alive && /病|感染|伤口|肺|矿石/.test(s.deathCause), title: '死于病与伤', text: '伤口或病没有给你更多时间。最后几天，你听见的声音越来越远。' },
@@ -64,7 +64,7 @@ const ENDINGS: EndingRule[] = [
   { id: 'pioneer', test: s => s.has('pioneer') && s.age >= 50, title: '自己开的地', text: '这块地是你一锄头一锄头开出来的。合同上写满了字，但没有一条是你写的。' },
   { id: 'soldier', test: s => s.career === '军人' && s.careerTier >= 3, title: '老军士', text: '你带过的兵，有几个活到了退役。这在你这一行算体面。' },
   { id: 'mom', test: s => s.has('parent') && s.age > 55, title: '一个人的家', text: '孩子们都走了。房子空下来，你反而睡得踏实些。' },
-  { id: 'drift', test: s => s.has('exiled') && s.country !== s.birthCountry && s.age > 40 && s.careerTier <= 1, title: '荒地上的人', text: '你没有国籍，也没有墓碑。风把你的痕迹抹得比你预想的快。' },
+  { id: 'drift', test: s => s.has('exiled') && s.country !== s.birthCountry && s.age > 40 && s.careerTier <= 1 && s.estate !== '贵族' && s.stats.wealth <= 2, title: '荒地上的人', text: '你没有国籍，也没有墓碑。风把你的痕迹抹得比你预想的快。' },
 
   /* ── 兜底之前的宽分类 ── */
   { id: 'postcanon', test: s => s.deathCause === '此后的事，史书上还没有写', title: '史书之外',

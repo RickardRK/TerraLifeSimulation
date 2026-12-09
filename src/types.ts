@@ -60,6 +60,35 @@ export interface TimelineEntry {
   scope?: 'local' | 'regional' | 'global';
   /** 非重要历史人物的个人事迹：只留数据，不进入世界线播报 */
   personal?: boolean;
+  /** 月份；部分年表条目按月播报 */
+  m?: number;
+}
+
+export type NameFormat = 'east' | 'patronymic' | 'given-family' | 'custom';
+
+/** 结构化姓名：显示名仍是 State.name；这里只保存可推导的部件。 */
+export interface NameInfo {
+  format: NameFormat;
+  /** 生成时使用的命名组，如 north / west / snow */
+  style: string;
+  given: string;
+  patronymic?: string;
+  surname: string;
+}
+
+export interface CareerChainDef {
+  readonly key: string;
+  readonly country: string;
+  readonly career: string;
+  /** T1/入口事件；Kjerag 某些职业有多个入口 */
+  readonly entry: readonly string[];
+  readonly main?: readonly string[];
+  readonly aftermath?: readonly string[];
+  readonly final?: readonly string[];
+  readonly late?: readonly string[];
+  /** always：从出生起由链接管；after-entry：入口触发前仍可通用晋升 */
+  readonly gate: 'always' | 'after-entry';
+  readonly fromYear?: number;
 }
 
 export interface NameGroup {
@@ -139,7 +168,7 @@ export interface EventDef {
   /** 择业/转职入口：退休后、或同一年已转过职时不触发 */
   careerEntry?: boolean;
   /** 招牌事件：条件满足时优先出现 */
-  pri?: 1;
+  pri?: number;
   /** 史实事件：只在这一年发生，不进普通池 */
   must?: number;
   /** 这个番号的人更容易撞上（权重 ×3） */
@@ -170,9 +199,14 @@ export interface EventDef {
   before?: string[];
   cond: (s: State) => boolean;
   text: (s: State) => string;
+  /** 可重复事件的冷却（年）；不写走全局 9 年 */
+  cooldown?: number;
   /** 自动播报事件：不弹选项，选中后立即执行效果 */
   auto?: (s: State) => void;
   choices?: Choice[] | ((s: State) => Choice[]);
+  /** 只在后段年代出现 */
+  lateOnly?: boolean;
+  lifecycle?: EventLifecycle;
 }
 
 export interface DeathResult {
@@ -201,11 +235,20 @@ export interface Ending {
   year: number;
 }
 
+export interface CampaignChoice {
+  t: string;
+  r: (s: State) => string;
+  when?: (s: State) => boolean;
+  roles?: ActorRole[];
+}
+
 export interface CampaignStage {
   text: string;
-  choices: { t: string; r: (s: State) => string; when?: (s: State) => boolean }[];
+  /** 按视角替换阶段正文；没有则用 text。 */
+  textBy?: Record<string, string>;
+  choices: CampaignChoice[];
   /** 按职业视角替换的选项（不给就用默认 choices） */
-  choicesBy?: Record<string, { t: string; r: (s: State) => string }[]>;
+  choicesBy?: Record<string, CampaignChoice[]>;
 }
 
 export interface CampaignState {
@@ -232,13 +275,35 @@ export interface TraceEntry {
   choice?: string;
 }
 
+export type TransitionKind = 'career' | 'rank' | 'country' | 'place' | 'estate' | 'family' | 'name';
+
+export interface LifeOrigin {
+  country: string;
+  family?: string;
+  estate?: string;
+}
+
+export interface LifeTransition {
+  year: number;
+  month: number;
+  kind: TransitionKind;
+  from: string;
+  to: string;
+  reason: string;
+  eventId?: string;
+}
+
 export interface State {
   seed: string;
   rng: () => number;
+  /** 纯文案子流：不参与事件/死亡/感染/职业判定 */
+  flavorRng: () => number;
   pick: <T>(arr: T[]) => T;
   rnd: (a: number, b: number) => number;
 
   name: string;
+  /** 结构化姓名；旧存档可能没有，读取时用 inferNameInfo 兜底 */
+  nameInfo?: NameInfo;
   gender: '男' | '女';
   country: string;
   birthCountry: string;
@@ -287,6 +352,30 @@ export interface State {
   lastCareerChangeYear: number;
   /** 最近一次迁移年份（国内搬家或跨国） */
   lastMoveYear?: number;
+  /** 最近一次感染者就业审查年份 */
+  lastInfectedJobYear?: number;
+  /** 临时出国（旅行/留学/部署），不改变 careerCountry */
+  travel?: {
+    kind: 'tourism' | 'mission' | 'study' | 'deployment';
+    hostCountry: string;
+    hostPlace: string;
+    homeCountry: string;
+    homePlace: string;
+    startedYear: number;
+    untilYear: number;
+    extensions?: number;
+  };
+  /** 外派：职业仍属原国，人临时在目标国 */
+  assignment?: {
+    kind: 'secondment' | 'mission';
+    hostCountry: string;
+    hostPlace: string;
+    homeCountry: string;
+    homePlace: string;
+    startedYear: number;
+    untilYear: number;
+    extensions?: number;
+  };
   /** 刚离开的职业：leaveCareer 到下一次 setCareer 之间补转行日志 */
   careerLeft?: string;
   /** 入行时的国家：换了国家，原来的军职/官职就不作数 */
@@ -297,6 +386,8 @@ export interface State {
   fired: Set<string>;
   achievements: string[];
   firedAge: Record<string, number>;
+  /** 同一事件被选中过的次数，用于稳定磨损文本 */
+  eventUses: Record<string, number>;
   log: LogEntry[];
   /** 日志发生中间插入/重排时递增，UI 用来决定是否全量重绘 */
   logRev: number;
@@ -310,6 +401,9 @@ export interface State {
   pending: EventDef | null;
 
   estate: '贵族' | '平民' | '贫民';
+  origin?: LifeOrigin;
+  transitions: LifeTransition[];
+  familyStatus?: 'retained' | 'suspended' | 'renounced' | 'lost';
   wealthLevel: number;
   lifespan: number;
 
@@ -323,6 +417,11 @@ export interface State {
   /** 接触性暴露：有概率真的感染（环境、矿难、瘟疫） */
   expose: (n: number, p?: number) => void;
   cure: (n: number) => void;
+  recordTransition: (kind: TransitionKind, from: string, to: string, reason: string) => void;
+  retireCareer: (reason: string) => void;
+  migrateTo: (country: string, place: string, settlement: Settlement, reason: string, mode?: 'private' | 'career' | 'none') => void;
+  renounceFamily: (reason: string) => void;
+  loseFamily: (reason: string) => void;
   setCareer: (key: string, tier?: number) => void;
   setCareerIfEmpty: (key: string, tier?: number) => void;
   /** 直接设定职业档位（T3 剧情晋升/降级统一入口，不绕过 careerSince） */
@@ -334,6 +433,12 @@ export interface State {
   careerName: () => string;
   /** 离开特殊职业（整合、图林、起义、学生）——之后才能被普通转职覆盖 */
   leaveCareer: () => void;
+  /** 统一降为流民：内卫不可用，自动记录 refugee_transition */
+  leaveToRefugee: (reason?: string) => void;
+  risk: (p: number) => boolean;
+  startCampaign: (id: string) => void;
+  enterTravel: (hostCountry: string, hostPlace: string, kind: 'tourism' | 'mission' | 'study' | 'deployment', untilYear: number) => void;
+  enterAssignment: (hostCountry: string, hostPlace: string, untilYear: number) => void;
   /** 内卫专用：帝国结束后交出编号（普通辞职对刀无效） */
   retireBlade: () => void;
   careerProgress: () => { tier: number; years: number; need: number; statKey: StatKey; needStat: number; have: number; next: string } | null;
@@ -350,4 +455,5 @@ export interface LifeOptions {
   country?: string;
   race?: string;
   birthYear?: number;
+  place?: string;
 }

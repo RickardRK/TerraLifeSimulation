@@ -6,10 +6,10 @@ import { join, dirname } from 'node:path';
 import { createLife, tick, choose, resolveChoices } from '../dist/engine/index.js';
 import { EVENTS } from '../dist/data/events/index.js';
 import { CAMPAIGNS } from '../dist/data/campaigns/index.js';
-import { CAREERS } from '../dist/data/careers.js';
-import { LOCAL_CAREERS } from '../dist/data/careerTables.js';
-import { COUNTRIES } from '../dist/data/countries.js';
-import { URSUS_DISTRICTS } from '../dist/data/misc.js';
+import { CAREERS } from '../dist/data/career/careers.js';
+import { LOCAL_CAREERS } from '../dist/data/career/careerTables.js';
+import { COUNTRIES } from '../dist/data/core/countries.js';
+import { URSUS_DISTRICTS } from '../dist/data/world/misc.js';
 
 const RUNS = Number(process.argv[2] || 1200);
 const COUNTRIES_LIST = Object.keys(COUNTRIES);

@@ -19,7 +19,7 @@ export const VIC_CAREER_WORKER: EventDef[] = [
     choices:[
       { t:'签联名信，要个说法', r:s => { s.add({fame:4,will:3,wealth:-1}); if (s.chance(0.3)) { s.add({vit:-5}); s.flag('blacklisted'); return '第二天名单就贴出来了。你的名字在第一行，往后三个月没有厂肯要你。'; } return '赔的钱涨了两档。老汤姆没说什么，只是不再看那台机器。'; } },
       { t:'把机器修好，别耽误工', r:s => { s.add({know:3,wealth:1,will:-1}); return '你把卡住的东西掏了出来。工头拍了拍你的肩，说这才是明白人。'; } },
-      { t:'辞工不干了', r:s => { s.add({will:2,wealth:-2}); s.setCareer('流民',0); return '你交了工牌走了。走出厂门的时候，正听见下一班的人在做安全宣誓。'; } }
+      { t:'辞工不干了', r:s => { s.add({will:2,wealth:-2}); s.leaveToRefugee(); return '你交了工牌走了。走出厂门的时候，正听见下一班的人在做安全宣誓。'; } }
     ]
   },
 {

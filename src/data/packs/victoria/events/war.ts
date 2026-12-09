@@ -1,7 +1,7 @@
 /* 维多利亚事件：伦蒂尼姆战争与战役入口。分片由原来的 events/维多利亚.ts 拆出。 */
 import type { EventDef } from "../../../../types";
-import { inYears } from '../../../cond';
-import { atPlace, careerIn } from "../../../cond";
+import { inYears } from '../../../core/cond';
+import { atPlace, careerIn } from "../../../core/cond";
 
 export const VIC_EVENTS_WAR: EventDef[] = [
 {
@@ -11,7 +11,7 @@ export const VIC_EVENTS_WAR: EventDef[] = [
     choices:[
       { t:'跟着人群往后巷', r:s => { if (s.has('fought_' + s.year)) return '今年你已经打过一场了。这边的事，你只听说。'; s.startCampaign('small_hill'); s.add({fars:2}); return '你跟着人挤进后巷。前面有人在砸锁。'; } },
       { t:'站在原地，把证件举好', r:s => { s.add({will:2,know:1}); if (s.chance(0.3)) { s.add({vit:-3,wealth:-2}); return '他们把你从头到脚看了一遍，证件扔回你脸上，说滚。'; } return '他们看了证件，挥手让你走。你走的时候听见后面有人在喊。'; } },
-      { t:'翻墙出城', r:s => { s.place='乡下'; s.add({fars:3,vit:-2}); return '你翻墙的时候划破了手。回头看，街区那边起了烟。'; } , when:s => s.place!=='乡下' }
+      { t:'翻墙出城', r:s => { s.place='温德米尔·乡下'; s.add({fars:3,vit:-2}); return '你翻墙的时候划破了手。回头看，街区那边起了烟。'; } , when:s => s.place!=='乡下' }
     ]
   },
 
@@ -69,7 +69,7 @@ export const VIC_EVENTS_WAR: EventDef[] = [
 {
       id:'vic_dinner_news', w:7, once:true, pri:1, month:12,
       cond:s => s.country==='维多利亚' && s.year===1098 && s.age>=14,
-      text:s => '十二月，西涅塞德大堂的演说传遍了全城：维多利亚将废除君主制。王冠据说被人偷走，放在了议长的办公室里。',
+      text:s => '十二月，西涅塞德大堂的演说传遍了全城：维多利亚将废除君主制。王冠据说被人偷走，放在王座厅的空王座上，后来被人从王座厅拿走。',
       choices:[
         { t:'把演说听完', r:s => { s.add({will:2,know:1}); return '你听完了。人群安静了一下，然后有人开始鼓掌。'; } },
         { t:'回去过日子', r:s => { s.add({wealth:1,will:1}); return '你回去了。日子比演说长。'; } },
@@ -95,6 +95,16 @@ export const VIC_EVENTS_WAR: EventDef[] = [
       { t:'先动手', r:s => { s.add({vit:-3,fame:3,will:2}); if (s.risk(0.3)) { s.die('死在伦蒂尼姆的巷战里'); return '你先动了手。对面比你想的多。'; } return '你先动了手。打完清点，少了两个自己人。'; } },
       { t:'把路让开，等他们过去', r:s => { s.add({fars:3,will:1}); return '你们退到墙边。他们过去时，其中一个一直看着你。'; } },
       { t:'带人绕后', r:s => { s.add({fars:3,know:2,fame:2}); if (s.risk(0.15)) { s.die('死在伦蒂尼姆的后巷'); return '绕后的时候被发现了。'; } return '你们绕到后面，先占了拐角。等他们发现的时候，已经晚了。'; } }
+    ]
+  },
+{
+    id:'vic_infected_service', w:8, once:true, pri:2,
+    cond: s => s.country==='维多利亚' && s.career==='军人' && s.infected && s.age>=18 && inYears(1098,1103)(s),
+    text: s => '军医在例行体检里看见了你的片子。他没有当场说什么，只把片子放回袋里，让你第二天去营部一趟。营部的门开着，里面的人正在翻一份名单。',
+    choices: [
+      { t:'主动上报，等着调令', roles:['soldier'], r: s => { s.flag('vic_infected_service_report'); s.setCareer('工人',0); s.add({will:2,know:1,wealth:-1}); return '你报了。调令下来，把你从连队调到后方的工坊；军籍还留着，械不发了。'; } },
+      { t:'把片子压下去，继续留在连队', roles:['soldier'], r: s => { s.flag('vic_infected_service_hide'); s.add({will:3,fame:1}); if (s.chance(0.3)) { s.leaveToRefugee(); s.add({fame:-3}); return '第二次体检换了人。名单上有你的名字，连队门口有人等着；你被除名，军装交了回去。'; } return '片子没有进档案。你继续留在连队，只是每次体检前都要先想一遍该站哪一队。'; } },
+      { t:'托人转到后勤，不声张', roles:['soldier'], r: s => { s.flag('vic_infected_service_logistics'); s.setCareer('工人',0); s.add({fars:2,know:2,fame:-1}); return '你托人转了后勤。营里少了一个兵，工坊多了一个会看地图的人；没有人再提那张片子。'; } }
     ]
   },
 {
@@ -131,8 +141,8 @@ export const VIC_EVENTS_WAR: EventDef[] = [
 {
     id:'vic_joint_1098', w:14, once:true, pri:3, month:7, must:1098,
     cond:s => s.country==='维多利亚' && s.year===1098 && s.age>=16 &&
-              (s.place==='伦蒂尼姆' || s.career==='军人' || (s.career==='深池' && atPlace(['小丘郡','卡拉顿','纳斯尔纱','乡下','无名小镇','斯塔福德'])(s))) &&
-              (careerIn(['军人','自救军','深池','王庭军','工人','学生','流民','商人','学者','文官','议员','整合运动','矿工','农人','佣兵','干员'])(s) || !s.career),
+              (s.place==='伦蒂尼姆' || s.career==='军人' || (s.career==='深池' && atPlace(['小丘郡','卡拉顿','纳斯尔纱','乡下','无名小镇','斯塔福德·无名小镇'])(s))) &&
+              (careerIn(['军人','自救军','深池','王庭军','工人','学生','流民','商人','学者','文官','议员','整合运动','农人','佣兵','干员'])(s) || !s.career),
     text:s => s.career==='军人'
       ? '七月，命令下来了：伦蒂尼姆要打。你的部队正往城里开，路上不断有别的番号汇进来。城外的公爵军、城里的萨卡兹、巷子里的自救军——每个人都在等第一声炮响。'
       : '七月，伦蒂尼姆的仗要打起来了。城外公爵的军队越聚越多，城里的萨卡兹岗哨没有撤，自救军在巷子里发名单，深池的人从塔拉来，城防军的名册被重新翻了出来，王庭的军团还守在原来的营房里。这座城里的每一个人，都在从自己的位置上看这场仗。',
@@ -157,7 +167,7 @@ export const VIC_EVENTS_WAR: EventDef[] = [
     choices:[
       { t:'跟着进城', r:s => { s.place='伦蒂尼姆'; s.leaveCareer(); s.setCareer('整合运动',0); s.flag('reunion'); s.add({will:3,fame:2}); s.startCampaign('reunion_londinium_camp'); return '你进了城。袖标是橙色的，戴的人比你想的多。'; }},
       { t:'留在城外接应', r:s => { s.add({fars:3,know:2}); s.flag('reunion_rear'); return '你留在城外。进出的人，都要先在你这儿过一遍。'; } },
-      { t:'脱下袖标', r:s => { s.flag('left_reunion'); s.leaveCareer(); s.setCareer('流民',0); s.add({fars:3,will:1}); return '你把袖标折起来收进包里。走出去两百步，才敢回头。'; } }
+      { t:'脱下袖标', r:s => { s.flag('left_reunion'); s.leaveToRefugee(); s.add({fars:3,will:1}); return '你把袖标折起来收进包里。走出去两百步，才敢回头。'; } }
     ]
   }
 ];

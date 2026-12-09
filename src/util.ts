@@ -15,3 +15,23 @@ export function shuffle<T>(arr: T[], s: { rng: () => number }): T[] {
   }
   return a;
 }
+
+/** 不消耗主 RNG 的稳定洗牌：同 key 同顺序，适合 choices 渲染。 */
+export function stableShuffle<T>(arr: T[], key: string): T[] {
+  const a = arr.slice();
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < key.length; i++) { h ^= key.charCodeAt(i); h = Math.imul(h, 16777619); }
+  for (let i = a.length - 1; i > 0; i--) {
+    h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995) >>> 0;
+    const j = h % (i + 1);
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+export function stablePick<T>(arr: T[], key: string): T {
+  if (!arr.length) return undefined as any;
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < key.length; i++) { h ^= key.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return arr[(h >>> 0) % arr.length];
+}

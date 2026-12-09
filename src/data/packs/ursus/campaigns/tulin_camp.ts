@@ -5,10 +5,10 @@ export const tulin_camp: CampaignDef = {
   name: '泽尔格勒·图林',
   intensity: 4,
   year: 1102,
-  month: 3,
+  month: 1,
   stages: [
     {
-      text: '你们装成感染者混进接驳区。发卡片的窗口没有名字，只有编号。队伍里有人回头看了一眼城外。',
+      text: '你们跟着粮车排队，从常规通道进接驳区。发卡片的窗口没有名字，只有编号。队伍里有人回头看了一眼城外。',
       choices: [
         { t: '照规矩排队', r: s => { s.add({ fars: 2, will: 1 }); s.flag('tc_wait'); return '你排到窗口，报了编号。发卡的人没抬头。'; } },
         { t: '绕开窗口，从别的路进', r: s => { s.add({ fars: 3, vit: -1 }); s.flag('tc_side'); return '你们从运货的通道进去。里面比外面冷。'; } },
@@ -20,7 +20,7 @@ export const tulin_camp: CampaignDef = {
       choices: [
         { t: '跟整合运动一起干', r: s => { s.add({ fame: 3, will: 3 }); s.flag('tc_merge'); return '两边的人握了手。他们说石墙后面是石棺，感染者被送进去当燃料。'; } },
         { t: '只查自己的事', r: s => { s.add({ know: 4, fars: 3 }); s.flag('tc_truth'); return '你没跟他们走。你只想弄清那些得怪病的人被送去了哪里。'; } },
-        { t: '先把人带出去', r: s => { s.leaveCareer(); s.setCareer('流民', 0); s.place = '乡下'; s.add({ fars: 3, will: 2 }); return '你带着十几个人出了城。第二天，城被自己的军队轰了一遍。'; } }
+        { t: '先把人带出去', r: s => { s.leaveToRefugee(); s.place = '乡下'; s.add({ fars: 3, will: 2 }); return '你带着十几个人出了城。第二天，城被自己的军队轰了一遍。'; } }
       ]
     },
     {

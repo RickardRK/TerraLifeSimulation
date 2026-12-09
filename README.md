@@ -1,7 +1,7 @@
 # 泰拉一生 · Born in Terra
 
 一个《明日方舟》世界观下的文字人生模拟器：随机出生在泰拉，按年长大、择业、经历天灾与战争，最后得到一段被记下来的结局。
-更新计划：谢拉格完善中。接下来做拉特兰/米诺斯等剧情相对独立的地方，卡兹戴尔可能要等到最后。同时罗德岛巴别塔事件链也没做
+更新计划：乌萨斯/维多利亚/谢拉格三条线已可玩；接下来补剩余国家与巴别塔事件链
 
 **English:** Terra Life Simulation — an Arknights-inspired text life simulator in TypeScript: born on Terra, grow up year by year, choose a career, live through disasters and wars, and leave behind a recorded life.
 
@@ -14,7 +14,7 @@
 
 ## 现在有什么
 
-- 650 个事件，42 场战役，193 个战役阶段
+- 749 个事件，41 场战役，189 个战役阶段
 - 乌萨斯、维多利亚、谢拉格三条可玩国家线
 - 职业、阶层、种族、家庭与出身影响事件池
 - 战役系统：切城、泽尔格勒、伦蒂尼姆、风雪过境、银心湖列车、雪山降临

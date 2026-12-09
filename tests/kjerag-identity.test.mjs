@@ -1,7 +1,7 @@
 /* 谢拉格身份/地理：三大家族为主，山民/非家族为辅；首都+三领地+山区。 */
 import { createLife, resolveChoices } from '../dist/engine/index.js';
 import { EVENTS } from '../dist/data/events/index.js';
-import { KJ_REGIONS, KJ_PLACE_REGION, kjeragFamilyLabel } from '../dist/data/kjerag.js';
+import { KJ_REGIONS, KJ_PLACE_REGION, kjeragFamilyLabel } from '../dist/data/world/kjerag.js';
 const problems=[];const allowed=new Set(['希瓦艾什','佩尔罗契','布朗陶','山民','']);
 const counts={};let familyN=0,mountain=0,plain=0,nobleHouse=0,commonerHouse=0,sacredBirth=0;
 for(let i=0;i<500;i++){

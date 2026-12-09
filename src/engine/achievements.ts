@@ -1,4 +1,4 @@
-import { ACHIEVEMENTS } from '../data/achievements';
+import { ACHIEVEMENTS } from '../data/core/achievements';
 import type { State } from '../types';
 
 /** 每年检查一次，返回今年新解锁的成就名 */

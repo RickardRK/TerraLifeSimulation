@@ -2,7 +2,7 @@
 import { createLife, pickEvent } from '../dist/engine/index.js';
 const problems=[];
 const cases=[
- ['echo_hilda','乌萨斯',1102,6,'乌卡边境','希尔达追随者',['hilda_north']],
+ ['echo_hilda','乌萨斯',1102,6,'乌卡边境','希尔达追随者',['hilda_south']],
  ['echo_selfsave','维多利亚',1099,1,'伦蒂尼姆','自救军',['ss_radio']],
  ['echo_mutiny','乌萨斯',1102,6,'圣骏堡','矿工',['mutiny']],
  ['echo_new_ursus','乌萨斯',1102,6,'圣骏堡','文官',['new_ursus_join']],

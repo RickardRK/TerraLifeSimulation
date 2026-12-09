@@ -1,5 +1,6 @@
 import type { EventDef } from '../../../../../../types';
-import { inYears } from '../../../../../cond';
+import { inYears } from '../../../../../core/cond';
+import { VICTORIA_RETREAT_PLACE } from '../../../../../world/victoria';
 
 export const VIC_CAREER_COURT: EventDef[] = [
 {
@@ -49,8 +50,8 @@ export const VIC_CAREER_COURT: EventDef[] = [
     cond:s => s.country==='维多利亚' && s.career==='王庭军' && s.year===1098 && s.month>=10 && s.place==='伦蒂尼姆',
     text:s => '撤军的命令下来了：王庭的军队要离开伦蒂尼姆。有人跟着走，有人把徽记摘了，混进了城里。',
     choices:[
-      { t:'跟着队伍撤', r:s => { s.leaveCareer(); s.setCareer('流民',0); s.place='乡下'; s.add({will:2,fars:2}); return '你跟着队伍往边境走。走到一半，队伍就散了。'; } },
-      { t:'留下来，把徽记摘了', roles:['noble'], r:s => { s.leaveCareer(); s.setCareer('流民',0); s.place='伦蒂尼姆'; s.add({will:3,know:2}); return '你把徽记扔进河里。城里的风一吹，谁也不知道你从前跟着谁。'; } },
+      { t:'跟着队伍撤', r:s => { s.leaveToRefugee(); s.place=VICTORIA_RETREAT_PLACE; s.add({will:2,fars:2}); return '你跟着队伍往边境走。走到一半，队伍就散了。'; } },
+      { t:'留下来，把徽记摘了', roles:['noble'], r:s => { s.leaveToRefugee(); s.place='伦蒂尼姆'; s.add({will:3,know:2}); return '你把徽记扔进河里。城里的风一吹，谁也不知道你从前跟着谁。'; } },
       { t:'留下，等王庭回来', r:s => { s.add({will:2,fars:1}); return '你留在了城里。每天早上还是习惯往营房的方向看一眼。'; } }
     ]
   }

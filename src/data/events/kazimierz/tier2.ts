@@ -1,5 +1,5 @@
 import type { EventDef } from "../../../types";
-import { careerIn } from "../../cond";
+import { careerIn } from "../../core/cond";
 
 /* 卡西米尔事件：KZ_EVENTS_TIER2。id 与顺序由 index.ts 固定。 */
 

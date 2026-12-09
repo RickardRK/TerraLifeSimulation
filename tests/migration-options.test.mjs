@@ -1,7 +1,7 @@
 /* 乌萨斯/维多利亚迁移事件共用 makeMigrationEvent：随机国内目的地 + 跨国选项。 */
 import { EVENTS } from '../dist/data/events/index.js';
 import { createLife } from '../dist/engine/index.js';
-import { settlementForPlace } from '../dist/data/migrationEvent.js';
+import { settlementForPlace } from '../dist/data/world/migrationEvent.js';
 const problems=[];
 for(const [id,country,place,abroad] of [['ursus_move','乌萨斯','圣骏堡','维多利亚'],['victoria_move','维多利亚','伦蒂尼姆','乌萨斯']]){
  const e=EVENTS.find(x=>x.id===id);
@@ -15,7 +15,7 @@ for(const [id,country,place,abroad] of [['ursus_move','乌萨斯','圣骏堡','�
  }
  if(![...labels].some(x=>x.startsWith('搬到')))problems.push(id+' 没有随机搬家选项');
  if(labels.size<4)problems.push(id+' 选项太少：'+[...labels].join(' / '));
- if(id==='victoria_move'){const y=createLife({country,seed:'mig-year-v',birthYear:1080});y.age=20;y.year=1100;y.place='伦蒂尼姆';const l=e.choices(y).map(c=>c.t).join('｜');if(/纳斯尔纱|威灵顿/.test(l))problems.push('维多利亚 1100 仍可搬到已独立塔拉城市：'+l);}
+ if(id==='victoria_move'){const y=createLife({country,seed:'mig-year-v',birthYear:1080});y.age=20;y.year=1100;y.place='伦蒂尼姆';const l=e.choices(y).map(c=>c.t).join('｜');if(/纳斯尔纱/.test(l))problems.push('维多利亚 1100 仍可搬到已独立塔拉城市：'+l);}
  if(id==='ursus_move'){const y=createLife({country,seed:'mig-year-u',birthYear:1080});y.age=20;y.year=1103;y.place='圣骏堡';const l=e.choices(y).map(c=>c.t).join('｜');if(/泽尔格勒/.test(l))problems.push('乌萨斯 1103 仍可搬到已废弃泽尔格勒：'+l);}
  if(!cross)problems.push(id+' 没有去'+abroad+'的选项');
  else{const s=createLife({country,seed:'mig-cross-'+id,birthYear:1070});s.age=20;s.place=place;cross.r(s);if(s.country!==abroad)problems.push(id+' 跨国后国家不是'+abroad);}

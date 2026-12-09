@@ -1,6 +1,8 @@
+import { atCareerPlace } from "../../../../../core/cond";
 import type { EventDef } from '../../../../../../types';
-import { atPlace, inYears } from '../../../../../cond';
-import { ARMIES } from '../../../../../armies';
+import { atPlace, inYears } from '../../../../../core/cond';
+import { ARMIES } from '../../../../../core/armies';
+import { stableShuffle } from '../../../../../../util';
 
 export const URSUS_CAREER_SOLDIER: EventDef[] = [
 {
@@ -67,11 +69,7 @@ export const URSUS_CAREER_SOLDIER: EventDef[] = [
       text:s => '军务处的人翻着册子，问你有没有想去的地方。他说得客气，但笔尖一直悬着没落。',
       choices: s => {
         const pool = ARMIES.slice(1).filter(a => !a.until || s.year <= a.until);   // 中央集团军不随便给人挑；已裁撤的不再出现
-        const pick3 = [];
-        while (pick3.length < 3) {
-          const a = pool[Math.floor(s.rng() * pool.length)];
-          if (!pick3.includes(a)) pick3.push(a);
-        }
+        const pick3 = stableShuffle(pool, s.seed + ':army-pick:' + s.year + ':' + s.month).slice(0, 3);
         const out = pick3.map(a => ({
           t: '申请' + a.id + '（' + a.trait + '）',
           r: st => { st.army = a.id; st.add({ will: 1 }); return '你被分到了' + a.id + '。' + a.desc; }
@@ -102,7 +100,7 @@ export const URSUS_CAREER_SOLDIER: EventDef[] = [
       choices:[
         { t:'照命令进驻', r:s => { s.add({vit:1,will:2,fame:2}); return '你们进了奥姆斯卡。城里的人看着你们，像看一支不知道自己来干什么的军队。'; } },
         { t:'给家里写信', r:s => { s.add({will:2,fame:-1}); return '信寄不出去。你把它叠好，塞进了内衬。'; } },
-        { t:'趁夜色脱离队伍', r:s => { s.add({fars:3,will:2,fame:-4}); s.leaveCareer(); s.setCareer('流民',0); s.flag('deserter'); return '你走的时候，营火还在。第二天他们大概会当你死了。'; } }
+        { t:'趁夜色脱离队伍', r:s => { s.add({fars:3,will:2,fame:-4}); s.leaveToRefugee(); s.flag('deserter'); return '你走的时候，营火还在。第二天他们大概会当你死了。'; } }
       ]
     },
 {
@@ -123,15 +121,15 @@ export const URSUS_CAREER_SOLDIER: EventDef[] = [
         : '大叛乱之后，全军整编。你们的番号没被裁，但营里来了新的参谋、新的册子，老兵被要求重新登记一次。',
       choices:[
         { t:'接受改编', r:s => { s.army = ['第六集团军','第八集团军'].includes(s.army) ? '第二集团军' : s.army; s.add({will:2,fame:-1}); return '你签了字。新的番号念起来很别扭，老兵们私下还是报旧番号。'; } },
-        { t:'退役，回地方', r:s => { s.setCareer('流民',0); s.add({will:3,wealth:-1}); return '你脱了军装。走出营门的时候，有人在身后把军旗叠好，一声不响。'; } },
+        { t:'退役，回地方', r:s => { s.leaveCareer(); s.add({will:3,wealth:-1}); return '你脱了军装。走出营门的时候，有人在身后把军旗叠好，一声不响。'; } },
         { t:'替旧番号讨个说法', roles:['soldier'], r:s => { s.add({fame:2,will:3}); if (s.chance(0.35)) { s.add({vit:-4,fame:-2}); return '你去递了状子。三天后有人来找你谈话，谈完你就被送去北方「休养」。'; } return '你递了状子，没人回。第二年，那块新牌子也旧了。'; } }
       ]
     },
 {
-      id:'chain_ursus_coup', w:8, once:true, pri:1, month:3, must:1102, before:['Y1104'],
+      id:'chain_ursus_coup', w:8, once:true, pri:1, month:2, must:1102, before:['Y1104'],
       cond:s => s.country==='乌萨斯' && s.career==='军人' && s.year===1102 && s.age>=20 && s.fired.has('ursus_capital_falls') &&
                 (s.place==='圣骏堡' || ['中央集团军','第五集团军','第三集团军'].includes(s.army)),
-      text:s => '三月，城里的旗子已经换过一轮。沃尔金娜公爵的卫戍没有拦，皇女的车驾从宫里出来，沿街的人跪了一半。命令还没下来，城里已经分成三边：中央军、纳斯塔霞的人、看风向的。',
+      text:s => '二月，城里的旗子已经换过一轮。沃尔金娜公爵的卫戍没有拦，皇女的车驾从宫里出来，沿街的人跪了一半。命令还没下来，城里已经分成三边：中央军、纳斯塔霞的人、看风向的。',
       choices:[
         { t:'跟着中央军，守皇宫', roles:['soldier'], r:s => { s.add({fame:3,will:3,vit:-2}); s.flag('coup_loyal'); s.startCampaign('capital_coup'); if (s.chance(0.4)) { s.add({vit:-6}); return '你们守到第二天中午。援军没来，来的是劝降的人。'; } return '你们守住了皇宫。三天后，命令换了个签发的名字。'; } },
         { t:'跟着纳斯塔霞的人，走进广场', roles:['soldier'], r:s => { s.add({fame:4,will:2}); s.flag('coup_rebel'); s.startCampaign('capital_coup'); if (s.chance(0.35)) { s.add({vit:-5}); return '你走在纳斯塔霞的人里，前面的人被打倒了，后面的人接着走。'; } return '你站在广场上，听见有人念一份名单。名单上没有你。'; } },
@@ -140,13 +138,13 @@ export const URSUS_CAREER_SOLDIER: EventDef[] = [
     },
 {
       id:'soldier_zerograd', w:9, once:true, pri:1, month:1,
-      cond:s => s.country==='乌萨斯' && s.career==='军人' && s.year===1102 && s.age>=18 && atPlace(['泽尔格勒', '圣骏堡', '新城', '布列斯克'])(s),
+      cond:s => s.country==='乌萨斯' && s.career==='军人' && s.year===1102 && s.age>=18 && atCareerPlace(s),
       text:s => '一月二十日，你们连奉命进入泽尔格勒。命令写得很干净：维持秩序，协助清点。进城的时候，街上几乎没有人抬头看你们。',
       choices:[
         { t:'跟着连队进城', roles:['soldier'], r:s => { s.place='泽尔格勒'; s.startCampaign('zerograd'); s.add({will:2}); return '你们进了城。城门在身后关上，声音很轻。'; }},
         { t:'申请留守城外', r:s => { s.add({fars:2,know:1}); return '你留在城外的接驳区。里面的消息，你只从送伤员的车夫嘴里听到。'; } },
         { t:'申请调离，去别的驻地', r:s => { s.place='乡下'; s.add({know:2,fame:-1}); return '调令批下来了。你被派去一个没什么事的地方，也就没赶上那几天。'; } , when:s => s.place!=='乡下' },
-        { t:'趁进城前脱队', r:s => { s.leaveCareer(); s.setCareer('流民',0); s.add({fars:3,will:2}); return '你在夜里走了。后来的事，你在别处听说的。'; } }
+        { t:'趁进城前脱队', r:s => { s.leaveToRefugee(); s.add({fars:3,will:2}); return '你在夜里走了。后来的事，你在别处听说的。'; } }
       ]
     },
 {
@@ -176,7 +174,7 @@ export const URSUS_CAREER_SOLDIER: EventDef[] = [
       choices:[
         { t:'跟着车队走到底', r:s => { s.add({vit:-2,will:3,fame:2}); return '到了扎莫列斯，城门关上。你们被安排在城墙上，等着下一道命令。'; } },
         { t:'问一句我们在护谁', r:s => { s.add({know:2,fars:2,will:-2}); return '没人回答。问的人被调去了最前面的车。'; } },
-        { t:'趁夜脱队', r:s => { s.leaveCareer(); s.setCareer('流民',0); s.flag('deserter'); s.add({fars:3,will:2}); return '你在半路下了车。车队继续往前，没有停。'; } }
+        { t:'趁夜脱队', r:s => { s.leaveToRefugee(); s.flag('deserter'); s.add({fars:3,will:2}); return '你在半路下了车。车队继续往前，没有停。'; } }
       ]
     },
 {
@@ -191,7 +189,7 @@ export const URSUS_CAREER_SOLDIER: EventDef[] = [
     },
 {
       id:'army_seventh_border', w:6, once:true, army:['第七集团军'],
-      cond:s => s.country==='乌萨斯' && s.career==='军人' && s.army==='第七集团军' && inYears(1097, 1102)(s) && s.age>=18 && atPlace(['乌卡边境','乡下','无名小镇','无名村庄','苔原'])(s),
+      cond:s => s.country==='乌萨斯' && s.career==='军人' && s.army==='第七集团军' && inYears(1097, 1102)(s) && s.age>=18 && atCareerPlace(s),
       text:s => '第七集团军守的这一段，对面不是军队，是整合运动。打法是新的：他们不列阵，白天散在村子里，夜里聚起来。',
       choices:[
         { t:'按老办法清村', r:s => { s.add({vit:-2,fame:2,will:-2}); return '你们清了三座村子。清完之后，那一带再没人给你们指路。'; } },
@@ -215,8 +213,8 @@ export const URSUS_CAREER_SOLDIER: EventDef[] = [
       text:s => '大叛乱之后，军队开始清洗。有人来查你当年在哪个番号，问得很细。你的名字在名单的第四页，理由是「曾与叛军同处一地」。',
       choices:[
         { t:'照实说', r:s => { s.add({will:3,fame:1}); if (s.chance(0.3)) { s.add({vit:-4}); return '你说的和记录对不上。他们让你在禁闭室里待了半个月，最后放了出来。'; } return '你说完了。记录的人合上册子，说：可以了。'; } },
-        { t:'把责任都揽到自己身上', r:s => { s.add({will:5,fame:-3}); if (s.chance(0.4)) { s.setCareer('流民',0); s.flag('purged'); return '你被除名，送去矿上。你带过的人，一个都没被牵连。'; } return '他们没信。但也没再往下查。'; } },
-        { t:'连夜离开乌萨斯', r:s => { s.exile(); s.leaveCareer(); s.setCareer('流民',0); s.flag('deserter'); s.add({will:3,fars:2,fame:-2}); return '你过了边境。第六集团军的名册上，你的那一行被划掉了。'; } }
+        { t:'把责任都揽到自己身上', r:s => { s.add({will:5,fame:-3}); if (s.chance(0.4)) { s.leaveToRefugee(); s.flag('purged'); return '你被除名，送去矿上。你带过的人，一个都没被牵连。'; } return '他们没信。但也没再往下查。'; } },
+        { t:'连夜离开乌萨斯', r:s => { s.exile(); s.leaveToRefugee(); s.flag('deserter'); s.add({will:3,fars:2,fame:-2}); return '你过了边境。第六集团军的名册上，你的那一行被划掉了。'; } }
       ]
     },
 {

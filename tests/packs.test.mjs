@@ -1,5 +1,5 @@
 /* CountryPack 注册表：可玩国家必须有 pack；U/V/K 均已是 active pack。 */
-import { PLAYABLE_COUNTRIES } from '../dist/data/countries.js';
+import { PLAYABLE_COUNTRIES } from '../dist/data/core/countries.js';
 import { PACKS, getPack } from '../dist/data/packs/index.js';
 import { CAMPAIGNS } from '../dist/data/campaigns/index.js';
 const problems=[];

@@ -1,5 +1,5 @@
 import type { EventDef } from "../../types";
-import { careerIn, inYears } from "../cond";
+import { careerIn, inYears } from "../core/cond";
 
 export const EVENTS: EventDef[] = [
 
@@ -44,7 +44,7 @@ export const EVENTS: EventDef[] = [
     choices:s => {
       const out = [
         { t:'去。至少管饭。', r:st => { st.setCareer('军人',0); st.add({vit:4,will:2}); st.flag('served'); return '你被编进了第七连。发的口粮确实管饱。'; } },
-        { t:'逃。夜里就走。', r:st => { st.add({fars:3,will:2}); st.flag('deserter'); st.setCareer('流民',0); st.add({fame:-6}); return '你在野外走了两天两夜。第三天，通缉令上有了你的名字。'; } }
+        { t:'逃。夜里就走。', r:st => { st.add({fars:3,will:2}); st.flag('deserter'); st.leaveToRefugee(); st.add({fame:-6}); return '你在野外走了两天两夜。第三天，通缉令上有了你的名字。'; } }
       ];
       if (s.stats.wealth >= 2) out.push({ t:'花钱买人替', r:st => { st.add({wealth:-3,will:-1}); return '你花了三年的积蓄买了个替身。那人的名字你再没听人提过。'; } });
       return out;
@@ -64,7 +64,7 @@ export const EVENTS: EventDef[] = [
     choices:[
       { t:'上去', r:s => { s.add({vit:-3,will:3}); if (s.chance(0.3)) { s.die('在第一梯队的第三天'); return '你没有回来。'; } s.add({fame:5}); return '你回来了，带着一个排剩下的人。'; } },
       { t:'找关系调去后勤', r:s => { s.add({wealth:-3,will:-2,fame:-2}); return '你调去了后勤。管弹药，也管尸体袋。'; } },
-      { t:'当逃兵', r:s => { s.add({will:2,fame:-8}); s.flag('deserter'); if (s.career === '军人') s.setCareer('流民',0); return '你半夜翻过了防线。后面的炮声你听了一路。军装埋进了土里，从今往后你就是个没有名字的人。'; } }
+      { t:'当逃兵', r:s => { s.add({will:2,fame:-8}); s.flag('deserter'); if (s.career === '军人') s.leaveToRefugee(); return '你半夜翻过了防线。后面的炮声你听了一路。军装埋进了土里，从今往后你就是个没有名字的人。'; } }
     ]
   },
 

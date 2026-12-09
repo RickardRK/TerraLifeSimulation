@@ -1,16 +1,16 @@
 import type { EventDef } from '../../../../../../types';
-import { atPlace } from '../../../../../cond';
+import { atPlace } from '../../../../../core/cond';
 
 export const URSUS_CAREER_TULIN: EventDef[] = [
 {
       id:'tulin_zerograd', w:9, once:true, pri:1,
       /* 走联合战役入口的人，不再重复打一场图林视角的泽尔格勒；只有错过入口的人才从这里补。 */
       cond:s => s.country==='乌萨斯' && s.career==='图林追随者' && s.year===1102 && s.month>=1 && s.month<=3 && s.age>=16 && !s.has('zg_joint'),
-      text:s => '你们装成感染者混进泽尔格勒。安置房里有人住过的痕迹，桌上的药盒开着，人不见了。半夜，地下层里另一支队伍上来接头——袖标是橙色的。',
+      text:s => '你们跟着粮车排队，从常规通道进泽尔格勒。安置房里有人住过的痕迹，桌上的药盒开着，人不见了。半夜，地下层里另一支队伍上来接头——袖标是橙色的。',
       choices:[
         { t:'跟整合运动一起干', r:s => { s.place='泽尔格勒'; s.flag('tulin_merge'); s.add({fame:3,will:3}); s.startCampaign('tulin_camp'); return '两边的人握了手。他们说石墙后面是石棺，感染者被送进去当燃料，我们去看看。'; }},
         { t:'只查自己的事', r:s => { s.place='泽尔格勒'; s.flag('tulin_truth'); s.add({know:4,fars:3}); return '你没跟他们走。你只想弄清那些「怪病」的人被送去了哪里。'; } , when:s => s.place!=='泽尔格勒' },
-        { t:'带人先撤出去', r:s => { s.leaveCareer(); s.setCareer('流民',0); s.place='乡下'; s.add({fars:4,will:2}); return '你带着十几个人出了城。第二天，城被自己的军队轰了一遍。'; } , when:s => s.place!=='乡下' }
+        { t:'带人先撤出去', r:s => { s.leaveToRefugee(); s.place='乡下'; s.add({fars:4,will:2}); return '你带着十几个人出了城。第二天，城被自己的军队轰了一遍。'; } , when:s => s.place!=='乡下' }
       ]
     },
 {

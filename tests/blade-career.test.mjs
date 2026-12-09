@@ -1,5 +1,6 @@
 /* 内卫线：入行难度、切城专用选项、1102 后终局、四个艰巨任务。 */
 import { EVENTS } from '../dist/data/events/index.js';
+import { CAMPAIGNS } from '../dist/data/campaigns/index.js';
 import { createLife, resolveChoices, choose } from '../dist/engine/index.js';
 
 const problems = [];
@@ -34,6 +35,20 @@ else {
 }
 if (generic && generic.cond(c)) problems.push('内卫仍会触发通用 chernobog_1096');
 
+/* 3b. 皇宫战役：内卫放下武器不转流民 */
+{
+  const camp = CAMPAIGNS['blade_camp'];
+  const stage = camp && camp.stages && camp.stages[2];
+  const drop = stage && stage.choices && stage.choices.find(x => x.t.includes('把武器放下'));
+  if (!drop) problems.push('blade_camp 缺少内卫放下武器选项');
+  else {
+    const s = mk('内卫', 1102, 2, 30);
+    s.pending = null;
+    drop.r(s);
+    if (s.career !== '内卫') problems.push('皇宫战役内卫放下武器后变成了：' + s.career);
+  }
+}
+
 /* 3. 1102 后终局 */
 const end = E('blade_after_empire');
 if (!end) problems.push('缺少 blade_after_empire');
@@ -45,7 +60,7 @@ else {
   if (follow < 0) problems.push('终局缺少追随新乌萨斯选项');
   else {
     s.pending = end; choose(s, follow, list);
-    if (s.career === '内卫') problems.push('追随新乌萨斯后职业仍是内卫');
+    if (s.alive) problems.push('旧内卫去新军登记没有失败/死亡');
   }
   if (list.some(x => x.t.includes('乡下') || x.t.includes('流民'))) problems.push('内卫终局仍能转流民');
   const snow = list.findIndex(x => x.t.includes('雪原'));

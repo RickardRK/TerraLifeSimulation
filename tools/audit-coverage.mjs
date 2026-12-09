@@ -76,15 +76,17 @@ const TARGETS = {
   tulin_camp: { country: '乌萨斯', year: 1102, month: 1, age: 25, place: '泽尔格勒', career: '图林追随者' },
   north_mine: { country: '乌萨斯', year: 1101, month: 10, age: 25, place: '远北矿区', career: '矿工' },
   peterheim: { country: '乌萨斯', year: 1096, month: 12, age: 16, place: '切尔诺伯格', career: '学生' },
-  katorga_wall: { country: '乌萨斯', year: 1101, month: 12, age: 20, place: '圣骏堡', career: '工人' },
-  capital_coup: { country: '乌萨斯', year: 1102, month: 3, age: 30, place: '圣骏堡', career: '军人', fired: ['ursus_capital_falls'] },
+  katorga: { country: '乌萨斯', year: 1101, month: 12, age: 20, place: '圣骏堡', career: '工人' },
+  capital_coup: { country: '乌萨斯', year: 1102, month: 2, age: 30, place: '圣骏堡', career: '军人', fired: ['ursus_capital_falls'] },
   royal_tomb: { country: '维多利亚', year: 1098, month: 7, age: 20, place: '伦蒂尼姆', career: '学生' },
   parliament_vote: { country: '维多利亚', year: 1098, month: 12, age: 24, place: '伦蒂尼姆', career: '议员' },
   sarkaz_retreat: { country: '维多利亚', year: 1098, month: 10, age: 20, place: '伦蒂尼姆', career: '王庭军' },
   ghost_hat: { country: '维多利亚', year: 1098, month: 9, age: 20, place: '乡下', career: '商人' },
   steam_knight: { country: '维多利亚', year: 1098, month: 10, age: 20, place: '伦蒂尼姆', career: '工人' },
   small_hill: { country: '维多利亚', year: 1097, month: 9, age: 20, place: '乡下', career: '流民' },
-  karatown: { country: '维多利亚', year: 1097, month: 10, age: 20, place: '卡拉顿', career: '工人' }
+  karatown: { country: '维多利亚', year: 1097, month: 10, age: 20, place: '卡拉顿', career: '工人' },
+  steam_armor: { country: '维多利亚', year: 1098, month: 10, age: 20, place: '伦蒂尼姆', career: '工人' },
+  tara_rise: { country: '维多利亚', year: 1098, month: 9, age: 20, place: '乡下', career: '工人' }
 };
 function targetReach(campaign, setup) {
   const s = createLife({ country: setup.country, seed: 'coverage-target-' + campaign, birthYear: 1080 });
@@ -107,7 +109,7 @@ function targetReach(campaign, setup) {
   }
   return false;
 }
-const targetedCamps = new Set(['zerograd_mutation']); // zerograd_taint 结束后的延续战役
+const targetedCamps = new Set(['zerograd_mutation','zerograd_taint']); // 延续战役
 for (const [id, setup] of Object.entries(TARGETS)) if (targetReach(id, setup)) targetedCamps.add(id);
 
 const missEvents = [...allEvents].filter(x => !seenEvents.has(x));

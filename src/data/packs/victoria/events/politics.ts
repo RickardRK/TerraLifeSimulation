@@ -1,14 +1,14 @@
 import type { EventDef } from "../../../../types";
-import { atPlace, careerIn, inYears } from "../../../cond";
+import { atPlace, careerIn, inYears } from "../../../core/cond";
 
 export const VIC_EVENTS_POLITICS: EventDef[] = [
 {
     id:'windermere_death', w:8, once:true, pri:2,
-    cond:s => s.country==='维多利亚' && s.year===1098 && s.month>=7 && s.month<=9 && s.age>=14,
-    text:s => '消息是从前线传回来的：温德米尔公爵战死了，突然，没有多少细节。领内的人一时不知道该怎么办——她的女儿还在城里，军队没了主帅。',
+    cond:s => s.country==='维多利亚' && s.year===1098 && s.month>=7 && s.month<=9 && s.age>=14 && atPlace(['伦蒂尼姆','港口城','卡拉顿','小丘郡','纳斯尔纱','温德米尔·某座移动城市','威灵顿·某座移动城市','开斯特·某座移动城市','高多汀·某座移动城市'])(s),
+    text:s => '消息是从前线传回来的：温德米尔公爵战死了，很突然，没有多少细节。领内的人一时不知道该怎么办——她的女儿还在城里，军队没了主帅。',
     choices:[
-      { t:'去领内帮一把', r:s => { s.place='温德米尔'; s.add({will:2,fame:2,vit:-1}); s.flag('wd_help'); return '你去了温德米尔。领内到处在等人下令，没人知道该听谁的。'; } },
-      { t:'去投军，补上缺口', roles:['civilian','student','noble','infected','retired'], when:s => !careerIn(['军人','内卫','干员'])(s), r:s => { s.setCareer('军人',0); s.place='温德米尔'; if (s.career === '军人') s.army='温德米尔公爵领'; s.add({vit:2,will:2,fame:1}); s.flag('wd_army'); return '你去报了名。征兵的人连名字都没问全，只把你的名字记在温德米尔那一栏。'; } },
+      { t:'去领内帮一把', r:s => { s.place='温德米尔·某座移动城市'; s.add({will:2,fame:2,vit:-1}); s.flag('wd_help'); return '你去了温德米尔领。领内到处在等人下令，没人知道该听谁的。'; } },
+      { t:'去投军，补上缺口', roles:['civilian','student','noble','infected','retired'], when:s => !careerIn(['军人','内卫','干员'])(s), r:s => { s.setCareer('军人',0); s.place='温德米尔·某座移动城市'; if (s.career === '军人') s.army='温德米尔公爵领'; s.add({vit:2,will:2,fame:1}); s.flag('wd_army'); return '你去报了名。征兵的人连名字都没问全，只把你的名字记在温德米尔那一栏。'; } },
       { t:'只在心里记一下', r:s => { s.add({know:1,will:1}); return '你记住了这件事。街上的人第二天就不再提了。'; } }
     ]
   },
@@ -64,8 +64,8 @@ export const VIC_EVENTS_POLITICS: EventDef[] = [
   },
 {
     id:'duke_kastrel_port', w:8, once:true, pri:2,
-    cond:s => s.country==='维多利亚' && s.army==='开斯特公爵领' && inYears(1096, 1102)(s) && s.age>=18 && atPlace(['开斯特','港口城'])(s),
-    text:s => '港口城的码头上停着一队不常见的货车：谢拉格来的商队，走的山口，带着毛皮和矿石。领内的人说，这条线是开斯特家的老关系。',
+    cond:s => s.country==='维多利亚' && s.army==='开斯特公爵领' && inYears(1096, 1102)(s) && s.age>=18 && atPlace(['港口城','开斯特·某座移动城市','开斯特·无名小镇','开斯特·乡下'])(s),
+    text:s => '港口城的码头上停着一队不常见的货车：谢拉格来的商队，走的山口，带着毛皮和矿石。领内的人说，这条线是港口城那位公爵家的老关系。',
     choices:[
       { t:'去查他们的货单', r:s => { s.add({know:3,wealth:1}); s.flag('ks_ledger2'); return '货单上写的是毛皮，重量对不上。你把这一页记下来。'; } },
       { t:'帮他们找个住处', r:s => { s.add({fame:2,wealth:1,know:1}); return '你把人带到城边的客栈。商队头目说了句谢拉格话，你没听懂。'; } },
@@ -85,12 +85,12 @@ export const VIC_EVENTS_POLITICS: EventDef[] = [
     choices:[
       { t:'再走一次', r:s => { s.add({fars:3,vit:-1,fame:1}); if (s.risk(0.2)) { s.add({vit:-4}); return '你走了那条路，回来的时候少了一个人。'; } return '你走了一趟，把该带的人带回来了。'; } },
       { t:'装作不知道', r:s => { s.add({will:2,fars:1}); return '你说你不记得了。问的人看了你一会儿，走了。'; } },
-      { t:'离开维多利亚', r:s => { s.exile(); s.add({fars:3,wealth:-2}); return '你过了边境。回头看的时候，那边还在打。'; } }
+      { t:'离开维多利亚', r:s => { s.migrateTo('乌萨斯','乌卡边境','wild','离开维多利亚'); s.add({fars:3,wealth:-2}); return '你过了边境。回头看的时候，那边还在打。'; } }
     ]
   },
 {
       id:'vic_ghost_hat', w:12, once:true, pri:3, month:9,
-      cond:s => s.country==='维多利亚' && s.year===1098 && careerIn(['商人','文官','议员'])(s) && s.age>=16 && atPlace(['伦蒂尼姆','开斯特','高多汀','港口城','乡下','无名小镇','某座移动城市'])(s),
+      cond:s => s.country==='维多利亚' && s.year===1098 && careerIn(['商人','文官','议员'])(s) && s.age>=16 && atPlace(['伦蒂尼姆','港口城','高多汀·某座移动城市','开斯特·某座移动城市','开斯特·无名小镇','开斯特·乡下','乡下','无名小镇','某座移动城市'])(s),
       text:s => '一个戴灰礼帽的人找到你，说开斯特公爵有一封信要送出城，问你要不要接这趟。',
       choices:[
         { t:'接这趟', r:s => { s.add({know:1}); s.startCampaign('ghost_hat'); return '你接了信。信封上没有名字。'; } },
@@ -106,7 +106,7 @@ export const VIC_EVENTS_POLITICS: EventDef[] = [
         { t:'去大堂外听', when:s => s.place==='伦蒂尼姆', r:s => { s.add({will:2,know:1}); s.startCampaign('parliament_vote'); return '你去了。大堂外面站满了人。'; } },
         { t:'回伦蒂尼姆开会', when:s => s.career==='议员' && s.place!=='伦蒂尼姆', r:s => { s.flag('transferred'); s.place='伦蒂尼姆'; s.district=''; s.settlement='town'; s.add({will:2,know:1}); s.startCampaign('parliament_vote'); return '你把手里的事放下，赶回伦蒂尼姆。大堂外面已经站满了人。'; } },
         { t:'去问议会的熟人', r:s => { s.add({know:3,fars:1}); return '你的熟人只说了一句：今天会很长。'; } },
-        { t:'回乡下避一避', r:s => { s.place='乡下'; s.add({fars:3,will:1}); return '你回了乡下。城里的事，你是从报纸上看的。'; } },
+        { t:'回乡下避一避', r:s => { s.place='温德米尔·乡下'; s.add({fars:3,will:1}); return '你回了乡下。城里的事，你是从报纸上看的。'; } },
       ]
     },
 {
@@ -131,8 +131,8 @@ export const VIC_EVENTS_POLITICS: EventDef[] = [
   },
 {
     id:'vic_kastrel_sherlock_1100', w:7, once:true, pri:2, month:12,
-    cond:s => s.country==='维多利亚' && s.year===1100 && s.age>=16 && (careerIn(['商人','文官'])(s) || s.place==='开斯特' || s.place==='港口城' || s.place==='高多汀'),
-    text:s => '开斯特的人从谢拉格回来。领队是哈洛德上校，车队里混着几辆不挂旗的驮兽车。有人说「灰礼帽」也在。庆典前的冲突没有见血，回来的箱子比去时多。',
+    cond:s => s.country==='维多利亚' && s.year===1100 && s.age>=16 && (careerIn(['商人','文官'])(s) || s.place==='港口城' || String(s.place||'').startsWith('开斯特') || String(s.place||'').startsWith('高多汀')),
+    text:s => '港口城的人从谢拉格回来。领队是哈洛德上校，车队里混着几辆不挂旗的驮兽车。有人说「灰礼帽」也在。庆典前的冲突没有见血，回来的箱子比去时多。',
     choices:[
       { t:'去打听银心湖的事', r:s => { s.add({know:3,fars:2,wealth:1}); return '你打听到几件事：谢拉格的矿、喀兰贸易、还有一条没公开的运输线。'; } },
       { t:'去问哈洛德上校', r:s => { s.add({fars:3,know:2,vit:-1}); return '上校没多说。他只问了你一句：你觉得那些箱子里装的是什么。'; } },

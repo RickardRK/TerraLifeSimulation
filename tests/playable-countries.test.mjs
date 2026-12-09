@@ -1,5 +1,5 @@
 /* 首批只开放乌萨斯/维多利亚：随机开局不能抽到其他国家，URL 也不能绕过。 */
-import { PLAYABLE_COUNTRIES, COUNTRIES } from '../dist/data/countries.js';
+import { PLAYABLE_COUNTRIES, COUNTRIES } from '../dist/data/core/countries.js';
 import { createLife } from '../dist/engine/index.js';
 import { EVENTS } from '../dist/data/events/index.js';
 const problems=[];

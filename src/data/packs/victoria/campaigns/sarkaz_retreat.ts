@@ -40,11 +40,11 @@ export const sarkaz_retreat: CampaignDef = {
       ]
     },
     {
-      text: '天快亮的时候，队伍停在一片空地上。有人说要往西走，有人说散了吧。你手里还攥着出发时带的东西。',
+      text: '天快亮的时候，队伍停在一片空地上。有人说要往卡兹戴尔去走，有人说散了吧。你手里还攥着出发时带的东西。',
       choices: [
-        { t: '跟着队伍往西', r: s => { s.flag('sr_west'); s.add({ fars: 3, will: 2 }); return '你跟着往西走。走出很远，才有人开始说话。'; } },
-        { t: '留下来，换个名字', r: s => { s.place = '乡下'; s.add({ fars: 4, will: 1 }); s.flag('sr_rename'); return '你留下了。名字换了，过去的事也就不提了。'; } },
-        { t: '回伦蒂尼姆', r: s => { s.place = '伦蒂尼姆'; s.leaveCareer(); s.setCareer('流民', 0); s.add({ vit: -2, will: 3, fame: 1 }); s.flag('sr_back'); return '你往回走。城门口查得很严，你把旧徽记留在城外。'; } }
+        { t: '跟着队伍往卡兹戴尔去', r: s => { s.flag('sr_west'); s.add({ fars: 3, will: 2 }); return '你跟着往卡兹戴尔去走。走出很远，才有人开始说话。'; } },
+        { t: '留下来，换个名字', r: s => { s.place = '温德米尔·乡下'; s.add({ fars: 4, will: 1 }); s.flag('sr_rename'); return '你留下了。名字换了，过去的事也就不提了。'; } },
+        { t: '回伦蒂尼姆', r: s => { s.place = '伦蒂尼姆'; s.leaveToRefugee(); s.add({ vit: -2, will: 3, fame: 1 }); s.flag('sr_back'); return '你往回走。城门口查得很严，你把旧徽记留在城外。'; } }
       ]
     }
   ]

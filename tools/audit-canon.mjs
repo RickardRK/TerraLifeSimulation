@@ -3,7 +3,7 @@
    输出 docs/canon-audit.md；有硬问题时 exit 1。 */
 import { writeFileSync } from 'node:fs';
 import { EVENTS } from '../dist/data/events/index.js';
-import { CANON_PLACES, CANON_PEOPLE, CANON_PHRASES } from '../dist/data/canon.js';
+import { CANON_PLACES, CANON_PEOPLE, CANON_PHRASES } from '../dist/data/core/canon.js';
 
 const textOf = (e) => {
   const t = typeof e.text === 'function' ? e.text.toString() : String(e.text || '');

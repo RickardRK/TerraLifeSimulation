@@ -1,6 +1,6 @@
 /* 「见过世面」必须真的离开出生地：exiled 旗标不能单独解锁。 */
 import { createLife } from '../dist/engine/index.js';
-import { ACHIEVEMENTS } from '../dist/data/achievements.js';
+import { ACHIEVEMENTS } from '../dist/data/core/achievements.js';
 
 const problems = [];
 const ev = ACHIEVEMENTS.find(a => a.id === 'anywhere');

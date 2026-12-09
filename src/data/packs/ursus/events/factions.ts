@@ -1,7 +1,7 @@
 import type { EventDef } from "../../../../types";
-import { atPlace, careerIn, inYears } from "../../../cond";
-import { URSUS_DISTRICTS, placesAt } from "../../../misc";
-import { ARMIES } from "../../../armies";
+import { atPlace, careerIn, inYears } from "../../../core/cond";
+import { URSUS_DISTRICTS, placesAt } from "../../../world/misc";
+import { ARMIES } from "../../../core/armies";
 
 export const URSUS_EVENTS_FACTIONS: EventDef[] = [
 {
@@ -46,7 +46,7 @@ export const URSUS_EVENTS_FACTIONS: EventDef[] = [
       choices: [
         { t: '跟着塔露拉', r: s => { s.add({ will: 3, fame: 2, vit: 1 }); s.place = (s.year >= 1096 ? '切尔诺伯格' : '乡下'); s.flag('reunion_core'); return '你被编进了她的直属队。她走过队列时不看人，只看鞋。有人小声说，她眼睛里有时候不像她自己。'; } },
         { t: '做后勤，抬伤员', r: s => { s.add({ know: 2, will: 2 }); s.place = (s.year >= 1096 ? '切尔诺伯格' : '远北矿区'); return '你留在后队。担架不够，就把门板卸下来。名单上的人名，有一半是你记的。'; } },
-        { t: '找机会脱队', r: s => { s.add({ fars: 3, will: 1 }); if (s.chance(0.45)) { s.flag('deserter'); s.add({ vit: -4 }); s.setCareer('流民', 0); s.place = '乡下'; return '你半夜走了。走到第三天，被巡逻队追上来，打了一顿，扔在路边。'; } s.flag('left_reunion'); s.leaveCareer(); s.setCareer('流民', 0); s.place = '乡下'; return '你走了。没有告别，也没人拦你。'; } , when:s => s.place!=='乡下' }
+        { t: '找机会脱队', r: s => { s.add({ fars: 3, will: 1 }); if (s.chance(0.45)) { s.flag('deserter'); s.add({ vit: -4 }); s.leaveToRefugee(); s.place = '乡下'; return '你半夜走了。走到第三天，被巡逻队追上来，打了一顿，扔在路边。'; } s.flag('left_reunion'); s.leaveToRefugee(); s.place = '乡下'; return '你走了。没有告别，也没人拦你。'; } , when:s => s.place!=='乡下' }
       ]
     },
 
@@ -57,7 +57,7 @@ export const URSUS_EVENTS_FACTIONS: EventDef[] = [
       choices: [
         { t: '照命令做', r: s => { s.add({ fame: 3, will: -3, vit: 1 }); s.place = '切尔诺伯格'; s.flag('reunion_fire'); s.startCampaign('chernobog'); return '你做了。动力室的门被炸开时，整座城的灯一起灭了一下。后来你听说，城没能挪开。'; }},
         { t: '只放火，不拦人', r: s => { s.add({ will: 2, fame: -1 }); s.place = '切尔诺伯格'; return '你在巷口放火，把跑出来的人往城外推。名单上没有这些人的名字，也没有你的。'; } },
-        { t: '带着自己人先出城', r: s => { s.add({ fars: 3, will: 2, fame: -2 }); s.setCareer('流民', 0); s.place = '乡下'; s.flag('left_reunion'); return '你带着十几个人走了。走出很远还能看见那根黑柱。'; } }
+        { t: '带着自己人先出城', r: s => { s.add({ fars: 3, will: 2, fame: -2 }); s.leaveToRefugee(); s.place = '乡下'; s.flag('left_reunion'); return '你带着十几个人走了。走出很远还能看见那根黑柱。'; } }
       ]
     },
 
@@ -67,8 +67,8 @@ export const URSUS_EVENTS_FACTIONS: EventDef[] = [
       text: s => '那一夜之后，队伍散了。有人说塔露拉被抓了，有人说她被什么东西附了很多年、现在才被赶出来。九把还愿意走的人聚到一起，说：想走的走，想留的，跟我去下一个城。',
       choices: [
         { t: '跟九走', r: s => { s.add({ will: 3, fame: 2 }); s.place = '乡下'; s.flag('reunion_second'); return '你站到了九那边。她不多话，只问了一遍：还信这个吗。你点了头。队伍往西走，过边境的时候还在减人。'; } },
-        { t: '留下，守着这块地', r: s => { s.setCareer('流民', 0); s.place = '乡下'; s.flag('left_reunion'); s.add({ will: 3 }); return '你留下了。城里后来立了碑，碑上没写你们的名字。'; } , when:s => s.place!=='乡下' },
-        { t: '散伙，各过各的', r: s => { s.setCareer('流民', 0); s.place = '乡下'; s.flag('left_reunion'); s.add({ fars: 3 }); return '你走了。走的时候没人问你去哪，你也没问别人。'; } , when:s => s.place!=='乡下' }
+        { t: '留下，守着这块地', r: s => { s.leaveToRefugee(); s.place = '乡下'; s.flag('left_reunion'); s.add({ will: 3 }); return '你留下了。城里后来立了碑，碑上没写你们的名字。'; } , when:s => s.place!=='乡下' },
+        { t: '散伙，各过各的', r: s => { s.leaveToRefugee(); s.place = '乡下'; s.flag('left_reunion'); s.add({ fars: 3 }); return '你走了。走的时候没人问你去哪，你也没问别人。'; } , when:s => s.place!=='乡下' }
       ]
     },
 
@@ -77,33 +77,52 @@ export const URSUS_EVENTS_FACTIONS: EventDef[] = [
       cond: s => s.has('reunion_second') && s.career === '整合运动' && s.country === '乌萨斯' && s.year === 1098 && s.age >= 16 && !s.has('reunion_stayed_uk') && !s.has('uk_farm'),
       text: s => '夏天，队伍进了维多利亚。九说：先找伦蒂尼姆，那里在打仗，打仗的地方总缺人。',
       choices: [
-        { t: '跟着进城', r: s => { s.country = '维多利亚'; s.district = ''; s.place = '伦蒂尼姆'; s.settlement = 'town'; s.add({ will: 2 }); return '你们进了城。城墙上站着的不是维多利亚的旗。'; } },
+        { t: '跟着进城', r: s => { s.migrateTo('维多利亚','伦蒂尼姆','town','跟着队伍进入维多利亚', 'career'); s.add({ will: 2 }); return '你们进了城。城墙上站着的不是维多利亚的旗。'; } },
         { t: '留在边境接应', r: s => { s.place = '乌卡边境'; s.flag('reunion_stayed_uk'); s.add({ fars: 2, know: 1 }); return '你留在边境。每天有人来，每天也有人走。'; } },
-        { t: '在这里散伙', r: s => { s.leaveCareer(); s.setCareer('流民', 0); s.flag('left_reunion'); s.add({ fars: 3 }); return '你把袖标摘了。九看了你一眼，没说什么。'; } }
+        { t: '在这里散伙', r: s => { s.leaveToRefugee(); s.flag('left_reunion'); s.add({ fars: 3 }); return '你把袖标摘了。九看了你一眼，没说什么。'; } }
       ]
     },
 
     {
+      id:'reunion_london_med', w:9, once:true, pri:2,
+      cond: s => s.country==='维多利亚' && s.career==='整合运动' && s.place==='伦蒂尼姆' && s.year===1098 && s.month>=9 && s.month<=10 && s.has('reunion_second') && !s.has('left_reunion'),
+      text: s => '城外的旧厂房重新开了工。九把第一批抑制药交给你，说海布里区有人在等；凯瑟琳的工人会在路口接货。城里的人怕你们，但药总是要有人送。',
+      choices: [
+        { t:'把药送进海布里区', r: s => { s.flag('rl_medicine'); s.add({know:2, fame:2, will:1}); return '你把药送到路口。接货的人没问名字，只问下一批什么时候到。'; } },
+        { t:'留在城外厂房守夜', r: s => { s.flag('rl_factory'); s.add({will:3, know:1, vit:-1}); return '你在厂房守了一夜。机器响到天亮，门外一直有人走动。'; } },
+        { t:'先把名单上的伤员送走', r: s => { s.flag('rl_evac'); s.add({fame:3, will:2, fars:1}); return '你按名单把人一个个送上车。最后一个上车时，天已经黑了。'; } }
+      ]
+    },
+    {
+      id:'reunion_london_leave', w:9, once:true, pri:2, month:11,
+      cond: s => s.country==='维多利亚' && s.career==='整合运动' && s.place==='伦蒂尼姆' && s.year===1098 && s.month===11 && s.has('reunion_second') && !s.has('left_reunion'),
+      text: s => '十一月，九把还愿意走的人集合起来。塔露拉站在一边，没有多说；珀茜瓦尔说城外的厂和运输线总得有人留下。九问：还有谁要走，还有谁要留。',
+      choices: [
+        { t:'跟九走，回乌萨斯', r: s => { s.flag('reunion_london_return'); s.add({will:3, fame:1}); return '你站到了要走的那边。九点了点头，让人开始收拾东西。'; } },
+        { t:'留下，跟珀茜瓦尔守厂', r: s => { s.flag('reunion_london_stay'); s.add({fars:3, know:2, will:2}); return '你留了下来。珀茜瓦尔没说什么，只把一串仓库钥匙放在你手里。'; } },
+        { t:'自己走，不再跟队伍', r: s => { s.flag('left_reunion'); s.leaveToRefugee(); s.add({fars:3, will:2}); return '你谁也没告诉，第二天一早就出了城。'; } }
+      ]
+    },
+    {
+      id:'reunion_return_victoria', w:10, once:true, pri:2, must:1098, month:12,
+      cond: s => s.country==='维多利亚' && s.career==='整合运动' && s.place==='伦蒂尼姆' && s.year===1098 && s.month===12 && s.has('reunion_second'),
+      text: s => '十二月，伦蒂尼姆的仗打完了。九带着能走的人离开；城里的人怕你们，城外的人躲你们。珀茜瓦尔和一部分人留下，继续守着城外的厂房。'
+        + (s.has('reunion_london_return') ? '你先前已说要跟九走，行李早就收好了。' : s.has('reunion_london_stay') ? '你先前已说要留下，珀茜瓦尔把厂房的钥匙给了你。' : ''),
+      choices: [
+        { t:'跟着回乌萨斯', r: s => { s.migrateTo('乌萨斯','乌卡边境','wild','跟着队伍回乌萨斯', 'career'); s.flag('uk_farm'); s.flag('new_reunion'); s.flag('talulah'); s.flag('reunion_stayed_uk'); s.add({ will:3, know:2 }); return '你们往东走了一个冬天。到乌卡边境的时候，塔露拉和雷德已经在那里了。'; } },
+        { t:'留在维多利亚，跟珀茜瓦尔守厂', r: s => { s.flag('new_reunion'); s.flag('reunion_london_stay'); s.add({ will:2, fars:2, know:1 }); return '你留下了。厂房还在，药还在做；只是城里再没人叫你们“整合运动”。'; } },
+        { t:'散伙，自己找出路', r: s => { s.leaveToRefugee(); s.flag('left_reunion'); s.add({ fars:3, will:2 }); return '你把袖标摘了。九看了你一眼，没有拦。'; } }
+      ]
+    },
+    {
       id:'reunion_return', w:8, once:true, pri:1, must:1099,
-      cond: s => (s.country === '乌萨斯' || s.country === '维多利亚') && s.has('reunion_second') && s.career === '整合运动' && inYears(1098, 1099)(s) && s.age >= 16,
-      text: s => s.country === '维多利亚'
-        ? '维多利亚的仗打完了。这座城留不住人——城里的人怕你们，城外的人躲你们。'
-          + (s.has('reunion_rescue') ? '塔露拉被接回来之后，话比从前少。' : '')
-          + '九说：回乌萨斯吧，乌卡边境还有一块没人要的地。'
-        : '边境的冬天过去了，队伍还在原地打转。九说：回乌卡边境吧，那里还有一块没人要的地。',
-      choices: s => {
-        const vic = s.country === '维多利亚';
-        const out = [];
-        if (vic) {
-          out.push({ t: '跟着回乌萨斯', r: st => { st.country = '乌萨斯'; st.district = ''; st.place = '乌卡边境'; st.settlement = 'wild'; st.flag('uk_farm'); st.flag('new_reunion'); st.flag('talulah'); st.flag('reunion_stayed_uk'); st.add({ will: 3, know: 2 }); return '你们往东走了一个冬天。到乌卡边境的时候，塔露拉和雷德已经在那里了。'; } });
-          out.push({ t: '留在维多利亚', r: st => { st.flag('new_reunion'); st.add({ will: 2, fars: 2 }); return '你留下了。九没劝，只把袖标给你留了一块。'; } });
-        } else {
-          out.push({ t: '留在乌卡边境', r: st => { st.place = '乌卡边境'; st.settlement = 'wild'; st.flag('uk_farm'); st.flag('new_reunion'); st.flag('reunion_stayed_uk'); st.add({ will: 2, fars: 2 }); return '你留在了乌卡边境。九的队伍往东去了，你站在路口看到最后一面旗。'; } });
-          out.push({ t: '回农庄去', r: st => { st.place = '乡下'; st.settlement = 'wild'; st.flag('reunion_stayed_uk'); st.flag('left_reunion'); st.leaveCareer(); st.setCareer('流民', 0); st.add({ fars: 3, will: 2 }); return '你回了农庄。路过的人问你是不是当过兵，你说没有。'; } });
-        }
-        out.push({ t: '散伙', r: st => { st.leaveCareer(); st.setCareer('流民', 0); st.place = st.country === '维多利亚' ? '伦蒂尼姆' : '乡下'; st.flag('left_reunion'); st.add({ fars: 3, will: 2 }); return '你把袖标摘了。九点了点头，什么也没说。'; } });
-        return out;
-      }
+      cond: s => s.country === '乌萨斯' && s.has('reunion_second') && s.career === '整合运动' && inYears(1098, 1099)(s) && s.age >= 16,
+      text: s => '边境的冬天过去了，队伍还在原地打转。九说：回乌卡边境吧，那里还有一块没人要的地。',
+      choices: s => [
+        { t: '留在乌卡边境', r: st => { st.place = '乌卡边境'; st.settlement = 'wild'; st.flag('uk_farm'); st.flag('new_reunion'); st.flag('reunion_stayed_uk'); st.add({ will: 2, fars: 2 }); return '你留在了乌卡边境。九的队伍往东去了，你站在路口看到最后一面旗。'; } },
+        { t: '回农庄去', r: st => { st.place = '乡下'; st.settlement = 'wild'; st.flag('reunion_stayed_uk'); st.flag('left_reunion'); st.leaveCareer(); st.leaveToRefugee(); st.add({ fars: 3, will: 2 }); return '你回了农庄。路过的人问你是不是当过兵，你说没有。'; } },
+        { t: '散伙', r: st => { st.leaveCareer(); st.leaveToRefugee(); st.place = '乡下'; st.flag('left_reunion'); st.add({ fars: 3, will: 2 }); return '你把袖标摘了。九点了点头，什么也没说。'; } }
+      ]
     },
 
     
@@ -120,7 +139,7 @@ export const URSUS_EVENTS_FACTIONS: EventDef[] = [
         { t:'跟着去龙门', r:s => { s.flag('longmen'); s.add({fars:2,will:2}); return '你跟着去了龙门。边境线上查得很严，队伍又少了一半。'; } },
         { t:'留下来挖人', r:s => { s.flag('relief'); s.add({vit:-2,fame:3,will:3}); if (s.risk(0.2)) { s.add({vit:-4}); return '你在废墟里挖了半个月，被落石砸断了一根骨头。'; } return '你挖出来二十几个人。有人问你叫什么，你说不用记。'; } },
         { t:'去投罗德岛', r:s => { s.leaveCareer(); s.setCareer('干员',0); s.flag('rhodes'); s.flag('rhodes_join'); s.add({know:3,will:2,fame:1}); return '你找到那家医药公司。他们先问你有没有病，再问你会做什么。你说会走路、会搬东西、会闭嘴。'; } },
-        { t:'离开队伍', r:s => { s.leaveCareer(); s.setCareer('流民',0); s.flag('left_reunion'); s.add({fars:3}); return '你走了。后来听说那两拨人各走各的路，都没走成。'; } }
+        { t:'离开队伍', r:s => { s.leaveToRefugee(); s.flag('left_reunion'); s.add({fars:3}); return '你走了。后来听说那两拨人各走各的路，都没走成。'; } }
       ]
     },
 
@@ -142,7 +161,7 @@ export const URSUS_EVENTS_FACTIONS: EventDef[] = [
       choices:[
         { t:'往火光那边去', r:s => { s.flag('saw_black_snake'); s.add({vit:-3,know:3,will:2}); if (s.risk(0.3)) { s.die('死在切城的火里'); return '你往那边走。走到一半，整条街塌了下来。'; } return '你走近了一点，看见一个女孩举着剑，另一个身影在火里笑。你没有再往前。'; } },
         { t:'先救附近的人', r:s => { s.add({fame:3,will:3,vit:-1}); return '你没往那边去。你把楼里的人一个个拖出来，天亮时，城中心那边已经没有声音了。'; } },
-        { t:'离开，这已经不是我的仗了', r:s => { s.leaveCareer(); s.setCareer('流民',0); s.add({fars:3,will:1}); return '你走了。走出城门的时候，背后还在响。'; } }
+        { t:'离开，这已经不是我的仗了', r:s => { s.leaveToRefugee(); s.add({fars:3,will:1}); return '你走了。走出城门的时候，背后还在响。'; } }
       ]
     },
 
@@ -164,7 +183,7 @@ export const URSUS_EVENTS_FACTIONS: EventDef[] = [
     choices:[
       { t:'去新政府做事', r:s => { s.leaveCareer(); s.setCareer('文官',0); s.district=''; s.place='圣骏堡'; s.settlement='town'; s.flag('new_ursus_join'); s.add({fame:2,know:3}); return '你去了。登记的人看到你袖子上的旧颜色，什么也没问。'; } },
       { t:'留在农庄', r:s => { s.place='乡下'; s.flag('farm_life'); s.add({will:3,fars:2,vit:1}); return '你留下了。春天犁地的时候，没人再提圣骏堡。'; } },
-      { t:'把袖标收起来', r:s => { s.leaveCareer(); s.setCareer('流民',0); s.place='乡下'; s.flag('left_reunion'); s.add({fars:3,will:2}); return '你把袖标叠好，放进包底。后来它跟着你搬了三次家。'; } }
+      { t:'把袖标收起来', r:s => { s.leaveToRefugee(); s.place='乡下'; s.flag('left_reunion'); s.add({fars:3,will:2}); return '你把袖标叠好，放进包底。后来它跟着你搬了三次家。'; } }
     ]
   }
 
@@ -195,7 +214,7 @@ export const URSUS_EVENTS_FACTIONS: EventDef[] = [
       id:'hilda_join', w:9, once:true, pri:2,
       cond:s => s.country==='乌萨斯' && s.infected && inYears(1101, 1103)(s) && s.age>=16 && (s.birthCountry==='乌萨斯' || s.year - (s.lastMoveYear || 0) >= 3) &&
                 atPlace(['远北矿区', '乌卡边境', '苔原', '新城', '泽尔格勒', '乡下', '无名村庄', '无名小镇', '某座移动城市'])(s) &&
-                s.career!=='希尔达追随者',
+                s.career!=='希尔达追随者' && !s.has('retired'),
       text:s => '营地里有人在讲道。讲的是一个卡特斯女孩，说她不让人叫先知、智者、圣徒，只要记住她的名字——希尔达。她讲的是：同胞不该烂在这片雪里，还有别的活法。',
       choices:[
         { t:'留下，听她把话说完', r:s => { s.leaveCareer(); s.setCareer('希尔达追随者',0); s.flag('hilda'); s.add({will:4,fame:1}); return '你留下了。散场时有人递给你一碗热水，说：明天还来吗。你说来。'; } },

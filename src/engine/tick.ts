@@ -1,18 +1,19 @@
 import { clamp } from '../util';
-import { CAREERS } from '../data/careers';
-import { localCareer } from '../data/careerTables';
-import { TIMELINE } from '../data/timeline';
+import { CAREERS } from '../data/career/careers';
+import { localCareer } from '../data/career/careerTables';
+import { TIMELINE } from '../data/core/timeline';
 import { CAMPAIGNS } from '../data/campaigns/index';
-import { COUNTRIES } from '../data/countries';
-import { cityDifficulty } from '../data/cityProfile';
+import { COUNTRIES } from '../data/core/countries';
+import { cityDifficulty } from '../data/world/cityProfile';
 import { getPack, placeOwner } from '../data/packs/index';
+import { campaignPerspective } from '../data/career/perspective';
 import { dailyLine, flavorEffect, settlementOf } from './state';
 import { pickEvent } from './events';
 import { checkAchievements } from './achievements';
 import type { State, TickResult } from '../types';
 
 /* 这些行当绑死在地方上：换座城，资历就得重新攒 */
-const SITE_BOUND = ['矿工', '工人', '文官', '农人', '渔民', '研究员', '医者', '教师', '牧民', '猎人', '修士'];
+const SITE_BOUND = ['矿工', '工人', '文官', '农人', '渔民', '研究员', '医者', '牧民', '猎人', '修士'];
 const FREE_MOVE = ['商人', '工匠', '信使', '镖师', '流民', '拾荒', '佣兵', '匪徒'];
 
 const FLAVOR_CN                         = { vit: '体魄', will: '意志', wealth: '财富', fame: '声望', know: '学识', fars: '远见', arts: '源石技艺' };
@@ -35,6 +36,12 @@ function checkDeath(s       )          {
   if (s.age > 60) p += (s.age - 60) * 0.002;
   if (s.stats.vit < 15) p += 0.02;
   if (s.rng() < p) {
+    /* 幼儿重病：给一次缓冲，留下 flag，后续事件里再处理；不直接无选择地判死。 */
+    if (s.age < 6 && ['乌萨斯','维多利亚','谢拉格'].includes(s.country) && !s.has('child_illness')) {
+      s.flag('child_illness');
+      s.logYear('你病得很重。家里连夜去找药，有人去请了医，也有人只是坐在床边守着。', 'event');
+      return false;
+    }
     let causes = s.age < 12
       ? ['一场没来由的急病', '一次意外']
       : s.age < 30
@@ -88,6 +95,7 @@ export function logWorld(s       )       {
     /* 战役阶段已经承担本国历史正文；此时再播本国时间线会重复温德米尔/撤军等消息。 */
     if (s.campaign && own) { s.flags.add('tl' + i + '_' + tl.y); continue; }
     const month = tl.m || (tl.y < s.year ? 12 : (s.month || 1));
+    if (own && s.has('tlskip_' + tl.y + '_' + month)) { s.flags.add('tl' + i + '_' + tl.y); continue; }
     const age = Math.max(0, tl.y - s.birthYear);
     const body = own ? tl.t : (tl.alt || tl.t);
     const text = (tl.y === s.year ? '' : tl.y + ' 年：') + body;
@@ -145,7 +153,7 @@ export function logWorld(s       )       {
       const d = rest[0];
       picked.push({
         ...d,
-        text: (d.tl.y === s.year ? '' : d.tl.y + ' 年：') + (hush .text || '山外传来一些模糊的消息。')
+        text: (d.tl.y === s.year ? '' : d.tl.y + ' 年：') + (Array.isArray(hush.text) ? hush.text[s.year % hush.text.length] : (hush.text || '山外传来一些模糊的消息。'))
       });
     }
   } else {
@@ -201,13 +209,36 @@ function stageMonth(text        )         {
 export function tick(s       )             {
   if (!s.alive) return { kind: 'dead' };
   if (s.pending) return { kind: 'pending' };
+  /* D25 Phase C：旅行/外派到期，回原国家与地点。 */
+  if (s.travel && s.year >= s.travel.untilYear) {
+    const t = s.travel;
+    s.country = t.homeCountry; s.place = t.homePlace;
+    s.travel = undefined;
+    if (s.familyStatus === 'suspended') s.familyStatus = 'retained';
+    /* 注意：D25 的学者讲学也用 kind='study'，只有 D26 留学（入行时留了 host 标记）才走归国分支。 */
+    if (t.kind === 'study' && (s.has('study_abroad_ursus') || s.has('study_abroad_victoria'))) {
+      /* D26：无学校国家留学三年期满。归国去向交给 study_abroad_homecoming 决定，这里先落 flag。 */
+      s.flags.add('study_abroad_returned');
+      s.flags.add('foreign_education');
+      s.logYear('三年学满。你从' + t.hostCountry + '回到' + t.homeCountry + '，行李里多了一箱书。', 'event');
+    } else {
+      s.logYear('你结束了在' + t.hostCountry + '的旅居，回到' + t.homeCountry + '。', 'event');
+    }
+  }
+  if (s.assignment && s.year >= s.assignment.untilYear) {
+    const a = s.assignment;
+    s.country = a.homeCountry; s.place = a.homePlace;
+    s.assignment = undefined;
+    s.logYear('外派期满，你从' + a.hostCountry + '回到' + a.homeCountry + '的原部队。', 'event');
+    s.flag('assignment_returned');
+  }
 
   /* 地点可能被事件改过；聚落类型必须跟着当前地点走，否则会刷出城市场景 */
   const settledNow = settlementOf(s);
   if (settledNow) s.settlement = settledNow;
 
   /* 换了国家，原来的军职和官职就不作数了 */
-  if (s.career && s.careerCountry && s.careerCountry !== s.country &&
+  if (!s.travel && !s.assignment && s.career && s.careerCountry && s.careerCountry !== s.country &&
       ['军人', '文官', '议员', '骑士', '铳骑', '卫士', '藩士', '镖师', '王庭侍从', '公证人'].includes(s.career)) {
     const before = s.career;
     const oldCountry = s.careerCountry;
@@ -301,10 +332,11 @@ export function tick(s       )             {
       campaign: s.campaign.id
     });
     if (stage) {
-      const sm = stageMonth(stage.text);
+      const stageText = (stage.textBy && stage.textBy[campaignPerspective(def, s.career, s)]) || stage.text;
+      const sm = stageMonth(stageText);
       if (sm) {
         /* 卡托加跨年：12 月底开战，1 月 3 日才破墙。 */
-        if (sm < s.month && s.month === 12 && ['katorga', 'chernobog_civil', 'katorga_wall'].includes(s.campaign.id)) {
+        if (sm < s.month && s.month === 12 && ['katorga', 'chernobog_civil'].includes(s.campaign.id)) {
           s.year++;
           s.age = s.year - s.birthYear;
           s.month = sm;
@@ -314,7 +346,7 @@ export function tick(s       )             {
           s.season = Math.floor((sm - 1) / 3);
         }
       }
-      s.logYear(stage.text, 'event');
+      s.logYear(stageText, 'event');
     }
     s.pending = r;
     return { kind: 'event', ev: r };
@@ -485,9 +517,16 @@ export function tick(s       )             {
     if (s.stats.wealth < 0) s.add({ wealth: 1 });   // 还债
 
     /* 负债会伤名声：每年最多掉 1 点，不会直接清零 */
-    if (s.stats.wealth < 0 && s.stats.fame > 0) {
+    const debtKey = 'debt_fame_' + Math.floor(s.year / 3);
+    if (s.stats.wealth < 0 && s.stats.fame > 0 && !s.has(debtKey)) {
+      s.flag(debtKey);
       s.stats.fame = Math.max(0, s.stats.fame - 1);
-      s.logYear('你欠着钱，名字在周围传开了。声望 -1。', 'event');
+      const debtLines = [
+        '你欠着钱，名字在周围传开了。声望 -1。',
+        '债主又找上门。你把能拿出的都拿了出来，声望 -1。',
+        '欠条还在别人手里。街上有人开始绕着你走，声望 -1。'
+      ];
+      s.logYear(debtLines[s.year % debtLines.length], 'event');
     }
 
     /* 成就：数值达标就记一笔（每年结算一次） */
@@ -538,6 +577,8 @@ export function tick(s       )             {
       campaign: s.campaign && s.campaign.id
     });
     s.firedAge[ev.id] = s.age;
+    if (!s.eventUses) s.eventUses = {};
+    s.eventUses[ev.id] = (s.eventUses[ev.id] || 0) + 1;
     s.pending = ev;
     let et = '';
     try { et = typeof ev.text === 'function' ? ev.text(s) : ev.text; } catch (err) { et = ''; }

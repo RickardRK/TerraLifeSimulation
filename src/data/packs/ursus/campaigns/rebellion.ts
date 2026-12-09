@@ -34,7 +34,7 @@ export const rebellion: CampaignDef = {
     {
       text: '1076 年冬，叛乱平定。第六、第八集团军的军旗被收走，番号等着清算；活下来的人先要学会怎么在名册上消失。',
       choices: [
-        { t: '交出兵籍，回地方', roles: ['soldier'], r: s => { s.leaveCareer(); s.setCareer('流民',0); s.add({will:3,fars:2}); return '你把军装叠好，交回去。走出营门的时候，没有人送你。'; } },
+        { t: '交出兵籍，回地方', roles: ['soldier'], r: s => { s.leaveToRefugee(); s.add({will:3,fars:2}); return '你把军装叠好，交回去。走出营门的时候，没有人送你。'; } },
         { t: '留下来等整编', roles: ['soldier'], r: s => { s.add({will:2,fame:-1}); s.flag('rb_wait'); return '你留在了营里。整编的册子一本一本往下发，你的名字在很后面。'; } },
         { t: '去打听那些被裁掉的人', r: s => { s.add({know:3,fars:2,fame:-1}); return '你问了几个人。有人让你别问，有人自己也想知道。'; } }
       ]

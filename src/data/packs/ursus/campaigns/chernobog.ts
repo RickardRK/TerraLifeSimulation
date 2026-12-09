@@ -69,7 +69,7 @@ export const chernobog: CampaignDef = {
       choices: [
         { t: '往南，去新城', r: s => { s.place = '乡下'; s.flag('cg_south'); s.add({ will: 3 }); return '你们往南走。路上开始有人叫这地方「旧城」。'; } },
         { t: '留在这片废墟', r: s => { s.place = '乡下'; s.flag('cg_ruins'); s.add({ will: 2, fars: 2 }); return '你们没走。废墟里能捡的东西比想象的多。'; } },
-        { t: '散了吧', r: s => { s.leaveCareer(); s.setCareer('流民', 0); s.add({ fars: 3 }); return '队伍散了。你最后一个走，把旗子折好塞进包里。'; } },
+        { t: '散了吧', r: s => { s.leaveToRefugee(); s.add({ fars: 3 }); return '队伍散了。你最后一个走，把旗子折好塞进包里。'; } },
         { t: '把记下的名字一人分一份', when: s => s.has('cg_record'), r: s => { s.add({ will: 3, fame: 2, know: 1 }); return '你把纸拆开，一人一份。有人接过去，没说话，只是收好。'; } }
       ]
     }

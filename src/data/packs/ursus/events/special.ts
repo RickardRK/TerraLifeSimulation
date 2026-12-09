@@ -1,7 +1,7 @@
 import type { EventDef } from "../../../../types";
-import { atPlace, inYears } from "../../../cond";
-import { URSUS_DISTRICTS, placesAt } from "../../../misc";
-import { ARMIES } from "../../../armies";
+import { atPlace, inYears } from "../../../core/cond";
+import { URSUS_DISTRICTS, placesAt } from "../../../world/misc";
+import { ARMIES } from "../../../core/armies";
 
 export const URSUS_EVENTS_SPECIAL: EventDef[] = [
 {

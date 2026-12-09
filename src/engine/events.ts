@@ -1,15 +1,15 @@
 import { EVENTS } from '../data/events/index';
-import { EVENT_META } from '../data/eventMeta';
-import { MOBILE_PLACES } from '../data/ursus';
-import { COUNTRIES } from '../data/countries';
-import { tagsOf, RANDOM_TAG_POOL } from '../data/cityProfile';
+import { EVENT_META } from '../data/meta/eventMeta';
+import { MOBILE_PLACES } from '../data/world/ursus';
+import { COUNTRIES } from '../data/core/countries';
+import { tagsOf, RANDOM_TAG_POOL } from '../data/world/cityProfile';
 import { settlementOf } from './state';
 import { getPack } from '../data/packs/index';
-import { careerTypeOf } from '../data/careerTypes';
+import { careerTypeOf } from '../data/career/careerTypes';
 import { CAMPAIGNS } from '../data/campaigns/index';
-import { campaignPerspective } from '../data/perspective';
-import { actorOf, rolesAllow } from '../data/actors';
-import { STAGE_EXTRAS } from '../data/stageExtras';
+import { campaignPerspective } from '../data/career/perspective';
+import { actorOf, rolesAllow } from '../data/core/actors';
+import { STAGE_EXTRAS } from '../data/world/stageExtras';
 import type { State, EventDef, Choice, LogKind } from '../types';
 
 function lifecycleOk(e: EventDef, s: State): boolean {
@@ -86,6 +86,10 @@ for (const e of EVENTS) {
   MUST_BY_YEAR.set(e.must, arr);
 }
 
+/* D26：留学归国事件由 tick 设置的 flag 触发，必须优先于普通事件，
+   否则可能拖到玩家忘记自己刚回来。事件本体在 data/events/study_abroad.ts。 */
+const STUDY_RETURN_EVENT = EVENTS.find(e => e.id === 'study_abroad_homecoming') || null;
+
 /** 选项可能是数组，也可能是按状态生成数组的函数 */
 export function resolveChoices(ev: EventDef | null, s: State): Choice[] {
   if (!ev) return [];
@@ -97,8 +101,8 @@ export function resolveChoices(ev: EventDef | null, s: State): Choice[] {
     /* 兜底：条件把选项筛到只剩一条时，给一条「什么也不做」，别让玩家没有选择 */
     if (out.length < 2) {
       out.push({
-        t: '（什么也不做，等这段过去）',
-        r: (st: State) => { st.add({ will: 1 }); return '你什么也没做。日子照样过去了。'; }
+        t: '先按原样过下去',
+        r: (st: State) => { st.add({ will: 1, fars: 1 }); return '你没有动。日子照原样往前过，街上的人换了一批，事情也就淡了。'; }
       });
     }
     return out;
@@ -123,7 +127,17 @@ export const LAST_EVENT_YEAR = 1103;
 
 /* 1103 是过渡年：只放行条件里明确写死 1103 的事件（新乌萨斯已前移到 1102），其余帝国时期的日常事不再发生 */
 export function careerEntryOpen(s: State, e: EventDef): boolean {
+  /* 学生毕业转学者是同一段学业线，不受“换工作冷却”卡住 */
+  if (e.id === 'scholar_graduation' && s.career === '学生') return !s.has('retired');
   return !e.careerEntry || (!s.has('retired') && s.year - (s.lastCareerChangeYear || 0) >= 3);
+}
+
+const VISITOR_BLOCK_ID = /(parliament|_mp($|_)|coup|tara_|reunion_|deep_pool|selfsave|royal_|army_|enlist|conscript|migration|migrate|transfer|settle|emigrat)/;
+/* 旅行/外派期间：默认只开日常、职业、学院、商业；政治/参军/永久迁移显式 block。 */
+export function visitorBlocked(s: State, e: EventDef): boolean {
+  if (!s.travel && !s.assignment) return false;
+  if (e.careerEntry) return true;
+  return VISITOR_BLOCK_ID.test(e.id || '');
 }
 
 function lateOnly(e: EventDef): boolean {
@@ -132,20 +146,20 @@ function lateOnly(e: EventDef): boolean {
 
 
 /* 特殊职业的人，不再被「择业/第一份活/搬家/征兵」这类通用市民事件找上门 */
-const SPECIAL_JOBS = new Set(['整合运动', '自救军', '深池', '学生', '内卫', '图林追随者', '起义矿工', '王庭军']);
+const SPECIAL_JOBS = new Set(['整合运动', '自救军', '深池', '内卫', '图林追随者', '起义矿工', '王庭军']);
 /* 这些是「体面人才能碰上」的机会：感染者 + 严苛政策下不刷 */
 const BRIGHT_EVENTS = new Set(['promo_ceremony', 'promo_exam', 'gododdin_envoy', 'kastrel_ledger',
   'ursus_grain_deal', 'trader_house', 'child_market', 'teen_first_job']);
 const HOSTILE_POLICY = new Set(['purge', 'quarantine', 'restricted']);
 
 /* 希尔达追随者：只能跟着队伍行动，其他事件一律不刷 */
-const HILDA_EVENTS = new Set(['echo_hilda', 'hilda_convoy', 'hilda_kingdom', 'hilda_leave', 'hilda_move', 'hilda_song', 'hilda_child', 'hilda_winter', 'hilda_mourn', 'hilda_search', 'hilda_march_1101', 'infected_sweep',
+const HILDA_EVENTS = new Set(['echo_hilda', 'hilda_convoy', 'hilda_kingdom', 'hilda_leave', 'hilda_move', 'hilda_song', 'hilda_child', 'hilda_winter', 'hilda_mourn', 'hilda_search', 'hilda_march_1101', 'hilda_end_1103', 'infected_sweep',
   'body_breakdown', 'payday_feast', 'witness_death', 'arts_work']);
 
 /* 阵营事件的白名单前缀；特殊职业只刷这些 + 少数个人事件 */
 const FACTION_EVENT = /^(echo_|reunion_|tulin_|tara_|deep_pool|hilda_|miner_|student_|blade_|court_|vic_selfsave|vic_sarkaz|deep_pool_|dead_mire|fire_return|tara_nasrsha|zerograd_joint_|ursus_saint_enters|time_forward|ursus_1102_capital|ursus_black_snake)/;
-const PERSONAL_OK = new Set(['body_breakdown', 'payday_feast', 'witness_death', 'med_cost',
-  'old_body', 'friend_death', 'infected_checkup', 'infected_jobless', 'infected_sweep']);
+const PERSONAL_OK = new Set(['body_breakdown', 'payday_feast', 'witness_death', 'med_cost', 'ursus_tulin', 'ursus_collapse_witness',
+  'old_body', 'friend_death', 'infected_checkup', 'infected_sweep', 'scholar_graduation']);
 
 const CIVIL_EVENTS = new Set(['teen_work', 'teen_first_job', 'child_crew', 'victim_market', 'conscript', 'vic_move', 'ursus_ushop', 'ursus_shop', 'ursus_1096_call', 'ursus_1101_trouble', 'ursus_1102_call', 'vic_duke_levy', 'vic_war_news', 'vic_war_1098', 'vic_war_outbreak', 'tag_military_levy']);
 
@@ -158,14 +172,15 @@ export function pickEvent(s: State): EventDef | null {
     const def = CAMPAIGNS[s.campaign.id];
     const stage = def && def.stages[s.campaign.stage];
     if (!stage) { s.campaign = undefined; return null; }
+    const stagePersp = campaignPerspective(def, s.career, s);
     return {
       id: 'camp_' + s.campaign.id + '_' + s.campaign.stage,
       w: 1,
       once: false,
       cond: () => true,
-      text: () => stage.text,
+      text: () => (stage.textBy && stage.textBy[stagePersp]) || stage.text,
       choices: () => {
-        const persp = campaignPerspective(def, s.career, s);
+        const persp = stagePersp;
         const base = (stage.choicesBy && stage.choicesBy[persp]) || stage.choices;
         const tbl = STAGE_EXTRAS[s.campaign.id];
         const ex = tbl && (tbl[s.campaign.stage + 1] || tbl[s.campaign.stage]);
@@ -186,12 +201,20 @@ export function pickEvent(s: State): EventDef | null {
   if (musts) {
     for (const e of musts) {
       if (e.once && s.fired.has(e.id)) continue;
+      if (visitorBlocked(s, e)) continue;
       if (s.flags.has('campaign_' + s.year + '_' + s.month) && startsCampaign(e)) continue;
       if (!lifecycleOk(e, s)) continue;
       if (pack?.eventAllowed && !pack.eventAllowed(e, s)) continue;
       if (!careerEntryOpen(s, e)) continue;
       if (e.month !== undefined && s.month !== e.month) continue;
       try { if (e.cond(s)) return e; } catch (err) { /* 条件写错就当不满足 */ }
+    }
+  }
+
+  /* 留学归国：flag 由 tick 在三年期满时设置，先于普通事件结算去向。 */
+  if (STUDY_RETURN_EVENT && s.has('study_abroad_returned') && !s.has('study_abroad_settled')) {
+    if (!s.fired.has(STUDY_RETURN_EVENT.id) && lifecycleOk(STUDY_RETURN_EVENT, s) && STUDY_RETURN_EVENT.cond(s)) {
+      return STUDY_RETURN_EVENT;
     }
   }
 
@@ -216,20 +239,17 @@ export function pickEvent(s: State): EventDef | null {
     for (const t of RANDOM_TAG_POOL) if (s.has('tag_' + t)) cityTags.push(t);
   }
 
+  const hostilePolicy = s.infected && HOSTILE_POLICY.has(((COUNTRIES[s.country] || {}) as any).infectedPolicy || 'mixed');
   const cands = (CANDIDATES.get(s.country) || EVENTS).filter(e => {
     /* 带 must 的事件只在它那一年出现，绝不进普通池 */
     if (e.must) return false;
+    if (visitorBlocked(s, e)) return false;
     if (s.flags.has('campaign_' + s.year + '_' + s.month) && startsCampaign(e)) return false;
     if (!lifecycleOk(e, s)) return false;
     if (pack?.eventAllowed && !pack.eventAllowed(e, s)) return false;
     /* 退休后不再进入新职业；同一年也不连续择业 */
     if (!careerEntryOpen(s, e)) return false;
-    /* 感染者 + 严苛政策：机会类事件不刷 */
-    if (s.infected) {
-      const pol = (COUNTRIES[s.country] || {}).infectedPolicy || 'mixed';
-      if (HOSTILE_POLICY.has(pol) && BRIGHT_EVENTS.has(e.id) && s.rng() < 0.7) return false;
-    }
-    /* 希尔达追随者：只刷队伍相关的事 */
+      /* 希尔达追随者：只刷队伍相关的事 */
     if (s.career === '希尔达追随者' && !HILDA_EVENTS.has(e.id)) return false;
     /* 特殊职业：只刷阵营事件与少数个人事件，别的都不刷 */
     if (SPECIAL_JOBS.has(s.career) && !FACTION_EVENT.test(e.id) && !PERSONAL_OK.has(e.id)) return false;
@@ -274,7 +294,7 @@ export function pickEvent(s: State): EventDef | null {
     /* 可重复事件有冷却，避免同一件事年年找上门 */
     const last = s.firedAge[e.id];
     /* 内卫的日常轮值事件本来就少，拉长冷却，宁可多出几个空月，也别连续看到同一张面具。 */
-    const repeatCooldown = s.career === '内卫' && /^blade_/.test(e.id) ? 15 : 9;
+    const repeatCooldown = e.cooldown !== undefined ? e.cooldown : (s.career === '内卫' && /^blade_/.test(e.id) ? 15 : 9);
     if (!e.once && last !== undefined && s.age - last < repeatCooldown) return false;
     try { return !!e.cond(s); } catch (err) { return false; }
   });
@@ -291,6 +311,8 @@ export function pickEvent(s: State): EventDef | null {
   /* 番号对口：同一个集团军的战役，撞上的概率高三倍 */
   const effW = (e: EventDef): number => {
     let w = e.w;
+    /* 感染者 + 严苛政策：用权重代替 filter 里抽随机数，避免污染主 RNG 流 */
+    if (hostilePolicy && BRIGHT_EVENTS.has(e.id)) w *= 0.3;
     if (e.army && s.army && e.army.includes(s.army)) w *= 3;
     /* 自己行当的事更容易遇上 */
     if (e.jobs && e.jobs.includes(s.career)) w *= 2.5;
@@ -338,6 +360,10 @@ export function choose(s: State, idx: number, list?: Choice[]): { text: string; 
     if (!def || camp.stage >= def.stages.length) {
       campaignEnded = true;
       const spent = camp.day || 1;
+      /* 战役阶段已经讲过这段历史；把覆盖月份记下来，避免收尾补录时重复播本国时间线。 */
+      const startM = camp.startedYear * 12 + camp.startedMonth - 1;
+      const endM = s.year * 12 + s.month - 1;
+      for (let m = startM; m <= endM; m++) s.flags.add('tlskip_' + Math.floor(m / 12) + '_' + (m % 12 + 1));
       s.campaign = undefined;
       /* 战役按天算，收尾时把用掉的天数折算成月份，别让时间凭空跳走 */
       s.skipMonths = (s.skipMonths || 0) + Math.max(0, Math.round(spent / 30));
@@ -350,7 +376,10 @@ export function choose(s: State, idx: number, list?: Choice[]): { text: string; 
     }
   }
   let result = '';
+  const prevEventId = (s as any)._currentEventId;
+  (s as any)._currentEventId = ev.id;
   try { result = ch.r(s) || ''; } catch (err) { result = '（……）'; }
+  finally { (s as any)._currentEventId = prevEventId; }
   s.logYear(result, 'choice' as LogKind);
   if (campaignEnded) s.logYear('战役结束了。', 'milestone');
   if (s.campaign && (s.campaign as any).entry) (s.campaign as any).entry = false;

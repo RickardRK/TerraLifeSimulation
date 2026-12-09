@@ -1,5 +1,5 @@
 import type { EventDef } from '../../../../../../types';
-import { atPlace, inYears } from '../../../../../cond';
+import { atPlace, inYears } from '../../../../../core/cond';
 
 export const URSUS_CAREER_REUNION: EventDef[] = [
 {
@@ -9,7 +9,7 @@ export const URSUS_CAREER_REUNION: EventDef[] = [
       choices:[
         { t:'跟着小队走', r:s => { s.add({vit:-1,will:3,fame:1}); s.place='乡下'; return '你们走过七个村子。有人给饭，有人关门，有人去报了官。'; } },
         { t:'留下来做联络', r:s => { s.add({know:2,fars:2}); s.place='远北矿区'; s.flag('reunion_contact'); return '你留下做联络。名单记在脑子里，不落纸。'; } },
-        { t:'趁还没闹大，走', r:s => { s.leaveCareer(); s.setCareer('流民',0); s.flag('left_reunion'); s.add({fars:3,will:2}); s.place='乡下'; return '你走了。后来听说那支小队没剩几个人。'; } }
+        { t:'趁还没闹大，走', r:s => { s.leaveToRefugee(); s.flag('left_reunion'); s.add({fars:3,will:2}); s.place='乡下'; return '你走了。后来听说那支小队没剩几个人。'; } }
       ]
     },
 {
@@ -20,7 +20,7 @@ export const URSUS_CAREER_REUNION: EventDef[] = [
       choices:[
         { t:'跟着去', r:s => { s.flag('reunion_rescue'); s.add({vit:-3,will:4,fame:3}); if (s.chance(0.35)) { s.add({vit:-5}); s.expose(6); return '你去了。回来的路上少了四个人，其中一个替你挡了一下。'; } return '你去了。人是夺回来了，可她走下舷梯的时候，眼睛把每个人都过了一遍，像在认罪人。'; } },
         { t:'不去，留下看家', r:s => { s.add({will:2,know:1}); return '你留下看营地。回来的人没说话，先把旗子收了下来。'; } },
-        { t:'趁这一夜走掉', r:s => { s.flag('left_reunion'); s.leaveCareer(); s.setCareer('流民',0); s.add({fars:4,will:2}); return '你走了。第二天听说他们成了，也听说死了不少人。'; } }
+        { t:'趁这一夜走掉', r:s => { s.flag('left_reunion'); s.leaveToRefugee(); s.add({fars:4,will:2}); return '你走了。第二天听说他们成了，也听说死了不少人。'; } }
       ]
     },
 {
@@ -33,7 +33,7 @@ export const URSUS_CAREER_REUNION: EventDef[] = [
       choices:[
         { t:'跟着她走', r:s => { s.flag('talulah'); s.place='切尔诺伯格'; s.add({will:3,fame:1}); return '你跟着走了。走到城下的时候，队伍已经比出发时多了三倍。'; } },
         { t:'留在原地，继续联络', r:s => { s.add({fars:2,know:1}); s.flag('reunion_contact'); return '你留了下来。后来城里的消息一条条传回来，都是坏消息。'; } },
-        { t:'退出队伍', r:s => { s.leaveCareer(); s.setCareer('流民',0); s.flag('left_reunion'); s.add({fars:3,will:1}); return '你把袖标摘了下来。谁也没拦你。'; } }
+        { t:'退出队伍', r:s => { s.leaveToRefugee(); s.flag('left_reunion'); s.add({fars:3,will:1}); return '你把袖标摘了下来。谁也没拦你。'; } }
       ]
     },
 { id:'reunion_oath_early', w:5, once:false, cond:s => s.country==='乌萨斯' && s.career==='整合运动' && inYears(1096, 1099)(s) && s.age>=16,
@@ -44,6 +44,36 @@ export const URSUS_CAREER_REUNION: EventDef[] = [
         { t:'不系，揣进兜里', r:s => { s.add({fars:2,will:1}); return '你把布条收起来。需要的时候再拿出来。'; } }
       ] },
 {
+      id:'reunion_uka_arrival', w:10, once:true, pri:2, must:1099, month:2,
+      cond: s => s.country==='乌萨斯' && s.career==='整合运动' && s.place==='乌卡边境' && s.year===1099 && s.has('uk_farm') && s.age>=16,
+      text: s => '冬天走到头，乌卡边境的农庄终于有了个样子：几排修起来的屋子，一块翻过的地，和一口还没打到底的井。九说，先把人安顿下来，再谈别的。',
+      choices: [
+        { t:'跟着修屋子，先把冬天熬过去', r: s => { s.flag('reunion_farm_built'); s.add({vit:-2, will:2, fame:1}); return '你搬了几天木头。屋子不高，但能挡风；第一批住进去的人把门关上时，没有再出来道谢。'; } },
+        { t:'去周围收拢还没走的人', r: s => { s.flag('reunion_farm_open'); s.add({fars:2, know:2, fame:2}); return '你走了几个村子。有人愿意来，有人只收下药，问你们什么时候走。'; } },
+        { t:'先管药和伤员', r: s => { s.flag('reunion_farm_medicine'); s.add({know:2, will:2}); return '你把药按人头分下去。分到最后，自己的那份也放回了箱子里。'; } }
+      ]
+    },
+    {
+      id:'reunion_farm_winter', w:9, once:true, pri:2,
+      cond: s => s.country==='乌萨斯' && s.career==='整合运动' && s.place==='乌卡边境' && s.year===1100 && s.has('uk_farm') && s.age>=16,
+      text: s => '第二个冬天，农庄的人比去年多了一倍。粮仓见底，井水开始发苦；外面有人说，第一集团军正在往这一带调人。',
+      choices: [
+        { t:'先收人，粮不够再想办法', r: s => { s.flag('reunion_farm_refugees'); s.add({fame:3, will:2, wealth:-2}); return '你又收下一批人。粮不够，就把一天两顿改成一顿；没人说走。'; } },
+        { t:'关上门，先保住农庄', r: s => { s.flag('reunion_farm_closed'); s.add({will:2, fars:2, fame:-2}); return '你把门关上了。外面的人敲了很久，后来不敲了。'; } },
+        { t:'带人去镇上换粮', r: s => { s.flag('reunion_farm_trade'); s.add({fars:3, know:1, wealth:1}); return '你带人去了镇上。换回来的粮不多，但够撑到开春。'; } }
+      ]
+    },
+    {
+      id:'reunion_farm_1101', w:9, once:true, pri:2, month:9,
+      cond: s => s.country==='乌萨斯' && s.career==='整合运动' && s.place==='乌卡边境' && s.year===1101 && s.has('uk_farm') && s.age>=16,
+      text: s => '秋天，第一集团军的哨卡往前推了一截。农庄的井和粮仓都在他们眼皮底下；九说，再不走，就走不了了。',
+      choices: [
+        { t:'留下来，把最后一季收完', r: s => { s.flag('reunion_farm_last_harvest'); s.add({will:3, vit:-2, fame:2}); return '你们把最后一季收完了。粮装上车的时候，哨卡那边已经升了旗。'; } },
+        { t:'带人先撤，地不要了', r: s => { s.flag('reunion_farm_left'); s.add({fars:3, will:2, fame:-1}); return '你带着人走了。地还在地里，井还在原处，没有人回头。'; } },
+        { t:'去和军队谈，换一条路', r: s => { s.flag('reunion_farm_talk'); s.add({know:2, fame:1, will:-1}); return '你去谈了。对面的人听完，只说：你们能走，但得留下名字。'; } }
+      ]
+    },
+{
     id:'reunion_merged_force', w:7, once:true, pri:1, must:1102, month:3,
     cond:s => s.country==='乌萨斯' && s.has('reunion_merge') && s.career==='整合运动' && s.year===1102 && s.month>=2 && s.age>=16
       && atPlace(['泽尔格勒','乌卡边境','乡下','苔原','无名村庄','新城'])(s),
@@ -51,7 +81,7 @@ export const URSUS_CAREER_REUNION: EventDef[] = [
     choices:[
       { t:'跟着去圣骏堡', r:s => { s.flag('to_capital'); s.place='圣骏堡'; s.add({will:3,fame:2}); return '队伍往圣骏堡走。路上有人加入，也有人悄悄离开。'; } },
       { t:'留在农庄种地', r:s => { s.flag('farm_life'); s.place='乌卡边境'; s.add({will:2,know:2,vit:1}); return '你留下了。第二年开春，农庄的麦子出得比想象中好。'; } },
-      { t:'带自己的人走', r:s => { s.flag('reunion_splinter'); s.leaveCareer(); s.setCareer('流民',0); s.place='乡下'; s.add({fars:3,fame:1}); return '你带走了十几个人。塔露拉看着你们走，没有拦。'; } }
+      { t:'带自己的人走', r:s => { s.flag('reunion_splinter'); s.leaveToRefugee(); s.place='乡下'; s.add({fars:3,fame:1}); return '你带走了十几个人。塔露拉看着你们走，没有拦。'; } }
     ]
   },
 {
@@ -63,7 +93,7 @@ export const URSUS_CAREER_REUNION: EventDef[] = [
     choices:[
       { t:'把看见的说出来', r:s => { s.add({will:3,fame:2}); return '你说了。听的人沉默了一会儿，说：那也挺好。'; } },
       { t:'什么也不说', r:s => { s.add({fars:3,will:1}); return '你没说。后来那些版本越传越远，你也就懒得再纠正。'; } },
-      { t:'离开这群人', r:s => { s.leaveCareer(); s.setCareer('流民',0); s.flag('left_reunion'); s.add({fars:2,will:2}); return '你收拾了东西。走的时候，他们还在讲。'; } }
+      { t:'离开这群人', r:s => { s.leaveToRefugee(); s.flag('left_reunion'); s.add({fars:2,will:2}); return '你收拾了东西。走的时候，他们还在讲。'; } }
     ]
   },
 {
@@ -79,7 +109,7 @@ export const URSUS_CAREER_REUNION: EventDef[] = [
     choices:[
       { t:'继续做下去', r:s => { s.add({will:3,fame:1}); return '你继续做。名字没变，位置也没变。'; } },
       { t:'要求去前面', r:s => { s.add({vit:-2,fame:2,will:2}); if (s.risk(0.25)) { s.add({vit:-4}); return '你去了前面，也挂了彩。'; } return '你去了前面，干得比想的好。'; } },
-      { t:'退到队伍外面', r:s => { s.leaveCareer(); s.setCareer('流民',0); s.flag('left_reunion'); s.add({fars:3,will:1}); return '你退了出来。没有人来问你为什么。'; } }
+      { t:'退到队伍外面', r:s => { s.leaveToRefugee(); s.flag('left_reunion'); s.add({fars:3,will:1}); return '你退了出来。没有人来问你为什么。'; } }
     ]
   },
 {

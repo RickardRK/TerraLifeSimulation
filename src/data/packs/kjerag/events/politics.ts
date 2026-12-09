@@ -1,5 +1,5 @@
 import type { EventDef } from "../../../../types";
-import { atPlace, careerIn, inYears } from "../../../cond";
+import { atPlace, careerIn, inYears } from "../../../core/cond";
 
 export const KJ_EVENTS_POLITICS: EventDef[] = [
 {
@@ -48,9 +48,9 @@ export const KJ_EVENTS_POLITICS: EventDef[] = [
     return `十二月的大典到了。三族、蔓珠院、喀兰贸易，还有从山口进来的外人，全都聚在圣山脚下。${who}有人说这是千年未有的大典，也有人说这是千年未有的麻烦。`;
   },
   choices:[
-    { t:'去圣山，看看会发生什么', r:s => { s.flag('kj_assembly_origin=' + s.place); s.startCampaign('kjerag_assembly'); s.add({will:2}); return '你收好行囊，往图里卡姆的站台走。雪比往年深，路上的人比往年多。'; } },
+    { t:'去圣山，看看会发生什么', r:s => { s.flag('kj_assembly_origin=' + s.place); s.startCampaign('kjerag_assembly'); s.add({will:2}); return '你收好行囊，往圣山脚下的站台走。雪比往年深，路上的人比往年多。'; } },
     { t:'留在村里看家', r:s => { s.flag('skipped_assembly'); s.add({will:1,fars:1}); return '你留下了。大典的钟声从山上滚下来，全村都听见了。'; } },
-    { t:'跟着喀兰贸易的车队上去', r:s => { s.flag('kj_assembly_origin=' + s.place); s.startCampaign('kjerag_assembly'); s.add({know:2,fame:1}); return '你坐上货车的后斗。车队先往图里卡姆站台开，再换乘上山。一路上没人说话。'; } }
+    { t:'跟着喀兰贸易的车队上去', r:s => { s.flag('kj_assembly_origin=' + s.place); s.startCampaign('kjerag_assembly'); s.add({know:2,fame:1}); return '你坐上货车的后斗。车队先往圣山脚下的站台开，再换乘上山。一路上没人说话。'; } }
   ]
 },
 {

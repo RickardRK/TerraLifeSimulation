@@ -1,5 +1,5 @@
 import type { EventDef } from "../../../../../types";
-import { atPlace, inYears } from "../../../../cond";
+import { atPlace, inYears } from "../../../../core/cond";
 
 /* 谢拉格职业事件：KJ_EVENTS_CAREER_PLACES。按层级拆分，事件 id 与顺序由 index.ts 统一维护。 */
 

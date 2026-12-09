@@ -1,5 +1,5 @@
 import type { EventDef } from "../../types";
-import { careerIn } from "../cond";
+import { careerIn } from "../core/cond";
 
 export const EVENTS: EventDef[] = [
 
@@ -58,7 +58,7 @@ export const EVENTS: EventDef[] = [
     text:s => '家主问你，还认不认这个姓。他说得很平静，像是在问天气。',
     choices:[
       { t:'认', r:s => { s.add({fame:2,will:-1}); s.setCareer('匪徒',2); return '你留下了。第二天，你的名字被写进了家族的名册，排得比较靠后。'; } },
-      { t:'不认，走', r:s => { s.exile(); s.setCareer('流民',0); s.add({will:5,fame:-3}); return '你走了。没有人拦你，也没有人送你。走出城门的时候，你听见身后有人在关门。'; } },
+      { t:'不认，走', r:s => { s.exile(); s.leaveToRefugee(); s.add({will:5,fame:-3}); return '你走了。没有人拦你，也没有人送你。走出城门的时候，你听见身后有人在关门。'; } },
       { t:'不认，但要把话说清楚', r:s => { s.add({will:4,know:2,fame:1}); if (s.chance(0.35)) { s.add({vit:-5}); return '你把话说完，家主听完，抬手让人把门关上。你是被抬出去的。'; } return '你说完了。家主没有回答，只是摆了摆手。你走出去的时候，没有人跟上来。'; } }
     ]
   }

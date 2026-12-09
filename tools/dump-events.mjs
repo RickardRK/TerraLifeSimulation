@@ -4,14 +4,14 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { EVENTS } from '../dist/data/events/index.js';
-import { TIMELINE } from '../dist/data/timeline.js';
+import { TIMELINE } from '../dist/data/core/timeline.js';
 import { CAMPAIGNS } from '../dist/data/campaigns/index.js';
-import { COUNTRIES } from '../dist/data/countries.js';
+import { COUNTRIES } from '../dist/data/core/countries.js';
 import {
   DAILY_BABY, DAILY_YOUNG, DAILY_ADULT, DAILY_OLD, DAILY_WORLD,
   SETTLEMENT_DAILY, TAG_DAILY, WORLD_EGGS, VICTORIA_DAILY, DISTRICTS_DAILY,
   SEASON_DAILY
-} from '../dist/data/misc.js';
+} from '../dist/data/world/misc.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = [];

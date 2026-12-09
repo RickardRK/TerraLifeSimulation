@@ -13,7 +13,6 @@ import { north_mine } from './north_mine';
 import { bloodpeak } from './bloodpeak';
 import { rebellion } from './rebellion';
 import { peterheim } from './peterheim';
-import { katorga_wall } from './katorga_wall';
 import { uka_farm } from './uka_farm';
 import { capital_coup } from './capital_coup';
 import { new_ursus_order } from './new_ursus_order';
@@ -36,7 +35,6 @@ export const CAMPAIGNS_URSUS: Record<string, CampaignDef> = {
   bloodpeak,
   rebellion,
   peterheim,
-  katorga_wall,
   uka_farm,
   capital_coup,
   new_ursus_order,

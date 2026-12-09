@@ -1,5 +1,6 @@
+import { atCareerPlace } from "../../../../../core/cond";
 import type { EventDef } from '../../../../../../types';
-import { atPlace, inYears } from '../../../../../cond';
+import { atPlace, inYears } from '../../../../../core/cond';
 
 export const URSUS_CAREER_MINER: EventDef[] = [
 {
@@ -16,7 +17,7 @@ export const URSUS_CAREER_MINER: EventDef[] = [
     },
 {
       id:'ursus_mine_picket', settlement:['town','wild'], w:7, once:true, pri:1,
-      cond:s => s.country==='乌萨斯' && s.career==='矿工' && atPlace(['远北矿区', '乡下', '新城'])(s) && s.year<=1102 && s.age>=17,
+      cond:s => s.country==='乌萨斯' && s.career==='矿工' && atCareerPlace(s) && s.year<=1102 && s.age>=17,
       text:s => '纠察队在井口设了卡：体检没过的一律调去最深的那条巷道，那儿给的钱多一倍。可这井里一半的人都有病，只是没人手上拿着牌子——他们本来就是被派下来的人。',
       choices:[
         { t:'照旧下井，别多话', r:s => { s.add({vit:-2,will:2}); s.expose(4); return '你照旧下去。最深的那条巷道热得像炉子，没人待得久。'; } },
@@ -37,7 +38,7 @@ export const URSUS_CAREER_MINER: EventDef[] = [
     },
 {
     id:'miner_quota_old', w:6, once:false, settlement:['town','wild'],
-    cond:s => s.country==='乌萨斯' && s.career==='矿工' && atPlace(['远北矿区','新城','无名小镇','布列斯克','乡下'])(s) && inYears(1095, 1100)(s) && s.age>=16,
+    cond:s => s.country==='乌萨斯' && s.career==='矿工' && atCareerPlace(s) && inYears(1095, 1100)(s) && s.age>=16,
     text:s => '定额又往上提了一格。井下的支架还是去年那批，有几根已经弯了。工头说：先干着，等上面拨料。',
     choices:[
       { t:'照定额干', r:s => { s.add({wealth:1,vit:-2}); return '你干满了。上来的时候，手指头抖得端不住碗。'; } },

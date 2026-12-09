@@ -9,10 +9,10 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { EVENTS } from '../dist/data/events/index.js';
-import { COUNTRIES } from '../dist/data/countries.js';
-import { CAREERS } from '../dist/data/careers.js';
-import { LOCAL_CAREERS } from '../dist/data/careerTables.js';
-import { placesAt } from '../dist/data/misc.js';
+import { COUNTRIES } from '../dist/data/core/countries.js';
+import { CAREERS } from '../dist/data/career/careers.js';
+import { LOCAL_CAREERS } from '../dist/data/career/careerTables.js';
+import { placesAt } from '../dist/data/world/misc.js';
 import { getPack } from '../dist/data/packs/index.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');

@@ -1,5 +1,5 @@
 import type { EventDef } from "../../../../types";
-import { atPlace, careerIn, inYears } from "../../../cond";
+import { atPlace, careerIn, inYears } from "../../../core/cond";
 
 export const KJ_EVENTS_FACTIONS: EventDef[] = [
 {
@@ -10,7 +10,7 @@ export const KJ_EVENTS_FACTIONS: EventDef[] = [
     choices:[
       { t:'按家里说的守口', r:s => { s.add({know:3,will:2,fame:1}); return '你没有问。白布挂了七天，货栈照常开门；第八天，账房那页新账被人撕走了。'; } },
       { t:'去后门找管事问清楚', r:s => { s.add({fars:3,know:2,will:1}); if (s.chance(0.3)) { s.add({fame:-2}); return '管事没有回答，只让你把一箱货送到科林斯镇。箱子里没有货，只有一张写着日期的纸。'; } return '管事看了你很久，说：家主没死，但这话你最好当没听过。'; } },
-      { t:'把消息递给蔓珠院', r:s => { s.add({will:3,fame:2,wealth:-2}); if (s.chance(0.3)) { s.leaveCareer(); s.setCareer('流民',0); return '你把消息送了出去。蔓珠院收下了，布朗陶也很快知道了；第二天，货栈的名册上没有你的名字。'; } return '你把消息送了出去。蔓珠院没有公开，但从此对你客气了一层。'; } }
+      { t:'把消息递给蔓珠院', r:s => { s.add({will:3,fame:2,wealth:-2}); if (s.chance(0.3)) { s.leaveToRefugee(); return '你把消息送了出去。蔓珠院收下了，布朗陶也很快知道了；第二天，货栈的名册上没有你的名字。'; } return '你把消息送了出去。蔓珠院没有公开，但从此对你客气了一层。'; } }
     ]
   }
 ];

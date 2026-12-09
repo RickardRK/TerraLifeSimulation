@@ -1,15 +1,15 @@
 import type { EventDef } from "../../../../types";
-import { careerIn } from '../../../cond';
-import { atPlace, inYears } from "../../../cond";
-import { URSUS_DISTRICTS, placesAt } from "../../../misc";
-import { ARMIES } from "../../../armies";
+import { careerIn } from '../../../core/cond';
+import { atPlace, inYears } from "../../../core/cond";
+import { URSUS_DISTRICTS, placesAt } from "../../../world/misc";
+import { ARMIES } from "../../../core/armies";
 
 /* 乌萨斯事件：学生与学校（彼得海姆、传单、抓捕、游行、卡托加）（9 个事件） */
 export const URSUS_EVENTS_STUDENT: EventDef[] = [
 {
       id:'ursus_peterheim', w:8, once:true, pri:1,
-      cond:s => s.country==='乌萨斯' && s.place==='切尔诺伯格' && s.year===1096 && s.month===12 && s.age>=13 && s.age<=19 && (careerIn(['学生'])(s) || s.has('student_council')),
-      text:s => '学校的门被人从外面钉死了，说是「为了安全」。楼里的粮食按人头分，第三天开始有人抢。有人提议把教室改成据点，把楼梯口守住。',
+      cond:s => s.country==='乌萨斯' && s.place==='切尔诺伯格' && s.year===1097 && s.month===1 && s.age>=13 && s.age<=19 && (careerIn(['学生'])(s) || s.has('student_council')),
+      text:s => '学校的门被人在一个月前从外面钉死了，说是「为了安全」。楼里的粮食按人头分，第三天开始有人抢。有人提议把教室改成据点，把楼梯口守住。',
       choices:[
         { t:'守住楼梯口', r:s => { s.add({fame:4,will:4,vit:-2}); if (s.chance(0.3)) { s.add({vit:-7}); return '你们守了六天。第七天，门被打开了，但里面已经不像学校了。'; } return '你们守住了。后来有人在楼梯上刻了一行字，被新来的学生磨掉了。'; } },
         { t:'一个人躲进锅炉房', roles:['civilian','student','noble','infected','retired'], r:s => { s.add({fars:3,will:2}); return '你在锅炉房躲到最后。出来时，楼里安静得不像话。'; } },
@@ -34,7 +34,7 @@ export const URSUS_EVENTS_STUDENT: EventDef[] = [
 
 {
       id:'student_katorga', w:9, once:true, pri:1,
-      cond:s => s.country==='乌萨斯' && s.has('student_arrested') && s.year===1102 && s.month<=3 && s.age>=16,
+      cond:s => s.country==='乌萨斯' && s.has('student_arrested') && s.year===1102 && s.month<=2 && s.age>=16,
       text:s => '卡托加区的墙很高，可墙外堆着的东西更高——有人把伊戈尔的雕像推过来，一层层垫在墙角。等到夜里，第一批人踩着雕像往上爬。',
       choices:[
         { t:'跟着爬上去', r:s => { s.flag('katorga_break'); s.add({vit:-4,will:5,fame:4}); s.expose(6); s.place='圣骏堡'; return '你爬上去了。墙头上一排人，下面有人在喊你的名字。'; } , when:s => s.place!=='圣骏堡' },

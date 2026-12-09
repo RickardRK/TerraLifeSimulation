@@ -1,18 +1,18 @@
-import { COUNTRIES, PLAYABLE_COUNTRIES } from '../data/countries';
-import { CAREERS } from '../data/careers';
-import { localCareer } from '../data/careerTables';
+import { COUNTRIES, PLAYABLE_COUNTRIES } from '../data/core/countries';
+import { CAREERS } from '../data/career/careers';
+import { localCareer } from '../data/career/careerTables';
 import { CAMPAIGNS } from '../data/campaigns/index';
 import {
   createLife, tick, choose, resolveChoices, describeChoice, choiceIdFor, choiceWealthCost, creditOf, makeEnding, achievementNames,
-  makeName, hashSeed, mulberry32
+  makeName, inferNameInfo, makeNobleFamilyNameInfos, formatNameInfo, hashSeed, mulberry32, makeSeed
 } from '../engine/index';
-import { SEASONS } from '../data/misc';
-import { VICTORIA_DUCHIES } from '../data/victoria';
+import { SEASONS } from '../data/world/misc';
+import { VICTORIA_DUCHIES } from '../data/world/victoria';
 import type { State, StatKey } from '../types';
 import { renderMap } from './map';
-import { MAP_ICON_URSUS, MAP_ICON_VICTORIA, MAP_ICON_KJERAG } from '../data/mapIcons';
-import { FACTION_LOGOS } from '../data/factionLogos';
-import { KJERAG_PORTRAITS } from '../data/portraits';
+import { MAP_ICON_URSUS, MAP_ICON_VICTORIA, MAP_ICON_KJERAG } from '../data/world/mapIcons';
+import { FACTION_LOGOS } from '../data/world/factionLogos';
+import { KJERAG_PORTRAITS } from '../data/world/portraits';
 import { initLocale, t } from '../i18n/index';
 
 function nixieDigits(n: number | string): string {
@@ -537,7 +537,7 @@ let pendingWhy: string[] = [];
     const gender = (($('#f-gender') as HTMLSelectElement).value || undefined) as '男' | '女' | undefined;
     const country = ($('#f-country') as HTMLSelectElement).value || undefined;
     const seed = ($('#f-seed') as HTMLInputElement).value.trim()
-      || ('S' + Date.now().toString(36) + Math.floor(Math.random() * 1e4));
+      || makeSeed();
     const createOpts = { name: name || undefined, gender, country, seed };
     const s = createLife(createOpts);
     (s as any).__create = createOpts;
@@ -992,7 +992,15 @@ let pendingWhy: string[] = [];
     const choiceList = (cls: string) => highlights.length
       ? '<ul class="' + cls + '">' + highlights.map(x => '<li><b>' + x.age + ' 岁</b><span>' + esc(x.text) + '</span></li>').join('') + '</ul>'
       : '<p class="ds-muted">这一生没有留下被记录的选择。</p>';
-    const relLine = rels.length ? rels.map(r => r.name + ' · ' + r.role).join('、') : '没有留下能被记下的人';
+    const relShort = (name: string): string => {
+      const parts = name.split('·').map(x => x.trim()).filter(Boolean);
+      if (parts.length >= 3) return parts[0] + '·' + parts[parts.length - 1];
+      return name;
+    };
+    const relLine = rels.length ? rels.map(r => relShort(r.name) + ' · ' + r.role).join('、') : '没有留下能被记下的人';
+    const contactHtml = rels.length
+      ? '<div class="doc-field doc-contact"><span>接触</span><b>' + rels.map(r => '<span>' + esc(relShort(r.name)) + ' · ' + esc(r.role) + '</span>').join('') + '</b></div>'
+      : '';
     const relBlock = rels.length ? '<div class="ds-rel-line"><span>RELATIONS</span>' + esc(relLine) + '</div>' : '';
     const careerLine = seq.slice(0, 4).join(' → ') + (life.army ? ' · ' + life.army : '');
     const campLine = camps.length ? '亲历 ' + camps.length + ' 场战役' : '未亲历战役';
@@ -1097,8 +1105,8 @@ let pendingWhy: string[] = [];
     })();
     const barsHtml = '<div class="doc3-bars"><div class="doc3-bars-title">ABILITY / 能力值</div>' + barSvg + '</div>';
     let html = '';
-    const fieldRow = (k: string, v: string | number): string =>
-      '<div class="doc-field"><span>' + esc(k) + '</span><b>' + esc(v) + '</b></div>';
+    const fieldRow = (k: string, v: string | number, cls = ''): string =>
+      '<div class="doc-field' + (cls ? ' ' + cls : '') + '"><span>' + esc(k) + '</span><b>' + esc(v) + '</b></div>';
     const ATTRS: [string, keyof typeof life.stats][] = [['VIT', 'vit'], ['FAR', 'fars'], ['ART', 'arts'], ['KNO', 'know'], ['WIL', 'will'], ['FAM', 'fame'], ['WEA', 'wealth']];
     const timeline = (life.statTimeline || []).slice(-3).filter(x => x.age < life.age);
     const series = [...timeline, { age: life.age, stats: { ...life.stats } }];
@@ -1177,7 +1185,7 @@ let pendingWhy: string[] = [];
             '<div class="doc1-main"><div class="doc1-fields">' +
               fieldRow('姓名', life.name) + fieldRow('出身', birthPlace) +
               fieldRow('履历', careerLine) + fieldRow('终局', e.title) +
-            '</div><p class="doc1-note"><span>摘要</span>' + esc(e.summary || e.text) + '</p>' +
+            '</div><p class="doc1-note"><span>摘要</span>' + esc(clipAtSentence(String(e.summary || e.text || ''), 110)) + '</p>' +
             (achNames.length ? '<div class="doc1-achv">' + achNames.map((n, i) => '<span class="doc1-achv-stamp" style="--rot:' + [-5, 3, -2, 4, -4, 2, 5, -3, 1][i % 9] + 'deg">' + esc(n) + '</span>').join('') + '</div>' : '') +
             '</div>' +
           '</div>' +
@@ -1213,7 +1221,7 @@ let pendingWhy: string[] = [];
               '<span><i>END</i>' + esc(deathLine) + '</span>' +
               '<span><i>RELATIONS</i>' + esc(relLine) + '</span>' +
             '</div>' +
-            '<div class="pkg2-summary"><span>内件说明 / CONTENTS</span><p>' + esc(e.summary || e.text) + '</p></div>' +
+            '<div class="pkg2-summary"><span>内件说明 / CONTENTS</span><p>' + esc(clipAtSentence(String(e.summary || e.text || ''), 110)) + '</p></div>' +
             '<div class="pkg2-records"><span>附记 / ATTACHED RECORDS</span>' + d2Rec + '</div>' +
             '<div class="pkg2-label-foot"><span>泰拉历 ' + esc(String(life.birthYear)) + ' — ' + esc(String(life.year)) + '</span><span>STYLE ' + (styleIndex + 1) + ' / 7</span></div>' +
           '</div>' +
@@ -1238,7 +1246,7 @@ let pendingWhy: string[] = [];
         ? '<span class="doc8-crest" aria-hidden="true" style="--stamp-src:url(' + mainStamp + ')"></span>'
         : '<span class="doc8-crest doc8-crest-generic" aria-hidden="true">★</span>';
       const recordRows = highlights.slice(0, 4).map(x => '<li><b>' + x.age + '</b><span>' + esc(clipAtSentence(x.text, 150)) + '</span></li>').join('');
-      const summaryText = clipAtSentence(String(e.summary || e.text || ''), 220);
+      const summaryText = clipAtSentence(String(e.summary || e.text || ''), 110);
       const COUNTRY_EN: Record<string, string> = {
         '乌萨斯': 'URSUS', '维多利亚': 'VICTORIA', '谢拉格': 'KJERAG', '莱塔尼亚': 'LEITHANIEN',
         '叙拉古': 'SIRACUSA', '哥伦比亚': 'COLUMBIA', '玻利瓦尔': 'BOLIVAR', '拉特兰': 'LATERANO',
@@ -1370,7 +1378,7 @@ let pendingWhy: string[] = [];
       }
       const medEvents = shortEvents.slice(0, 4).map(x => '<li><b>' + x.age + '</b><span>' + esc(x.text) + '</span></li>').join('');
       const medStats: [string, string, string][] = [['PHYSICAL','体魄','vit'],['PERCEPTION','感知','fars'],['DEXTERITY','操作','arts'],['COGNITION','认知','know'],['PSYCHE','心理','will'],['SOCIAL','社会','fame'],['RESOURCES','资源','wealth']];
-      const medHistory = clipAtSentence(String(e.summary || e.text || ''), 190);
+      const medHistory = clipAtSentence(String(e.summary || e.text || ''), 110);
       const medNoteRaw = String((shortEvents[0] && shortEvents[0].text) || '');
       const medNote = shortEvents.slice(0, 4).map(x => '<b>' + x.age + '</b>　' + esc(x.text)).join('<br>');
       const medStatHtml = (() => {
@@ -1385,7 +1393,7 @@ let pendingWhy: string[] = [];
         }
         return rows.join('');
       })();
-      const medSummary = String(e.summary || e.text || '');
+      const medSummary = clipAtSentence(String(e.summary || e.text || ''), 110);
       const medRace = life.race && typeof life.race === 'object' ? (life.race as any).n : life.race;
       const medRaceName = medRace ? String(medRace) : 'UNKNOWN';
       const medInfection = Number.isFinite(Number(life.infection)) ? Math.round(Number(life.infection)) : 0;
@@ -1487,9 +1495,9 @@ let pendingWhy: string[] = [];
           '<div class="doc3-bp-visual"><div class="doc3-map-mini">' + miniMapHtml + '</div>' + barsHtml + '</div>' +
         '</div>' +
           '<h3 class="doc3-title">PERSONNEL RECORD // ' + esc(e.title) + '</h3>' +
-          '<div class="doc3-fields">' + fieldRow('姓名', life.name) + fieldRow('出身', birthPlace + ' / ' + family) + fieldRow('履历', careerLine) + fieldRow('接触', relLine) + fieldRow('战役', campLine) + '</div>' +
+          '<div class="doc3-fields">' + fieldRow('姓名', life.name, 'doc-name-field') + fieldRow('出身', birthPlace + ' / ' + family) + fieldRow('履历', careerLine) + contactHtml + fieldRow('战役', campLine) + '</div>' +
           '<div class="doc3-redacted">已涂销 / 未解密 / 不再追查</div>' +
-          '<div class="doc3-summary"><h4>档案摘要 / SUMMARY</h4><p>' + esc(clipAtSentence(String(e.summary || e.text || ''), 180)) + '</p></div>' +
+          '<div class="doc3-summary"><h4>档案摘要 / SUMMARY</h4><p>' + esc(clipAtSentence(String(e.summary || e.text || ''), 110)) + '</p></div>' +
           (achNames.length ? '<div class="doc3-achv">' + achNames.map(n => '<span>' + esc(n) + '</span>').join('') + '</div>' : '') +
           '<section class="doc3-events"><h4>行动附页</h4>' + doc3EventListHtml + '</section></div>' + stampSecondaryHtml +
         '<div class="doc3-foot"><span class="doc-barcode"></span><span>' + esc(baseHead) + '</span><span>STYLE ' + (styleIndex + 1) + ' / 7</span></div></div>';
@@ -1548,7 +1556,7 @@ let pendingWhy: string[] = [];
               '<div class="doc4-panel-top"><b>TERRA ATLAS // WORLD MAP</b><span>FILE // ' + no + '</span></div>' +
               '<div class="doc4-panel-name"><span>NAME / 姓名</span><b>' + esc(life.name) + '</b><em>' + esc(birthPlace) + '</em></div>' +
               '<div class="doc4-panel-label">SUMMARY / 摘要</div>' +
-              '<p class="doc4-panel-summary">' + esc((() => { const raw = String(e.summary || e.text || ''); const parts = raw.split(/(?<=[。！？])/).filter(Boolean); return parts.slice(0, 2).join(''); })()) + '</p>' +
+              '<p class="doc4-panel-summary">' + esc((() => { const raw = String(e.summary || e.text || ''); const parts = raw.split(/(?<=[。！？])/).filter(Boolean); return parts.slice(0, 2).join('').slice(0, 110); })()) + '</p>' +
               '<div class="doc4-panel-label">RELATIONS / 关系</div>' +
               '<p class="doc4-panel-rel">' + esc(relLine) + '</p>' +
               '<div class="doc4-panel-grid">' +
@@ -1597,7 +1605,7 @@ let pendingWhy: string[] = [];
       const tradeCountry = mainStampLabel && (COUNTRY_EN[mainStampLabel] || FACTION_EN[mainStampLabel])
         ? mainStampLabel
         : (life.country || life.birthCountry || 'KJERAG');
-      const tradeBrand = (COUNTRY_EN[tradeCountry] || FACTION_EN[tradeCountry] || tradeCountry) + ' TRADE CORPORATION';
+      const tradeBrand = tradeCountry === '谢拉格' ? 'KARLAN TRADE' : (FACTION_EN[tradeCountry] ? FACTION_EN[tradeCountry] : (COUNTRY_EN[tradeCountry] || tradeCountry) + ' TRADE');
       const sealSubs6 = stampSecondaries.slice(0, 3);
       if (new URLSearchParams(win.location.search || '').get('mockseals') === '1') {
         const mockPool6 = [
@@ -1647,7 +1655,7 @@ let pendingWhy: string[] = [];
           '<div class="doc9-sheetwrap">' +
             '<table class="doc9-summary">' +
               '<tr><th>INSPECTION</th><td><div class="doc9-inspect-inline">' + statHtml + '</div></td></tr>' +
-              '<tr><th>REMARKS</th><td><p>' + esc(summaryText) + '</p></td></tr>' +
+              '<tr><th>REMARKS</th><td><p>' + esc(clipAtSentence(summaryText, 110)) + '</p></td></tr>' +
               '<tr><th>EVENT LOG</th><td><ul class="doc9-event-list">' + doc9Events + '</ul></td></tr>' +
             '</table>' +
             '<table class="doc9-form">' +
@@ -1958,6 +1966,30 @@ let pendingWhy: string[] = [];
     } else if (career) {
       html += '<div class="career-next"><h3>职业状态</h3><p class="career-note">' + (life.has('retired') ? '已经退休，职业进度停止。' : '已经走到本行顶端，或这是一条没有常规晋升的特殊路线。') + '</p></div>';
     }
+    /* 来历：当前状态在主面板，前因后果只放在职业路线详情里 */
+    const origin = (life as any).origin;
+    const transitions = (life as any).transitions || [];
+    if (origin || transitions.length) {
+      const kindLabel: Record<string, string> = { career: '职业', rank: '等级', country: '国家', place: '地点', estate: '阶层', family: '家族', name: '姓名' };
+      const line = (t: any): string => {
+        const reason = t.reason ? ' · ' + escHtml(String(t.reason)) : '';
+        return '<div class="career-history-item"><span>' + t.year + (t.month ? '.' + t.month : '') + '</span><b>' +
+          (kindLabel[t.kind] || t.kind) + '</b>' + escHtml(String(t.from || '—')) + ' → ' + escHtml(String(t.to || '—')) + reason + '</div>';
+      };
+      const familyStatusLabel: Record<string, string> = {
+        retained: '名分保留', suspended: '名分暂挂', renounced: '已放弃家族', lost: '名分被剥夺'
+      };
+      const originText = origin
+        ? [origin.country, origin.family, origin.estate].filter(Boolean).map((x: string) => escHtml(x)).join(' · ')
+          + ((life as any).familyStatus && (life as any).familyStatus !== 'retained'
+            ? ' · ' + escHtml(familyStatusLabel[(life as any).familyStatus] || (life as any).familyStatus)
+            : '')
+        : '';
+      html += '<div class="career-history"><h3>来历</h3>' +
+        (originText ? '<div class="career-history-origin">出身：' + originText + '</div>' : '') +
+        (transitions.length ? '<div class="career-history-list">' + transitions.slice(-10).map(line).join('') + '</div>' : '') +
+        '</div>';
+    }
     const pool = ((COUNTRIES[life.country] || {}).careers || []).filter(k => k !== career);
     const rows: string[] = [];
     for (const k of pool.slice(0, 8)) {
@@ -1973,19 +2005,25 @@ let pendingWhy: string[] = [];
   }
 
   interface RelationNode {
-    id: string; name: string; role: string; avatar: string; trust: number; desc: string; portrait?: string;
+    id: string; name: string; fullName?: string; role: string; avatar: string; trust: number; desc: string; portrait?: string;
   }
   let selectedRelation: RelationNode | null = null;
 
   function relationNodes(): RelationNode[] {
     if (!life) return [];
     const out: RelationNode[] = [];
+    const shortPerson = (name: string): string => {
+      const parts = name.split('·').map(x => x.trim()).filter(Boolean);
+      if (parts.length >= 3) return parts[0] + '·' + parts[parts.length - 1];
+      return name.length > 11 ? name.slice(0, 10) + '…' : name;
+    };
     const kp = (key: string): string | undefined => (life.country === '谢拉格' || life.birthCountry === '谢拉格') ? KJERAG_PORTRAITS[key] : undefined;
     const trust = (base: number) => Math.max(1, Math.min(99, Math.round(base)));
     const group = (COUNTRIES[life.birthCountry] || { group: 'west' }).group || 'west';
     const famRng = mulberry32(hashSeed(String(life.seed) + ':family-members'));
     /* 主角与家人同姓；主角名是“名·姓”时直接沿用主角的姓。 */
-    const playerSurname = life.name.includes('·') ? (life.name.split('·').pop() || '') : '';
+    const nameInfo = life.nameInfo || inferNameInfo(life.name, group);
+    const playerSurname = nameInfo.surname || '';
     const genderedSurname = (surname: string, gender: string): string => {
       if (!surname) return surname;
       if (gender === '男' && /[娃娅]$/.test(surname)) return surname.slice(0, -1) + '夫';
@@ -1994,38 +2032,50 @@ let pendingWhy: string[] = [];
     };
     const keepSurname = (n: string, fallback: string, gender: string): string => {
       const surname = genderedSurname(playerSurname || fallback, gender);
-      return surname && n.includes('·') ? n.split('·')[0] + '·' + surname : n;
+      if (!surname || !n.includes('·')) return n;
+      const parts = n.split('·');
+      return [...parts.slice(0, -1), surname].join('·');
     };
     const usedFamilyNames = new Set<string>([life.name]);
+    const sibGender = famRng() < 0.5 ? '男' : '女';
+    const nobleFamily = nameInfo.format === 'patronymic' ? makeNobleFamilyNameInfos(nameInfo, famRng, sibGender) : null;
     const makeFamilyName = (gender: string, fallback: string): string => {
       let n = '';
       for (let guard = 0; guard < 12; guard++) {
-        n = keepSurname(makeName(famRng, group, gender), fallback, gender);
+        n = keepSurname(makeName(famRng, group, gender as '男' | '女'), fallback, gender);
         if (!usedFamilyNames.has(n)) break;
       }
       usedFamilyNames.add(n);
       return n;
     };
-    const fatherName = makeFamilyName('男', '');
+    const fatherName = nobleFamily ? formatNameInfo(nobleFamily.father) : makeFamilyName('男', '');
     const fatherSurname = fatherName.includes('·') ? (fatherName.split('·').pop() || '') : '';
-    const motherName = makeFamilyName('女', fatherSurname);
-    const sibGender = famRng() < 0.5 ? '男' : '女';
-    const siblingName = makeFamilyName(sibGender, fatherSurname);
+    const motherName = nobleFamily ? formatNameInfo(nobleFamily.mother) : makeFamilyName('女', fatherSurname);
+    const siblingName = nobleFamily ? formatNameInfo(nobleFamily.sibling) : makeFamilyName(sibGender, fatherSurname);
     out.push({
-      id: 'father', name: fatherName, role: '父亲', avatar: '父', portrait: kp('father'),
+      id: 'father', name: shortPerson(fatherName), fullName: fatherName, role: '父亲', avatar: '父', portrait: kp('father'),
       trust: trust(52 + life.stats.will / 7),
       desc: '他教会你家里第一件活怎么干，也教会你哪些话不该在饭桌上问。'
     });
     out.push({
-      id: 'mother', name: motherName, role: '母亲', avatar: '母', portrait: kp('mother'),
+      id: 'mother', name: shortPerson(motherName), fullName: motherName, role: '母亲', avatar: '母', portrait: kp('mother'),
       trust: trust(62 + life.stats.will / 8),
       desc: '她总能在你开口之前，从你脸上看出你今天有没有吃亏。'
     });
     out.push({
-      id: 'sibling', name: siblingName, role: sibGender === '男' ? '兄弟' : '姐妹', avatar: '亲', portrait: kp(sibGender === '男' ? 'brother' : 'sister'),
+      id: 'sibling', name: shortPerson(siblingName), fullName: siblingName, role: sibGender === '男' ? '兄弟' : '姐妹', avatar: '亲', portrait: kp(sibGender === '男' ? 'brother' : 'sister'),
       trust: trust(48 + life.stats.will / 9),
       desc: '小时候你们抢过同一样东西，后来又一起瞒过同一件事。'
     });
+    const named: { flag: string; id: string; name: string; role: string; avatar: string; trust: number; desc: string }[] = [
+      { flag: 'talulah', id: 'npc_talulah', name: '塔露拉', role: '整合运动', avatar: '塔', trust: trust(46 + life.stats.will / 8), desc: '你没有真正和她说过几句话，但队伍里的人都记得她走路时看地面的样子。' },
+      { flag: 'tulin', id: 'npc_tulin', name: '图林', role: '感染者的队伍', avatar: '图', trust: trust(44 + life.stats.will / 7), desc: '她记得每一个名字，也记得谁没有回来。你跟着她走过一段路。' },
+      { flag: 'hilda', id: 'npc_hilda', name: '希尔达', role: '追随者', avatar: '希', trust: trust(42 + life.stats.know / 8), desc: '她总说要去一个更好的地方。你没有完全信，但还是跟着走过。' },
+      { flag: 'saw_patriot', id: 'npc_patriot', name: '爱国者', role: '温迪戈', avatar: '爱', trust: trust(40 + life.stats.vit / 10), desc: '你见过他一个人站在队伍前面。后来再听见这个名字，是在别人的回忆里。' }
+    ];
+    for (const n of named) {
+      if (life.has(n.flag)) out.push({ id: n.id, name: n.name, role: n.role, avatar: n.avatar, trust: n.trust, desc: n.desc });
+    }
     if (life.career) {
       out.push({
         id: 'mentor', name: '带你入行的人', role: life.careerName(), avatar: '师', portrait: kp('mentor'),
@@ -2038,7 +2088,7 @@ let pendingWhy: string[] = [];
       out.push({
         id: 'comrade', name: '同路的人', role: '战友', avatar: '伴', portrait: kp('comrade'),
         trust: trust(40 + camps.length * 9 + life.stats.will / 10),
-        desc: '你们在' + camps.slice(0, 2).join('、') + '里一起走过。后来有人还在，有人只剩名字。'
+        desc: '你们在' + camps.slice(0, 2).map(id => (CAMPAIGNS[id] && CAMPAIGNS[id].name) || id).join('、') + '里一起走过。后来有人还在，有人只剩名字。'
       });
     }
     if (life.has('student_movement') || life.has('student_organizer') || life.has('student_council')) {
@@ -2057,7 +2107,7 @@ let pendingWhy: string[] = [];
       trust: trust(34 + life.stats.fars / 5 + camps.length * 5),
       desc: '你们在站台、车队或难民营里说过几句话。后来没有再联系，但你还记得他/她报的站名。'
     });
-    if (life.has('reunion')) {
+    if (life.has('reunion') && !life.has('talulah')) {
       out.push({
         id: 'old_reunion', name: '旧队里的人', role: '整合运动', avatar: '队',
         trust: trust(30 + life.stats.will / 7), desc: '袖标摘下来以后，有些人再没见过。有些名字在夜里还会想起来。'
@@ -2117,7 +2167,7 @@ let pendingWhy: string[] = [];
 
   function showRelationDetail(n: RelationNode): void {
     selectedRelation = n;
-    $('#rel-detail').textContent = n.name + ' · ' + n.role + ' · 信任 ' + n.trust + ' —— ' + n.desc;
+    $('#rel-detail').textContent = (n.fullName || n.name) + ' · ' + n.role + ' · 信任 ' + n.trust + ' —— ' + n.desc;
     const b = $('#btn-rel-act') as HTMLButtonElement;
     if (!b) return;
     const used = !!(life && life.has('rel_used_' + n.id));
@@ -2140,7 +2190,7 @@ let pendingWhy: string[] = [];
     let line = '';
     if (n.trust < 30) {
       life.add({ will: 2, fame: -1 });
-      line = '你去找了' + n.name + '。话没有说圆，但至少没有再躲。';
+      line = '你去找了' + (n.fullName || n.name) + '。话没有说圆，但至少没有再躲。';
     } else if (['father', 'mother', 'sibling'].includes(n.id)) {
       life.add({ will: 2, wealth: -1 });
       line = '你回去看了看家里人。屋子还是那样，桌上多了一副碗筷。';
@@ -2152,7 +2202,7 @@ let pendingWhy: string[] = [];
       line = '你和同路的人喝了一次酒。没人提那些没回来的人，但都往空位上放了一只杯子。';
     } else {
       life.add({ will: 2, fame: 1 });
-      line = '你去见了' + n.name + '。你们说了一会儿话，临走时都没有把话说死。';
+      line = '你去见了' + (n.fullName || n.name) + '。你们说了一会儿话，临走时都没有把话说死。';
     }
     life.logYear(line, 'milestone');
     renderNew();
@@ -2181,7 +2231,7 @@ let pendingWhy: string[] = [];
       if (pa && pb) lines += '<line class="rel-lines-thread" x1="' + pa.x.toFixed(1) + '" y1="' + pa.y.toFixed(1) + '" x2="' + pb.x.toFixed(1) + '" y2="' + pb.y.toFixed(1) + '"/>';
     }
     lineBox.innerHTML = lines;
-    const nodeHtml = (o: { name: string; role: string; avatar: string; trust?: number; portrait?: string }, x: number, y: number, center = false, tilt = 0) => {
+    const nodeHtml = (o: { name: string; fullName?: string; role: string; avatar: string; trust?: number; portrait?: string }, x: number, y: number, center = false, tilt = 0) => {
       const el = doc.createElement('div');
       el.className = 'rel-node' + (center ? ' center' : '');
       el.style.left = (x / 10) + '%';
@@ -2208,6 +2258,7 @@ let pendingWhy: string[] = [];
       const nm = doc.createElement('div');
       nm.className = 'rel-name';
       nm.textContent = o.name;
+      if (o.fullName) nm.title = o.fullName;
       const rl = doc.createElement('div');
       rl.className = 'rel-role';
       rl.textContent = o.role;
@@ -2220,12 +2271,17 @@ let pendingWhy: string[] = [];
       }
       return el;
     };
-    const center = nodeHtml({ name: life.name, role: life.careerName(), avatar: life.name.slice(0, 1) }, cx, cy, true, 0);
+    const relShortName = (name: string): string => {
+      const parts = name.split('·').map(x => x.trim()).filter(Boolean);
+      if (parts.length >= 3) return parts[0] + '·' + parts[parts.length - 1];
+      return name.length > 11 ? name.slice(0, 10) + '…' : name;
+    };
+    const center = nodeHtml({ name: relShortName(life.name), fullName: life.name, role: life.careerName(), avatar: life.name.slice(0, 1) }, cx, cy, true, 0);
     box.appendChild(center);
     nodes.forEach((n, i) => {
       const el = nodeHtml(n, points[i].x, points[i].y, false, (i % 2 ? 1 : -1) * (0.35 + (i % 3) * 0.28));
       el.onclick = () => {
-        for (const x of box.querySelectorAll('.rel-node.active')) x.classList.remove('active');
+        for (const x of Array.from(box.querySelectorAll('.rel-node.active'))) x.classList.remove('active');
         el.classList.add('active');
         showRelationDetail(n);
       };
@@ -2309,6 +2365,7 @@ let pendingWhy: string[] = [];
     confirmBirth();
     if (qs.get('speed')) setSpeed(Number(qs.get('speed')));
     let ff = Math.min(80, Math.max(0, Number(qs.get('ff')) || 0));
+    const autoRng = mulberry32(hashSeed((life && life.seed || 'auto') + ':auto'));
     let guard = 0;
     while (ff > 0 && life && life.alive && !life.pending && guard++ < 400) {
       tick(life);
@@ -2319,7 +2376,7 @@ let pendingWhy: string[] = [];
         if (!life.pending) break;
         const candidates = pendingList.map((_, i) => i).filter(i => pendingOk[i]);
         if (!candidates.length) { life.pending = null; break; }
-        pick(candidates[Math.floor(Math.random() * candidates.length)]);
+        pick(candidates[Math.floor(autoRng() * candidates.length)]);
       }
     }
     renderNew();

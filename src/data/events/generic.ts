@@ -1,14 +1,17 @@
 import type { EventDef } from "../../types";
-import { shuffle } from "../../util";
-import { CAREERS } from "../careers";
-import { COUNTRIES } from "../countries";
-import { LOCAL_CAREERS, localCareer } from "../careerTables";
-import { MESSENGER_ENABLED } from "../features";
-import { careerTypeOf } from "../careerTypes";
-import { placesAt, migrationPlacesAt } from "../misc";
-import { settlementForPlace } from "../migrationEvent";
-import { perspectiveOf } from "../perspective";
-import { atPlace, careerIn, inYears } from "../cond";
+import { stableShuffle } from "../../util";
+import { CAREERS } from "../career/careers";
+import { careerChainActive } from "../career/careerChains";
+import { canEnterCareer } from "../career/careerEligibility";
+import { hasSchool } from "../career/education";
+import { COUNTRIES } from "../core/countries";
+import { LOCAL_CAREERS, localCareer, careerPlaces } from "../career/careerTables";
+import { MESSENGER_ENABLED } from "../core/features";
+import { careerTypeOf } from "../career/careerTypes";
+import { placesAt, migrationPlacesAt } from "../world/misc";
+import { settlementForPlace } from "../world/migrationEvent";
+import { perspectiveOf } from "../career/perspective";
+import { atPlace, careerIn, inYears } from "../core/cond";
 
 
 /* ───────── 数值门槛事件：到高/低阈值时各来一次 ───────── */
@@ -151,12 +154,12 @@ export const EVENTS: EventDef[] = [
 
 {
     id:'school', w:5, once:true, settlement:['town','mobile'],
-    cond:s => s.age>=8 && s.age<=12 && s.estate!=='贵族',
+    cond:s => hasSchool(s.country) && s.age>=8 && s.age<=12 && s.estate!=='贵族',
     text:s => '镇上来了个识字的先生，说愿意教孩子认字，一个月四十个铜板。家里掏不出来，也没说不掏。',
     choices:[
-      { t:'去旁听，蹲在窗外', r:s => { s.add({know:5,will:2}); return '你蹲了两年窗根。先生后来会故意把书页翻慢一点。'; } },
+      { t:'去旁听，蹲在窗外', r:s => { s.flag('school_enrolled'); s.add({know:5,will:2}); return '你蹲了两年窗根。先生后来会故意把书页翻慢一点。'; } },
       { t:'不去了，帮家里干活', r:s => { s.add({vit:3,wealth:1}); return '你成了家里的一把好手，但是字没认全。'; } },
-      { t:'去货场搬货换学费', r:s => { s.add({know:6,vit:-2,wealth:-1}); return '你攒够了钱。搬货搬出的手茧，比铅笔磨出来的厚。'; } }
+      { t:'去货场搬货换学费', r:s => { s.flag('school_enrolled'); s.add({know:6,vit:-2,wealth:-1}); return '你攒够了钱。搬货搬出的手茧，比铅笔磨出来的厚。'; } }
     ]
   },
 
@@ -172,7 +175,7 @@ export const EVENTS: EventDef[] = [
 
 {
     id:'teen_work', careerEntry:true, w:7, once:true, pri:1,
-    cond:s => s.age>=13 && s.age<=19 && !s.career,
+    cond:s => s.age>=13 && s.age<=19 && !s.career && !(s.age < 16 && (s.has('school_enrolled') || s.has('home_tutored'))),
     text:s => {
       const table = LOCAL_CAREERS[s.country];
       const where = s.settlement === 'mobile' ? '城里' : s.settlement === 'wild' ? '这一带' : '镇上';
@@ -201,7 +204,7 @@ export const EVENTS: EventDef[] = [
           return nobleOptions;
         }
         out.push({ t:'进军中序列', roles:['civilian','student','noble','infected','retired'], r: st => { if (st.stats.vit < 40) { st.add({will:1}); return '体检没过。招兵的人说：回去养两年再来。'; } st.setCareer('军人', 0); st.add({ vit:1, will:1 }); return '你进了军中序列，挂了个候补的名。报到那天，连队里没人问你姓什么。'; } });
-        out.push({ t:'去学院读书', r: st => { st.setCareer('学者', 0); st.add({ know:3 }); return s.country==='维多利亚' ? '你去了学院，读的是维多利亚史，厚得能压死人。' : s.country==='乌萨斯' ? '你去了学院，读的是帝国史，厚得能压死人。' : '你去了学院，读的是本国史，厚得能压死人。'; } });
+        out.push({ t:'去学院读书', r: st => { st.setCareer('学者', 0); st.add({ know:3 }); if (st.estate === '贵族') return st.country==='维多利亚' ? '家里请了私教，你从小在书房里上课；学院只是去挂个名。你读的是维多利亚史，厚得能压死人。' : st.country==='乌萨斯' ? '家里请了私教，你从小在书房里上课；学院只是去挂个名。你读的是帝国史，厚得能压死人。' : '家里请了私教，你从小在书房里上课；学院只是去挂个名。你读的是本国史，厚得能压死人。'; return st.country==='维多利亚' ? '你去了学院，读的是维多利亚史，厚得能压死人。' : st.country==='乌萨斯' ? '你去了学院，读的是帝国史，厚得能压死人。' : '你去了学院，读的是本国史，厚得能压死人。'; } });
         out.push({ t:'接手家里的买卖', r: st => { st.setCareer('商人', 0); st.add({ wealth:2, know:1 }); return '你接过了家里的账本。铺子挂着祖上的名号，生意好坏另说，门面得撑着。'; } });
         return out;
       }
@@ -213,14 +216,16 @@ export const EVENTS: EventDef[] = [
                      type: 'trade', gate: { stat: ((CAREERS[k] || { stat: 'will' }).stat || 'will'), min: 0 }, note: '' }));
       /* 职业不再按所在地硬性过滤：本地说得通就地入行，说不通就说明你被这条路带去了别处 */
       const here = new Set([s.place, s.district]);
-      const pool = (table || fallback).filter(c => !CAREERS[c.id] || !CAREERS[c.id].rare)
-        .filter(c => !c.estate || c.estate === s.estate)
-        .filter(c => !(c.id === '公司职员' && s.country === '谢拉格' && s.year < 1090))
-        .filter(c => !(c.id === '军人' && s.infected && s.country === '乌萨斯'))
-        .filter(c => !(c.id === '骑士' && s.infected && s.country === '卡西米尔' && s.year < 1094))
+      const pool = (table || fallback).filter(c => {
+        const eligible = canEnterCareer(s, c.id, { allowGlobal: !table, ignorePlace: true, ignoreGate: true });
+        if (!eligible.ok) return false;
+        if (c.id === '公司职员' && s.country === '谢拉格' && s.year < 1090) return false;
+        if (c.id === '骑士' && s.infected && s.country === '卡西米尔' && s.year < 1094) return false;
         /* 文官/学者/军人/议员不是 13 岁的童工路线 */
-        .filter(c => !(s.age < 16 && ['军人','文官','议员','学者'].includes(c.id)));
-      for (const c of shuffle(pool, s)) {
+        if (s.age < 16 && ['军人','文官','议员','学者'].includes(c.id)) return false;
+        return true;
+      });
+      for (const c of stableShuffle(pool, s.seed + ':teen-work:' + s.country + ':' + s.year + ':' + s.month)) {
         const need = c.gate.min;
         const needStat = c.gate.stat;
         out.push({
@@ -230,8 +235,8 @@ export const EVENTS: EventDef[] = [
           r: st => {
             /* 当地没有这一行：把落脚点挪过去（只挑此刻还存在的城） */
             let moved = '';
-            if (c.places && !c.places.some(p => here.has(p))) {
-              const alive = c.places.filter(p => {
+            if ((c as any).places && !(c as any).places.some((p: string) => here.has(p))) {
+              const alive = (c as any).places.filter(p => {
                 if (p === '新城') return st.year >= 1097;
                 if (p === '切尔诺伯格') return st.year <= 1096;
                 if (p === '泽尔格勒') return st.year >= 1101 && st.year <= 1102;
@@ -278,7 +283,7 @@ export const EVENTS: EventDef[] = [
           return '你收拾了东西，去了' + to + '。那边没人认识你，也没人问你会什么。';
         }
       });
-      out.push({ t: '哪也不去，混着', r: st => { st.setCareer('流民', 0); st.add({ fars: 2, will: -1 }); return '你成了街上那种「看着眼熟但叫不出名字」的人。'; } });
+      out.push({ t: '哪也不去，混着', r: st => { st.leaveToRefugee(); st.add({ fars: 2, will: -1 }); return '你成了街上那种「看着眼熟但叫不出名字」的人。'; } });
       return out;
     }
   },
@@ -302,7 +307,7 @@ export const EVENTS: EventDef[] = [
 
 {
     id:'promote', w:6, once:false,
-    cond:s => s.career && s.age>=18 && s.careerTier<3 && !careerIn(['流民','拾荒'])(s),
+    cond:s => s.career && s.age>=18 && s.careerTier<3 && !careerIn(['流民','拾荒'])(s) && !careerChainActive(s),
     text:s => s.career === '干员'
       ? '人事部的人把你叫去，话说得很短：往后的活怎么排，你说了算。你从办公室出来，过了一阵才反应过来，这不是在问你愿不愿意。'
       : s.career === '军人'
@@ -426,7 +431,7 @@ export const EVENTS: EventDef[] = [
 
 {
     id:'betray', w:3, once:true,
-    cond:s => s.age>=20 && s.career,
+    cond:s => s.age>=20 && !!s.career,
     text:s => '你信任的人把你卖了。价钱不高，甚至不够他喝半年酒。',
     choices:[
       { t:'去问个明白', r:s => { s.add({will:2}); return '他承认了。他说他也没办法。你发现你居然能理解他，这让你更难受。'; } },
@@ -558,19 +563,19 @@ export const EVENTS: EventDef[] = [
         }
         return [
           { t:'进军中序列', roles:['civilian','student','noble','infected','retired'], r: st => { st.setCareer('军人', 0); st.add({ vit:1, will:1 }); return '你进了军中序列，挂了个候补的名。报到那天，连队里没人问你姓什么。'; } },
-          { t:'去学院读书', r: st => { st.setCareer('学者', 0); st.add({ know:3 }); return '你去了学院，读的是历史，厚得能压死人。'; } },
+          { t:'去学院读书', r: st => { st.setCareer('学者', 0); st.add({ know:3 }); return '家里请了私教，你从小在书房里上课；学院只是去挂个名。你读的是本国史，厚得能压死人。'; } },
           { t:'接手家里的买卖', r: st => { st.setCareer('商人', 0); st.add({ wealth:2, know:1 }); return '你接过了家里的账本。铺子挂着祖上的名号，生意好坏另说，门面得撑着。'; } }
         ];
       }
-      const pool = shuffle(((COUNTRIES[s.country] || {}).careers || ['工匠', '商人', '矿工'])
+      const pool = stableShuffle(((COUNTRIES[s.country] || {}).careers || ['工匠', '商人', '矿工'])
         .filter(k => !CAREERS[k] || !CAREERS[k].rare)
         .filter(k => !(k === '公司职员' && s.country === '谢拉格' && s.year < 1090))
-        .slice(), s);
+        .slice(), s.seed + ':adult-drift:' + s.country + ':' + s.year + ':' + s.month);
       const out = pool.map(c => ({
         t: '总得干点什么，去当' + c,
         r: st => { st.setCareer(c, 0); st.add({ will: 1 }); return '你去了。' + jobEntryLine({ id: c, local: c, stat: (CAREERS[c] || {}).stat || 'will' }); }
       }));
-      out.push({ t: '继续混', r: st => { st.setCareer('流民', 0); st.add({ fars: 1, will: -1 }); return '你继续混着。混久了，也就没人再问你干什么了。'; } });
+      out.push({ t: '继续混', r: st => { st.leaveToRefugee(); st.add({ fars: 1, will: -1 }); return '你继续混着。混久了，也就没人再问你干什么了。'; } });
       return out;
     }
   },
@@ -580,7 +585,7 @@ export const EVENTS: EventDef[] = [
     cond:s => s.age>=40 && s.career && s.career!=='内卫' && !s.has('retired'),
     text:s => '你干不动了。或者说，你不确定自己还想干。手上的事还做得下来，只是每天起床都要多花十分钟说服自己。',
     choices:[
-      { t:'收手', r:s => { s.retiredFrom = s.career; s.leaveCareer(); s.flag('retired'); s.add({vit:2,fame:-2,will:2}); return '你把东西收拾好，该交的交回去。最后一天结束的时候，没人给你办什么仪式。'; } },
+      { t:'收手', r:s => { s.retireCareer('收手'); s.add({vit:2,fame:-2,will:2}); return '你把东西收拾好，该交的交回去。最后一天结束的时候，没人给你办什么仪式。'; } },
       { t:'再干几年', r:s => { s.add({wealth:2,vit:-3}); return '你留下了。你说再过几年就收，这话你说了一年又一年。'; } }
     ]
   }
@@ -752,18 +757,8 @@ export const EVENTS: EventDef[] = [
     text:s => '你已经不算年轻了，还没有一行是正经的。帮你的人托关系问了几处，回话都差不多：先干着，别挑了。',
     choices: s => {
       const pool = ((COUNTRIES[s.country] || {}).careers || ['工匠'])
-        .filter(k => !CAREERS[k] || !CAREERS[k].rare)
-        .filter(k => {
-          const lc = localCareer(s.country, k);
-          if (!lc) return true;
-          if (lc.estate && lc.estate !== s.estate) return false;
-          if (lc.places && !lc.places.includes(s.place)) return false;
-          if ((s.stats[lc.gate.stat] || 0) < lc.gate.min) return false;
-          return true;
-        })
-        .filter(k => !(k === '军人' && s.country === '乌萨斯' && s.infected))
-        /* 逃兵不进军队 */
-        .filter(k => !(k === '军人' && s.has('deserter')));
+        .filter(k => k !== '流民' && k !== '拾荒')
+        .filter(k => canEnterCareer(s, k, { allowGlobal: !LOCAL_CAREERS[s.country] }).ok);
       const pick = pool;
       const c = pick[Math.floor(s.rng() * pick.length)] || '流民';
       const out = [];
@@ -774,7 +769,7 @@ export const EVENTS: EventDef[] = [
         out.push({ t: '去' + (CAREERS[c] ? CAREERS[c].stages[0] : c), r: st => { st.setCareer(c, 0); st.add({ will: 1, wealth: 1 }); return '你去了。' + jobEntryLine({ id: c, local: c, stat: (CAREERS[c] || {}).stat || 'will' }) + '第一天没出什么岔子，第二天也没有。'; } });
       }
       out.push({ t: '再等等，看有没有别的', r: st => { st.add({ will: 2, wealth: -1 }); return '你等了半年。托人问过的那些地方，都换了人。'; } });
-      out.push({ t: '自己找活，不靠人介绍', r: st => { st.setCareer('流民', 0); st.add({ fars: 2, will: 2 }); return '你开始自己找活。哪里有活就往哪里去，一天一结。'; } });
+      out.push({ t: '自己找活，不靠人介绍', r: st => { st.leaveToRefugee(); st.add({ fars: 2, will: 2 }); return '你开始自己找活。哪里有活就往哪里去，一天一结。'; } });
       return out;
     }
   }
@@ -791,19 +786,6 @@ export const EVENTS: EventDef[] = [
       { t:'不治了，把钱留给家里', r:s => { s.add({wealth:2,will:-2}); return '你拿了药出门，转头就退了。那笔钱最后买了过冬的柴。'; } }
     ]
   },
-
-  /* ───────── 被辞退 ───────── */
-  {
-    id:'infected_jobless', w:7, once:true,
-    cond:s => s.infected && s.career && s.age>=18 && !careerIn(['游击队员','流民','拾荒','匪徒','佣兵','军人','整合运动','图林追随者','起义矿工','学生'])(s),
-    text:s => '管事的把你叫到一边。他没说「开除」，只说「先回去歇一阵」。你看见他桌上放着一张新的体检表，你的姓名栏旁边画了一个红圈。',
-    choices:[
-      { t:'让他把话说清楚', r:s => { s.add({will:3,fame:1}); if (s.chance(0.4)) { s.add({wealth:-2}); s.leaveCareer(); s.setCareer('流民',0); return '你争到最后，他把体检表推过来：结果不干净，工位不能留。你走的时候，工位已经被收拾干净了。'; } return '你把话说完。他把表收起来，让你先回班；从此没人再提这件事。'; } },
-      { t:'默默走掉', r:s => { s.setCareer('流民',0); s.add({will:2,fars:1}); return '你把工牌放在桌上就走了。走出去才发现，外面也没有多少地方愿意要你。'; } },
-      { t:'去问哪里能治', r:s => { if (s.year < 1094) { s.add({will:1}); return '你打听了一圈，没有人能说出个所以然来。'; } s.flag('rhodes'); s.add({will:2,know:1}); return '有人告诉你去找罗德岛的办事处。办事处的人给你登记，说先做点轻活，药可以记账。'; } }
-    ]
-  }
-  ,
 
   /* ───────── 转型：工人带班 ───────── */
   {
@@ -834,7 +816,7 @@ export const EVENTS: EventDef[] = [
   /* ───────── 晋升：授衔 ───────── */
   {
     id:'promo_ceremony', w:7, once:true, pri:1,
-    cond:s => s.career && s.careerTier>=1 && s.careerTier<3 && s.age>=20 && (s.careerTier+1)*6 <= s.year - s.careerSince && !careerIn(['流民','拾荒'])(s),
+    cond:s => s.career && s.careerTier>=1 && s.careerTier<3 && s.age>=20 && (s.careerTier+1)*6 <= s.year - s.careerSince && !careerIn(['流民','拾荒'])(s) && !careerChainActive(s),
     text:s => careerIn(['军人','骑士','卫士','藩士'])(s)
       ? '授衔的仪式很短。念到你的名字时，你出列，站定，接过那副新的肩章。台下的人鼓掌，也有人在看手表。'
       : '评级的单子贴在墙上。念到你的名字时，你走过去，在一栏空格里签了字，换了一张新的工牌。旁边的人低头看自己的手。',
@@ -847,7 +829,7 @@ export const EVENTS: EventDef[] = [
   /* ───────── 晋升：考核 ───────── */
   {
     id:'promo_exam', w:6, once:true, pri:1,
-    cond:s => s.career && s.careerTier>=1 && s.careerTier<3 && s.age>=22 && (s.careerTier+1)*6 <= s.year - s.careerSince && !careerIn(['流民','拾荒'])(s),
+    cond:s => s.career && s.careerTier>=1 && s.careerTier<3 && s.age>=22 && (s.careerTier+1)*6 <= s.year - s.careerSince && !careerIn(['流民','拾荒'])(s) && !careerChainActive(s),
     text:s => careerIn(['军人','骑士','卫士','藩士'])(s)
       ? '上头要考一次：理论、实操，还有一场面试。考过的人往前挪一格，考不过的回去再干一年。'
       : '厂里要评一次级：考工、看活，再加一场面试。评上去的换牌子，评不上去的明年再来。',
@@ -879,7 +861,7 @@ export const EVENTS: EventDef[] = [
     text:s => '一个孩子在路口站着，不哭，也不动。你问他家在哪，他指了指西边，又说不是。',
     choices:[
       { t:'带他挨条街找', r:s => { s.add({ will:3, vit:-1, fame:1 }); return '找到第二条街，一个女人从门里冲出来，抱着他就打了两下屁股。'; } },
-      { t:'把他送到纠察那儿', r:s => { s.add({ know:1, fars:1 }); return '纠察问了几个问题，在本子上记了一行，让他坐在长凳上等。'; } },
+      { t:'带他沿路问人', r:s => { s.add({ know:1, fars:1 }); return '你带他沿路问了几个人。有人摇头，有人往西边指；最后是一个赶车的人认出了他。'; } },
       { t:'给他买个饼，先走开', r:s => { s.add({ wealth:-1, will:1 }); return '你走开十几步，回头看，他还站在原地啃饼。'; } }
     ]
   },
@@ -1100,9 +1082,11 @@ export const EVENTS: EventDef[] = [
     choices: s => [
       { t: s.country==='谢拉格' ? '收拾东西去顶这一阵' : '服从调令', r:s => {
           const rawList = migrationPlacesAt(s.country, s.year).filter(p => p !== s.place);
-          const list = s.country === '谢拉格' && s.career === '工人'
-            ? rawList.filter(p => ['图里卡姆','图里卡姆工业区','矿区','谷地','银心湖','三号站台','科林斯镇'].includes(p))
-            : rawList;
+          const careerList = careerPlaces(s.country, s.career);
+          const legal = careerList.length
+            ? rawList.filter(p => careerList.some(c => p === c || p.startsWith(c + '·')))
+            : [];
+          const list = legal.length ? legal : rawList;
           const to = list[Math.floor(s.rng() * list.length)] || s.place;
           if (s.country !== '谢拉格') s.district = '';
           s.place = to;
@@ -1114,7 +1098,7 @@ export const EVENTS: EventDef[] = [
           return '你收拾了东西，去了' + to + '。到了才发现，这边的事和那边差不多。';
         } },
       { t:'找人说说，留下', r:s => { s.add({ wealth:-2, fame:1, will:-1 }); return s.country==='谢拉格' ? '你去找管事的说了几句，递了点东西。山口那边换了人，你留下了。' : '你去说了几句好话，递了点东西。调令撤了。'; } },
-      { t:'不去了，辞掉这份差事', r:s => { const wasMilitary = s.career === '军人'; const wasClerk = s.career === '文官'; s.leaveCareer(); s.setCareer('流民', 0); s.add({ will:2, wealth:-2 }); return wasMilitary ? '你把差事辞了。走出营门的时候，觉得轻，也空。' : wasClerk ? '你把差事辞了。走出衙门的时候，觉得轻，也空。' : '你把差事辞了。走出工棚的时候，觉得轻，也空。'; } }
+      { t:'不去了，辞掉这份差事', r:s => { const wasMilitary = s.career === '军人'; const wasClerk = s.career === '文官'; s.leaveToRefugee(); s.add({ will:2, wealth:-2 }); return wasMilitary ? '你把差事辞了。走出营门的时候，觉得轻，也空。' : wasClerk ? '你把差事辞了。走出衙门的时候，觉得轻，也空。' : '你把差事辞了。走出工棚的时候，觉得轻，也空。'; } }
     ]
   }
   ,
@@ -1127,7 +1111,7 @@ export const EVENTS: EventDef[] = [
     choices:[
       { t:'去圣骏堡', when:s => s.place!=='圣骏堡', r:s => { s.place='圣骏堡'; s.flag('guard'); s.add({will:3,fame:2,wealth:1}); return '你进了京。城比你想的干净，也比你想的冷。'; } },
       { t:'托人换成别处', r:s => { s.add({wealth:-2,fars:2}); return '你托了人，调令换成了别处。送信的人说：这算你欠我一个人情。'; } },
-      { t:'退伍', r:s => { s.leaveCareer(); s.setCareer('流民',0); s.add({will:1,wealth:-1}); return '你不去了。军装脱下来的时候，比穿上时轻。'; } }
+      { t:'退伍', r:s => { s.leaveCareer(); s.add({will:1,wealth:-1}); return '你不去了。军装脱下来的时候，比穿上时轻。'; } }
     ]
   }
   ,
@@ -1219,7 +1203,7 @@ export const EVENTS: EventDef[] = [
   /* ───────── 毕业衔接：学生/学者走向社会 ───────── */
   {
     id:'scholar_graduation', careerEntry:true, w:8, once:true, pri:3,
-    cond:s => s.country!=='谢拉格' && careerIn(['学生','学者'])(s) && s.age>=18 && s.age<=28,
+    cond:s => s.country!=='谢拉格' && (s.career==='学者' || (s.career==='学生' && s.year - (s.careerSince || s.year) >= 3)) && s.age>=18 && s.age<=28,
     text:s => s.career === '学生'
       ? '结业的日子到了。学院没有办典礼，只把一张纸和一枚旧徽章放在桌上。窗外的街上，招工的、招兵的、招学徒的都支着摊子。'
       : '你在学院待了几年，论文、助教、旧书堆到天花板。现在轮到你决定：留下，还是出去。',
@@ -1227,7 +1211,7 @@ export const EVENTS: EventDef[] = [
       { t:'留校，继续读书', r:s => { if (s.career !== '学者') { s.leaveCareer(); s.setCareer('学者',0); } s.add({know:3,fame:1,will:2}); return '你留下了。工资不高，书架够高；你知道每一层放的是什么。'; } },
       { t:'去商行做事', r:s => { s.leaveCareer(); s.setCareer('商人',0); s.add({wealth:3,know:2}); return '你去了商行。第一个月算错了两笔账，第三个月开始替别人看账。'; } },
       { t:'进官署', r:s => { s.leaveCareer(); s.setCareer('文官',0); s.add({know:2,fame:2,will:1}); return '你进了官署。公文比论文厚，改起来也比论文慢。'; } },
-      { t:'离开学院，自己找路', r:s => { s.leaveCareer(); s.setCareer('流民',0); s.add({fars:3,will:2}); return '你把书卖了，换了一张车票。学院的门在身后合上，没有声音。'; } }
+      { t:'离开学院，自己找路', r:s => { s.leaveToRefugee(); s.add({fars:3,will:2}); return '你把书卖了，换了一张车票。学院的门在身后合上，没有声音。'; } }
     ]
   },
   
@@ -1343,7 +1327,7 @@ export const EVENTS: EventDef[] = [
     cond:s => s.has('retired') && s.age>=55,
     text:s => '你开始想最后一件事。不是非做不可，只是如果现在不做，以后大概也不会做了。',
     choices:[
-      { t:'回出生地看看', r:s => { const home=s.district||'乡下'; s.country=s.birthCountry; s.district=''; s.place=home; s.settlement=settlementForPlace(s.country, home); s.flag('last_home'); s.add({will:3,fars:2}); return '你回了出生地。房子比记忆里小，路也比记忆里短。'; } },
+      { t:'回出生地看看', r:s => { const home=s.district||'乡下'; s.migrateTo(s.birthCountry, home, settlementForPlace(s.birthCountry, home), '回出生地'); s.flag('last_home'); s.add({will:3,fars:2}); return '你回了出生地。房子比记忆里小，路也比记忆里短。'; } },
       { t:'去找一个多年没见的人', r:s => { s.flag('last_person'); s.add({fame:1,will:2}); return '你去找了那个人。他到门口的时候，你先认出了他的脚步声。'; } },
       { t:'把手上的事做完', r:s => { s.flag('last_work'); s.add({know:2,will:2}); return '你把那件事做完了。没有人要求，你只是不想让它半途而废。'; } },
       { t:'留在原地，等日子过去', r:s => { s.flag('last_stay'); s.add({will:1,fars:1}); return '你留在了原地。日子一天天过去，没有哪一天特别重要。'; } }
@@ -1373,4 +1357,15 @@ export const EVENTS: EventDef[] = [
     ]
   }
 
+
+  ,{
+    id: 'child_illness_after', w: 8, once: true, pri: 2,
+    cond: s => s.has('child_illness') && s.age >= 6 && s.age <= 9 && ['乌萨斯','维多利亚','谢拉格'].includes(s.country),
+    text: s => '你到了能下地跑的年纪。家里偶尔还提起你小时候那场病：有人说是一个游方医救的，有人说是你自己熬过来的。',
+    choices: [
+      { t: '去找那个游方医', r: s => { s.add({know:2,fars:1}); return '你打听到一点消息。那人早走了，只留下一张写满草药的纸。'; } },
+      { t: '把这件事记在心里', r: s => { s.add({will:2,know:1}); return '你记住了家里那几夜的灯。以后生病，你不再那么怕。'; } },
+      { t: '不再提它', r: s => { s.add({will:1}); return '你没有再问。病好了，日子接着过。'; } }
+    ]
+  }
 ];

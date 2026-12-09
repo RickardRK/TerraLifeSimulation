@@ -2,8 +2,8 @@
    用法：node tools/audit-choice-effects.mjs */
 import { EVENTS } from '../dist/data/events/index.js';
 import { CAMPAIGNS } from '../dist/data/campaigns/index.js';
-import { COUNTRIES } from '../dist/data/countries.js';
-import { URSUS_DISTRICTS, placesAt } from '../dist/data/misc.js';
+import { COUNTRIES } from '../dist/data/core/countries.js';
+import { URSUS_DISTRICTS, placesAt } from '../dist/data/world/misc.js';
 import { createLife, resolveChoices } from '../dist/engine/index.js';
 
 const KNOWN_PLACES = new Set(['乡下','无名村庄','无名小镇','某座移动城市']);

@@ -1,5 +1,5 @@
 import type { EventDef } from "../../../../types";
-import { atPlace, careerIn, inYears } from "../../../cond";
+import { atPlace, careerIn, inYears } from "../../../core/cond";
 
 export const VIC_EVENTS_AFTERMATH: EventDef[] = [
 {
@@ -49,11 +49,20 @@ export const VIC_EVENTS_AFTERMATH: EventDef[] = [
     id:'vic_after_rebuild', w:8, once:true, pri:1, month:12,
     cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year===1099 && s.month===12 && s.age>=16,
     text:s => '伦蒂尼姆开始清理废墟。新议会的办公地设在西涅塞德大堂，招工的牌子挂满了半条街。配给还在，药还是紧，但街上的人开始谈明年的事了。',
-    choices:[
-      { t:'去工地找活干', r:s => { s.add({wealth:2,vit:2,will:1}); return '你在工地干了两个月。手上磨出茧，房子也一层层往上长。'; } },
-      { t:'去议会当临时文书', r:s => { s.add({know:3,wealth:1,fame:1}); return '你抄了一堆卷宗。抄到关于梅杰女士的那一份时，停了很久。'; } },
-      { t:'离开这座城', r:s => { s.place='乡下'; s.add({fars:3,will:2}); return '你走了。走出很远，还能看见城墙上新刷的白灰。'; } },
-    ]
+    choices: s => {
+      const out = [
+        { t:'去工地找活干', r: (st: any) => { st.add({wealth:2,vit:2,will:1}); return '你在工地干了两个月。手上磨出茧，房子也一层层往上长。'; } },
+        { t:'去议会当临时文书', r: (st: any) => { st.add({know:3,wealth:1,fame:1}); return '你抄了一堆卷宗。抄到关于梅杰女士的那一份时，停了很久。'; } },
+        { t:'离开这座城', r: (st: any) => { st.place='乡下'; st.add({fars:3,will:2}); return '你走了。走出很远，还能看见城墙上新刷的白灰。'; } }
+      ];
+      if (['工人'].includes(s.career)) out.unshift({ t:'回厂里看看，工友们还在不在', r: (st: any) => { st.flag('vic_postwar_worker'); st.add({fame:2,will:2,wealth:1}); return '你回了厂。机器只开了一半，留下的人看见你，先问的是伤，不是工钱。'; } });
+      if (['农人'].includes(s.career)) out.unshift({ t:'回乡下去，把地重新翻一遍', r: (st: any) => { st.flag('vic_postwar_farmer'); st.migrateTo('维多利亚','乡下','wild','战后回乡'); st.add({will:2,vit:2}); return '你回了乡下。地荒了一年，犁下去的时候，土比记忆里硬。'; } });
+      if (['学者'].includes(s.career)) out.unshift({ t:'回学院，把停掉的课接上', r: (st: any) => { st.flag('vic_postwar_scholar'); st.add({know:3,fame:2}); return '你回了学院。教室的窗还没装好，你就在风里讲完了第一节课。'; } });
+      if (['商人'].includes(s.career)) out.unshift({ t:'去港口看看商路通没通', r: (st: any) => { st.flag('vic_postwar_merchant'); st.add({wealth:2,know:2,fars:1}); return '你去了港口。船不多，码头的人还在，账本却换成了新的。'; } });
+      if (['议员','文官'].includes(s.career)) out.unshift({ t:'回议会，把这年的账对完', r: (st: any) => { st.flag('vic_postwar_office'); st.add({know:2,fame:2,will:1}); return '你回了议会。桌上堆着战前的卷宗，和战后的名单。'; } });
+      if (['军人'].includes(s.career)) out.unshift({ t:'去退伍登记处，把军装交回去', r: (st: any) => { st.flag('vic_postwar_veteran'); st.leaveCareer(); st.leaveToRefugee(); st.add({will:3,fame:1,wealth:-1}); return '你把军装交了回去。登记的人问你要不要留个名字，你说不用。'; } });
+      return out;
+    }
   },
 
 {
@@ -82,15 +91,15 @@ export const VIC_EVENTS_AFTERMATH: EventDef[] = [
       { t:'交出领地，换一个位置', roles:['noble'], r:s => { s.estate='平民'; s.add({wealth:-4,fame:1,will:2}); return '你把领地交了出去。议会给了你一个顾问的空名，没有俸禄。'; } },
       { t:'投靠新议会', r:s => { s.add({wealth:-2,fame:2,will:-1}); if (s.risk(0.3)) { s.die('被旧公爵的残党刺杀'); return '你投了。几天后，你在回家的路上被人从背后叫住。'; } return '你投了。新议会收下了你的名字，也记住了你以前站在哪一边。'; } },
       { t:'买通名单上的人', r:s => { s.add({wealth:-5,fars:2}); if (s.risk(0.35)) { s.add({fame:-3}); return '钱送出去了，名单却没有改。来的人比原计划早了一天。'; } return '钱送出去了。名单上你的名字被挪到了最后，最后也没人再提。'; } },
-      { t:'离开维多利亚', r:s => { s.leaveCareer(); s.setCareer('流民',0); s.country='乌萨斯'; s.district=''; s.place='乌卡边境'; s.settlement='wild'; s.flags.add('exiled'); s.add({wealth:-4,fars:3,will:2}); return '你过了边境。回头时，那边的烟还没有散。'; } }
+      { t:'离开维多利亚', r:s => { s.leaveToRefugee(); s.migrateTo('乌萨斯','乌卡边境','wild','离开维多利亚'); s.flags.add('exiled'); s.add({wealth:-4,fars:3,will:2}); return '你过了边境。回头时，那边的烟还没有散。'; } }
     ]
   },
   
 
 {
-    id:'vic_selfsave_after_veterans', w:8, once:true, pri:2, month:12,
-    cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year===1098 && (careerIn(['军人','自救军'])(s) || s.has('selfsave_member')),
-    text:s => '亚历山德莉娜议长在酒馆里见了典范军的退役兵，答应永久保留他们的番号。有人拍了桌子，也有人只是坐着。同一天，她与替停工工厂请愿的工厂主马修争执，一拳打在他鼻梁上。',
+    id:'vic_selfsave_after_veterans', w:8, once:true, pri:2, month:1,
+    cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year===1099 && s.month===1 && (careerIn(['军人','自救军'])(s) || s.has('selfsave_member')),
+    text:s => '亚历山德莉娜议长在酒馆里见了典范军的退役兵，拒绝了他们恢复建制的请求，但答应番号永久保留。有人拍了桌子，也有人只是坐着。同一天，她与替停工工厂请愿的工厂主马修争执，一拳打在他鼻梁上。',
     choices:[
       { t:'去酒馆听', r:s => { s.add({know:2,fars:2,will:1}); return '你站在门口。里面的人说：番号保住了，死的人也算有个交代。'; } },
       { t:'递一份名册过去', r:s => { s.add({fame:2,know:1,will:2}); return '你把记得的名字写下来递过去。接的人看了很久，说了声谢谢。'; } },
@@ -99,7 +108,7 @@ export const VIC_EVENTS_AFTERMATH: EventDef[] = [
   },
 {
     id:'vic_after_entry', w:14, once:true, pri:3, month:12, must:1098,
-    cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year===1098 && s.age>=16 && careerIn(['军人','工人','矿工','农人','学者','商人','文官','议员','流民','拾荒'])(s),
+    cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year===1098 && s.age>=16 && careerIn(['军人','工人','农人','学者','商人','文官','议员','流民','拾荒'])(s),
     text:s => '十二月，战争已经结束两个月了。城里的每一面墙都在说自己这几个月经历了什么。议会、商人、退役兵、工人、感染者，各自有一本账要算。',
     choices:[
       { t:'上街去，看看这座城现在是什么样', r:s => { s.add({will:2,fame:1}); s.startCampaign('londinium_after'); return '你出了门。街上的声音变了，炮声换成了锤子和叫卖。'; } },
@@ -121,7 +130,7 @@ export const VIC_EVENTS_AFTERMATH: EventDef[] = [
   },
 {
     id:'vic_after_strike', w:7, once:true, pri:2, month:12,
-    cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year===1098 && careerIn(['工人','矿工','农人'])(s),
+    cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year===1098 && careerIn(['工人','农人'])(s),
     text:s => '厂里停工，工人要求把配给多分给重建街区。议会没给答复，亚历山德莉娜议长当街打了带头的人。消息传得很快，也传得很乱。',
     choices:[
       { t:'上街，站在工人这边', r:s => { s.add({fame:3,will:3,vit:-1}); if (s.risk(0.15)) { s.add({vit:-3}); return '你站到人群前。军警来得比想的快，你被按倒了一次。'; } return '你站在人群里。有人喊你的名字，你没应。'; } },
@@ -141,8 +150,8 @@ export const VIC_EVENTS_AFTERMATH: EventDef[] = [
   },
 {
     id:'vic_1099_entry', w:14, once:true, pri:3, month:1, must:1099,
-    cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year===1099 && s.age>=16 && careerIn(['军人','工人','矿工','工匠','农人','学者','商人','文官','议员','流民','拾荒'])(s),
-    text:s => '1099 年，维多利亚废掉君主制后的第一个新年。城里没有烟花，只有清理废墟的声音；新议会开始做事，公爵们的军队还驻在城外。',
+    cond:s => s.country==='维多利亚' && s.place==='伦蒂尼姆' && s.year===1099 && s.age>=16 && careerIn(['军人','工人','工匠','农人','学者','商人','文官','议员','流民','拾荒'])(s),
+    text:s => '1099 年，维多利亚王位空悬后的第二十七年，也是正式废除君主制后的第一个新年。城里没有烟花，只有清理废墟的声音；新议会开始做事，公爵们的军队还驻在城外。',
     choices:[
       { t:'上街去，看看这一年会怎么开始', r:s => { s.add({will:2,fame:1}); s.startCampaign('londinium_1099'); return '你出了门。街上的声音比去年小，也比去年稳。'; } },
       { t:'先回家，把日子安顿好', r:s => { s.add({fars:2,will:2,wealth:-1}); return '你把家里收拾了一遍。该修的修，该扔的扔。'; } },

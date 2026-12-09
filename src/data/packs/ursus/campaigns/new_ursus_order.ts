@@ -12,7 +12,7 @@ export const new_ursus_order: CampaignDef = {
       choices: [
         { t: '去告示栏前听人念', r: s => { s.add({know:3,will:1}); return '念的人念得很慢。念完，看的人比来的时候多。'; } },
         { t: '去工厂看看开没开工', r: s => { s.add({wealth:2,know:1}); return '工厂开了半天，又停了。管事的说在等新章程。'; } },
-        { t: '先把自家门前的牌子换了', r: s => { s.add({fars:2,will:2}); return '你换了一块新牌子。钉子钉不进去，你换了三根。'; } },
+        { t: '先把自家门前的牌子换了', r: s => { s.add({fars:2,will:2}); return '你换了一块新牌子。钉子钉不进去，你换了几根。'; } },
       ]
     },
     {

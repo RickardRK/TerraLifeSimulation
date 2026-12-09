@@ -21,6 +21,12 @@ import { EVENTS as MOD18 } from "./阿戈尔";  // 阿戈尔
 import { EVENTS as MOD19 } from "./雷姆必拓";  // 雷姆必拓
 import { EVENTS as MOD20 } from "./echoes";  // 阵营选择回声
 import { EVENTS as MOD21 } from "./courier";  // 全球信使职业线
+import { EVENTS as MOD22 } from "./student_life";  // 学生日常/三年校园
+import { EVENTS as MOD23 } from "./refugee";  // 流民转业
+import { EVENTS as MOD24 } from "./infected_review";  // 感染者就业审查
+import { EVENTS as MOD25 } from "./education_life";  // 13–15 校园/家学
+import { EVENTS as MOD26 } from "./travel";  // D25 临时出国/外派
+import { EVENTS as MOD27 } from "./study_abroad";  // D26 无学校国家出国留学
 
 export const EVENTS: EventDef[] = [
   ...MOD0,
@@ -45,4 +51,10 @@ export const EVENTS: EventDef[] = [
   ...MOD19,
   ...MOD20,
   ...MOD21,
+  ...MOD22,
+  ...MOD23,
+  ...MOD24,
+  ...MOD25,
+  ...MOD26,
+  ...MOD27,
 ];

@@ -19,3 +19,8 @@ export function mulberry32(a: number): () => number {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
+
+/** 新局短种子：UI 与引擎共用。 */
+export function makeSeed(): string {
+  return 'S' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36);
+}

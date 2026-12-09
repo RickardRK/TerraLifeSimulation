@@ -1,8 +1,8 @@
 /* 视角一致性抽查：把每场战役 × 每个职业都过一遍，看看给出的选项有没有「与你身份不符」的说辞。
    用法：node tools/audit-perspective.mjs */
 import { CAMPAIGNS } from '../dist/data/campaigns/index.js';
-import { CAREERS } from '../dist/data/careers.js';
-import { campaignPerspective } from '../dist/data/perspective.js';
+import { CAREERS } from '../dist/data/career/careers.js';
+import { campaignPerspective } from '../dist/data/career/perspective.js';
 
 /* 阵营词：玩家不属于这个阵营时，选项里出现「去给X报信」这类话就不对 */
 const FACTIONS = ['深池', '整合运动', '自救军', '格拉斯哥帮', '王庭'];

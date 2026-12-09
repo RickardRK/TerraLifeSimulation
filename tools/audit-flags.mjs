@@ -24,8 +24,8 @@ const files = [
   ...walk(join(DIST, 'data', 'campaigns')),
   ...walk(join(DIST, 'data', 'packs')),
   ...walk(join(DIST, 'ui')),
-  join(DIST, 'data', 'stageExtras.js'),
-  join(DIST, 'data', 'achievements.js'),
+  join(DIST, 'data', 'world', 'stageExtras.js'),
+  join(DIST, 'data', 'core', 'achievements.js'),
 ];
 const sets = new Map();
 const reads = new Map();

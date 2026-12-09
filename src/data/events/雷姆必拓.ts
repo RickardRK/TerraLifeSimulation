@@ -1,5 +1,5 @@
 import type { EventDef } from "../../types";
-import { MESSENGER_ENABLED } from "../features";
+import { MESSENGER_ENABLED } from "../core/features";
 
 export const EVENTS: EventDef[] = [
 

@@ -32,7 +32,7 @@ function T(id, setup) {
 
 const TARGETS = {
   'reunion_to_victoria': { country:'乌萨斯', year:1098, career:'整合运动', flags:['reunion_second'] },
-  'reunion_return': { country:'维多利亚', year:1098, career:'整合运动', flags:['reunion_second'] },
+  'reunion_return': { country:'乌萨斯', year:1099, career:'整合运动', flags:['reunion_second'] },
   'reunion_rescue': { country:'乌萨斯', year:1098, career:'整合运动', flags:['reunion_second'] },
   'reunion_longmen': { country:'乌萨斯', year:1097, month:1, place:'切尔诺伯格', flags:['talulah'] },
   'reunion_patriot': { country:'乌萨斯', year:1097, month:2, place:'切尔诺伯格', flags:['talulah','longmen'] },
@@ -64,7 +64,7 @@ const TARGETS = {
   'katorga_wall_1101': { country:'乌萨斯', year:1101, place:'圣骏堡', career:'工人' },
   'ursus_katorga_wall': { country:'乌萨斯', year:1102, place:'圣骏堡' },
   'chain_ursus_bureau': { country:'乌萨斯', year:1098, career:'文官', tier:1, fame:25 },
-  'ursus_peterheim': { country:'乌萨斯', year:1096, month:12, place:'切尔诺伯格', career:'学生', age:16 },
+  'ursus_peterheim': { country:'乌萨斯', year:1097, month:1, place:'切尔诺伯格', career:'学生', age:16 },
   'student_dance': { country:'乌萨斯', year:1101, place:'圣骏堡', career:'学生' },
   'chain_victoria_mp': { country:'维多利亚', year:1098, career:'议员', tier:1, fame:25, age:28 },
   'vic_parliament': { country:'维多利亚', year:1098, career:'议员', age:25 },
@@ -77,7 +77,7 @@ const TARGETS = {
   'vic_ghost_hat': { country:'维多利亚', year:1098, place:'乡下', career:'商人' },
   'student_steamknight': { country:'维多利亚', year:1098, place:'伦蒂尼姆', career:'工人' },
   'vic_parliament_vote': { country:'维多利亚', year:1098, place:'伦蒂尼姆', career:'议员', age:24 },
-  'vic_selfsave_after_veterans': { country:'维多利亚', year:1098, place:'伦蒂尼姆', career:'自救军' },
+  'vic_selfsave_after_veterans': { country:'维多利亚', year:1099, month:1, place:'伦蒂尼姆', career:'自救军' },
   'court_forage': { country:'维多利亚', year:1098, career:'王庭军' },
   'court_kindred': { country:'维多利亚', year:1098, career:'王庭军' },
   'court_aftermath': { country:'维多利亚', year:1098, month:10, career:'王庭军', flags:['court_mercy'] },
@@ -89,7 +89,7 @@ const TARGETS = {
   'vic_after_manhunt': { country:'维多利亚', year:1098, place:'伦蒂尼姆', career:'议员' },
   'vic_after_strike': { country:'维多利亚', year:1098, place:'伦蒂尼姆', career:'工人' },
   'vic_after_crown': { country:'维多利亚', year:1098, place:'伦蒂尼姆' },
-  'student_after_school': { country:'维多利亚', year:1098, place:'伦蒂尼姆', career:'学生' },
+  'student_after_school': { country:'维多利亚', year:1098, month:11, place:'伦蒂尼姆', career:'学生' },
   'student_after_entry': { country:'维多利亚', year:1098, place:'伦蒂尼姆', career:'学生' },
   'student_1099_entry': { country:'维多利亚', year:1099, place:'伦蒂尼姆', career:'学生' },
   'vic_kastrel_sherlock_1100': { country:'维多利亚', year:1100, month:12, place:'开斯特', career:'商人' }

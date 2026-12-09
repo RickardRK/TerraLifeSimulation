@@ -1,6 +1,6 @@
 import type { EventDef } from "../../types";
-import { careerIn } from "../cond";
-import { MESSENGER_ENABLED } from "../features";
+import { careerIn } from "../core/cond";
+import { MESSENGER_ENABLED } from "../core/features";
 
 export const EVENTS: EventDef[] = [
 

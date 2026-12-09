@@ -8,7 +8,7 @@ else {
   let found=null;
   for(let i=0;i<120&&!found;i++){
     const s=createLife({country:'乌萨斯',seed:'student-fallback-'+i,birthYear:1079});
-    s.year=1101;s.month=6;s.age=22;s.place='乡下';s.career='';
+    s.year=1101;s.month=6;s.age=22;s.place='圣骏堡';s.career='';s.stats.know=60;
     const list=resolveChoices(e,s);
     const idx=list.findIndex(c=>c.t==='去旁听生');
     if(idx>=0)found={s,list,idx};

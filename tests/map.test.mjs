@@ -1,7 +1,7 @@
 import { createLife } from '../dist/engine/index.js';
 import { renderMap } from '../dist/ui/map.js';
-import { MAP_NODES, MAP_EDGES } from '../dist/data/map.js';
-import { MAP_ICON_URSUS } from '../dist/data/mapIcons.js';
+import { MAP_NODES, MAP_EDGES } from '../dist/data/world/map.js';
+import { MAP_ICON_URSUS } from '../dist/data/world/mapIcons.js';
 const p = [];
 if (MAP_NODES.length < 40) p.push('地图节点过少：' + MAP_NODES.length);
 if (!MAP_ICON_URSUS.startsWith('data:image/png;base64,')) p.push('国家图标没有内联');

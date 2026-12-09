@@ -36,7 +36,7 @@ export const reunion_londinium_camp: CampaignDef = {
       choices: [
         { t: '跟着队伍走', r: s => { s.add({ will: 3, fame: 1 }); s.flag('rl_stay'); return '你跟着走了。队伍比来时短。'; } },
         { t: '留在城里', r: s => { s.place = '伦蒂尼姆'; s.add({ fars: 3, will: 2 }); s.flag('rl_inside'); return '你留下了。城里的名单还长着。'; } },
-        { t: '脱离队伍', r: s => { s.flag('left_reunion'); s.leaveCareer(); s.setCareer('流民', 0); s.add({ fars: 3, will: 1 }); return '你把袖标收进包里。走出很远才敢回头。'; } }
+        { t: '脱离队伍', r: s => { s.flag('left_reunion'); s.leaveToRefugee(); s.add({ fars: 3, will: 1 }); return '你把袖标收进包里。走出很远才敢回头。'; } }
       ]
     }
   ]

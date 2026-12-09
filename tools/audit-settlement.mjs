@@ -3,8 +3,8 @@
    用法：node tools/audit-settlement.mjs */
 import { EVENTS } from '../dist/data/events/index.js';
 import { settlementOf } from '../dist/engine/state.js';
-import { MOBILE_PLACES, URSUS_DISTRICTS, DISTRICTS_DAILY } from '../dist/data/misc.js';
-import { VICTORIA_PLACES } from '../dist/data/victoria.js';
+import { MOBILE_PLACES, URSUS_DISTRICTS, DISTRICTS_DAILY } from '../dist/data/world/misc.js';
+import { VICTORIA_PLACES } from '../dist/data/world/victoria.js';
 
 /* 只把「确实是地名」的字符串当地点，避免把国家名、职业名误判成 town */
 const KNOWN = new Set([

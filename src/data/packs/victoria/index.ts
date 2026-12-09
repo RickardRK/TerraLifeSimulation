@@ -1,8 +1,8 @@
 import type { CountryPack } from '../types';
-import { COUNTRIES } from '../../countries';
-import { RANDOM_TAG_POOL } from '../../cityProfile';
-import { COUNTRY_CAREER_POOLS } from '../../careerPools';
-import { VICTORIA_PLACES, VICTORIA_DAILY, regionOf } from '../../victoria';
+import { COUNTRIES } from '../../core/countries';
+import { RANDOM_TAG_POOL } from '../../world/cityProfile';
+import { COUNTRY_CAREER_POOLS } from '../../career/careerPools';
+import { VICTORIA_PLACES, VICTORIA_ALL_PLACES, VICTORIA_DAILY, regionOf } from '../../world/victoria';
 
 const DUCHY_BIAS: Record<string, number> = {
   '开斯特': 1, '卡文迪许': 1, '坎伯兰': 1,
@@ -25,7 +25,7 @@ export const VICTORIA_PACK: CountryPack = {
       if (opts?.place) return { district: '乡下' };
       return { district: VICTORIA_PLACES[Math.floor(rng() * VICTORIA_PLACES.length)] };
     },
-    birthTags: (rng, district) => ['某座移动城市','无名小镇'].includes(district)
+    birthTags: (rng, district) => (district === '某座移动城市' || district.endsWith('·某座移动城市') || district.endsWith('·无名小镇'))
       ? [RANDOM_TAG_POOL[Math.floor(rng() * RANDOM_TAG_POOL.length)]]
       : []
   },
@@ -55,8 +55,9 @@ export const VICTORIA_PACK: CountryPack = {
   },
   geography: {
     regions: [{ name: '维多利亚', kind: 'other', places: COUNTRIES['维多利亚'].places || [] }],
-    placesAt: () => [...(COUNTRIES['维多利亚'].places || [])],
-    initialSettlement: (place) => (place === '某座移动城市' || place.endsWith('·某座移动城市')) ? 'mobile' : (['乡下','无名村庄'].includes(place) ? 'wild' : 'town'),
+    placesAt: () => [...VICTORIA_ALL_PLACES],
+    migrationPlaces: () => [...VICTORIA_ALL_PLACES],
+    initialSettlement: (place) => (place === '某座移动城市' || place.endsWith('·某座移动城市')) ? 'mobile' : (['乡下','无名村庄'].includes(place) || place.endsWith('·乡下') || place.endsWith('·无名村庄') ? 'wild' : 'town'),
     settlementOf: (place) => (place === '某座移动城市' || place.endsWith('·某座移动城市')) ? 'mobile' : (['乡下','无名村庄'].includes(place) ? 'wild' : 'town'),
     wealthBias: (district) => DUCHY_BIAS[district] || 0,
     isMobile: () => true,

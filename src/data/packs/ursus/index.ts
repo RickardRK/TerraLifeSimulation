@@ -1,9 +1,9 @@
 import type { CountryPack } from '../types';
 import type { State } from '../../../types';
-import { URSUS_BIRTH_PLACES, URSUS_DISTRICTS, MOBILE_PLACES, DISTRICTS_DAILY } from '../../ursus';
-import { RANDOM_TAG_POOL } from '../../cityProfile';
-import { COUNTRY_CAREER_POOLS } from '../../careerPools';
-import { ARMIES } from '../../armies';
+import { URSUS_BIRTH_PLACES, URSUS_DISTRICTS, MOBILE_PLACES, DISTRICTS_DAILY } from '../../world/ursus';
+import { RANDOM_TAG_POOL } from '../../world/cityProfile';
+import { COUNTRY_CAREER_POOLS } from '../../career/careerPools';
+import { ARMIES } from '../../core/armies';
 
 export const URSUS_PACK: CountryPack = {
   id: 'ursus',
@@ -12,7 +12,7 @@ export const URSUS_PACK: CountryPack = {
   eventPrefix: 'ursus_',
   careerIds: [...COUNTRY_CAREER_POOLS['乌萨斯']],
   timeline: { openness: 0.3, neighbors: ['萨米','卡西米尔','莱塔尼亚','炎'] },
-  campaignIds: ['zerograd_joint','chernobog','zerograd','zerograd_taint','zerograd_mutation','katorga','chernobog_civil','tulin_camp','miner_camp','blade_camp','north_mine','bloodpeak','rebellion','peterheim','katorga_wall','uka_farm','capital_coup','new_ursus_order','hilda_march','coffin_lab','forward'],
+  campaignIds: ['zerograd_joint','chernobog','zerograd','zerograd_taint','zerograd_mutation','katorga','chernobog_civil','tulin_camp','miner_camp','blade_camp','north_mine','bloodpeak','rebellion','peterheim','uka_farm','capital_coup','new_ursus_order','hilda_march','coffin_lab','forward'],
   identity: {
     rollBirth: (rng, pick, opts) => {
       let district = pick(URSUS_BIRTH_PLACES);

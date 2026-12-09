@@ -2,9 +2,9 @@
 import { EVENTS } from '../dist/data/events/index.js';
 import { createLife, resolveChoices, choose } from '../dist/engine/index.js';
 
-import { placesAt } from '../dist/data/misc.js';
+import { placesAt } from '../dist/data/world/misc.js';
 import { CAMPAIGNS } from '../dist/data/campaigns/index.js';
-import { campaignPerspective } from '../dist/data/perspective.js';
+import { campaignPerspective } from '../dist/data/career/perspective.js';
 
 const problems = [];
 const fail = (m) => problems.push(m);
@@ -251,10 +251,10 @@ function mk(country, seed, birthYear, career, place, year, month, age) {
 
 /* 6) 整合运动：从维多利亚跟九回乌萨斯，必须能接泽尔格勒—圣骏堡战役，不能散成流民 */
 {
-  const s = mk('维多利亚', 'special-reunion-return', 1068, '整合运动', '伦蒂尼姆', 1099, 3, 31);
+  const s = mk('维多利亚', 'special-reunion-return', 1068, '整合运动', '伦蒂尼姆', 1098, 12, 21);
   s.flag('reunion'); s.flag('reunion_second'); s.flag('talulah'); s.flag('reunion_rescue');
-  const ret = EVENTS.find(e => e.id === 'reunion_return');
-  if (!ret || !ret.cond(s)) fail('整合运动 1099 在维多利亚无法触发 reunion_return');
+  const ret = EVENTS.find(e => e.id === 'reunion_return_victoria');
+  if (!ret || !ret.cond(s)) fail('整合运动 1098.12 在维多利亚无法触发 reunion_return_victoria');
   else {
     const ch = resolveChoices(ret, s);
     const i = ch.findIndex(c => c.t.includes('跟着回乌萨斯'));

@@ -1,5 +1,5 @@
 import type { EventDef } from '../../../../../../types';
-import { inYears } from '../../../../../cond';
+import { inYears } from '../../../../../core/cond';
 
 export const VIC_CAREER_SELFSAVE: EventDef[] = [
 {
@@ -60,7 +60,7 @@ export const VIC_CAREER_SELFSAVE: EventDef[] = [
     choices:[
       { t:'留下来，继续做事', r:s => { s.add({will:2,fame:1}); s.startCampaign('londinium_after'); return '你留了下来。厂房里坐满了人，没人先开口。'; } },
       { t:'先回家看看', r:s => { s.add({fars:2,will:2}); return '你回了家。家里人说：回来就好。'; } },
-      { t:'把袖标收起来', r:s => { s.leaveCareer(); s.setCareer('流民',0); s.add({fars:3,will:2}); return '你把袖标收进包里。走出厂房，街上很安静。'; } }
+      { t:'把袖标收起来', r:s => { s.leaveToRefugee(); s.add({fars:3,will:2}); return '你把袖标收进包里。走出厂房，街上很安静。'; } }
     ]
   },
 {
@@ -69,7 +69,7 @@ export const VIC_CAREER_SELFSAVE: EventDef[] = [
     text:s => '1099 年的第一个月，自救军的人还留在原来的厂房里。战争结束了，可配给、药和安置都还缺人做。',
     choices:[
       { t:'留下来，做下去', r:s => { s.add({will:2,fame:1}); s.startCampaign('londinium_1099'); return '你留了下来。厂房里坐满了人，没人先开口。'; } },
-      { t:'回家，做自己的事', r:s => { s.leaveCareer(); s.setCareer('流民',0); s.add({fars:3,will:2}); return '你回了家。家里人问你在外面做了什么，你说没什么。'; } },
+      { t:'回家，做自己的事', r:s => { s.leaveToRefugee(); s.add({fars:3,will:2}); return '你回了家。家里人问你在外面做了什么，你说没什么。'; } },
       { t:'去帮安置的人登记', r:s => { s.add({fame:2,know:2,vit:-1}); return '你登记了一下午名字。名单很长，纸不够用。'; } },
     ]
   }

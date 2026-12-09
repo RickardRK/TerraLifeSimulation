@@ -37,6 +37,8 @@ export interface PackIdentityDef {
 export interface PackGeographyDef {
   regions: PackRegion[];
   placesAt: (year: number) => string[];
+  /** 临时/迁移可用地点；没有则回退 placesAt */
+  migrationPlaces?: () => string[];
   /** 返回 undefined 时由通用地名规则兜底 */
   settlementOf?: (place: string, s?: State) => Settlement | undefined;
   /** 初始出生聚落；没有则由旧 rollSettlement 兜底 */
@@ -82,7 +84,7 @@ export interface CountryPack {
     openness: number;
     neighbors?: string[];
     /** 信息封锁期：在该年份之前，外国世界线最多每年播报 perYear 条模糊消息。 */
-    infoHush?: { untilYear: number; perYear: number; normalPerYear?: number; text?: string };
+    infoHush?: { untilYear: number; perYear: number; normalPerYear?: number; text?: string | string[] };
   };
   /** pack 的事件 id 前缀，用于检查归属 */
   eventPrefix?: string;

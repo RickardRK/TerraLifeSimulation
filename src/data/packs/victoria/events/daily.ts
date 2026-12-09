@@ -1,12 +1,12 @@
 import type { EventDef } from "../../../../types";
-import { atPlace, careerIn, inYears } from "../../../cond";
-import { makeMigrationEvent } from "../../../migrationEvent";
+import { atPlace, careerIn, inYears } from "../../../core/cond";
+import { makeMigrationEvent } from "../../../world/migrationEvent";
 
 export const VIC_EVENTS_DAILY: EventDef[] = [
 {
     id:'londinium_1098', w:8, once:true,
     cond:s => s.country==='维多利亚' && s.year===1098 && s.month>=7 && s.month<=10 && s.age>=14,
-    text:s => '伦蒂尼姆那边打起来了。先是几路大公的军队围了过来，后来是城里自己人打自己人。面粉涨了三倍，报上每天都有新的说法。',
+    text:s => '伦蒂尼姆那边打起来了。先是几路公爵的军队围了过来，后来是城里自己人打自己人。面粉涨了三倍，报上每天都有新的说法。',
     choices:[
       { t:'去当兵', roles:['civilian','student','noble','infected','retired'], when:s => !s.has('retired') && !careerIn(['军人','内卫','干员'])(s) && s.age>=16, r:s => { s.setCareer('军人',0); s.place='伦蒂尼姆'; s.settlement='town'; s.add({vit:3,fame:2}); if (s.month===7 && !s.has('fought_'+s.year)) s.startCampaign('londinium_joint'); if (s.month>7) { s.add({will:2}); return '你赶到时，城里的仗已经打到最后了。你补进守城队，没赶上最初那几场。'; } if (s.chance(0.3)) { s.add({vit:-8}); return '你上了前线，也活了下来。耳朵里那声闷响，跟了你很多年。'; } return '你守了四个月的城墙。城没破，你也没破。'; } },
       { t:'跟着厂里的人去要面粉', r:s => { s.add({fame:3,will:2,wealth:-2}); if (s.chance(0.25)) { s.add({vit:-5}); return '队伍被冲散了。你带着一袋面粉跑回家，手指被踩断了一根。'; } return '你们要到了。分面粉的时候，谁也没多拿。'; } },
@@ -17,10 +17,10 @@ export const VIC_EVENTS_DAILY: EventDef[] = [
 {
     id:'victoria_quarantine', w:8, once:true, pri:1,
     cond:s => s.country==='维多利亚' && s.infected && s.age>=16 && !careerIn(['军人','内卫','干员'])(s),
-    text:s => '区里的治安官带着名册来了。名单上有你，也有替你签过字的那位邻居——按律，包庇感染者是重罪。',
+    text:s => '区里的巡警带着名册来了。名单上有你；按律，感染者要进隔离区。他没有看你，只把那一页折了起来。',
     choices:[
       { t:'自己走进去', r:s => { s.flag('quarantined'); s.add({will:3,wealth:-2}); return '你进了隔离区。门在身后关上，墙上刷着「请勿外出」。至少那位邻居没事。'; } },
-      { t:'求他把签字撤了', r:s => { s.add({fame:2,will:1}); if (s.chance(0.3)) { s.add({fame:-3,vit:-3}); return '他把你的话记了下来，也把邻居带走了。你站在门口，看着车开远。'; } return '他犹豫了很久，最后把那一页撕了。'; } },
+      { t:'求他宽限几天', r:s => { s.add({fame:2,will:1}); if (s.chance(0.3)) { s.add({fame:-3,vit:-3}); return '他把你的话记了下来，也记下了你的住址。第二天，车还是来了。'; } return '他犹豫了很久，最后把那一页往后压了压。'; } },
       { t:'连夜搬走', r:s => { s.exile(); s.add({will:2,wealth:-3,fame:-1}); return '你收拾了一个包袱就走。房子留在那儿，名单也留在那儿。'; } }
     ]
   },
@@ -42,7 +42,7 @@ makeMigrationEvent({
     id: 'victoria_move',
     country: '维多利亚',
     cooldownYears: 3,
-    excludeAfter: { '纳斯尔纱': 1099, '威灵顿': 1099 },
+    excludeAfter: { '纳斯尔纱': 1099, '威灵顿·某座移动城市': 1099 },
     abroad: {
       country: '乌萨斯', place: '乌卡边境', settlement: 'wild', label: '乌萨斯',
       text: '你辗转走了很久，到了乌卡边境。回头的时候，风把来路盖住了。'
@@ -67,7 +67,7 @@ makeMigrationEvent({
       { t:'去伦蒂尼姆', r:s => { s.place='伦蒂尼姆'; s.lastMoveYear=s.year; s.add({wealth:1,know:2,fars:1}); s.flag('to_capital'); return '你搬进了首都的出租屋。房东说这间朝北，便宜；你住进去才知道为什么便宜。'; } , when:s => s.place!=='伦蒂尼姆' },
       { t:'去港口城', r:s => { s.place='港口城'; s.lastMoveYear=s.year; s.add({wealth:2,fame:1}); return '港口城一天到晚都在卸货。你找到一份记数的活，工钱按天结。'; } , when:s => s.place!=='港口城' },
       { t:'去卡拉顿的厂里', r:s => { s.place='卡拉顿'; s.lastMoveYear=s.year; s.add({vit:1,wealth:1}); return '你去了卡拉顿。厂里招人不问来历，只问能不能站满一个班。'; } , when:s => s.place!=='卡拉顿' },
-      { t:'去乡下', r:s => { s.place='乡下'; s.lastMoveYear=s.year; s.add({vit:1,will:1,fars:1}); return '你回了乡下。地不多，活不少，天黑得比城里早。'; } , when:s => s.place!=='乡下' },
+      { t:'去乡下', r:s => { s.place='温德米尔·乡下'; s.lastMoveYear=s.year; s.add({vit:1,will:1,fars:1}); return '你回了乡下。地不多，活不少，天黑得比城里早。'; } , when:s => s.place!=='乡下' },
       { t:'留在原地', r:s => { s.add({will:1,know:1}); return '你留下了。有人走了，有人没走，日子照旧。'; } }
     ]
   },
@@ -105,12 +105,12 @@ makeMigrationEvent({
 {
     id:'vic_war_outbreak', w:14, once:true, pri:3, month:9,
     cond:s => s.country==='维多利亚' && s.year===1097 && s.age>=13 && !careerIn(['军人','内卫'])(s),
-    text:s => '秋天，消息一个接一个地来：萨卡兹进了伦蒂尼姆，小丘郡出了事，各处都在调兵。街上贴了告示，说要人。',
+    text:s => '秋天，消息一个接一个地来：萨卡兹占了市政厅，小丘郡出了事，各处都在调兵。街上贴了告示，说要人。',
     choices:[
       { t:'去伦蒂尼姆', r:s => { s.place='伦蒂尼姆'; s.add({will:2,fars:1}); return '你去了伦蒂尼姆。进城那天，城门只开了一扇。'; } , when:s => s.place!=='伦蒂尼姆' },
       { t:'去小丘郡', r:s => { s.place='小丘郡'; s.add({will:2}); if (s.has('fought_' + s.year)) return '今年你已经打过一场了。这边的事，你只听说。'; s.startCampaign('small_hill'); return '你去了小丘郡。街上有人在搬东西，也有人往相反的方向走。'; } , when:s => s.place!=='小丘郡' },
       { t:'留在小丘郡，去街上看看', r:s => { s.add({will:1}); if (s.has('fought_' + s.year)) return '今年你已经打过一场了。这边的事，你只听说。'; s.startCampaign('small_hill'); return '你上了街。街上有人在搬东西，也有人往相反的方向走。'; } , when:s => s.place==='小丘郡' },
-      { t:'去报名参军', roles:['civilian','student','noble','infected','retired'], when:s => !s.has('retired') && !careerIn(['军人','内卫','干员'])(s), r:s => { s.setCareer('军人',0); s.place='小丘郡'; s.add({vit:2,will:2}); if (s.has('fought_' + s.year)) return '今年你已经打过一场了。这边的事，你只听说。'; s.startCampaign('small_hill_siege'); return '你在征兵处写了名字，当天就被编进了一个连。'; } , when:s => !s.has('retired') && s.career!=='军人' },
+      { t:'去报名参军', roles:['civilian','student','noble','infected','retired'], r:s => { s.setCareer('军人',0); s.place='小丘郡'; s.add({vit:2,will:2}); if (s.has('fought_' + s.year)) return '今年你已经打过一场了。这边的事，你只听说。'; s.startCampaign('small_hill_siege'); return '你在征兵处写了名字，当天就被编进了一个连。'; }  },
       { t:'留下来，看看再说', r:s => { s.add({fars:3,will:1}); return '你留下了。消息一天比一天多，你听着，没动。'; } }
     ]
   },
@@ -146,8 +146,8 @@ makeMigrationEvent({
     },
 {
     id:'victoria_tenant', w:7, once:true, settlement:['town','wild'],
-    cond:s => s.country==='维多利亚' && s.age>=15 && !careerIn(['军人','内卫'])(s) && careerIn(['农人','流民','商人','工人'])(s) && atPlace(['小丘郡','乡下','无名村庄','无名小镇','斯塔福德','卡拉顿'])(s),
-    text:s => '大公的管事来量地。尺子比去年短了一截，管事说尺子没换，是地「缩了」。',
+    cond:s => s.country==='维多利亚' && s.age>=15 && !careerIn(['军人','内卫'])(s) && careerIn(['农人','流民','商人','工人'])(s) && atPlace(['小丘郡','乡下','无名村庄','无名小镇','斯塔福德·无名小镇','卡拉顿'])(s),
+    text:s => '公爵的管事来量地。尺子比去年短了一截，管事说尺子没换，是地「缩了」。',
     choices:[
       { t:'认了', r:s => { s.add({wealth:-2,will:1}); return '你在单子上按了手印。管事走的时候，把尺子夹在腋下。'; } },
       { t:'自己拿绳子量一遍', r:s => { s.add({know:3,will:2}); if (s.chance(0.3)) { s.add({fame:-3,wealth:-2}); return '你量出来的数跟单子差了三成。管事把单子收了回去，说改天再谈。改天没来。'; } return '你把量出来的数报给了村里。大家凑在一起，去找管事说了话。'; } },

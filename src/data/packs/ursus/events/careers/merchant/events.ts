@@ -1,5 +1,5 @@
 import type { EventDef } from '../../../../../../types';
-import { inYears } from '../../../../../cond';
+import { inYears } from '../../../../../core/cond';
 
 export const URSUS_CAREER_MERCHANT: EventDef[] = [
 {

@@ -2,7 +2,7 @@ import type { CampaignDef } from '../../../campaigns/types';
 
 export const tara_coup: CampaignDef = {
   id: 'tara_coup',
-  name: '纳斯尔纱·守灵夜（深池线）',
+  name: '纳斯尔纱·守灵夜',
   intensity: 4,
   year: 1098,
   month: 11,
@@ -24,7 +24,7 @@ export const tara_coup: CampaignDef = {
       ]
     },
     {
-      text: '夜里，涅梅丝带着红龙的棺椁从长街那头过来。紫火映在每一扇窗上，守灵人的挽歌一句接一句。堡垒的门一直关着；阶下的人越聚越多，没有人喊口号。歌停了，只有火在烧。',
+      text: '夜里，涅梅丝带着库林的棺椁从长街那头过来。紫火映在每一扇窗上，守灵人的挽歌一句接一句。堡垒的门一直关着；阶下的人越聚越多，没有人喊口号。歌停了，只有火在烧。',
       choices: [
         { t: '守在殿外', r: s => { s.add({vit:-2,fame:3,will:3}); if (s.risk(0.25)) { s.die('死在纳斯尔纱的夜里'); return '你守到天亮。天亮之前，有人先动了手。'; } return '你守到天亮。殿里的灯一直亮着，台阶下有人跪着，也有人站着。'; } },
         { t: '把消息传出去', r: s => { s.add({know:3,fars:3,fame:2}); return '你把消息送了出去。送信的人没回来，可城里的人开始把门一扇扇打开。'; } },
@@ -35,7 +35,7 @@ export const tara_coup: CampaignDef = {
       text: '天亮时，堡垒的门开了。广场上的红龙雕像还在烧，库林没有看到它完工。守灵人把最后一捧灰收进罐里。城里还有几处火没灭，阶下有人身上带着紫火留下的伤。拉芙希妮站在阶前，没有戴冠，也没有带兵；旧部把袖标一只只摘下来，放在阶下。城里的人开始把窗一扇扇打开。',
       choices: [
         { t: '留下来，听她说完', r: s => { s.add({will:3,fame:2}); return '你留了下来。新的名字慢慢被人记住，像火灭之后留在墙上的那层黑。'; } },
-        { t: '把袖标收起来', r: s => { s.leaveCareer(); s.setCareer('流民',0); s.add({fars:3,will:2}); return '你把袖标收进箱底。后来再没戴过。'; } },
+        { t: '把袖标收起来', r: s => { s.leaveToRefugee(); s.add({fars:3,will:2}); return '你把袖标收进箱底。后来再没戴过。'; } },
         { t: '回小丘郡，过自己的日子', r: s => { s.place='小丘郡'; s.add({will:2,fars:2}); return '你回了小丘郡。那里的墙还没修完，风里有灰。'; } },
       ]
     },

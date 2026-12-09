@@ -57,7 +57,7 @@ const TARGETS = {
   zerograd: { country: '乌萨斯', year: 1102, month: 1, age: 30, place: '圣骏堡', career: '军人' },
   north_mine: { country: '乌萨斯', year: 1101, month: 10, age: 25, place: '远北矿区', career: '矿工' },
   peterheim: { country: '乌萨斯', year: 1096, month: 12, age: 16, place: '切尔诺伯格', career: '学生' },
-  katorga_wall: { country: '乌萨斯', year: 1101, month: 12, age: 20, place: '圣骏堡', career: '工人' },
+  katorga: { country: '乌萨斯', year: 1101, month: 12, age: 20, place: '圣骏堡', career: '工人' },
   uka_farm: { country: '乌萨斯', year: 1102, month: 2, age: 25, place: '乌卡边境', career: '整合运动' },
   small_hill: { country: '维多利亚', year: 1097, month: 9, age: 20, place: '乡下', career: '流民' },
   royal_tomb: { country: '维多利亚', year: 1098, month: 7, age: 20, place: '伦蒂尼姆', career: '学生' },
@@ -67,7 +67,7 @@ const TARGETS = {
   karatown: { country: '维多利亚', year: 1097, month: 10, age: 20, place: '卡拉顿', career: '工人' },
   sarkaz_retreat: { country: '维多利亚', year: 1098, month: 10, age: 20, place: '伦蒂尼姆', career: '王庭军' },
   chernobog: { country: '乌萨斯', year: 1096, month: 12, age: 20, place: '切尔诺伯格', career: '整合运动', flags: ['reunion'] },
-  capital_coup: { country: '乌萨斯', year: 1102, month: 3, age: 30, place: '圣骏堡', career: '军人', fired: ['ursus_capital_falls'] }
+  capital_coup: { country: '乌萨斯', year: 1102, month: 2, age: 30, place: '圣骏堡', career: '军人', fired: ['ursus_capital_falls'] }
 };
 let targetHits = 0;
 for (const [id, setup] of Object.entries(TARGETS)) if (target(id, setup)) targetHits++;

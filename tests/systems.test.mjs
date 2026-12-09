@@ -1,7 +1,7 @@
 /* 系统级回归：防止「能跑但悄悄失效」的功能
    每一条都是曾经真实出过的问题，或者极易再犯的退化 */
 import { createLife, tick, choose, resolveChoices, makeEnding } from '../dist/engine/index.js';
-import { ACHIEVEMENTS } from '../dist/data/achievements.js';
+import { ACHIEVEMENTS } from '../dist/data/core/achievements.js';
 
 const problems = [];
 const warn = (m) => problems.push(m);

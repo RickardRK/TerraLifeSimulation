@@ -1,5 +1,5 @@
 /* 工头并入工人：不再有独立职业，转型只升工人并记 flag。 */
-import { CAREERS } from '../dist/data/careers.js';
+import { CAREERS } from '../dist/data/career/careers.js';
 import { EVENTS } from '../dist/data/events/index.js';
 import { createLife, resolveChoices, choose } from '../dist/engine/index.js';
 const problems=[];

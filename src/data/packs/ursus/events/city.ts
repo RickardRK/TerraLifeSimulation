@@ -1,7 +1,8 @@
+import { PLACE_GROUPS } from '../../../placeGroups';
 import type { EventDef } from "../../../../types";
-import { atPlace, careerIn, inYears } from "../../../cond";
-import { URSUS_DISTRICTS, placesAt } from "../../../misc";
-import { ARMIES } from "../../../armies";
+import { atPlace, careerIn, inYears } from "../../../core/cond";
+import { URSUS_DISTRICTS, placesAt } from "../../../world/misc";
+import { ARMIES } from "../../../core/armies";
 
 /* 乌萨斯事件：城市与地区（首都、边境、苔原、乡下、布列斯克、切尔诺伯格）（13 个事件） */
 export const URSUS_EVENTS_CITY: EventDef[] = [
@@ -17,7 +18,7 @@ export const URSUS_EVENTS_CITY: EventDef[] = [
       ]
     },
 {
-      id:'place_capital_students', cities:['圣骏堡'], settlement:['mobile'], w:6, once:true,
+      id:'place_capital_students', cities: PLACE_GROUPS['乌萨斯'].capital, settlement:['mobile'], w:6, once:true,
       cond:s => s.country==='乌萨斯' && s.place==='圣骏堡' && s.age>=15 && s.age<=32 && s.year<=1102 && !careerIn(['军人','内卫'])(s),
       text:s => '街口聚了一群学生，举着写满字的纸。有人在念，有人只是站着。纠察已经在街另一头集合。',
       choices:[
@@ -27,7 +28,7 @@ export const URSUS_EVENTS_CITY: EventDef[] = [
       ]
     },
 {
-      id:'place_border_checkpoint', cities:['乌卡边境'], settlement:['town','wild'], w:6, once:false,
+      id:'place_border_checkpoint', cities: ['乌卡边境'], settlement:['town','wild'], w:6, once:false,
       cond:s => s.country==='乌萨斯' && s.place==='乌卡边境' && s.age>=16,
       text:s => '关卡关了三天，车队从关卡一直排到看不见的地方。守关的人说手续不全，谁都知道是等一份钱。',
       choices:[
@@ -37,7 +38,7 @@ export const URSUS_EVENTS_CITY: EventDef[] = [
       ]
     },
 {
-      id:'place_tundra_herd', cities:['苔原'], settlement:['wild'], w:6, once:false, season:[2],
+      id:'place_tundra_herd', cities: ['苔原'], settlement:['wild'], w:6, once:false, season:[2],
       cond:s => s.country==='乌萨斯' && s.age>=14,
       text:s => '牧人赶着驮兽群往南走，说今年风不对，雪要早来。他问你走不走。',
       choices:[
@@ -48,7 +49,7 @@ export const URSUS_EVENTS_CITY: EventDef[] = [
     },
 
 {
-      id:'place_bresk_parade', cities:['布列斯克'], w:5, once:true, settlement:['town'],
+      id:'place_bresk_parade', cities: ['布列斯克'], w:5, once:true, settlement:['town'],
       cond:s => s.country==='乌萨斯' && s.age>=16 && s.year<=1102,
       text:s => '女大公出巡。街两边站满了人，前排的人被要求把手举起来——不是欢呼，是让后面看见袖口是干净的。',
       choices:[
@@ -112,7 +113,7 @@ export const URSUS_EVENTS_CITY: EventDef[] = [
     choices:[
       { t:'冲进去抢出资料', r:s => { s.add({know:4,arts:3,vit:-4}); if (s.risk(0.45)) { s.die('死在石棺事件的那一夜'); return '你冲进去了。里面很黑，也很静。'; } return '你抢出一箱纸。后来那些纸成了你唯一没被收走的东西。'; } },
       { t:'装病，躲过那一夜', r:s => { s.add({fars:2,will:2,fame:-2}); return '你躲在宿舍里，一夜没出门。第二天，名单上少了很多人。'; } },
-      { t:'趁乱离开这座城', r:s => { s.leaveCareer(); s.setCareer('流民',0); s.place='乡下'; s.add({fars:3,wealth:-1}); return '你连夜出了城。后来听说研究所被填平了，上面盖了别的东西。'; } }
+      { t:'趁乱离开这座城', r:s => { s.leaveToRefugee(); s.place='乡下'; s.add({fars:3,wealth:-1}); return '你连夜出了城。后来听说研究所被填平了，上面盖了别的东西。'; } }
     ]
   },
 {

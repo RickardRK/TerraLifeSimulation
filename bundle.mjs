@@ -10,7 +10,7 @@ const DIST = join(ROOT, 'dist');
 
 const ORDER = [
   'util.js',
-  'data/features.js', 'data/races.js', 'data/careerPools.js', 'data/countries.js', 'data/ursus.js', 'data/kjerag.js', 'data/packs/types.js', 'data/packs/kjerag/index.js', 'data/packs/ursus/index.js', 'data/packs/victoria/index.js', 'data/packs/index.js', 'data/careers.js', 'data/careerTypes.js', 'data/careerTables.js', '__CAMPAIGN_MODULES__', 'data/campaigns/index.js', 'data/victoria.js', 'data/cond.js', 'data/cityProfile.js', 'data/perspective.js', 'data/stageExtras.js', 'data/names.js', 'data/misc.js', 'data/migrationEvent.js', 'data/timeline.js', 'data/actors.js', 'data/achievements.js', 'data/armies.js', 'data/mapIcons.js', 'data/map.js', 'data/portraits.js', 'data/factionLogos.js'
+  'data/core/features.js', 'data/core/races.js', 'data/career/careerPools.js', 'data/world/victoria.js', 'data/core/countries.js', 'data/world/ursus.js', 'data/world/kjerag.js', 'data/packs/types.js', 'data/packs/kjerag/index.js', 'data/packs/ursus/index.js', 'data/packs/victoria/index.js', 'data/packs/index.js', 'data/career/careerTypes.js', 'data/career/careers.js', 'data/placeGroups.js', 'data/career/careerTables.js', '__CAMPAIGN_MODULES__', 'data/campaigns/index.js', 'data/core/cond.js', 'data/world/cityProfile.js', 'data/career/perspective.js', 'data/world/stageExtras.js', 'data/world/names.js', 'data/world/misc.js', 'data/world/migrationEvent.js', 'data/core/timeline.js', 'data/core/actors.js', 'data/core/achievements.js', 'data/core/armies.js', 'data/world/mapIcons.js', 'data/world/map.js', 'data/world/portraits.js', 'data/world/factionLogos.js'
 ];
 
 /* 战役已按国家拆成目录：先注入各战役定义，再注入 campaigns/index。 */
@@ -71,8 +71,9 @@ if (existsSync(packRoot)) {
 
 const eventFiles = eventSources;
 const TAIL = [
-  'data/eventMeta.js',
+  'data/meta/eventMeta.js',
   'data/events/index.js',
+  'data/career/careerChains.js',
   'i18n/index.js',
   'engine/rng.js', 'engine/state.js', 'engine/events.js', 'engine/achievements.js', 'engine/tick.js', 'engine/ending.js',
   'ui/map.js', 'ui/app.js', 'main.js'
@@ -89,11 +90,12 @@ function strip(code, isEventModule) {
     .replace(/^export\s*\{[^}]*\}\s*from\s*['"][^'"]+['"];?[ \t]*$/gm, '');
   if (isEventModule) {
     // 每个事件模块都导出 EVENTS，拼在一起会重名
-    out = out.replace(/const EVENTS\s*[:=]/, 'const __EVENTS_' + Math.random().toString(36).slice(2, 7));
+    out = out.replace(/const EVENTS\s*[:=]/, 'const __EVENTS_' + (eventModuleSeq++));
   }
   return out;
 }
 
+let eventModuleSeq = 0;
 let parts = ['(function () {', '"use strict";'];
 const evNames = [];
 for (const f of ORDER_FINAL) parts.push(strip(readFileSync(join(DIST, f), 'utf8'), false));
@@ -127,11 +129,7 @@ const css = readFileSync(join(ROOT, 'styles.css'), 'utf8');
 const shell = readFileSync(join(ROOT, 'index.html'), 'utf8');
 
 /* 构建戳：用户截图/反馈时能确认是不是旧页面。 */
-const BUILD = new Intl.DateTimeFormat('sv-SE', {
-  timeZone: 'Asia/Shanghai',
-  year: 'numeric', month: '2-digit', day: '2-digit',
-  hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
-}).format(new Date()) + ' UTC+08';
+const BUILD = process.env.BUILD_STAMP || 'dev';
 const BUILD_HASH = createHash('sha256').update(parts.join('\n')).digest('hex').slice(0, 8);
 const BUILD_LABEL = BUILD + ' · ' + BUILD_HASH;
 

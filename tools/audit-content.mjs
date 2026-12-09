@@ -3,9 +3,9 @@
 import { readFileSync } from 'node:fs';
 import { EVENTS } from '../dist/data/events/index.js';
 import { CAMPAIGNS } from '../dist/data/campaigns/index.js';
-import { LOCAL_CAREERS } from '../dist/data/careerTables.js';
-import { ARMIES } from '../dist/data/armies.js';
-import { TIMELINE } from '../dist/data/timeline.js';
+import { LOCAL_CAREERS } from '../dist/data/career/careerTables.js';
+import { ARMIES } from '../dist/data/core/armies.js';
+import { TIMELINE } from '../dist/data/core/timeline.js';
 import { createLife, tick, resolveChoices, choose } from '../dist/engine/index.js';
 
 const problems = [];
@@ -40,7 +40,7 @@ if (!silver || silver.y !== 1083) bad('银灰父母事故年份不是 1083');
 const plagueSrc = readFileSync(new URL('../src/data/events/generic.ts', import.meta.url), 'utf8');
 const plagueBlock = plagueSrc.slice(plagueSrc.indexOf("id:'plague'"), plagueSrc.indexOf("id:'gamble'"));
 if (/expose\(/.test(plagueBlock)) bad('plague 仍调用 expose()，传染病与矿石病暴露混淆');
-const migrationSrc = readFileSync(new URL('../src/data/migrationEvent.ts', import.meta.url), 'utf8');
+const migrationSrc = readFileSync(new URL('../src/data/world/migrationEvent.ts', import.meta.url), 'utf8');
 if (!/留在原地[^\n]*lastMoveYear/.test(migrationSrc)) bad('迁移事件「留在原地」没有写 lastMoveYear，会重复触发');
 
 /* 4. 明确禁用的现代词/错词（只列已经确认的硬错，不列风格词） */

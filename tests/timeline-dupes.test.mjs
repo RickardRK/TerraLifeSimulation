@@ -1,5 +1,5 @@
 /* 防止同一年同一月出现内容高度重复的世界线条目（玩家日志会连着刷两遍）。 */
-import { TIMELINE } from '../dist/data/timeline.js';
+import { TIMELINE } from '../dist/data/core/timeline.js';
 import { createLife } from '../dist/engine/index.js';
 import { logWorld } from '../dist/engine/tick.js';
 

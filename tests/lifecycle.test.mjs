@@ -8,7 +8,7 @@ const REQUIRED = {
   deep_pool_ledger: { from: [1098, 11], to: [1098, 12] },
   dead_mire_reckoning: { from: [1099, 1], to: [1102, 12] },
   fire_return_rite: { to: [1102, 12] },
-  deep_pool_deadmire: { to: [1100, 12] },
+  deep_pool_deadmire: { to: [1098, 11] },
   deep_pool_nasrsha: { from: [1098, 11], to: [1098, 11] }
 };
 const problems = [];

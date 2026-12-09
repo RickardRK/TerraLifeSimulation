@@ -1,7 +1,7 @@
 /* 不变量测试：跑 2000 条命，检查状态层面说不通的地方 */
 import { createLife, tick, choose, resolveChoices } from '../dist/engine/index.js';
-import { CAREERS } from '../dist/data/careers.js';
-import { URSUS_DISTRICTS } from '../dist/data/misc.js';
+import { CAREERS } from '../dist/data/career/careers.js';
+import { URSUS_DISTRICTS } from '../dist/data/world/misc.js';
 
 const problems = [];
 const note = (msg) => { if (problems.length < 40) problems.push(msg); };

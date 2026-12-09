@@ -14,7 +14,7 @@ export const londinium_1099: CampaignDef = {
   },
   stages: [
     {
-      text: '维多利亚废掉君主制后的第一个新年。城里没有烟花，只有清理废墟的声音；配给站照常开门，药还是不够。',
+      text: '维多利亚王位空悬后的第二十七年，也是正式废除君主制后的第一个新年。城里没有烟花，只有清理废墟的声音；配给站照常开门，药还是不够。',
       choices: [
         { t: '去广场看看', roles:['civilian','student','noble','infected','retired'], r: s => { s.add({fars:2,will:2}); return '广场上人不少，旗子换了新的，念名字的人念得很快。'; } },
         { t: '去工地找活', r: s => { s.add({wealth:2,vit:1}); return '工地缺人。你搬了一天石头，工钱按天结。'; } },
@@ -74,14 +74,14 @@ export const londinium_1099: CampaignDef = {
       text: '几个月过去了。伦蒂尼姆的废墟清了大半，议会还在，公爵们也在。药还是不够，但街上的铺子开了一半。',
       choices: [
         { t: '留下来，看看第二年', r: s => { s.add({will:3,fame:1}); return '你留了下来。城里的告示又换了一种写法。'; } },
-        { t: '回乡下', r: s => { s.place='乡下'; s.add({fars:3,will:2}); return '你回了乡下。城里的事，你是从报纸上看的。'; } },
+        { t: '回乡下', r: s => { s.place='温德米尔·乡下'; s.add({fars:3,will:2}); return '你回了乡下。城里的事，你是从报纸上看的。'; } },
         { t: '把这几年的事记下来', r: s => { s.add({know:3,will:3}); return '你记了满满一本。有些名字只记得一半。'; } },
       ],
       choicesBy: {
         serving: SERVING_CHOICES,
         veteran: [
           { t: '去给死的人再点一盏灯', r: s => { s.add({will:3,fame:1}); return '灯还是放在墙根。今年的风小一点。'; } },
-          { t: '去名册上找自己的名字', r: s => { s.add({know:2,will:2}); s.retiredFrom='军人'; s.leaveCareer(); s.flag('retired'); return '名册换了一本。你的名字在，旁边写着「退役」。'; } },
+          { t: '去名册上找自己的名字', r: s => { s.add({know:2,will:2}); s.retireCareer('退役'); return '名册换了一本。你的名字在，旁边写着「退役」。'; } },
         ],
         council: [
           { t: '写一份这一年的事', r: s => { s.add({know:3,fame:1}); return '你写了十几页。写到梅杰女士那一节时，停了很久。'; } },
