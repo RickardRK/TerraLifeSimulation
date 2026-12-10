@@ -2428,6 +2428,13 @@ export const EVENT_META: Record<string, { countries?: string[]; startsCampaign?:
     "startsCampaign": false,
     "lateOnly": false
   },
+  "kazimierz_knight_t1b": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
   "kazimierz_knight_t2": {
     "countries": [
       "卡西米尔"
@@ -2657,14 +2664,14 @@ export const EVENT_META: Record<string, { countries?: string[]; startsCampaign?:
       "卡西米尔"
     ],
     "startsCampaign": false,
-    "lateOnly": false
+    "lateOnly": true
   },
   "kazimierz_union_close": {
     "countries": [
       "卡西米尔"
     ],
     "startsCampaign": false,
-    "lateOnly": false
+    "lateOnly": true
   },
   "family_war": {
     "countries": [
