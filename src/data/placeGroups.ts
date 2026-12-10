@@ -2,9 +2,11 @@
 import { URSUS_REGIONS } from './world/ursus';
 import { VICTORIA_REGIONS, VICTORIA_NAMED_CITIES, VICTORIA_DUCHY_PREFIXES, VICTORIA_DUCHY_PLACES } from './world/victoria';
 import { KJ_REGIONS } from './world/kjerag';
+import { KZ_REGIONS } from './world/kazimierz';
 const U = Object.fromEntries(URSUS_REGIONS.map(r => [r.name, r.places]));
 const V = Object.fromEntries(VICTORIA_REGIONS.map(r => [r.name, r.places]));
 const K = Object.fromEntries(KJ_REGIONS.map(r => [r.name, r.places]));
+const KZ = Object.fromEntries(KZ_REGIONS.map(r => [r.name, r.places]));
 export const PLACE_GROUPS = {
   '乌萨斯': {
     capital: U['圣骏堡'],
@@ -25,5 +27,10 @@ export const PLACE_GROUPS = {
     capital: K['图里卡姆'],
     major: KJ_REGIONS.filter(r => r.kind === 'family').flatMap(r => r.places),
     rural: K['山区']
+  },
+  '卡西米尔': {
+    capital: KZ['卡瓦莱利亚基'],
+    major: [...KZ['卡瓦莱利亚基'], ...KZ['茨沃涅克']],
+    rural: KZ['乡下']
   }
 };

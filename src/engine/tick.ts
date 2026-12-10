@@ -1,4 +1,4 @@
-import { clamp } from '../util';
+import { clamp, promotionYears } from '../util';
 import { CAREERS } from '../data/career/careers';
 import { localCareer } from '../data/career/careerTables';
 import { TIMELINE } from '../data/core/timeline';
@@ -7,7 +7,7 @@ import { COUNTRIES } from '../data/core/countries';
 import { cityDifficulty } from '../data/world/cityProfile';
 import { getPack, placeOwner } from '../data/packs/index';
 import { campaignPerspective } from '../data/career/perspective';
-import { dailyLine, flavorEffect, settlementOf } from './state';
+import { dailyLine, flavorEffect, settlementOf, isSpecialCareer } from './state';
 import { pickEvent } from './events';
 import { checkAchievements } from './achievements';
 import type { State, TickResult } from '../types';
@@ -39,7 +39,7 @@ function checkDeath(s       )          {
     /* 幼儿重病：给一次缓冲，留下 flag，后续事件里再处理；不直接无选择地判死。 */
     if (s.age < 6 && ['乌萨斯','维多利亚','谢拉格'].includes(s.country) && !s.has('child_illness')) {
       s.flag('child_illness');
-      s.logYear('你病得很重。家里连夜去找药，有人去请了医，也有人只是坐在床边守着。', 'event');
+      s.logYear('你病得很重。家里连夜去找药，有人去请了医，也有人只是坐在床边守着。', 'milestone');
       return false;
     }
     let causes = s.age < 12
@@ -225,7 +225,7 @@ export function tick(s       )             {
       s.logYear('你结束了在' + t.hostCountry + '的旅居，回到' + t.homeCountry + '。', 'event');
     }
   }
-  if (s.assignment && s.year >= s.assignment.untilYear) {
+  if (s.assignment && s.year >= s.assignment.untilYear && !s.campaign) {
     const a = s.assignment;
     s.country = a.homeCountry; s.place = a.homePlace;
     s.assignment = undefined;
@@ -483,7 +483,7 @@ export function tick(s       )             {
 
     /* 在行当里待够年头、本事也够，就自然往上走一格 */
     if (s.career && s.careerTier < 3 && s.age >= 20) {
-      const need = 6 * (s.careerTier + 1);
+      const need = promotionYears(s.careerTier, s.seed + ':' + s.career + ':' + s.careerSince, isSpecialCareer(s.career));
       const years = s.year - s.careerSince;
       const lc = localCareer(s.country, s.career);
       const statOk = !lc || (s.stats[lc.stat] || 0) >= [0, lc.gate.min - 5, lc.gate.min + 10, lc.gate.min + 25][s.careerTier + 1];

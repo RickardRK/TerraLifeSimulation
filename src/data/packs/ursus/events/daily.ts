@@ -9,11 +9,14 @@ makeMigrationEvent({
       id: 'ursus_move',
       country: '乌萨斯',
       cooldownYears: 3,
-      abroad: {
-        country: '维多利亚', place: '伦蒂尼姆', settlement: 'town', label: '维多利亚',
-        transit: '你先南下到边境，再搭商队的车，绕了很久才到伦蒂尼姆。',
-        text: '回头的时候，雪已经化成了雨。'
-      }
+      abroads: [
+        { country: '维多利亚', place: '伦蒂尼姆', settlement: 'town', label: '维多利亚',
+          transit: '你先南下到边境，再搭商队的车，绕了很久才到伦蒂尼姆。',
+          text: '回头的时候，雪已经化成了雨。' },
+        { country: '卡西米尔', place: '卡瓦莱利亚基', settlement: 'town', label: '卡西米尔',
+          transit: '你沿边境换了两次车，又在哨卡排了半天队，才进大骑士领。',
+          text: '竞技场的灯比雪亮，街上的人说话带着另一种口音。' }
+      ]
     }),
 {
       id:'season_thaw', settlement:['town', 'wild'], w:5, once:true, season:[0], climate:['cold'],

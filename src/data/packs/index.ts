@@ -2,13 +2,15 @@ import type { CountryPack } from './types';
 import { KJERAG_PACK } from './kjerag/index';
 import { URSUS_PACK } from './ursus/index';
 import { VICTORIA_PACK } from './victoria/index';
+import { KAZIMIERZ_PACK } from './kazimierz/index';
 
 export type { CountryPack } from './types';
 
 export const PACKS: Record<string, CountryPack> = {
   '谢拉格': KJERAG_PACK,
   '乌萨斯': URSUS_PACK,
-  '维多利亚': VICTORIA_PACK
+  '维多利亚': VICTORIA_PACK,
+  '卡西米尔': KAZIMIERZ_PACK
 };
 
 export function getPack(country: string): CountryPack | undefined {

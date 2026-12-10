@@ -3,7 +3,7 @@ import { COUNTRY_CAREER_POOLS } from "../career/careerPools";
 import { VICTORIA_ALL_PLACES } from "../world/victoria";
 
 /** 首批可玩国家：其余国家的数据/事件保留，但 UI 与随机开局不选。 */
-export const PLAYABLE_COUNTRIES = ['乌萨斯', '维多利亚', '谢拉格'] as const;
+export const PLAYABLE_COUNTRIES = ['乌萨斯', '维多利亚', '谢拉格', '卡西米尔'] as const;
 
 export const COUNTRIES: Record<string, Country> =  {
   '乌萨斯': {

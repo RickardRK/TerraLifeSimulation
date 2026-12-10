@@ -54,7 +54,7 @@ export function makeMigrationEvent(opts: {
     id: opts.id,
     w: 6,
     once: false,
-    cond: s => s.country === opts.country &&
+    cond: s => !s.travel && !s.assignment && s.country === opts.country &&
       s.age >= (opts.age ?? 18) &&
       !(opts.excludeCareers ?? ['军人', '内卫']).includes(s.career) &&
       s.year - (s.lastMoveYear || 0) >= (opts.cooldownYears ?? 3) &&

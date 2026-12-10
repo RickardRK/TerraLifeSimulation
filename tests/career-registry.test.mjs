@@ -19,6 +19,8 @@ if(COUNTRY_CAREER_POOLS['维多利亚'].includes('工匠'))problems.push('维多
 const kzPool = COUNTRY_CAREER_POOLS['卡西米尔'] || [];
 if (JSON.stringify(kzPool) !== JSON.stringify(COUNTRIES['卡西米尔'].careers)) problems.push('卡西米尔 country careers 未使用职业池');
 for (const id of ['骑士','军人','公司职员','竞技经纪']) if (!kzPool.includes(id)) problems.push('卡西米尔职业池缺少 ' + id);
-for (const local of (LOCAL_CAREERS['卡西米尔'] || [])) if (!kzPool.includes(local.id)) problems.push('卡西米尔本地职业不在国家池：' + local.id);
+for (const local of (LOCAL_CAREERS['卡西米尔'] || [])) if (!kzPool.includes(local.id) && local.id !== '商人' && local.id !== '发言人') problems.push('卡西米尔本地职业不在国家池：' + local.id);
+if ((LOCAL_CAREERS['卡西米尔'] || []).some(x => x.id === '商人') && kzPool.includes('商人')) problems.push('卡西米尔商人应只对外国高阶商人开放');
+if ((LOCAL_CAREERS['卡西米尔'] || []).some(x => x.id === '发言人') && kzPool.includes('发言人')) problems.push('卡西米尔发言人应只由任命事件进入');
 if(problems.length){console.log('✗ 职业池注册表');for(const p of problems)console.log(' · '+p);process.exit(1);}
 console.log('✓ 职业池注册表通过：country / local / pack 三方对齐');

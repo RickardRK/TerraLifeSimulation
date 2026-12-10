@@ -43,10 +43,12 @@ makeMigrationEvent({
     country: '维多利亚',
     cooldownYears: 3,
     excludeAfter: { '纳斯尔纱': 1099, '威灵顿·某座移动城市': 1099 },
-    abroad: {
-      country: '乌萨斯', place: '乌卡边境', settlement: 'wild', label: '乌萨斯',
-      text: '你辗转走了很久，到了乌卡边境。回头的时候，风把来路盖住了。'
-    }
+    abroads: [
+      { country: '乌萨斯', place: '乌卡边境', settlement: 'wild', label: '乌萨斯',
+        text: '你辗转走了很久，到了乌卡边境。回头的时候，风把来路盖住了。' },
+      { country: '卡西米尔', place: '卡瓦莱利亚基', settlement: 'town', label: '卡西米尔',
+        text: '你换了两次车，进了大骑士领。竞技场的灯彻夜亮着，街上到处是骑士海报。' }
+    ]
   }),
 {
     id:'vic_harbor_smuggle', w:6, once:true,

@@ -1,5 +1,5 @@
 import { hashSeed, mulberry32, makeSeed } from './rng';
-import { clamp } from '../util';
+import { clamp, promotionYears } from '../util';
 import { RACES } from '../data/core/races';
 import { COUNTRIES, PLAYABLE_COUNTRIES } from '../data/core/countries';
 import { CAREERS } from '../data/career/careers';
@@ -174,7 +174,9 @@ function birthText(s: State): string {
 }
 
 /* 特殊职业：一旦进入，普通转职事件不能覆盖 */
-const SPECIAL_CAREERS = ['整合运动', '图林追随者', '起义矿工', '内卫', '自救军', '深池', '希尔达追随者', '王庭军'];
+export function isSpecialCareer(career: string): boolean { return SPECIAL_CAREERS.includes(career); }
+
+const SPECIAL_CAREERS = ['整合运动', '图林追随者', '起义矿工', '内卫', '自救军', '深池', '希尔达追随者', '王庭军', '无胄盟'];
 
 
 /* 日常句的细微影响：按词性给 ±1（很少 ±2），不给就不给 */
@@ -444,15 +446,21 @@ export function createLife(opts: LifeOptions = {}): State {
       if (mode !== 'none' && crossBorder && country !== originCountry2 && s.estate === '贵族') {
         s.estate = '平民';
         s.flag('former_noble');
-      } else if (mode !== 'none' && country === originCountry2 && s.has('former_noble') && s.familyStatus === 'retained') {
+        if (!s.familyStatus) s.familyStatus = 'suspended';
+      } else if (mode !== 'none' && country === originCountry2 && s.has('former_noble')) {
         s.estate = '贵族';
         s.flags.delete('former_noble');
+        if (!s.family) s.familyStatus = 'retained';
       }
       /* Phase B：私人跨国迁移处理职业。职业迁移/外派/留学由调用方显式绕过。 */
       if (!crossBorder || !s.career || mode !== 'private') return;
       const m = mobilityOf(s.career);
       const targetLocal: any = localCareer(country, s.career);
       if (m.kind === 'portable' && targetLocal) {
+        s.careerCountry = country;
+        return;
+      }
+      if (m.kind === 'licensed' && targetLocal && s.careerTier >= (m.transferAtTier ?? 99)) {
         s.careerCountry = country;
         return;
       }
@@ -562,8 +570,8 @@ export function createLife(opts: LifeOptions = {}): State {
       /* 十八岁之前不给出「正式」头衔：见习就是见习 */
       if (s.careerTier === 0 && s.age < 18) return false;
       /* 年限闸门：同一档至少要待够 6*(tier+1) 年 */
-      const step = SPECIAL_CAREERS.includes(s.career) ? 4 : 6;
-      if (s.year - s.careerSince < step * (s.careerTier + 1)) return false;
+      const needYears = promotionYears(s.careerTier, s.seed + ':' + s.career + ':' + s.careerSince, SPECIAL_CAREERS.includes(s.career));
+      if (s.year - s.careerSince < needYears) return false;
       /* 等级越高，主属性要求越高：属性是闸门，不是工资 */
       const lc = localCareer(s.country, s.career);
       if (lc) {
@@ -672,7 +680,7 @@ export function createLife(opts: LifeOptions = {}): State {
       if (s.has('retired')) return null;
       if (!s.career) return null;
       const lc = localCareer(s.country, s.career);
-      const need = (SPECIAL_CAREERS.includes(s.career) ? 4 : 6) * (s.careerTier + 1);
+      const need = promotionYears(s.careerTier, s.seed + ':' + s.career + ':' + s.careerSince, SPECIAL_CAREERS.includes(s.career));
       const years = Math.max(0, s.year - s.careerSince);
       const statKey = lc ? lc.stat : 'will';
       const needStat = lc ? [0, lc.gate.min - 5, lc.gate.min + 10, lc.gate.min + 25][Math.min(3, s.careerTier + 1)] : 0;
@@ -798,7 +806,9 @@ export function dailyLine(s: State): string {
       }
     }
     if (s.flavorRng() < 0.45) {
-    const world = s.country === '谢拉格' ? DAILY_WORLD.filter(d => !/报纸|官仓|传单|勘探队/.test(d)) : DAILY_WORLD;
+    const world = s.country === '谢拉格'
+      ? DAILY_WORLD.filter(d => /报纸|官仓|传单|勘探队/.test(d) ? false : (s.year < 1101 || (s.year === 1101 && s.month < 12) ? !/天灾|逃难/.test(d) : true))
+      : DAILY_WORLD;
     pool.push(...world);
   }
   }

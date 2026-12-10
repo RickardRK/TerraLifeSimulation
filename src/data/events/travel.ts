@@ -6,7 +6,7 @@ import { PLACE_GROUPS } from "../placeGroups";
 /* D25 Phase C：临时出国 / 外派。只记录状态，不改变 careerCountry；到期由 tick 返回。 */
 export const EVENTS: EventDef[] = [
   {
-    id: 'career_travel_abroad', w: 7, once: false, cooldown: 8,
+    id: 'career_travel_abroad', w: 7, once: false, cooldown: 8, climate: ['cold','temperate'],
     cond: s => ['乌萨斯', '维多利亚'].includes(s.country)
       && careerIn(['商人', '学者'])(s) && s.careerTier >= 3
       && s.age >= 24 && !s.travel && !s.assignment,
@@ -22,6 +22,18 @@ export const EVENTS: EventDef[] = [
           s.add({ know: 3, fars: 2, wealth: -1 });
           return '你收拾了行李，去了' + host + '。一年后回来，家里的事还得有人接着做。';
         } },
+      { t: '去谢拉格·图里卡姆', roles: ['civilian'], when: s => inYears(1099, 1103)(s), r: s => {
+          s.enterTravel('谢拉格', '图里卡姆', 'tourism', s.year + 1);
+          s.flag('career_travel_谢拉格');
+          s.add({ know: 3, fars: 2, wealth: -1 });
+          return '你出了关口，在图里卡姆换乘上山的列车。站台上的人说话很轻，山就在车窗外面。';
+        } },
+      { t: '去谢拉格·银心湖', roles: ['civilian'], when: s => inYears(1100, 1103)(s), r: s => {
+          s.enterTravel('谢拉格', '银心湖', 'tourism', s.year + 1);
+          s.flag('career_travel_谢拉格');
+          s.add({ know: 4, fars: 3, wealth: -2 });
+          return '你坐了三天的火车，又换了上山的车。银心湖的冰面很亮，湖边的人说，今年冬天会有一场大典。';
+        } },
       { t: '留在本地，把机会让给别人', roles: ['civilian'], r: s => { s.add({ will: 2, fame: 1 }); return '你把信收进抽屉。第二年，邻国那边换了人，这条路也就断了。'; } }
     ]
   },
@@ -32,7 +44,7 @@ export const EVENTS: EventDef[] = [
       && s.age >= 22 && !s.travel && !s.assignment,
     text: s => '上面要派一批人去邻国做联络和观察，期限两年。名单上有你的名字；去的人回来以后，原部队未必还留着位置。',
     choices: [
-      { t: '接受外派', roles: ['soldier'], r: s => {
+      { t: '接受外派', r: s => {
           const host = s.country === '乌萨斯' ? '维多利亚' : '乌萨斯';
           const home = s.country;
           s.enterAssignment(host, host === '维多利亚' ? '伦蒂尼姆' : '圣骏堡', s.year + 2);
@@ -41,6 +53,19 @@ export const EVENTS: EventDef[] = [
           return '你去了' + host + '。两年里，你学会用另一种说法报告同一件事。';
         } },
       { t: '托人换下名字', roles: ['soldier'], r: s => { s.add({ wealth: -2, fame: -1, will: 1 }); return '你托了人。名单上换了另一个名字；那人走之前，看了你一眼。'; } }
+    ]
+  }
+
+  ,{
+    id: 'travel_host_kjerag', w: 7, once: false, cooldown: 3,
+    cond: s => !!s.travel && s.travel.hostCountry === '谢拉格' && inYears(1099, 1103)(s),
+    text: s => s.travel && s.travel.hostPlace === '银心湖'
+      ? '湖面封着冰，岸边的工棚比看台多。耶拉冈德像还没有揭幕，工人说，像要在大典前立起来。'
+      : '图里卡姆的站台上，山口的雪和列车一起到。往银心湖的车要等，站台上的人把行李放在脚边，没有人催。',
+    choices: [
+      { t: '去湖边看看', roles: ['civilian'], r: s => { s.add({know:3,fars:2}); return '你走到湖边。风把雪吹成一条一条的，远处有人在量冰面的厚度。'; } },
+      { t: '在站台等下一班车', roles: ['civilian'], r: s => { s.add({will:2,fars:1}); return '你在站台等到天黑。车来的时候，雪已经盖住了轨道。'; } },
+      { t: '跟本地人打听大典', roles: ['civilian'], r: s => { s.add({know:2,fame:1}); return '他们说了很多名字，你只记住一个：圣女。'; } }
     ]
   }
 
@@ -167,7 +192,7 @@ export const EVENTS: EventDef[] = [
   }
 
   ,{
-    id: 'assignment_mission_return', w: 9, once: true, pri: 2,
+    id: 'assignment_mission_return', w: 9, once: true, pri: 2, lateOnly: true,
     cond: s => s.has('assignment_returned') && !s.has('assignment_mission_debriefed'),
     text: s => '回原部队后的第一件事是交报告。桌上摆着你外派期间的全部记录；有人已经先看过一遍，页边留着铅笔痕。'
       + (s.has('visitor_mission_careful') ? ' 你绕开联络点的那一次，记录里写着「按第二套路线撤离」。' : '')

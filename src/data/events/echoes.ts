@@ -72,7 +72,7 @@ export const EVENTS: EventDef[] = [
     ]
   },
   {
-    id:'echo_hilda', w:4, once:true, pri:1,
+    id:'echo_hilda', lateOnly:true, w:4, once:true, pri:1,
     cond:s => s.country==='乌萨斯' && (s.has('hilda_south') || s.has('hilda_stay')) && inYears(1102,1103)(s),
     text:s => s.has('hilda_south')
       ? '队伍往北走之后，你在新的落脚点又听见了希尔达的名字。'

@@ -10,7 +10,7 @@ export const KZ_EVENTS_TIER3: EventDef[] = [
     choices:[
       { t:'办一场告别赛', r:s => { s.retireCareer('退役'); s.add({wealth:3,fame:4,will:-2}); return '你在满场的掌声里离开了赛场。散场之后，看台空得很快。'; } },
       { t:'不办，直接退役', r:s => { s.retireCareer('退役'); s.add({will:3,fame:-2,wealth:-1}); return '你没开告别赛。有人骂你不懂规矩，也有人说这才像你。'; } },
-      { t:'转去带新人', r:s => { s.setCareer('佣兵',1); s.add({know:3,fame:2}); return '你去了训练场。那些年轻人看你的眼神，跟你当年看别人一样。'; } }
+      { t:'转去带新人', r:s => { s.setCareer('竞技经纪',1); s.add({know:3,fame:2}); return '你去了训练场。那些年轻人看你的眼神，跟你当年看别人一样。'; } }
     ]
   }
 ];

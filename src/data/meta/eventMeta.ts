@@ -2405,6 +2405,265 @@ export const EVENT_META: Record<string, { countries?: string[]; startsCampaign?:
       "卡西米尔"
     ],
     "startsCampaign": false,
+    "lateOnly": true
+  },
+  "kazimierz_spokesperson_t1": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_spokesperson_t2": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_spokesperson_t3": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_knight_t2": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_knight_t3": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_justicar_t1": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_justicar_t2": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_justicar_t3": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_company_t1": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_company_t2": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_company_t3": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_agent_t1": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_agent_t2": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_agent_t3": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_merchant_t1": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_merchant_t2": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_merchant_t3": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_reporter_t1": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_reporter_t2": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_reporter_t3": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_farmer_t1": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_farmer_t2": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_farmer_t3": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_knight_daily": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_justicar_daily": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_company_daily": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_agent_daily": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_merchant_daily": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_reporter_daily": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_farmer_daily": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_spokesperson_daily": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_wuzhou_t1": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_wuzhou_t2": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_wuzhou_t3": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_wuzhou_daily": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_union_open": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
+    "lateOnly": false
+  },
+  "kazimierz_union_close": {
+    "countries": [
+      "卡西米尔"
+    ],
+    "startsCampaign": false,
     "lateOnly": false
   },
   "family_war": {
@@ -4838,7 +5097,7 @@ export const EVENT_META: Record<string, { countries?: string[]; startsCampaign?:
       "乌萨斯"
     ],
     "startsCampaign": false,
-    "lateOnly": false
+    "lateOnly": true
   },
   "echo_glasgow": {
     "countries": [
@@ -4964,6 +5223,13 @@ export const EVENT_META: Record<string, { countries?: string[]; startsCampaign?:
     "startsCampaign": false,
     "lateOnly": false
   },
+  "travel_host_kjerag": {
+    "countries": [
+      "谢拉格"
+    ],
+    "startsCampaign": false,
+    "lateOnly": true
+  },
   "travel_host_letters": {
     "countries": [
       "维多利亚"
@@ -5026,7 +5292,7 @@ export const EVENT_META: Record<string, { countries?: string[]; startsCampaign?:
   "assignment_mission_return": {
     "countries": [],
     "startsCampaign": false,
-    "lateOnly": false
+    "lateOnly": true
   },
   "study_abroad_entry": {
     "countries": [

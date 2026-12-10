@@ -53,6 +53,16 @@ export const CAREER_PLACES: Record<string, Record<string, string[]>> = {
     "修士": kPlaces('佩尔罗契领地'),
     "卫士": kPlaces('佩尔罗契领地','图里卡姆','山区'),
     "公司职员": kPlaces('图里卡姆','希瓦艾什领地')
+  },
+  "卡西米尔": {
+    "骑士": ['卡瓦莱利亚基','茨沃涅克'],
+    "军人": ['卡瓦莱利亚基'],
+    "公司职员": ['卡瓦莱利亚基','茨沃涅克'],
+    "竞技经纪": ['卡瓦莱利亚基','茨沃涅克'],
+    "商人": ['卡瓦莱利亚基','茨沃涅克','滴水村'],
+    "农人": ['滴水村','乡下','无名村庄'],
+    "发言人": ['卡瓦莱利亚基','茨沃涅克'],
+    "记者": ['卡瓦莱利亚基','茨沃涅克']
   }
 };
 
@@ -125,14 +135,22 @@ export const LOCAL_CAREERS: Record<string, LocalCareer[]> = {
   ],
 
   '卡西米尔': [
-    { id:'骑士', local:'竞技场', stages:['侍从','竞技骑士','名骑士','冠军'], pay:[1,3,5,8], stat:'vit', type:'combat',
-      gate:{stat:'vit',min:45}, places:['卡瓦莱利亚基','茨沃涅克'], note:'掌声、赞助和骨折，一样多。冠军只有一个，剩下的人得找别的活路。' },
-    { id:'军人', local:'征战骑士团', stages:['见习骑士','征战骑士','骑士队长','银枪天马骑士'], pay:[2,3,5,8], stat:'will', type:'combat',
-      gate:{stat:'vit',min:45}, places:['卡瓦莱利亚基'], note:'监正会的军队。加入征战骑士团要暂时放弃贵族身份。' },
-    { id:'公司职员', local:'财团', stages:['文员','赞助专员','部门主管','财团经理'], pay:[2,4,6,9], stat:'know', type:'trade',
+    { id:'骑士', local:'竞技骑士', stages:['侍从','竞技骑士','大骑士','封号骑士'], pay:[1,3,5,8], stat:'vit', type:'combat',
+      gate:{stat:'vit',min:45}, places:['卡瓦莱利亚基','茨沃涅克'], note:'竞技场上的骑士。掌声、赞助和骨折，一样多；冠军要真赢下来才算。' },
+    { id:'军人', local:'征战骑士', stages:['侍从','征战骑士','骑士团长','银枪天马'], pay:[2,4,7,10], stat:'will', type:'combat',
+      gate:{stat:'vit',min:45}, places:['卡瓦莱利亚基'], note:'监正会的军队。边境、入城、调令，都是这一行的事。' },
+    { id:'公司职员', local:'公司', stages:['文员','职员','部门主管','经理'], pay:[2,4,6,9], stat:'know', type:'trade',
       gate:{stat:'know',min:40}, places:['卡瓦莱利亚基','茨沃涅克'], note:'合同、预算、赞助和一场接一场的会。钱不流汗，签字的人流血。' },
-    { id:'竞技经纪', local:'训练场', stages:['跑腿','经纪人','大经纪人','合伙人'], pay:[1,3,5,8], stat:'know', type:'trade',
-      gate:{stat:'fame',min:4}, places:['卡瓦莱利亚基','茨沃涅克'], note:'你签的不是骑士，是他还能打几年。' }
+    { id:'竞技经纪', local:'经纪行', stages:['跑腿','经纪人','大经纪人','合伙人'], pay:[1,3,5,8], stat:'know', type:'trade',
+      gate:{stat:'fame',min:4}, places:['卡瓦莱利亚基','茨沃涅克'], note:'你签的不是骑士，是他还能打几年。' },
+    { id:'商人', local:'商会', stages:['伙计','坐商','行商','大商'], pay:[1,3,5,8], stat:'fame', type:'trade',
+      gate:{stat:'fame',min:3}, places:['卡瓦莱利亚基','茨沃涅克','滴水村'], note:'货、账、人情。骑士领的生意不只在场内。' },
+    { id:'农人', local:'田庄', stages:['佃农','农户','田庄管事','农场主'], pay:[1,1,2,4], stat:'will', type:'trade',
+      gate:{stat:'will',min:30}, places:['滴水村','乡下','无名村庄'], note:'骑士领的边缘。地不多，税不少，粮价看天。' },
+    { id:'发言人', local:'商业联合会', stages:['发言人','商业联合会发言人','联合会常务董事','联合会主席'], pay:[3,6,10,14], stat:'fame', type:'politics',
+      gate:{stat:'fame',min:4}, places:['卡瓦莱利亚基','茨沃涅克'], note:'公司让你说什么，你就说什么。说得够好，公司就让你说更多。' },
+    { id:'记者', local:'报社', stages:['报童','见习记者','记者','主编'], pay:[1,2,4,7], stat:'know', type:'trade',
+      gate:{stat:'know',min:30}, places:['卡瓦莱利亚基','茨沃涅克'], note:'头条比骑士更快决定谁上场。广告主比读者更快决定头条。' }
   ]
 };
 

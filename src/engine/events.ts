@@ -132,7 +132,7 @@ export function careerEntryOpen(s: State, e: EventDef): boolean {
   return !e.careerEntry || (!s.has('retired') && s.year - (s.lastCareerChangeYear || 0) >= 3);
 }
 
-const VISITOR_BLOCK_ID = /(parliament|_mp($|_)|coup|tara_|reunion_|deep_pool|selfsave|royal_|army_|enlist|conscript|migration|migrate|transfer|settle|emigrat)/;
+const VISITOR_BLOCK_ID = /(parliament|_mp($|_)|coup|tara_|reunion_|deep_pool|selfsave|royal_|army_|enlist|conscript|migration|migrate|transfer|settle|emigrat|_move($|_)|exile)/;
 /* 旅行/外派期间：默认只开日常、职业、学院、商业；政治/参军/永久迁移显式 block。 */
 export function visitorBlocked(s: State, e: EventDef): boolean {
   if (!s.travel && !s.assignment) return false;
@@ -141,12 +141,12 @@ export function visitorBlocked(s: State, e: EventDef): boolean {
 }
 
 function lateOnly(e: EventDef): boolean {
-  return !!(EVENT_META[e.id] && EVENT_META[e.id].lateOnly);
+  return !!(e.lateOnly || (EVENT_META[e.id] && EVENT_META[e.id].lateOnly));
 }
 
 
 /* 特殊职业的人，不再被「择业/第一份活/搬家/征兵」这类通用市民事件找上门 */
-const SPECIAL_JOBS = new Set(['整合运动', '自救军', '深池', '内卫', '图林追随者', '起义矿工', '王庭军']);
+const SPECIAL_JOBS = new Set(['整合运动', '自救军', '深池', '内卫', '图林追随者', '起义矿工', '王庭军', '无胄盟']);
 /* 这些是「体面人才能碰上」的机会：感染者 + 严苛政策下不刷 */
 const BRIGHT_EVENTS = new Set(['promo_ceremony', 'promo_exam', 'gododdin_envoy', 'kastrel_ledger',
   'ursus_grain_deal', 'trader_house', 'child_market', 'teen_first_job']);
@@ -157,7 +157,7 @@ const HILDA_EVENTS = new Set(['echo_hilda', 'hilda_convoy', 'hilda_kingdom', 'hi
   'body_breakdown', 'payday_feast', 'witness_death', 'arts_work']);
 
 /* 阵营事件的白名单前缀；特殊职业只刷这些 + 少数个人事件 */
-const FACTION_EVENT = /^(echo_|reunion_|tulin_|tara_|deep_pool|hilda_|miner_|student_|blade_|court_|vic_selfsave|vic_sarkaz|deep_pool_|dead_mire|fire_return|tara_nasrsha|zerograd_joint_|ursus_saint_enters|time_forward|ursus_1102_capital|ursus_black_snake)/;
+const FACTION_EVENT = /^(echo_|reunion_|tulin_|tara_|deep_pool|hilda_|miner_|student_|blade_|court_|vic_selfsave|vic_sarkaz|deep_pool_|dead_mire|fire_return|tara_nasrsha|zerograd_joint_|ursus_saint_enters|time_forward|ursus_1102_capital|ursus_black_snake|kazimierz_wuzhou_)/;
 const PERSONAL_OK = new Set(['body_breakdown', 'payday_feast', 'witness_death', 'med_cost', 'ursus_tulin', 'ursus_collapse_witness',
   'old_body', 'friend_death', 'infected_checkup', 'infected_sweep', 'scholar_graduation']);
 

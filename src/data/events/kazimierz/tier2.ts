@@ -1,5 +1,5 @@
 import type { EventDef } from "../../../types";
-import { careerIn } from "../../core/cond";
+import { careerIn, inYears } from "../../core/cond";
 
 /* 卡西米尔事件：KZ_EVENTS_TIER2。id 与顺序由 index.ts 固定。 */
 
@@ -29,7 +29,7 @@ export const KZ_EVENTS_TIER2: EventDef[] = [
 
 {
     id:'kazimierz_slander', w:5, once:true,
-    cond:s => s.country==='卡西米尔' && s.career==='骑士' && s.careerTier>=2 && s.age>=20,
+    cond:s => s.country==='卡西米尔' && s.career==='骑士' && s.careerTier>=2 && s.year-(s.careerSince||s.year)>=6,
     text:s => '你赢了那场比赛。第二天，报纸上说你「疑似感染」，赞助商解约，竞技场把你的名字从名单上划掉了。',
     choices:[
       { t:'当众接受检测', r:s => { s.add({fame:4,will:4}); if (s.chance(0.5)) { return '检测结果是阴性。协会发了更正，但没人读第二天的报纸。'; } s.add({fame:-4,wealth:-3}); return '结果是阳性。你被当场带走，之后再也没有回到那块场地。'; } },
@@ -40,7 +40,7 @@ export const KZ_EVENTS_TIER2: EventDef[] = [
 
 {
     id:'kazimierz_fame', w:6, once:true, settlement:['town'],
-    cond:s => s.country==='卡西米尔' && s.career==='骑士' && s.careerTier>=2 && s.age>=24,
+    cond:s => s.country==='卡西米尔' && s.career==='骑士' && s.careerTier>=2 && s.year-(s.careerSince||s.year)>=10,
     text:s => '你赢了几场之后，有人开始往你手里塞东西：一份代言合同，一张写着数字的纸，和一个不太干净的名字。',
     choices:[
       { t:'签代言', r:s => { s.add({wealth:4,fame:2}); if (s.chance(0.3)) { s.add({fame:-3}); return '代言的产品出了事。记者来问的时候，你说自己只是签了个名字。'; } return '你的脸被印在了海报上。街上有人认出你。'; } },
@@ -51,7 +51,7 @@ export const KZ_EVENTS_TIER2: EventDef[] = [
 
 {
     id:'kazimierz_infected_knight', w:7, once:true, settlement:['town'],
-    cond:s => s.country==='卡西米尔' && s.infected && s.career==='骑士',
+    cond:s => s.country==='卡西米尔' && s.infected && s.career==='骑士' && inYears(1095,1103)(s),
     text:s => '赛前的体检报告被人看见了。赛场上有人开始喊，说这块场地上不该有感染者。',
     choices:[
       { t:'照常上场', r:s => { s.add({fame:4,will:4,vit:-2}); if (s.chance(0.35)) { s.add({fame:-4}); return '你上了场。裁判在第三回合叫了停，理由是「保护选手」。'; } return '你上了场，也赢了。看台上那阵嘘声，你后来记了很久。'; } },

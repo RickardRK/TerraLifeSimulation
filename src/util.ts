@@ -35,3 +35,14 @@ export function stablePick<T>(arr: T[], key: string): T {
   for (let i = 0; i < key.length; i++) { h ^= key.charCodeAt(i); h = Math.imul(h, 16777619); }
   return arr[(h >>> 0) % arr.length];
 }
+
+/** 晋升年限：稳定随机范围，同 seed/职业/入行年同结果。 */
+export function promotionYears(tier: number, key: string, special = false): number {
+  const [min, max] = special
+    ? (tier === 0 ? [3, 6] : [6, 10])
+    : (tier === 0 ? [4, 8] : [8, 14]);
+  let h = 2166136261 >>> 0;
+  const src = key + ':promo:' + tier;
+  for (let i = 0; i < src.length; i++) { h ^= src.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return min + ((h >>> 0) % (max - min + 1));
+}
