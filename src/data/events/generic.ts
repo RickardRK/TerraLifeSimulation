@@ -1063,7 +1063,7 @@ export const EVENTS: EventDef[] = [
   /* ───────── 职业日常：边缘类 ───────── */
   {
     id:'career_hustle', w:6, once:false,
-    cond:s => s.career && perspectiveOf(s.career) === 'margin' && s.age>=14 && s.age<=55,
+    cond:s => s.career && perspectiveOf(s.career) === 'margin' && s.age>=14 && s.age<=55 && s.stats.wealth <= 3 && !s.has('retired'),
     text:s => '今天的钱还没着落。街上有活，也有坑；有人愿意带你一把，也要分你一半。',
     choices:[
       { t:'跟着干一天', r:s => { s.add({ wealth:2, vit:-1, fars:1 }); if (s.chance(0.15)) { s.add({ vit:-3, wealth:-1 }); return '活干完了，钱被抽走大半。你还挨了一下。'; } return '你干了一天，分到一点钱。够明天。'; } },
